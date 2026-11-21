@@ -1,0 +1,12 @@
+### GBAKit & GBA Research Wiki
+
+- **[Home](Home)**
+- **[Architecture (`gbakit` + `formatkit`)](Architecture)**
+- **[Save Formats Index (38 Mapped)](Save-Formats-Index)**
+- **[Assets, Codecs, VRAM & Audio](Assets-Codecs-Audio)**
+- **[Engine & SDK Communities (91)](Engine-SDK-Communities)**
+- **[Trace-Guided Ghidra & Hardware MMIO](Ghidra-Hardware-MMIO)**
+
+---
+*Clean-room GBA research*  
+*Updated 2026-11-21 23:52 UTC*

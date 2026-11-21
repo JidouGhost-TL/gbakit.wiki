@@ -1,0 +1,35 @@
+# `gbakit` & `formatkit` Architecture for GBA Asset & Data Formats
+
+This document defines how GBA asset, compression, graphics, audio, archive, and save formats map between **`formatkit`** (platform-neutral Rust foundations) and **`gbakit`** (the GBA-specific toolkit mirroring `swankit`).
+
+## 1. Boundary: `formatkit` vs. `gbakit`
+
+| Layer | Reused from `formatkit` | Unique to GBA (`gbakit` crates) | Graduation Candidates to `formatkit` |
+|---|---|---|---|
+| **Cartridge & ROM** | `formatkit-core` (`Reader`, `Source`, budgets, errors) | `gba-rom`: 192-byte AGB header, complement checksum, `0x08000000` bus addressing, SDK save-type tags (`EEPROM_V`, `SRAM_V`, `FLASH*_V`) | — |
+| **Compression** | `formatkit-codec` (bounded streams, consumed-stream extents, `inflate`/`deflate`/`okumura`/`rnc`) | `gba-compress`: GBA BIOS SWI framing — **LZ77 (`0x10`, SWI `0x11`/`0x12`)**, **Huffman 4/8-bit (`0x24`/`0x28`, SWI `0x13`)**, **RLE (`0x30`, SWI `0x14`)**, **Diff-Filter (`0x81`/`0x82`)** | Nintendo BIOS LZ77/Huffman/RLE are shared with NDS/3DS; can graduate to `formatkit-codec` once battle-tested |
+| **Graphics & Palettes** | `formatkit-pixel` (packed pixels, palettes, channel masks), `formatkit-core` (`Image`) | `gba-gfx`: `BGR555` (`0x05000000`) palettes, `8×8` 4bpp/8bpp GBA linear tiles, `SCR` tilemaps (H/V flip + palette bank), **OAM** (`0x07000000`) sprite decoding, live VRAM (`0x06000000`) ground-truth matching | `BGR555` channel layout & generic 4bpp/8bpp tiled planar/linear helpers fit `formatkit-pixel` |
+| **Archives & Containers** | `formatkit-archive` (mounted browsing, extraction sinks), `formatkit-layout` (tables, records, resident edits) | `gba-assets` + `gba-discover`: `0x08xxxxxx` pointer-table detection, magic-headered engine containers (scoped to our **91 Engine/SDK communities**), `swankit`-style asset-map verify/extract/replace with reserved-capacity tracking | Generic pointer-table / offset-table container primitives fit `formatkit-layout` / `formatkit-archive` |
+| **Text & Fonts** | `formatkit-layout` | `gba-text`: Shift-JIS / ASCII / custom tile-font table decoders & encoders | — |
+| **Audio & Music** | `formatkit-core` (PCM buffers) | `gba-sound`: DirectSound 8-bit signed PCM sample headers, DMA1/2 FIFO (`0x040000A0`/`0xA4`) + Timer0/1 frequency tables, engine-grouped music-driver tables | — |
+| **Saves** | `formatkit-layout` (field definitions, resident edits, transactional repair) | `gba-save`: EEPROM 4K/64K, SRAM 256K, Flash 512K/1M definitions, checksum/CRC verification (fed by Track #3 Play-to-Save + Track #1 checksum RE) | — |
+| **CLI / Python / Corpus** | `formatkit-catalog`, `formatkit-runtime`, `formatkit-corpus-test` | `gbakit` umbrella, `gbakit-cli`, `gbakit-py` (PyO3 abi3 wheel mirroring `swankit-py`) | — |
+
+## 2. Clean-Room & Extent Rules (Inherited from `swankit` & `formatkit`)
+
+1. **Zero embedded ROMs or game-specific symbols:** All format definitions and asset maps are external JSON specs; corpus tests use `FORMATKIT_CORPUS_DIR` and `tools/run-corpus-safe.sh`.
+2. **Consumed-stream extent tracking:** Every BIOS LZ77/Huffman/RLE decoder returns both the decoded bytes and exact `consumed_bytes` so in-place asset replacement preserves allocation capacity and never overwrites adjacent ROM data.
+3. **Engine-first discovery:** Format reverse engineering is organized by our **91 clean-room Engine/SDK communities** (`data/engine-graph.json`) so cracking one archive/audio/text format unlocks every game in that community.
+4. **Hardware ground-truth validation:** Graphics and palette leads are validated against live mGBA `VRAM` (`0x06000000`), `PRAM` (`0x05000000`), and `OAM` (`0x07000000`) snapshots—never guessed from raw byte heuristics alone.
+
+---
+
+## Current `gbakit` Workspace Layout (on `formatkit = "=0.1.1"`)
+
+| Crate | Responsibility | `formatkit` Primitives Used |
+| --- | --- | --- |
+| `gba-rom` | 192-byte AGB header parser, complement check, ROM bus mapping (`0x08000000`), SDK save-tag scanner (`EEPROM_V`, `SRAM_V`, `FLASH*_V`) | `formatkit_core::{Reader, Error, Result}` |
+| `gba-compress` | Bounded GBA BIOS LZ77 (`0x10`, WRAM `SWI 0x11` & VRAM-safe `SWI 0x12`), RLE (`0x30`), and Huffman (`0x24`/`0x28`) with exact consumed extents | `formatkit_core::MsbInterleavedBitReader`, `formatkit_codec::{DecodeOutcome, sliding_window::append_match}` |
+| `gba-gfx` | BGR555 palettes, allocation-free 8x8 4bpp/8bpp linear tiles, RGBA rendering, and 16-bit SCR tilemap entries | `formatkit_pixel::{rgba5551_to_rgba, unpack_4bpp_into, pack_4bpp_into, apply_palette, NibbleOrder, IndexPolicy}` |
+| `gba-sound` | GBA DirectSound 16-byte WaveData header validation & signed 8-bit PCM extraction | `formatkit_core::{Reader, Error, Result}` |
+| `gbakit` / `gbakit-cli` | Facade crate and CLI (`inspect`, `decompress`) | Re-exports |
