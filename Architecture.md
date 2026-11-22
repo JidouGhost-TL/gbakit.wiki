@@ -28,10 +28,10 @@ This document defines how GBA asset, compression, graphics, audio, archive, and 
 
 | Crate | Responsibility | `formatkit` Primitives Used |
 | --- | --- | --- |
-| `gba-rom` | 192-byte AGB header parser, complement check, ROM bus mapping (`0x08000000`), SDK save-tag scanner (`EEPROM_V`, `SRAM_V`, `FLASH*_V`) | `formatkit_core::{Reader, Error, Result}` |
-| `gba-compress` | Bounded GBA BIOS LZ77 (`0x10`, WRAM `SWI 0x11` & VRAM-safe `SWI 0x12`), RLE (`0x30`), and Huffman (`0x24`/`0x28`) with exact consumed extents | `formatkit_core::MsbInterleavedBitReader`, `formatkit_codec::{DecodeOutcome, sliding_window::append_match}` |
-| `gba-gfx` | BGR555 palettes, allocation-free 8x8 4bpp/8bpp linear tiles, RGBA rendering, and 16-bit SCR tilemap entries | `formatkit_pixel::{rgba5551_to_rgba, unpack_4bpp_into, pack_4bpp_into, apply_palette, NibbleOrder, IndexPolicy}` |
-| `gba-sound` | GBA DirectSound 16-byte WaveData header validation & signed 8-bit PCM extraction | `formatkit_core::{Reader, Error, Result}` |
-| `gba-save` | Declarative GBA battery-save schema engine, checksum verification & repair (`sum8`/`16`/`32`, `xor`, `Crc16`), field decode/edit | `formatkit_core::{Error, Result, Crc16, Crc16Params}` |
-| `gba-saves` | Embedded registry of clean-room verified GBA save definitions (lookup by `game_code` or `id`) | `gba-save` |
+| `gba-rom` | 192-byte AGB header parser, complement check, ROM bus mapping (`0x08000000`), SDK save-tag scanner, ROM pointer-table scanner, Multiboot (`0x02000000`) header helpers | `formatkit_core::{Reader, Error, Result}` |
+| `gba-compress` | Complete GBA BIOS codecs: LZ77 (`0x10` WRAM/VRAM), RLE (`0x30`), Huffman 4/8-bit decode & encode (`0x24`/`0x28`), `BitUnPack` (`SWI 0x10`), and `Diff8`/`Diff16` delta filters (`0x81`/`0x82`) | `formatkit_core::MsbInterleavedBitReader`, `formatkit_codec::{DecodeOutcome, sliding_window::append_match}` |
+| `gba-gfx` | BGR555 palettes, allocation-free 4bpp/8bpp tiles, OAM sprites & affine matrices (`ObjAttr`/`ObjAffine`), text BG compositor, Mode 3/4 framebuffers, 1bpp/2bpp font glyphs | `formatkit_pixel::{rgba5551_to_rgba, unpack_4bpp_into, pack_4bpp_into, apply_palette, NibbleOrder, IndexPolicy}` |
+| `gba-sound` | GBA DirectSound 16-byte WaveData PCM extraction + `m4a` / MusicPlayer2000 voicegroups, song headers, song tables, and track sequence bytecode parser | `formatkit_core::{Reader, Error, Result}` |
+| `gba-save` | Declarative GBA battery-save schema engine, 21 checksum algorithms (`sum8`/`16`/`32`, word-sums, `xor`, `Crc16`), verification, repair, and field decode/edit | `formatkit_core::{Error, Result, Crc16, Crc16Params}` |
+| `gba-saves` | Embedded registry of **31 clean-room verified GBA save definitions** (31/31 verified against real `.sav` binaries) | `gba-save` |
 | `gbakit` / `gbakit-cli` | Facade crate and CLI (`inspect`, `decompress`, `save verify/decode/fix`, `sound wav`, `gfx tile4`) | Re-exports |
