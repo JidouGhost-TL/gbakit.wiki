@@ -105,11 +105,11 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
-| [Fantastic 4](Fantastic-4) | `BF4X` | `comm-008` | **DirectSound (9 samples)** |
+| [Fantastic 4](Fantastic-4) | `BF4E` | `comm-008` | **DirectSound (9 samples)** · BIOS assets |
 | [Fantastic 4](Fantastic-4-BF4P) | `BF4P` | `comm-008` | **DirectSound (9 samples)** |
-| [Fantastic 4](Fantastic-4-BF4E) | `BF4E` | `comm-008` | **DirectSound (9 samples)** · BIOS assets |
-| [Fantastic 4 - Flame On](Fantastic-4-Flame-On) | `BH4E` | `comm-008` | **DirectSound (5 samples)** |
-| [Fantastic 4 - Flame On](Fantastic-4-Flame-On-BH4P) | `BH4P` | `comm-008` | **DirectSound (5 samples)** |
+| [Fantastic 4](Fantastic-4-BF4X) | `BF4X` | `comm-008` | **DirectSound (9 samples)** |
+| [Fantastic 4 - Flame On](Fantastic-4-Flame-On) | `BH4P` | `comm-008` | **DirectSound (5 samples)** |
+| [Fantastic 4 - Flame On](Fantastic-4-Flame-On-BH4E) | `BH4E` | `comm-008` | **DirectSound (5 samples)** |
 | [Fantastici 4, I](Fantastici-4-I) | `BF4I` | `comm-008` | **DirectSound (9 samples)** |
 | [Final Fight One](Final-Fight-One) | `AFFE` | `—` | **Save file + format** · **Verified checksum** |
 | [Fire Emblem - Rekka no Ken](Fire-Emblem-Rekka-no-Ken) | `AFEJ` | `comm-009` | **Save file + format** · **Verified checksum** |
@@ -184,16 +184,16 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Megaman & Bass](Megaman-and-Bass) | `A6ME` | `comm-062` | **VRAM/PRAM probe** |
 | [Megaman Zero 2](Megaman-Zero-2) | `A62E` | `comm-021` | **VRAM/PRAM probe** · BIOS assets |
 | [Metal Max 2 Kai](Metal-Max-2-Kai) | `A9TJ` | `comm-022` | **VRAM/PRAM probe** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission) | `BMXP` | `comm-047` | **DirectSound (77 samples)** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission) | `BMXE` | `comm-047` | **DirectSound (77 samples)** |
 | [Metroid - Zero Mission](Metroid-Zero-Mission-BMXJ) | `BMXJ` | `comm-047` | **DirectSound (77 samples)** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE) | `BMXE` | `comm-047` | **DirectSound (77 samples)** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE-2) | `BMXE` | `comm-047` | **DirectSound (77 samples)** · BIOS assets |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXJ-2) | `BMXJ` | `comm-047` | **DirectSound (77 samples)** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE-3) | `BMXE` | `comm-047` | **DirectSound (77 samples)** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE) | `BMXE` | `comm-047` | **DirectSound (77 samples)** · BIOS assets |
 | [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP) | `BMXP` | `comm-047` | **DirectSound (77 samples)** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXJ-2) | `BMXJ` | `comm-047` | **DirectSound (77 samples)** |
 | [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP-2) | `BMXP` | `comm-047` | **DirectSound (77 samples)** |
-| [Metroid Fusion](Metroid-Fusion) | `METJ` | `comm-047` | **DirectSound (111 samples)** |
-| [Metroid Fusion](Metroid-Fusion-METJ) | `METJ` | `comm-047` | **DirectSound (111 samples)** · BIOS assets |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE-2) | `BMXE` | `comm-047` | **DirectSound (77 samples)** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP-3) | `BMXP` | `comm-047` | **DirectSound (77 samples)** |
+| [Metroid Fusion](Metroid-Fusion) | `METJ` | `comm-047` | **DirectSound (111 samples)** · BIOS assets |
+| [Metroid Fusion](Metroid-Fusion-METJ) | `METJ` | `comm-047` | **DirectSound (111 samples)** |
 | [Mickey to Minnie no Magical Quest 2](Mickey-to-Minnie-no-Magical-Quest-2) | `A29J` | `comm-040` | **VRAM/PRAM probe** |
 | [Mini Moni. - Mika no Happy Morning Chatty](Mini-Moni-Mika-no-Happy-Morning-Chatty) | `AHCJ` | `comm-011` | **Save file + format** |
 | [Mini Moni. - Onegai Ohoshi-sama!](Mini-Moni-Onegai-Ohoshi-sama) | `AOHJ` | `comm-080` | **VRAM/PRAM probe** |
@@ -229,8 +229,8 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Pinobee & Phoebee](Pinobee-and-Phoebee) | `AP6J` | `comm-028` | **VRAM/PRAM probe** |
 | [Pirates of the Caribbean - Dead Man's Chest](Pirates-of-the-Caribbean-Dead-Mans-Chest) | `B8QE` | `comm-006` | **Save file + format** · **Verified checksum** · BIOS assets |
 | [Pitfall - L'Expedition Perdue](Pitfall-LExpedition-Perdue) | `BPHF` | `comm-008` | **DirectSound (7 samples)** |
-| [Pitfall - The Lost Expedition](Pitfall-The-Lost-Expedition) | `BPHP` | `comm-008` | **DirectSound (7 samples)** |
-| [Pitfall - The Lost Expedition](Pitfall-The-Lost-Expedition-BPHE) | `BPHE` | `comm-008` | **DirectSound (7 samples)** |
+| [Pitfall - The Lost Expedition](Pitfall-The-Lost-Expedition) | `BPHE` | `comm-008` | **DirectSound (7 samples)** |
+| [Pitfall - The Lost Expedition](Pitfall-The-Lost-Expedition-BPHP) | `BPHP` | `comm-008` | **DirectSound (7 samples)** |
 | [Polly Pocket! - Super Splash Island](Polly-Pocket-Super-Splash-Island) | `AOTE` | `comm-081` | **VRAM/PRAM probe** · BIOS assets |
 | [Power Pro Kun Pocket 5](Power-Pro-Kun-Pocket-5) | `A5PJ` | `comm-030` | **VRAM/PRAM probe** |
 | [Pro Yakyuu Team o Tsukurou! Advance](Pro-Yakyuu-Team-o-Tsukurou-Advance) | `ALMJ` | `comm-077` | **VRAM/PRAM probe** · BIOS assets |
@@ -262,8 +262,8 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Sonic Advance 2](Sonic-Advance-2) | `A2NE` | `comm-016` | **VRAM/PRAM probe** · BIOS assets |
 | [Space Channel 5 - Ulala's Cosmic Attack](Space-Channel-5-Ulalas-Cosmic-Attack) | `A5UE` | `comm-061` | **VRAM/PRAM probe** · BIOS assets |
 | [Spider-Man - Battle for New York](Spider-Man-Battle-for-New-York) | `BC9E` | `unclustered` | **DirectSound (6 samples)** |
-| [Spider-Man 2](Spider-Man-2) | `BSPI` | `comm-004` | **DirectSound (12 samples)** |
-| [Spider-Man 2](Spider-Man-2-BSPE) | `BSPE` | `comm-004` | **DirectSound (12 samples)** · BIOS assets |
+| [Spider-Man 2](Spider-Man-2) | `BSPE` | `comm-004` | **DirectSound (12 samples)** · BIOS assets |
+| [Spider-Man 2](Spider-Man-2-BSPI) | `BSPI` | `comm-004` | **DirectSound (12 samples)** |
 | [SpongeBob SquarePants and Friends - Battle for Volcano Island](SpongeBob-SquarePants-and-Friends-Battle-for-Volcano-Island) | `BNVP` | `comm-003` | **Save file + format** · **Verified checksum** |
 | [Spyro 2 - Season of Flame](Spyro-2-Season-of-Flame) | `A2SE` | `comm-003` | **VRAM/PRAM probe** · BIOS assets |
 | [Spyro Orange - The Cortex Conspiracy](Spyro-Orange-The-Cortex-Conspiracy) | `BSTE` | `comm-005` | **Save file + format** · **Verified checksum** |

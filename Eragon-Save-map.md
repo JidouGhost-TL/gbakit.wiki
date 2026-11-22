@@ -190,7 +190,7 @@ Inter-sample diff (verified): exactly 2 bytes — `0x08: 0x0C → 0x0B` (−1) a
 RAM Mirror Addr is `null`-equivalent throughout: the save-manager base pointer is an unresolved `_DAT_` literal in every function, so only struct-relative RAM offsets are known. They are given in the "How Mapped" column. Confidence grades follow the packet definitions.
 
 | Offset (hex) | Size | Type / Endianness | RAM Mirror Addr | Writers / Callers | Readers | Observed Values in .sav | Confidence | How Mapped & Updated |
-|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `0x00` | 8 | ascii | mgr `+0x00` (base unres.) | `0x0803ada4` (template copy) | `0x0803ade8` (byte cmp vs template) | `4100ABGE` both files | CONFIRMED_VERIFIED | Constant magic; written only on default-header rewrite; compared on every boot |
 | `0x08` | 1 | u8 | mgr `+0x08` (file-order; may swap with `+0x09`, see §4) | `0x0802cd7c` ← settings `+0x2A`; adjusters via `0x080371b8`/`func_0x0802d094`/`func_0x0802d0c4` (±1) | `0x0802cd48` (→ settings `+0x2A`), `0x0803a8b0` (flush) | `0x0C` → `0x0B` (−1 between captures) | CONFIRMED_STATIC (role); HYPOTHESIS (file-byte identity) | Settings byte A (one of two ±1-adjustable menu values, plausibly a volume/level); packed by `0x0802cd7c`, unpacked by `0x0802cd48`, flushed by `0x0803a8b0`. The observed −1 was not necessarily produced by this path (see `0x0B` row) |
 | `0x09` | 1 | u8 | mgr `+0x09` (may swap with `+0x08`) | `0x0802cd7c` ← settings `+0x2B`; ±1 adjusters as above | `0x0802cd48` (→ settings `+0x2B`) | `0x0E` (14) both files | CONFIRMED_STATIC (role); HYPOTHESIS (file-byte identity) | Settings byte B, the second ±1-adjustable menu value |

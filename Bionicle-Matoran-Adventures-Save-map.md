@@ -214,7 +214,7 @@ Computed `0x000D` = stored `0x000D` — **verified**. The counter-test on the un
 Offsets are **logical** (RAM-order; see Section 2 for the raw-file mapping). `RAM Mirror Addr` is `unknown` wherever the corpus only exposes a ROM literal-pool symbol — the symbol is given instead of inventing an address. Writers/Readers use function addresses; "untraced writer" means the write path demonstrably exists (the bytes were written by *something* before frame 1492) but its code is not in the corpus.
 
 | Offset (hex) | Size | Type / Endianness | RAM Mirror Addr | Writers / Callers | Readers | Observed Values in .sav | Confidence | How Mapped & Updated |
-|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `0x000` (Slot A w0) | 2 | `u16_le` | unknown | untraced writer | none traced | `3` | HYPOTHESIS | Logical word 0 after per-block reversal (raw bytes at `0x007..0x006` = `03 00`). No code reference; value duplicated at `0x00C` (see below) suggests a paired/duplicated setting, semantics unknown. Never updated by any traced function. |
 | `0x002` (Slot A w1) | 2 | `u16_le` | unknown | untraced writer | none traced | `0` | UNKNOWN | Written (non-erased block) but always-zero in this near-initial sample; could be an unused/reserved word. |
 | `0x004` (Slot A w2) | 2 | `u16_le` | unknown | untraced writer | none traced | `0` | UNKNOWN | As above. |

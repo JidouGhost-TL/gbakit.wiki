@@ -329,7 +329,7 @@ only functions actually traced in §3. Observed values are given for `cap-00`; `
 identical except where the diff is noted.
 
 | Offset (hex) | Size | Type / Endianness | RAM Mirror Addr | Writers / Callers | Readers | Observed Values in .sav | Confidence | How Mapped & Updated |
-|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `0x0000` | 4 | ascii magic | UNKNOWN (scratch buf `_DAT_0804138c`) | `FUN_08041208` step 5 via `FUN_080415b0`+`FUN_080415a0` (erase+stamp on mismatch) | `FUN_08041208` step 5 via `FUN_08041620`+`FUN_0800a8c0` | `68 45 30 31` `hE01` | CONFIRMED_STATIC | Only explicit SRAM address in code is `0x0E000000`; only magic at file 0 is `hE01`. Payload length (`_DAT_080413c0`) and any payload fields UNKNOWN; rest of region is `0x00` in both files |
 | `0x6094` | 4 (+ unknown payload) | ascii magic | UNKNOWN | Unknown writer; on magic mismatch `FUN_08041208` (one of steps 1–4/6) zero-fills region and restamps magic | `FUN_08041208` | `68 50 30 33` `hP03`, payload all `0x00` | CONFIRMED_STATIC (header) / UNKNOWN (payload, exact region) | Count-match: 6 non-`lg02` headers in save = 6 non-`lg02` regions in `FUN_08041208`. Which step/length is this one is unrecovered. No checksum validates here (neg. control §4), so if this is step-1 large region its checksum is currently failing/blank |
 | `0x6788` | 4 (+ unknown payload) | ascii magic | UNKNOWN | As `0x6094` row | `FUN_08041208` | `68 53 30 32` `hS02`, payload all `0x00` | CONFIRMED_STATIC / UNKNOWN | Same count-match. First of two `hS02` uses |

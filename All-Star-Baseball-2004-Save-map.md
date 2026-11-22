@@ -270,7 +270,7 @@ Conventions: "Payload offset" is relative to the chunk payload start (`chunk_off
 ### 5.1 Chunk headers (same 12-byte layout × 11 chunks)
 
 | Offset (hex) | Size | Type / Endianness | RAM Mirror Addr | Writers / Callers | Readers | Observed Values in .sav | Confidence | How Mapped & Updated |
-|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `0x0000` (`STAT` hdr) | 12 B | magic `STAT`; u16_le ver=1; u16_le blk=4; u16_le cnt=1; u16_le ck=0x0000 | null | W-ALL; W-REC hdr rewrite | R-VER, R-REC | `53 54 41 54 01 00 04 00 01 00 00 00` | CONFIRMED_VERIFIED | Header layout from `FUN_0802eb00` stack struct + file walk; ck verified §4.3 |
 | `0x0010` (`BATT` hdr) | 12 B | magic `BATT`; ver=0; blk=16; cnt=775; ck=0x0000 | null | W-ALL | R-VER | `42 41 54 54 00 00 10 00 07 03 00 00` | CONFIRMED_VERIFIED | Same; table shape (ver 0, 16-B records) |
 | `0x308C` (`PITC` hdr) | 12 B | magic `PITC`; ver=0; blk=16; cnt=400; ck=0x0000 | null | W-ALL | R-VER | `50 49 54 43 00 00 10 00 90 01 00 00` | CONFIRMED_VERIFIED | Same |
@@ -288,7 +288,7 @@ Header field semantics (applies to every row above): `+0..3` magic compared in `
 ### 5.2 Chunk payloads and mapped sub-fields
 
 | Offset (hex) | Size | Type / Endianness | RAM Mirror Addr | Writers / Callers | Readers | Observed Values in .sav | Confidence | How Mapped & Updated |
-|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `0x000C` (`STAT` payload) | 4 B | bytes | null | W-ALL | R-VER | `00 00 00 00` | CONFIRMED_VERIFIED (extent); UNKNOWN (meaning) | Extent from header tiling; no traced record-path caller identifies `STAT` |
 | `0x001C` (`BATT` payload, 775×16 B records) | 12,400 B | bytes (16-B records) | null | W-ALL | R-VER | all `0x00` (775 empty records) | CONFIRMED_VERIFIED (extent); UNKNOWN (record layout) | Record size/count from header+descriptor checks in code; both samples blank, so no field inside a record can be mapped |
 | `0x3098` (`PITC` payload, 400×16 B records) | 6,400 B | bytes (16-B records) | null | W-ALL | R-VER | all `0x00` | CONFIRMED_VERIFIED (extent); UNKNOWN (record layout) | Same as `BATT` |

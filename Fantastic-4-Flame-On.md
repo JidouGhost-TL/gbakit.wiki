@@ -1,18 +1,13 @@
 # Fantastic 4 - Flame On
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BH4E-r0-76617921c67e554e.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BH4P-r0-8dcfe88e7b737c17.html)**
 
-- **Full Release Title:** Fantastic 4 - Flame On (USA)
-- **Game Code / Family:** `BH4E` / `BH4`
-- **Release Key:** `BH4E-r0-76617921c67e554e`
+- **Full Release Title:** Fantastic 4 - Flame On (Europe) (En,Fr,Es,It)
+- **Game Code / Family:** `BH4P` / `BH4`
+- **Release Key:** `BH4P-r0-8dcfe88e7b737c17`
 - **Engine / SDK Community:** `comm-008`
 - **Battery Save Media:** `EEPROM 4K`
 
-## Screenshots
-
-![Boot](screenshots/BH4E-r0-76617921c67e554e-boot.png) ![Loaded](screenshots/BH4E-r0-76617921c67e554e-loaded.png)
-
 ## Assets, Graphics & Audio
 
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V124`
 - **DirectSound WaveData PCM:** `5` samples (`0` looped, `198.5 KB` PCM)
