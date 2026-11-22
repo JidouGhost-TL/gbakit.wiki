@@ -9,4 +9,4 @@
 
 ---
 *Clean-room GBA research*  
-*Updated 2026-11-22 00:07 UTC*
+*Updated 2026-11-22 00:41 UTC*

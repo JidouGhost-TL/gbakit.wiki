@@ -32,4 +32,6 @@ This document defines how GBA asset, compression, graphics, audio, archive, and 
 | `gba-compress` | Bounded GBA BIOS LZ77 (`0x10`, WRAM `SWI 0x11` & VRAM-safe `SWI 0x12`), RLE (`0x30`), and Huffman (`0x24`/`0x28`) with exact consumed extents | `formatkit_core::MsbInterleavedBitReader`, `formatkit_codec::{DecodeOutcome, sliding_window::append_match}` |
 | `gba-gfx` | BGR555 palettes, allocation-free 8x8 4bpp/8bpp linear tiles, RGBA rendering, and 16-bit SCR tilemap entries | `formatkit_pixel::{rgba5551_to_rgba, unpack_4bpp_into, pack_4bpp_into, apply_palette, NibbleOrder, IndexPolicy}` |
 | `gba-sound` | GBA DirectSound 16-byte WaveData header validation & signed 8-bit PCM extraction | `formatkit_core::{Reader, Error, Result}` |
-| `gbakit` / `gbakit-cli` | Facade crate and CLI (`inspect`, `decompress`) | Re-exports |
+| `gba-save` | Declarative GBA battery-save schema engine, checksum verification & repair (`sum8`/`16`/`32`, `xor`, `Crc16`), field decode/edit | `formatkit_core::{Error, Result, Crc16, Crc16Params}` |
+| `gba-saves` | Embedded registry of clean-room verified GBA save definitions (lookup by `game_code` or `id`) | `gba-save` |
+| `gbakit` / `gbakit-cli` | Facade crate and CLI (`inspect`, `decompress`, `save verify/decode/fix`, `sound wav`, `gfx tile4`) | Re-exports |
