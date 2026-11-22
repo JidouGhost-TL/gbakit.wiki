@@ -4,7 +4,7 @@ Clean-room documentation of Game Boy Advance (AGB) binary formats, BIOS compress
 
 > **Clean-Room Policy:** All findings in this wiki are derived strictly from original cartridge bytes, trace-guided headless Ghidra decompilation, headless mGBA execution/memory probes, and controlled save-file experiments. Zero third-party game-specific decompilations, symbol maps, or cheat tables are used.
 
-## Corpus Research Snapshot (2026-11-21 23:52 UTC)
+## Corpus Research Snapshot (2026-11-22 00:07 UTC)
 
 | Research Area | Measured Coverage |
 | --- | --- |
@@ -14,7 +14,7 @@ Clean-room documentation of Game Boy Advance (AGB) binary formats, BIOS compress
 | **BIOS Compression & SDK Save Tags** | **1,393** families scanned: **611,240** LZ77 (`0x10`), **218,507** RLE (`0x30`), **11,564** compressed pointer tables, **1,064** SDK save tags (`0` mismatches) |
 | **Live VRAM/PRAM & DirectSound PCM** | **25/25** VRAM/PRAM ground-truth probes; **1,122** DirectSound PCM samples (`13.06 MB`) across **53/70** audio ROMs |
 | **Battery Save Profiling & Verification** | **884** non-blank `.sav` profiled; **510** cold-reload verified (**52** 1-byte checksums confirmed); **14** Play-to-Save titles with paired pre/post `.ss` states |
-| **Reverse-Engineered Save Formats** | **[38 titles mapped](Save-Formats-Index)** (`699` fields, `171` caller chains, `49` Python-verified checksums) |
+| **Reverse-Engineered Save Formats** | **[62 titles mapped](Save-Formats-Index)** (`1,112` fields, `279` caller chains, `103` Python-verified checksums) |
 
 ## Wiki Sections
 

@@ -2,11 +2,11 @@
 
 - **[Home](Home)**
 - **[Architecture (`gbakit` + `formatkit`)](Architecture)**
-- **[Save Formats Index (38 Mapped)](Save-Formats-Index)**
+- **[Save Formats Index (62 Mapped)](Save-Formats-Index)**
 - **[Assets, Codecs, VRAM & Audio](Assets-Codecs-Audio)**
 - **[Engine & SDK Communities (91)](Engine-SDK-Communities)**
 - **[Trace-Guided Ghidra & Hardware MMIO](Ghidra-Hardware-MMIO)**
 
 ---
 *Clean-room GBA research*  
-*Updated 2026-11-21 23:52 UTC*
+*Updated 2026-11-22 00:07 UTC*
