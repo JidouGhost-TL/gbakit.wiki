@@ -1,0 +1,24 @@
+# Brother Bear
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BBRE-r0-aebaac20a98b6ba8.html)** · **[Save Format Map](Brother-Bear-Save-map)**
+
+- **Full Release Title:** Brother Bear (USA)
+- **Game Code / Family:** `BBRE` / `BBR`
+- **Release Key:** `BBRE-r0-aebaac20a98b6ba8`
+- **Engine / SDK Community:** `comm-005`
+- **Battery Save Media:** `EEPROM 4K`
+
+## Screenshots
+
+![Boot](screenshots/BBRE-r0-aebaac20a98b6ba8-boot.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Brother Bear Save Map](Brother-Bear-Save-map)**.
+
+- **Confidence:** `LOW`
+- **Mapped Fields:** `14` · **Caller Chains:** `5` · **Python-Verified Checksums:** `1`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `133` · RLE (`0x30`): `0` · Compressed Pointer Tables: `1` · SDK Save Tags: `EEPROM_V122`

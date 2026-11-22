@@ -1,0 +1,18 @@
+# Salt Lake 2002
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AS5E-r0-f78471e44924237a.html)**
+
+- **Full Release Title:** Salt Lake 2002 (USA) (En,Fr,De,Es,It,Nl)
+- **Game Code / Family:** `AS5E` / `AS5`
+- **Release Key:** `AS5E-r0-f78471e44924237a`
+- **Engine / SDK Community:** `comm-083`
+- **Battery Save Media:** `None / unknown`
+
+## Screenshots
+
+![Boot](screenshots/AS5E-r0-f78471e44924237a-boot.png) ![Live VRAM Tiles](screenshots/AS5E-r0-f78471e44924237a-vram.png)
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `52` · RLE (`0x30`): `391` · Compressed Pointer Tables: `17` · SDK Save Tags: `EEPROM_V121`
+- **Live mGBA VRAM/PRAM Probe (600f):** `542` non-zero tiles · `1` active palettes · VRAM ROM matches: `60/67` · PRAM ROM matches: `0/0`

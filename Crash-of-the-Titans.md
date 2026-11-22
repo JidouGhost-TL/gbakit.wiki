@@ -1,0 +1,25 @@
+# Crash of the Titans
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BQCE-r0-8442dd6172714f20.html)** · **[Save Format Map](Crash-of-the-Titans-Save-map)**
+
+- **Full Release Title:** Crash of the Titans (USA) (En,Fr)
+- **Game Code / Family:** `BQCE` / `BQC`
+- **Release Key:** `BQCE-r0-8442dd6172714f20`
+- **Engine / SDK Community:** `comm-006`
+- **Battery Save Media:** `EEPROM 4K`
+
+## Screenshots
+
+![Boot](screenshots/BQCE-r0-8442dd6172714f20-boot.png) ![Loaded](screenshots/BQCE-r0-8442dd6172714f20-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Crash of the Titans Save Map](Crash-of-the-Titans-Save-map)**.
+
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `10` · **Caller Chains:** `5` · **Python-Verified Checksums:** `1`
+- **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `61` · RLE (`0x30`): `1` · Compressed Pointer Tables: `2` · SDK Save Tags: `EEPROM_V124`

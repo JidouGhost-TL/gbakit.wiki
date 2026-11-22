@@ -1,0 +1,25 @@
+# Carrera Power Slide
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AEDP-r0-02fe39fba2efb64f.html)** · **[Save Format Map](Carrera-Power-Slide-Save-map)**
+
+- **Full Release Title:** Carrera Power Slide (Europe) (En,Fr,De,Es,It,Nl)
+- **Game Code / Family:** `AEDP` / `AED`
+- **Release Key:** `AEDP-r0-02fe39fba2efb64f`
+- **Engine / SDK Community:** `comm-004`
+- **Battery Save Media:** `EEPROM 4K`
+
+## Screenshots
+
+![Boot](screenshots/AEDP-r0-02fe39fba2efb64f-boot.png) ![Loaded](screenshots/AEDP-r0-02fe39fba2efb64f-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Carrera Power Slide Save Map](Carrera-Power-Slide-Save-map)**.
+
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `15` · **Caller Chains:** `4` · **Python-Verified Checksums:** `2`
+- **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `65` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V122`, `EEPROM_V122`

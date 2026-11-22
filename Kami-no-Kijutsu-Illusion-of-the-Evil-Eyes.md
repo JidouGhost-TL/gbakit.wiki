@@ -1,0 +1,18 @@
+# Kami no Kijutsu - Illusion of the Evil Eyes
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AG2J-r0-c86a3caf38fdf871.html)**
+
+- **Full Release Title:** Kami no Kijutsu - Illusion of the Evil Eyes (Japan)
+- **Game Code / Family:** `AG2J` / `AG2`
+- **Release Key:** `AG2J-r0-c86a3caf38fdf871`
+- **Engine / SDK Community:** `comm-045`
+- **Battery Save Media:** `SRAM 256K`
+
+## Screenshots
+
+![Boot](screenshots/AG2J-r0-c86a3caf38fdf871-boot.png) ![Loaded](screenshots/AG2J-r0-c86a3caf38fdf871-loaded.png) ![Live VRAM Tiles](screenshots/AG2J-r0-c86a3caf38fdf871-vram.png)
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `681` · RLE (`0x30`): `0` · Compressed Pointer Tables: `9` · SDK Save Tags: `SRAM_V112`
+- **Live mGBA VRAM/PRAM Probe (600f):** `333` non-zero tiles · `18` active palettes · VRAM ROM matches: `0/40` · PRAM ROM matches: `0/3`

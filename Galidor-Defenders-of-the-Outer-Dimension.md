@@ -1,0 +1,25 @@
+# Galidor - Defenders of the Outer Dimension
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AG8E-r0-f78f2dee2a7af91c.html)** · **[Save Format Map](Galidor-Defenders-of-the-Outer-Dimension-Save-map)**
+
+- **Full Release Title:** Galidor - Defenders of the Outer Dimension (USA) (En,Fr,De,Es,It,Nl,Sv,Da)
+- **Game Code / Family:** `AG8E` / `AG8`
+- **Release Key:** `AG8E-r0-f78f2dee2a7af91c`
+- **Engine / SDK Community:** `comm-004`
+- **Battery Save Media:** `EEPROM 4K`
+
+## Screenshots
+
+![Boot](screenshots/AG8E-r0-f78f2dee2a7af91c-boot.png) ![Loaded](screenshots/AG8E-r0-f78f2dee2a7af91c-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Galidor - Defenders of the Outer Dimension Save Map](Galidor-Defenders-of-the-Outer-Dimension-Save-map)**.
+
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `23` · **Caller Chains:** `7` · **Python-Verified Checksums:** `1`
+- **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `45` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V122`

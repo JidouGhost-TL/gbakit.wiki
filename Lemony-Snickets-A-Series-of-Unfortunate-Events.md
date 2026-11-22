@@ -1,0 +1,21 @@
+# Lemony Snicket's A Series of Unfortunate Events
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BLYX-r0-135e13f36b883066.html)** · **[Save Format Map](Lemony-Snickets-A-Series-of-Unfortunate-Events-Save-map)**
+
+- **Full Release Title:** Lemony Snicket's A Series of Unfortunate Events (Europe) (Fr,Es)
+- **Game Code / Family:** `BLYX` / `BLY`
+- **Release Key:** `BLYX-r0-135e13f36b883066`
+- **Engine / SDK Community:** `comm-006`
+- **Battery Save Media:** `EEPROM 4K`
+
+## Screenshots
+
+![Boot](screenshots/BLYX-r0-135e13f36b883066-boot.png) ![Loaded](screenshots/BLYX-r0-135e13f36b883066-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Lemony Snicket's A Series of Unfortunate Events Save Map](Lemony-Snickets-A-Series-of-Unfortunate-Events-Save-map)**.
+
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `14` · **Caller Chains:** `4` · **Python-Verified Checksums:** `1`
+- **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`

@@ -1,0 +1,25 @@
+# Urbz, The - Sims in the City
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BOCE-r0-60ee5a1720b5a61f.html)** · **[Save Format Map](Urbz-The-Sims-in-the-City-Save-map)**
+
+- **Full Release Title:** Urbz, The - Sims in the City (USA, Europe) (En,Fr,De,Es,It,Nl)
+- **Game Code / Family:** `BOCE` / `BOC`
+- **Release Key:** `BOCE-r0-60ee5a1720b5a61f`
+- **Engine / SDK Community:** `comm-006`
+- **Battery Save Media:** `Flash 512K`
+
+## Screenshots
+
+![Boot](screenshots/BOCE-r0-60ee5a1720b5a61f-boot.png) ![Loaded](screenshots/BOCE-r0-60ee5a1720b5a61f-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Urbz, The - Sims in the City Save Map](Urbz-The-Sims-in-the-City-Save-map)**.
+
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `25` · **Caller Chains:** `7` · **Python-Verified Checksums:** `2`
+- **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `824` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `FLASH512_V131`

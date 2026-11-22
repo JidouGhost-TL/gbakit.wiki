@@ -1,0 +1,25 @@
+# Hamtaro - Rainbow Rescue
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A84E-r0-2e3a8e3962c9d5fb.html)** · **[Save Format Map](Hamtaro-Rainbow-Rescue-Save-map)**
+
+- **Full Release Title:** Hamtaro - Rainbow Rescue (USA) (Proto) (2003-07-29)
+- **Game Code / Family:** `A84E` / `A84`
+- **Release Key:** `A84E-r0-2e3a8e3962c9d5fb`
+- **Engine / SDK Community:** `comm-001`
+- **Battery Save Media:** `SRAM 256K`
+
+## Screenshots
+
+![Boot](screenshots/A84E-r0-2e3a8e3962c9d5fb-boot.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Hamtaro - Rainbow Rescue Save Map](Hamtaro-Rainbow-Rescue-Save-map)**.
+
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `21` · **Caller Chains:** `3` · **Python-Verified Checksums:** `1`
+- **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `1` · RLE (`0x30`): `1` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_V112`

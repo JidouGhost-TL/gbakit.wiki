@@ -1,0 +1,24 @@
+# Mini Moni. - Mika no Happy Morning Chatty
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AHCJ-r0-07686d054252b4e2.html)** · **[Save Format Map](Mini-Moni-Mika-no-Happy-Morning-Chatty-Save-map)**
+
+- **Full Release Title:** Mini Moni. - Mika no Happy Morning Chatty (Japan)
+- **Game Code / Family:** `AHCJ` / `AHC`
+- **Release Key:** `AHCJ-r0-07686d054252b4e2`
+- **Engine / SDK Community:** `comm-011`
+- **Battery Save Media:** `SRAM 256K`
+
+## Screenshots
+
+![Boot](screenshots/AHCJ-r0-07686d054252b4e2-boot.png) ![Loaded](screenshots/AHCJ-r0-07686d054252b4e2-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Mini Moni. - Mika no Happy Morning Chatty Save Map](Mini-Moni-Mika-no-Happy-Morning-Chatty-Save-map)**.
+
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `8` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_V112`

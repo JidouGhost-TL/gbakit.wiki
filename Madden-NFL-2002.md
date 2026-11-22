@@ -1,0 +1,18 @@
+# Madden NFL 2002
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A2ME-r0-0eb0316e9eaf3848.html)**
+
+- **Full Release Title:** Madden NFL 2002 (USA)
+- **Game Code / Family:** `A2ME` / `A2M`
+- **Release Key:** `A2ME-r0-0eb0316e9eaf3848`
+- **Engine / SDK Community:** `comm-032`
+- **Battery Save Media:** `EEPROM 4K`
+
+## Screenshots
+
+![Boot](screenshots/A2ME-r0-0eb0316e9eaf3848-boot.png) ![Loaded](screenshots/A2ME-r0-0eb0316e9eaf3848-loaded.png) ![Live VRAM Tiles](screenshots/A2ME-r0-0eb0316e9eaf3848-vram.png)
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V122`
+- **Live mGBA VRAM/PRAM Probe (600f):** `414` non-zero tiles · `16` active palettes · VRAM ROM matches: `42/45` · PRAM ROM matches: `0/2`

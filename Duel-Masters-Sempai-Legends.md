@@ -1,0 +1,25 @@
+# Duel Masters - Sempai Legends
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AA9E-r0-b9e396aa5c7ab395.html)** · **[Save Format Map](Duel-Masters-Sempai-Legends-Save-map)**
+
+- **Full Release Title:** Duel Masters - Sempai Legends (USA)
+- **Game Code / Family:** `AA9E` / `AA9`
+- **Release Key:** `AA9E-r0-b9e396aa5c7ab395`
+- **Engine / SDK Community:** `comm-003`
+- **Battery Save Media:** `EEPROM 4K`
+
+## Screenshots
+
+![Boot](screenshots/AA9E-r0-b9e396aa5c7ab395-boot.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Duel Masters - Sempai Legends Save Map](Duel-Masters-Sempai-Legends-Save-map)**.
+
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `25` · **Caller Chains:** `3` · **Python-Verified Checksums:** `1`
+- **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `828` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V124`

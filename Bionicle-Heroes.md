@@ -1,0 +1,21 @@
+# Bionicle Heroes
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BIHP-r0-a199b7d391f34608.html)** · **[Save Format Map](Bionicle-Heroes-Save-map)**
+
+- **Full Release Title:** Bionicle Heroes (Europe) (En,Fr,De,Es,It,Da)
+- **Game Code / Family:** `BIHP` / `BIH`
+- **Release Key:** `BIHP-r0-a199b7d391f34608`
+- **Engine / SDK Community:** `comm-006`
+- **Battery Save Media:** `EEPROM 4K`
+
+## Screenshots
+
+![Boot](screenshots/BIHP-r0-a199b7d391f34608-boot.png) ![Loaded](screenshots/BIHP-r0-a199b7d391f34608-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Bionicle Heroes Save Map](Bionicle-Heroes-Save-map)**.
+
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `20` · **Caller Chains:** `5` · **Python-Verified Checksums:** `1`
+- **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`

@@ -1,0 +1,18 @@
+# Doom II
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A9DE-r0-2a4c00510638659b.html)**
+
+- **Full Release Title:** Doom II (USA)
+- **Game Code / Family:** `A9DE` / `A9D`
+- **Release Key:** `A9DE-r0-2a4c00510638659b`
+- **Engine / SDK Community:** `comm-008`
+- **Battery Save Media:** `EEPROM 4K`
+
+## Screenshots
+
+![Boot](screenshots/A9DE-r0-2a4c00510638659b-boot.png) ![Loaded](screenshots/A9DE-r0-2a4c00510638659b-loaded.png) ![Live VRAM Tiles](screenshots/A9DE-r0-2a4c00510638659b-vram.png)
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V120`
+- **Live mGBA VRAM/PRAM Probe (600f):** `456` non-zero tiles · `7` active palettes · VRAM ROM matches: `0/44` · PRAM ROM matches: `0/1`

@@ -1,12 +1,14 @@
-### GBAKit & GBA Research Wiki
+### GBAKit Wiki
 
-- **[Home](Home)**
+- **[Home (A–Z Game Directory)](Home)**
+- **[Getting Started with `gbakit`](Getting-Started)**
 - **[Architecture (`gbakit` + `formatkit`)](Architecture)**
-- **[Save Formats Index (62 Mapped)](Save-Formats-Index)**
-- **[Assets, Codecs, VRAM & Audio](Assets-Codecs-Audio)**
+- **[Save Data (62 Mapped)](Save-Data)**
+- **[Common Data Formats](Common-Data-Formats)**
 - **[Engine & SDK Communities (91)](Engine-SDK-Communities)**
-- **[Trace-Guided Ghidra & Hardware MMIO](Ghidra-Hardware-MMIO)**
+- **[Hardware MMIO](Ghidra-Hardware-MMIO)**
 
 ---
-*Clean-room GBA research*  
-*Updated 2026-11-22 02:32 UTC*
+- **[Full 3,377-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
+
+*Updated 2026-11-22 02:44 UTC*

@@ -1,0 +1,20 @@
+# Barnyard
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BBYX-r0-6ff7310164563ca8.html)** · **[Save Format Map](Barnyard-Save-map)**
+
+- **Full Release Title:** Barnyard (Europe) (En,Fr,De,Es,It,Nl)
+- **Game Code / Family:** `BBYX` / `BBY`
+- **Release Key:** `BBYX-r0-6ff7310164563ca8`
+- **Engine / SDK Community:** `comm-003`
+- **Battery Save Media:** `EEPROM 64K`
+
+## Screenshots
+
+![Boot](screenshots/BBYX-r0-6ff7310164563ca8-boot.png) ![Loaded](screenshots/BBYX-r0-6ff7310164563ca8-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Barnyard Save Map](Barnyard-Save-map)**.
+
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `12` · **Caller Chains:** `5` · **Python-Verified Checksums:** `1`

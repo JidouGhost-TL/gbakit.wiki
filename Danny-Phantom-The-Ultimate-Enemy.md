@@ -1,0 +1,25 @@
+# Danny Phantom - The Ultimate Enemy
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BUEE-r0-a88c36755e56a773.html)** · **[Save Format Map](Danny-Phantom-The-Ultimate-Enemy-Save-map)**
+
+- **Full Release Title:** Danny Phantom - The Ultimate Enemy (USA)
+- **Game Code / Family:** `BUEE` / `BUE`
+- **Release Key:** `BUEE-r0-a88c36755e56a773`
+- **Engine / SDK Community:** `comm-001`
+- **Battery Save Media:** `EEPROM 4K`
+
+## Screenshots
+
+![Boot](screenshots/BUEE-r0-a88c36755e56a773-boot.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Danny Phantom - The Ultimate Enemy Save Map](Danny-Phantom-The-Ultimate-Enemy-Save-map)**.
+
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `15` · **Caller Chains:** `3` · **Python-Verified Checksums:** `1`
+- **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V124`

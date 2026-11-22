@@ -1,0 +1,25 @@
+# Tom Clancy's Rainbow Six - Rogue Spear
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AR6E-r0-4bc38c2edb9cae07.html)** · **[Save Format Map](Tom-Clancys-Rainbow-Six-Rogue-Spear-Save-map)**
+
+- **Full Release Title:** Tom Clancy's Rainbow Six - Rogue Spear (USA) (En,Fr,De,Es,It)
+- **Game Code / Family:** `AR6E` / `AR6`
+- **Release Key:** `AR6E-r0-4bc38c2edb9cae07`
+- **Engine / SDK Community:** `comm-007`
+- **Battery Save Media:** `EEPROM 4K`
+
+## Screenshots
+
+![Boot](screenshots/AR6E-r0-4bc38c2edb9cae07-boot.png) ![Loaded](screenshots/AR6E-r0-4bc38c2edb9cae07-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Tom Clancy's Rainbow Six - Rogue Spear Save Map](Tom-Clancys-Rainbow-Six-Rogue-Spear-Save-map)**.
+
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `50` · **Caller Chains:** `5` · **Python-Verified Checksums:** `2`
+- **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V122`
