@@ -6,7 +6,7 @@ Release key `A84E-r0-2e3a8e3962c9d5fb`. Game code `A84E`. ROM SHA-256 `2e3a8e396
 
 All findings below derive only from the workspace corpus: `saves/sav-00-f990.sav`, `saves/hexdump_and_diffs.txt`, `ghidra/decompiled.c` (191 functions), `ghidra/save_related_functions.c`, `ghidra/callgraph.json`, plus standard GBA hardware addresses from the packet. No third-party game-specific source was used.
 
-Key evidence files: [PACKET.md](PACKET.md), [sav-00-f990.sav](saves/sav-00-f990.sav), [hexdump_and_diffs.txt](saves/hexdump_and_diffs.txt), [save_related_functions.c](ghidra/save_related_functions.c), [decompiled.c](ghidra/decompiled.c), [callgraph.json](ghidra/callgraph.json).
+Key evidence files: `PACKET.md`, `sav-00-f990.sav`, `hexdump_and_diffs.txt`, `save_related_functions.c`, `decompiled.c`, `callgraph.json`.
 
 ## 1. Executive Summary & Overall Confidence
 
@@ -84,7 +84,7 @@ Explicitly excluded drivers (searched across all 191 bodies, zero hits): Flash u
 
 Role: `read` + `checksum`. Sole caller: `0x0809dbe4` (textual; callgraph lists no callers because the call is a `func_` placeholder).
 
-Behaviour, from the body in [save_related_functions.c](ghidra/save_related_functions.c):
+Behaviour, from the body in `save_related_functions.c`:
 
 1. Allocates a `0x400`-byte scratch buffer via `FUN_08082d74(0x400, 1, …)` (heap allocator wrapper, §3.6).
 2. Loops over the SRAM image in 16 chunks of `0x400` bytes: source starts at `0x0E000000`, advances `+0x400`, budget starts at `0x4000` and is decremented by an unresolved literal (consistent with `-0x400`) until zero. Each chunk is read with `FUN_08168490(sram_ptr, buffer, 0x400)`.

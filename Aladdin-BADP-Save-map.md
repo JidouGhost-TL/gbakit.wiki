@@ -2,7 +2,7 @@
 
 # GBA Save Format Reverse-Engineering Report — Aladdin (Europe) (En,Fr,De,Es) (`BADP`)
 
-Clean-room analysis derived only from the workspace corpus: the two `.sav` binaries in `saves/`, [the pre-computed hexdumps and diffs](saves/hexdump_and_diffs.txt), [the trace-guided Ghidra decompilation](ghidra/decompiled.c), [the pre-extracted save-related functions](ghidra/save_related_functions.c), [the combined call graph](ghidra/callgraph.json), and standard GBA hardware facts stated in `PACKET.md` (EEPROM at `0x0D000000` via DMA3 at `0x040000D4`). No third-party game-specific source was used.
+Clean-room analysis derived only from the workspace corpus: the two `.sav` binaries in `saves/`, the pre-computed hexdumps and diffs, the trace-guided Ghidra decompilation, the pre-extracted save-related functions, the combined call graph, and standard GBA hardware facts stated in `PACKET.md` (EEPROM at `0x0D000000` via DMA3 at `0x040000D4`). No third-party game-specific source was used.
 
 Corpus identity:
 
@@ -97,8 +97,8 @@ The probe reports an integrity check confirmed at probe offset `0x18`, with a vi
 
 Two evidence sources were cross-checked for every edge:
 
-1. [The combined call graph](ghidra/callgraph.json) (static C calls plus runtime direct calls), and
-2. The function bodies in [the full decompilation](ghidra/decompiled.c) and [the save-related extract](ghidra/save_related_functions.c).
+1. The combined call graph (static C calls plus runtime direct calls), and
+2. The function bodies in the full decompilation and the save-related extract.
 
 They do not always agree, and the disagreement matters. Calls written in the decompilation as `func_0x........` (lower-case) are absent from the graph. For example, the graph lists `FUN_080074BC`'s callees as `0x08003E8C, 0x08004844, 0x0800693C` only, yet its body plainly calls `func_0x0800931C(0)` — the checksum commit. Likewise the graph gives `FUN_08008D1C` only two callees, while its body also calls the memset, type-select, descriptor-select, block-read, and post-load functions. Every caller claim in this section was therefore taken from the decompiled body text (with the graph as corroboration where it agrees), and each chain below states which source proves it. Any call made only through an unrecovered jumptable or function pointer remains potentially untraced; the near-universal `UNRECOVERED_JUMPTABLE` tail in these functions is a decompilation artefact of Thumb state-machine code, not evidence about the save logic.
 

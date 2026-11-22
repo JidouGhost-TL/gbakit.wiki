@@ -2,7 +2,7 @@
 
 # GBA Save Format Report — Disney Sports - Basketball (USA) (`A2AE-r0-2257e2afd309b29a`)
 
-Clean-room analysis. Sources used, and only these: [PACKET.md](PACKET.md), `saves/*.sav`, `saves/hexdump_and_diffs.txt`, `states/*.identity.json`, [save-related functions](ghidra/save_related_functions.c), [decompiled.c](ghidra/decompiled.c), and [callgraph.json](ghidra/callgraph.json), plus standard GBA hardware addresses given in the packet. No third-party game-specific source was used.
+Clean-room analysis. Sources used, and only these: `PACKET.md`, `saves/*.sav`, `saves/hexdump_and_diffs.txt`, `states/*.identity.json`, save-related functions, `decompiled.c`, and `callgraph.json`, plus standard GBA hardware addresses given in the packet. No third-party game-specific source was used.
 
 **Offset convention (read this first).** The emulator `.sav` file stores each 8-byte EEPROM block in serial order. The one proven reader, `FUN_080fc3b8`, reassembles each block into RAM in reverse u16 order, so the **logical RAM image** is the `.sav` file with every 8-byte block byte-reversed (`rev8`). All offsets in this report and in `save-format.json` are **logical (RAM-image) offsets** unless marked “raw”. For a single byte, `raw_offset = (logical & ~7) + (7 - (logical & 7))`. The magic (§4) only reads correctly in logical order, which is the proof that this convention is the game's own view.
 
@@ -12,7 +12,7 @@ Clean-room analysis. Sources used, and only these: [PACKET.md](PACKET.md), `save
 
 Proven (code + `.sav` bytes agree, i.e. `CONFIRMED_VERIFIED`):
 
-- Media is EEPROM, 512 bytes total in the file (EEPROM 4Kbit per [PACKET.md](PACKET.md): “EEPROM 4K”, SDK tag `EEPROM_V122@1425880`). Both `.sav` files are exactly 512 bytes: `sav-00-f1501.sav` sha256 `86912120bffd5f8662873792d13ac185a43915e413f0fd4717c2757e523cb427`, `sav-01-f1525.sav` sha256 `84cd7487b88dbadae7461c3fab2281c15845cf2a1d42f212eda0af3b737a38ba` (full hashes recomputed with Python `hashlib`; the packet/hexdump file only lists truncated prefixes).
+- Media is EEPROM, 512 bytes total in the file (EEPROM 4Kbit per `PACKET.md`: “EEPROM 4K”, SDK tag `EEPROM_V122@1425880`). Both `.sav` files are exactly 512 bytes: `sav-00-f1501.sav` sha256 `86912120bffd5f8662873792d13ac185a43915e413f0fd4717c2757e523cb427`, `sav-01-f1525.sav` sha256 `84cd7487b88dbadae7461c3fab2281c15845cf2a1d42f212eda0af3b737a38ba` (full hashes recomputed with Python `hashlib`; the packet/hexdump file only lists truncated prefixes).
 - The only save-bus I/O in the traced corpus is an EEPROM **read** of one 8-byte block at a time via DMA3 to the EEPROM window `0x0D000000`: `FUN_080fc3b8` (`0x080fc3b8`) → `FUN_080fc338` (`0x080fc338`). See §3.
 - Magic at logical `0x00`: `DISNEY SOCCER   ` (16 bytes, trailing 3 spaces), in both files, after `rev8`. Raw file bytes are `53 20 59 45 4e 53 49 44 20 20 20 52 45 43 43 4f` (`S YENSID   RECCO`). It literally says **SOCCER**, not Basketball — that is what the bytes contain; the shared `comm-009` engine explanation is a hypothesis, not a fact.
 - Layout skeleton (byte-proven, semantics mostly not): header `0x00–0x17` (24 B), five 32-byte records `0x18–0xB7`, three 108-byte records `0xB8–0x1FB`, trailer `0x1FC–0x1FF`. Records 0–3 of the 32-byte group are byte-identical; record 4 diverges in exactly 6 bytes. The second and third 108-byte records are byte-identical in `sav-01`. See §5.
@@ -20,9 +20,9 @@ Proven (code + `.sav` bytes agree, i.e. `CONFIRMED_VERIFIED`):
 
 Not proven (stated plainly, not papered over):
 
-- **No writer, serializer, or checksum routine is present in the traced corpus.** `FUN_080fc3b8` has **zero callers** in [callgraph.json](ghidra/callgraph.json) and no textual caller in [decompiled.c](ghidra/decompiled.c). The EEPROM write routine most likely sits in the untraced address gap `0x080fc46C–0x080fc5DC`, immediately after the reader. The game's save manager, its RAM mirror base (`0x02xxxxxx`/`0x03xxxxxx`), and every field's semantic meaning are therefore **unknown**, and this report does not invent them.
+- **No writer, serializer, or checksum routine is present in the traced corpus.** `FUN_080fc3b8` has **zero callers** in `callgraph.json` and no textual caller in `decompiled.c`. The EEPROM write routine most likely sits in the untraced address gap `0x080fc46C–0x080fc5DC`, immediately after the reader. The game's save manager, its RAM mirror base (`0x02xxxxxx`/`0x03xxxxxx`), and every field's semantic meaning are therefore **unknown**, and this report does not invent them.
 - **No checksum was verified.** The candidate stored u16 at logical `0x10` (`0xC78F`) was not reproduced by any standard algorithm over any plausible range in either byte order (full negative results in §4). Integrity may be magic-only, custom, or the u16 may not be a checksum at all.
-- Two of the three “MMIO seeds” in [save-related functions](ghidra/save_related_functions.c) are false positives (`0x0807c9e8` gameplay, `0x080fc8a4` modulo helper). Treating them as save code would be wrong; §3 closes them explicitly.
+- Two of the three “MMIO seeds” in save-related functions are false positives (`0x0807c9e8` gameplay, `0x080fc8a4` modulo helper). Treating them as save code would be wrong; §3 closes them explicitly.
 
 ## 2. Physical Media, Slot Geometry & Redundancy
 
@@ -30,8 +30,8 @@ Not proven (stated plainly, not papered over):
 |---|---|---|
 | Media kind | EEPROM (serial, via DMA3 at `0x0D000000`) | `FUN_080fc3b8` sends/receives at literal `0xd000000`; packet SDK tag `EEPROM_V122` |
 | Total size | 512 bytes = 64 blocks × 8 bytes | Both `.sav` files are 512 B; reader transfers exactly 8 bytes per call |
-| Packet media label | `EEPROM 4K` (= 4 Kbit = 512 B) | [PACKET.md](PACKET.md) §1 |
-| SDK tag | `EEPROM_V122@1425880` | [PACKET.md](PACKET.md) §1 (offset as given; not re-derived) |
+| Packet media label | `EEPROM 4K` (= 4 Kbit = 512 B) | `PACKET.md` §1 |
+| SDK tag | `EEPROM_V122@1425880` | `PACKET.md` §1 (offset as given; not re-derived) |
 | Erased / unwritten byte | `0xFF` | `sav-00` logical `0x150–0x1FF` is `0xFF` throughout, including trailer |
 | Written-empty byte | `0x00` | `sav-01` region `0x150–0x1FF` is mostly `0x00` with sparse flag bytes |
 | Active span, `sav-00` (f1501) | logical `0x000–0x14F` written; `0x150–0x1FF` erased `0xFF` | Byte inspection; matches pre-computed ranges in `saves/hexdump_and_diffs.txt` (raw `0x0000–0x0150`) |
@@ -39,7 +39,7 @@ Not proven (stated plainly, not papered over):
 | Slots / copies | **1** — a single 512-byte image | No duplicated header/magic anywhere else in the image; the only magic occurrence is at `0x00` |
 | Mirroring / redundancy | None at slot level | The repeated structures inside (§5) are template records, not backup copies: the five 32 B records share a header-less layout, and 108 B records 1–2 being identical is default-template duplication (record 0 differs in its first 6 bytes, which a backup copy would not) |
 | Generation / sequence counter | **None found** | Header bytes `0x10–0x17` are identical in both snapshots; no byte or word anywhere in `0x00–0x14F` increments between snapshots (the region is byte-identical) |
-| Selection rule | Not applicable (single copy); loader acceptance of a partially-written image is proven by `sav-00` being the live save at frame 1501 with its tail still `0xFF` | State pairing in [PACKET.md](PACKET.md) §2: `sav-00-post.ss`/`gameplay.ss` (f1501) share state sha `2f122e07…`, `sav-01-pre.ss` is the same f1501 state, `sav-01-post.ss`/`final.ss` (f1525) share `758d2c32…` |
+| Selection rule | Not applicable (single copy); loader acceptance of a partially-written image is proven by `sav-00` being the live save at frame 1501 with its tail still `0xFF` | State pairing in `PACKET.md` §2: `sav-00-post.ss`/`gameplay.ss` (f1501) share state sha `2f122e07…`, `sav-01-pre.ss` is the same f1501 state, `sav-01-post.ss`/`final.ss` (f1525) share `758d2c32…` |
 
 Internal geometry (all logical offsets; sizes sum to 512 = 24 + 5×32 + 3×108 + 4):
 
@@ -57,14 +57,14 @@ Block addressing: the reader takes its address-bit count from the EEPROM type st
 **`FUN_080fc338` (`0x080fc338`) — generic DMA3 transfer.** Role: `read`/`write` engine for the EEPROM serial stream (it is direction-agnostic).
 
 - Saves a control register (`*_DAT_080fc398`), clears it, programs DMA3 source (`*_DAT_080fc3a8 = param_1`) and destination (`*_DAT_080fc3ac = param_2`), then writes the DMA3 control register (`*_DAT_080fc3b0 = (param_3 & 0xffff) | 0x80000000`, i.e. count in low 16 bits + enable bit 31) and spins while the busy bit (`0x8000` in the upper halfword) is set, then restores the saved register. The `_DAT_080fc3xx` placeholders are the DMA3 register block (`0x040000D4` family per the packet's hardware facts); Ghidra did not resolve them to literal addresses, so the register identification is by pattern (source/destination/control-with-enable + busy poll), which is unambiguous.
-- Callers (from [callgraph.json](ghidra/callgraph.json)): **`0x080fc3b8` only.** Callees: none.
+- Callers (from `callgraph.json`): **`0x080fc3b8` only.** Callees: none.
 
 **`FUN_080fc3b8` (`0x080fc3b8`) — EEPROM read, one 8-byte block.** Role: `read`. This is the sole proven save-bus function in the corpus.
 
 - `param_1` = EEPROM block address, masked to 16 bits and bounds-checked: `if (param_1 < *(ushort *)(*_DAT_080fc3d0 + 4))`. On failure it returns the sentinel `uRam080fc3d4` without touching hardware.
 - It unpacks the address into a serial bit buffer: it writes the address bits (count = `*(byte *)(*_DAT_080fc464 + 8)`) into a stack array of u16s (one bit per u16, LSB-first extraction of `param_1`), preceded by two `1` bits (the EEPROM read command/start bits), then calls `FUN_080fc338(auStack_98, 0xd000000, addr_bits + 3)` — DMA **to** the EEPROM window `0x0D000000`.
-- It then calls `FUN_080fc338(0xd000000, auStack_98, 0x44)` — DMA **from** `0x0D000000`, `0x44` = 68 halfwords (64 data bits + framing), and reassembles the data MSB-first: four times it folds 16 successive `& 1` bits into a u16 (`uVar4 = uVar4 << 1 | *puVar5 & 1`) and stores the u16s to `param_2 + 6, +4, +2, +0` (descending). That descending store is exactly why the logical RAM image is the `.sav` file with each 8-byte block reversed, and why the magic reads `DISNEY SOCCER` in RAM order. This is the decompiled-C proof linking code to `.sav` bytes; no other function in the corpus contains the `0x0D000000` literal (verified by search: the only two `0xd000000` occurrences in [decompiled.c](ghidra/decompiled.c) are these two calls).
-- Callers: **none.** [callgraph.json](ghidra/callgraph.json) records `"0x080fc3b8": {"callers": [], "callees": ["0x080fc338"]}`, [save-related functions](ghidra/save_related_functions.c) likewise lists “callers: none”, and a text search of [decompiled.c](ghidra/decompiled.c) finds no `func_0x080fc3b8` reference. **How the caller was mapped:** there is none to map — the mapping is negative and was verified three ways (callgraph, seed file, text search). The caller must invoke the reader indirectly (function pointer / SDK dispatch table) or live outside the 591 traced functions. Consequently the RAM destination (`param_2`) — i.e. the in-RAM save struct base in EWRAM/IWRAM — **cannot be named from this corpus**, and no `0x02xxxxxx`/`0x03xxxxxx` mirror address is claimed anywhere in §5 or in `save-format.json` (`ram_addr: null` throughout).
+- It then calls `FUN_080fc338(0xd000000, auStack_98, 0x44)` — DMA **from** `0x0D000000`, `0x44` = 68 halfwords (64 data bits + framing), and reassembles the data MSB-first: four times it folds 16 successive `& 1` bits into a u16 (`uVar4 = uVar4 << 1 | *puVar5 & 1`) and stores the u16s to `param_2 + 6, +4, +2, +0` (descending). That descending store is exactly why the logical RAM image is the `.sav` file with each 8-byte block reversed, and why the magic reads `DISNEY SOCCER` in RAM order. This is the decompiled-C proof linking code to `.sav` bytes; no other function in the corpus contains the `0x0D000000` literal (verified by search: the only two `0xd000000` occurrences in `decompiled.c` are these two calls).
+- Callers: **none.** `callgraph.json` records `"0x080fc3b8": {"callers": [], "callees": ["0x080fc338"]}`, save-related functions likewise lists “callers: none”, and a text search of `decompiled.c` finds no `func_0x080fc3b8` reference. **How the caller was mapped:** there is none to map — the mapping is negative and was verified three ways (callgraph, seed file, text search). The caller must invoke the reader indirectly (function pointer / SDK dispatch table) or live outside the 591 traced functions. Consequently the RAM destination (`param_2`) — i.e. the in-RAM save struct base in EWRAM/IWRAM — **cannot be named from this corpus**, and no `0x02xxxxxx`/`0x03xxxxxx` mirror address is claimed anywhere in §5 or in `save-format.json` (`ram_addr: null` throughout).
 
 ### 3.2 EEPROM type/identify helpers (static-only)
 
@@ -72,17 +72,17 @@ Block addressing: the reader takes its address-bit count from the EEPROM type st
 
 ### 3.3 The missing writer / serializer / checksum (negative result, with the gap named)
 
-There is **no EEPROM write function, no erase function, no serializer, and no checksum function** in [decompiled.c](ghidra/decompiled.c) or [save-related functions](ghidra/save_related_functions.c):
+There is **no EEPROM write function, no erase function, no serializer, and no checksum function** in `decompiled.c` or save-related functions:
 
 - Function-address gaps were computed from all 591 `// 080xxxxx mode` headers. In the EEPROM cluster the only large gap is **`0x080fc3b8 → 0x080fc5dc` (0x224 bytes)**. A standard `EEPROM_V122` write routine (serial command + data + busy-wait, symmetric to the reader) fits that gap exactly and would start near `0x080fc46C`, right where the reader's code ends. This is a **hypothesis about location**, stated as such; the bytes are not in the corpus, so no writer behaviour (write granularity beyond the observed 8-byte blocks, verify-after-write, busy polling) is claimed.
 - No function in the corpus loops over a save-sized buffer computing a sum/XOR/CRC that could be tied to the `.sav` image, and §4 shows no stored value matches any standard algorithm anyway. Any checksum routine, if one exists, is in the same untraced caller/gap.
-- There is no SRAM byte-copy loop and no Flash `0x5555`/`0x2AAA` command sequence in the corpus (the only `5555` matches in [decompiled.c](ghidra/decompiled.c) are the arithmetic constant `-0x55555555` in division code at lines 1116–1145). The packet's SRAM/Flash alternatives are therefore excluded, not merely unchosen.
+- There is no SRAM byte-copy loop and no Flash `0x5555`/`0x2AAA` command sequence in the corpus (the only `5555` matches in `decompiled.c` are the arithmetic constant `-0x55555555` in division code at lines 1116–1145). The packet's SRAM/Flash alternatives are therefore excluded, not merely unchosen.
 
 ### 3.4 False-positive seeds — closed, with their real caller sets
 
-Per the packet, [save-related functions](ghidra/save_related_functions.c) seeds 3 MMIO candidates. Two do not survive inspection:
+Per the packet, save-related functions seeds 3 MMIO candidates. Two do not survive inspection:
 
-- **`FUN_0807c9e8` (`0x0807c9e8`)** — gameplay/entity update, not save I/O. It decrements a timer field (`param_1[0x17]`), calls the RNG-like helpers `FUN_08045e48`/`FUN_08045e80`/`FUN_08045ec4` and the jumptable stub `FUN_08000110`, and writes gameplay fields (`param_1[4]`, `param_1[0x21]`, `param_1[0x22]`). No `0x0D000000`, no DMA3 pattern, no EEPROM framing. Its callees per callgraph are `0x08000110, 0x08045e48, 0x08045e80, 0x08045e9c, 0x08045ec4`; callers: none. The helpers `FUN_08045e48`/`FUN_08045e80`/`FUN_08045ec4` (table-indexed value fetch and `FUN_08007b0c`-based random-range, at `0x08045e48`/`0x08045e80`/`0x08045ec4` in [decompiled.c](ghidra/decompiled.c)) are gameplay utilities that happen to be 2-hop neighbours of the seed; they do not mutate any save struct — they mutate the entity struct pointed to by `param_1`, whose fields (timers, flags at `+0x84`/`+0x88`/`+0x8C`) have no counterpart in the `.sav` layout. **No caller of `FUN_0807c9e8` mutates the in-RAM save struct, because this chain never reaches the save struct.** Listing its 2-hop neighbourhood as “save callers” would be an error; the honest caller set for save purposes is empty.
+- **`FUN_0807c9e8` (`0x0807c9e8`)** — gameplay/entity update, not save I/O. It decrements a timer field (`param_1[0x17]`), calls the RNG-like helpers `FUN_08045e48`/`FUN_08045e80`/`FUN_08045ec4` and the jumptable stub `FUN_08000110`, and writes gameplay fields (`param_1[4]`, `param_1[0x21]`, `param_1[0x22]`). No `0x0D000000`, no DMA3 pattern, no EEPROM framing. Its callees per callgraph are `0x08000110, 0x08045e48, 0x08045e80, 0x08045e9c, 0x08045ec4`; callers: none. The helpers `FUN_08045e48`/`FUN_08045e80`/`FUN_08045ec4` (table-indexed value fetch and `FUN_08007b0c`-based random-range, at `0x08045e48`/`0x08045e80`/`0x08045ec4` in `decompiled.c`) are gameplay utilities that happen to be 2-hop neighbours of the seed; they do not mutate any save struct — they mutate the entity struct pointed to by `param_1`, whose fields (timers, flags at `+0x84`/`+0x88`/`+0x8C`) have no counterpart in the `.sav` layout. **No caller of `FUN_0807c9e8` mutates the in-RAM save struct, because this chain never reaches the save struct.** Listing its 2-hop neighbourhood as “save callers” would be an error; the honest caller set for save purposes is empty.
 - **`FUN_080fc8a4` (`0x080fc8a4`)** — unsigned modulo runtime helper (shift/subtract long division, calls `func_0x080fc6ac` on divide-by-zero). No I/O at all. Callers: none.
 
 ### 3.5 Caller chains (complete, as traced)

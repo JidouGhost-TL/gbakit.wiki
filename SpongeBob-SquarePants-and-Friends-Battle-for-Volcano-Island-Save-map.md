@@ -6,7 +6,7 @@
 - Game code / header family: `BNVP` / `BNV`
 - ROM SHA-256: `6e37f1cb4eaf5067363d63088995ea23730dac1a33f212066579e875d196df5f`
 - Engine / SDK community: `comm-003`
-- Corpus: [cap-00-future-0.sav](saves/cap-00-future-0.sav), [cap-01-future-1.sav](saves/cap-01-future-1.sav), [decompiled.c](ghidra/decompiled.c), [save_related_functions.c](ghidra/save_related_functions.c), [callgraph.json](ghidra/callgraph.json)
+- Corpus: `cap-00-future-0.sav`, `cap-01-future-1.sav`, `decompiled.c`, `save_related_functions.c`, `callgraph.json`
 - Method note: all statements below are derived only from the workspace corpus plus standard GBA hardware addresses supplied in `PACKET.md`. No third-party game-specific source was used.
 
 ## 1. Executive Summary & Overall Confidence
@@ -30,7 +30,7 @@ Still open (`HYPOTHESIS` / `UNKNOWN`):
 
 - The gameplay serializer that fills a 128-byte slot payload and writes it at `slot*0x98 + 0x18` does **not** occur in the 266 decompiled functions. No caller in the corpus writes slot payloads. Therefore the internal field layout of a populated game slot is unknown.
 - The exact EWRAM/IWRAM addresses of the RAM mirrors are not recoverable: the decompilation references them only through unresolved literal-pool symbols (`_DAT_08033cf0`, `_DAT_08034010`, `uRam08033f20`, …), whose pointed-to values are not present in the workspace.
-- The top-level callers of `FUN_08033ca0`, `FUN_08033f24`, `FUN_08033f8c`, `FUN_0803440c` and `FUN_0803447c` are not recoverable. Every such function ends in an `UNRECOVERED_JUMPTABLE`; their callers were reached through indirect/vtable dispatch that the corpus does not resolve, and [callgraph.json](ghidra/callgraph.json) lists them with `callers: []`.
+- The top-level callers of `FUN_08033ca0`, `FUN_08033f24`, `FUN_08033f8c`, `FUN_0803440c` and `FUN_0803447c` are not recoverable. Every such function ends in an `UNRECOVERED_JUMPTABLE`; their callers were reached through indirect/vtable dispatch that the corpus does not resolve, and `callgraph.json` lists them with `callers: []`.
 - The gameplay meanings of global fields `+0/+2/+4/+8` are only constrained by their clamp ranges (see §5); names such as "language", "volume" are hypotheses, not proof.
 
 Why not `HIGH`: the game's main per-slot payload format — the largest part of a real player's save — has no valid sample and no writer in the corpus. Everything around it (media, geometry, magic, hash, global block, driver stack) is verified.
@@ -41,7 +41,7 @@ Why not `HIGH`: the game's main per-slot payload format — the largest part of 
 
 | Property | Value | Evidence |
 |---|---|---|
-| Kind | EEPROM, serial | Drivers build a bitstream and DMA it to/from `0x0D000000` (`FUN_08056334`, `FUN_080563f8` in [decompiled.c](ghidra/decompiled.c:10840)) |
+| Kind | EEPROM, serial | Drivers build a bitstream and DMA it to/from `0x0D000000` (`FUN_08056334`, `FUN_080563f8` in `decompiled.c`) |
 | Total size | 512 bytes (`EEPROM 4K`) | Both `.sav` files are 512 bytes; geometry (§2.2) exactly fills `0x200` |
 | Block unit | 8 bytes (64 blocks) | Block read/write take an EEPROM block index; block byte offset is `index << 3` in callers (`(param_1 >> 3) + i`) |
 | SDK save tag | none detected | `PACKET.md` §1; no `EEPROM`/`SRAM`/`FLASH` version string occurs in the decompilation |
@@ -80,8 +80,8 @@ The geometry is fixed by four constants in the loaders/writers: slot stride `0x9
 
 Two sources were combined, because either alone is incomplete:
 
-1. [callgraph.json](ghidra/callgraph.json) provides reliable direct edges for the low-level driver stack (e.g. `0x080565b0 → {0x080563e4, 0x08056558}`, `0x08056334 → 0x080562b4`).
-2. A text search over [decompiled.c](ghidra/decompiled.c) for `func_0x0803e5fc`, `func_0x0803e6b4`, `func_0x08052468`, `func_0x08052414`, `func_0x08052f20` recovers the high-level edges the callgraph misses. The callgraph lists `0x0803e5fc`/`0x0803e6b4` with no callees at all, yet their bodies plainly call `FUN_08056334`/`FUN_080565b0`; conversely almost every function terminates in an `UNRECOVERED_JUMPTABLE`, so callers reached only via function pointers (including all callers of the §3.4 entry points) cannot be enumerated from this corpus and are reported as unknown rather than guessed.
+1. `callgraph.json` provides reliable direct edges for the low-level driver stack (e.g. `0x080565b0 → {0x080563e4, 0x08056558}`, `0x08056334 → 0x080562b4`).
+2. A text search over `decompiled.c` for `func_0x0803e5fc`, `func_0x0803e6b4`, `func_0x08052468`, `func_0x08052414`, `func_0x08052f20` recovers the high-level edges the callgraph misses. The callgraph lists `0x0803e5fc`/`0x0803e6b4` with no callees at all, yet their bodies plainly call `FUN_08056334`/`FUN_080565b0`; conversely almost every function terminates in an `UNRECOVERED_JUMPTABLE`, so callers reached only via function pointers (including all callers of the §3.4 entry points) cannot be enumerated from this corpus and are reported as unknown rather than guessed.
 
 Wrapper functions at `0x08052414` (`strcpy` → `FUN_08058298`), `0x08052468` (`strcmp` → `FUN_0805823c`) appear in the decompilation with `void` prototypes and no visible arguments; their argument use below is reconstructed from the call sites and from the verified magic bytes, and their identity as string copy/compare is read from their callees' bodies.
 
@@ -146,7 +146,7 @@ Missing writer (explicit gap): no function in the corpus computes a slot payload
 ### 4.2 Checksum algorithm
 
 - **Algorithm:** Bob Jenkins lookup2 (predecessor of hashlittle; not CRC, not a byte sum). Family is `custom` in JSON terms, described here exactly.
-- **Function:** `FUN_08052f20(byte *data, uint length)` in [decompiled.c](ghidra/decompiled.c:9283). The sibling string hash `FUN_08052d9c` uses the identical mix.
+- **Function:** `FUN_08052f20(byte *data, uint length)` in `decompiled.c`. The sibling string hash `FUN_08052d9c` uses the identical mix.
 - **State and constants:** `a = b = 0x9E3779B9` (the Jenkins golden-ratio constant, loaded from the same literal `_DAT_08052fd8` for both), `c = 0x805` (literal `_DAT_08052fdc`; the value `0x805` was recovered by exhaustive search over `c` with `a=b=0x9E3779B9` and then **independently confirmed on the second sample**, which played no part in the search — a chance match on both files is ~2⁻⁶⁴). Returns final `c` as `u32`.
 - **Main loop** (while ≥ 12 bytes remain): `a += LE32(data+0); b += LE32(data+4); c += LE32(data+8); mix(a,b,c)`, where all arithmetic is mod 2³² and `mix` is exactly, in order:
 

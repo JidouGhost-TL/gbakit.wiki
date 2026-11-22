@@ -4,7 +4,7 @@
 
 Release key: `BSTE-r1-974ff2bab4e5d7d2` · ROM SHA-256 `974ff2bab4e5d7d20e42184ab4c179cf3d0beda247648ad102d4a3b80b0dd3c9` · Game code `BSTE`
 
-All findings below are derived only from the workspace corpus: the two 512-byte `.sav` binaries in [saves/](saves), [ghidra/decompiled.c](ghidra/decompiled.c), [ghidra/save_related_functions.c](ghidra/save_related_functions.c), [ghidra/callgraph.json](ghidra/callgraph.json), and standard GBA hardware facts stated in `PACKET.md`. No third-party game wiki, decompilation, or cheat table was used.
+All findings below are derived only from the workspace corpus: the two 512-byte `.sav` binaries in saves/, `ghidra/decompiled.c`, `ghidra/save_related_functions.c`, `ghidra/callgraph.json`, and standard GBA hardware facts stated in `PACKET.md`. No third-party game wiki, decompilation, or cheat table was used.
 
 ## 1. Executive Summary & Overall Confidence
 
@@ -36,7 +36,7 @@ A note on the packet's mutation probe: the probe mutated file offset `0xC`, repo
 
 | Property | Value | Evidence |
 |---|---|---|
-| Media kind | EEPROM (`eeprom512`) | Packet media probe + EEPROM serial driver at `0x0D000000` in [ghidra/save_related_functions.c](ghidra/save_related_functions.c:68) |
+| Media kind | EEPROM (`eeprom512`) | Packet media probe + EEPROM serial driver at `0x0D000000` in `ghidra/save_related_functions.c` |
 | Total size | 512 bytes (4 Kbit) | Both `.sav` files are 512 bytes; EEPROM address is one 8-byte block index |
 | SDK save tags | none detected | Packet corpus metadata |
 | Erased/unwritten byte | `0xFF` | File bytes 0x1E8–0x1FF are `0xFF` in both samples (logical tail likewise `0xFF`) |
@@ -66,13 +66,13 @@ Redundancy and selection rules:
 
 ### 3.1 How callers were mapped
 
-[ghidra/callgraph.json](ghidra/callgraph.json) (314 nodes) records only direct `FUN_` calls. The EEPROM routines are mostly reached through Ghidra's `func_0x........` alias form, which the callgraph omits — e.g. `FUN_0803b164` and `FUN_0803b31c` appear as orphans (no callers) in the JSON. Every chain below was therefore built by combining (a) callgraph edges, (b) textual `func_0x........(...)` references in [ghidra/decompiled.c](ghidra/decompiled.c), and (c) the pre-extracted seed file [ghidra/save_related_functions.c](ghidra/save_related_functions.c). Line citations are to `ghidra/decompiled.c` unless stated otherwise.
+`ghidra/callgraph.json` (314 nodes) records only direct `FUN_` calls. The EEPROM routines are mostly reached through Ghidra's `func_0x........` alias form, which the callgraph omits — e.g. `FUN_0803b164` and `FUN_0803b31c` appear as orphans (no callers) in the JSON. Every chain below was therefore built by combining (a) callgraph edges, (b) textual `func_0x........(...)` references in `ghidra/decompiled.c`, and (c) the pre-extracted seed file `ghidra/save_related_functions.c`. Line citations are to `ghidra/decompiled.c` unless stated otherwise.
 
 ### 3.2 Low-level hardware I/O driver (EEPROM serial via DMA3)
 
 | Function | Role | Evidence |
 |---|---|---|
-| `0x0803b020` | DMA3 transfer engine: programs DMA source/destination/count (count `| 0x80000000` = enable) via pointer globals, busy-waits on the DMA busy bit, restores interrupt state | [ghidra/save_related_functions.c:9](ghidra/save_related_functions.c:9); callees of both EEPROM routines per callgraph |
+| `0x0803b020` | DMA3 transfer engine: programs DMA source/destination/count (count `| 0x80000000` = enable) via pointer globals, busy-waits on the DMA busy bit, restores interrupt state | ghidra/save_related_functions.c:9; callees of both EEPROM routines per callgraph |
 | `0x0803b0a0` | EEPROM **read** one block: serialises the block address MSB-first into a stack bit array (one u16 per bit), DMA-writes address+start bits to `0x0D000000`, DMA-reads `0x44` halfwords back, reassembles 4×u16 MSB-first into the caller's buffer | Seed file lines 40–91; literal `0xd000000` at lines 68–69 |
 | `0x0803b164` | EEPROM **write** one block: expands the 4 data u16s and the address into a stack bit array (data sent as serial bitstream), DMA-writes `addr_bits + 0x43` halfwords to `0x0D000000`, then polls the EEPROM busy line (`uRam0d000000 & 1`) with a timer-based timeout (threshold `0x88`) | Seed file lines 98–181; literal `0xd000000` at line 144 |
 | `0x0803b150` | Write wrapper: `FUN_0803b164(addr, buf, wait=1)` | decompiled.c:9084 |

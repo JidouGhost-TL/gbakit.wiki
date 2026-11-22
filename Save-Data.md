@@ -1,14 +1,14 @@
 # GBA Save Data (62 Mapped Formats)
 
-Clean-room battery save (`.sav`) reverse-engineering index derived from real `.sav` binaries, paired emulator save states (`.ss`), and trace-guided Ghidra decompilation. Updated 2026-11-22 02:44 UTC.
+Clean-room battery save (`.sav`) reverse-engineering index derived from real `.sav` binaries, paired emulator save states (`.ss`), and trace-guided Ghidra decompilation. Updated 2026-11-22 03:03 UTC.
 
 > **Dynamic mGBA Counterfactual Fuzzing:** **0** independently verified checksum titles fuzzed (360f cold-boot 3-way counterfactual) — **0** enforced checksum rejection on unrepaired 1-bit corruption, **0** accepted & preserved the repaired 1-bit edit, **0** passed the strict 3-way counterfactual, and **0** produced an observable boot-screen visual delta.
 
 | Game | Code | Community | Conf | Fields | Callers | Verified Checksum(s) | Save Map |
 | --- | --- | --- | --- | ---: | ---: | --- | --- |
 | [Aladdin](Aladdin-BADP) | `BADP` | `comm-076` | `MEDIUM` | 15 | 7 | `sum8@0x20` (OK) | [Save map](Aladdin-BADP-Save-map) |
-| [All-Star Baseball 2004](All-Star-Baseball-2004) | `ASNB` | `comm-009` | `MEDIUM` | 71 | 3 | `sum8@0xa` (OK), `sum8@0x1a` (OK) | [Save map](All-Star-Baseball-2004-Save-map) |
-| [All-Star Baseball 2004](All-Star-Baseball-2004-AA3E) | `AA3E` | `comm-009` | `MEDIUM` | 27 | 3 | `sum16_le@0xa` (OK), `sum16_le@0x1a` (OK) | [Save map](All-Star-Baseball-2004-AA3E-Save-map) |
+| [All-Star Baseball 2004](All-Star-Baseball-2004) | `AA3E` | `comm-009` | `MEDIUM` | 27 | 3 | `sum16_le@0xa` (OK), `sum16_le@0x1a` (OK) | [Save map](All-Star-Baseball-2004-Save-map) |
+| [All-Star Baseball 2004](All-Star-Baseball-2004-ASNB) | `ASNB` | `comm-009` | `MEDIUM` | 71 | 3 | `sum8@0xa` (OK), `sum8@0x1a` (OK) | [Save map](All-Star-Baseball-2004-ASNB-Save-map) |
 | [Arthur and the Invisibles](Arthur-and-the-Invisibles) | `B2NE` | `comm-003` | `MEDIUM` | 16 | 4 | `sum8@0x7` (OK), `sum8@0xf` (OK) | [Save map](Arthur-and-the-Invisibles-Save-map) |
 | [Barnyard](Barnyard) | `BBYX` | `comm-003` | `MEDIUM` | 12 | 5 | `custom@0x198c` (OK), `custom@0xc` (unver) | [Save map](Barnyard-Save-map) |
 | [Bionicle - Matoran Adventures](Bionicle-Matoran-Adventures) | `A5AE` | `—` | `MEDIUM` | 22 | 2 | `sum16_le@0x116` (OK) | [Save map](Bionicle-Matoran-Adventures-Save-map) |

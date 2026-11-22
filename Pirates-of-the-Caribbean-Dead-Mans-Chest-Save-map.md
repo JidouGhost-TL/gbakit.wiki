@@ -4,7 +4,7 @@
 
 Release key `B8QE-r0-55c61cd0ab12c4c8` · Game code `B8QE` / header family `B8Q` · ROM SHA-256 `55c61cd0ab12c4c8e1cd4f7888f8f54e0f977816b17b789ef0706b319c495cae` · Community `comm-006`
 
-All findings below derive only from the workspace corpus: [PACKET.md](PACKET.md), the two binaries in `saves/`, [decompiled.c](ghidra/decompiled.c), [save_related_functions.c](ghidra/save_related_functions.c), and [callgraph.json](ghidra/callgraph.json), plus standard GBA hardware addresses supplied in the packet. No third-party game-specific source was used.
+All findings below derive only from the workspace corpus: `PACKET.md`, the two binaries in `saves/`, `decompiled.c`, `save_related_functions.c`, and `callgraph.json`, plus standard GBA hardware addresses supplied in the packet. No third-party game-specific source was used.
 
 ## 1. Executive Summary & Overall Confidence
 
@@ -73,7 +73,7 @@ Redundancy and selection rules:
 
 ## 3. Save Writer, Reader & Caller-Chain Architecture
 
-Every function below is Thumb code in the `0x08xxxxxx` ROM image. Two tracing methods were used and are stated per chain: (a) direct `func_0x…`/`FUN_…` call sites in [decompiled.c](ghidra/decompiled.c), and (b) the `callers`/`callees` edges in [callgraph.json](ghidra/callgraph.json). Both agree wherever the callgraph has edges. The callgraph is incomplete by construction: every function terminates in an unrecovered jump table, so indirect calls are missing from it; where the two disagree, the decompiled call site wins. RAM globals appear only as unresolved `_DAT_0802xxxx` symbols (the literal pointer values were not recovered), so RAM mirrors are named by their owning function, not by address.
+Every function below is Thumb code in the `0x08xxxxxx` ROM image. Two tracing methods were used and are stated per chain: (a) direct `func_0x…`/`FUN_…` call sites in `decompiled.c`, and (b) the `callers`/`callees` edges in `callgraph.json`. Both agree wherever the callgraph has edges. The callgraph is incomplete by construction: every function terminates in an unrecovered jump table, so indirect calls are missing from it; where the two disagree, the decompiled call site wins. RAM globals appear only as unresolved `_DAT_0802xxxx` symbols (the literal pointer values were not recovered), so RAM mirrors are named by their owning function, not by address.
 
 ### 3.1 Low-level hardware I/O driver
 

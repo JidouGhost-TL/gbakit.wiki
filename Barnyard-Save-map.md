@@ -4,7 +4,7 @@
 
 Release key: `BBYX-r0-6ff7310164563ca8`. ROM SHA-256: `6ff7310164563ca80d4b4df2da4dd9d638e77237715e141e146ca6503d3ff07f`. Game code `BBYX`, header family `BBY`, community `comm-003`.
 
-All findings derive only from this workspace: the two `.sav` binaries in `saves/`, [the pre-computed hexdumps and diffs](saves/hexdump_and_diffs.txt), [the trace-guided Ghidra decompilation](ghidra/decompiled.c), [the pre-extracted save functions](ghidra/save_related_functions.c), and [the call graph](ghidra/callgraph.json), plus standard GBA hardware facts stated in `PACKET.md`.
+All findings derive only from this workspace: the two `.sav` binaries in `saves/`, the pre-computed hexdumps and diffs, the trace-guided Ghidra decompilation, the pre-extracted save functions, and the call graph, plus standard GBA hardware facts stated in `PACKET.md`.
 
 ## 1. Executive Summary & Overall Confidence
 
@@ -25,7 +25,7 @@ Static-only facts (`CONFIRMED_STATIC`):
 - A 12-byte secondary mirror check and five small summary-field comparisons exist in the slot loader. No occupied slot sample proves them.
 - Most slot-payload and global-payload field meanings remain unknown. Only offsets, types, defaults, clamps, and mirror relationships are mapped.
 
-Open items are listed in §5 and in the `open_questions` array of [save-format.json](save-format.json).
+Open items are listed in §5 and in the `open_questions` array of `save-format.json`.
 
 ## 2. Physical Media, Slot Geometry & Redundancy
 
@@ -68,13 +68,13 @@ The hardware layer is the Nintendo-style EEPROM access library. It talks to the 
 
 | Function | Role | Evidence |
 |---|---|---|
-| `FUN_08090934` at `0x08090934` | DMA3 transfer primitive. Writes source, destination, and `param_3 \| 0x80000000` to the DMA3 registers, then polls the busy bit `0x8000`. | [save_related_functions.c](ghidra/save_related_functions.c) |
-| `FUN_080909b4` at `0x080909b4` | EEPROM read. Builds a read-command bitstream (start bit, read opcode, block address), DMAs it to `0x0D000000`, DMAs `0x44` halfwords back, then packs bits MSB-first into four halfwords (8 bytes). | [save_related_functions.c](ghidra/save_related_functions.c) |
-| `FUN_08090a78` at `0x08090a78` | EEPROM write. Builds a write-command bitstream with 64 data bits (8 bytes), DMAs `address_bits + 0x43` halfwords to `0x0D000000`, then polls `uRam0d000000 & 1` for write completion with a timeout counter. | [save_related_functions.c](ghidra/save_related_functions.c) |
-| `FUN_08090bd8` at `0x08090bd8` | Verify-after-write. Re-reads the block via `FUN_080909b4` and compares all four halfwords. Returns `0x8000` on mismatch. | [save_related_functions.c](ghidra/save_related_functions.c) |
-| `FUN_08090c70` at `0x08090c70` | Single-block write wrapper. Skips the write when an EEPROM-type word equals `0x200`, otherwise calls `FUN_08090a78`. | [save_related_functions.c](ghidra/save_related_functions.c) |
-| `FUN_08090ca8` at `0x08090ca8` | Retried block write. Up to 3 attempts of write-then-verify (`FUN_08090c70` + `FUN_08090bd8`). | [save_related_functions.c](ghidra/save_related_functions.c) |
-| `FUN_08090df0` at `0x08090df0`, `FUN_08090f38` at `0x08090f38` | Signed/unsigned division helpers used by the library. Not save I/O. They were MMIO-adjacent seeds only. | [save_related_functions.c](ghidra/save_related_functions.c) |
+| `FUN_08090934` at `0x08090934` | DMA3 transfer primitive. Writes source, destination, and `param_3 \| 0x80000000` to the DMA3 registers, then polls the busy bit `0x8000`. | `save_related_functions.c` |
+| `FUN_080909b4` at `0x080909b4` | EEPROM read. Builds a read-command bitstream (start bit, read opcode, block address), DMAs it to `0x0D000000`, DMAs `0x44` halfwords back, then packs bits MSB-first into four halfwords (8 bytes). | `save_related_functions.c` |
+| `FUN_08090a78` at `0x08090a78` | EEPROM write. Builds a write-command bitstream with 64 data bits (8 bytes), DMAs `address_bits + 0x43` halfwords to `0x0D000000`, then polls `uRam0d000000 & 1` for write completion with a timeout counter. | `save_related_functions.c` |
+| `FUN_08090bd8` at `0x08090bd8` | Verify-after-write. Re-reads the block via `FUN_080909b4` and compares all four halfwords. Returns `0x8000` on mismatch. | `save_related_functions.c` |
+| `FUN_08090c70` at `0x08090c70` | Single-block write wrapper. Skips the write when an EEPROM-type word equals `0x200`, otherwise calls `FUN_08090a78`. | `save_related_functions.c` |
+| `FUN_08090ca8` at `0x08090ca8` | Retried block write. Up to 3 attempts of write-then-verify (`FUN_08090c70` + `FUN_08090bd8`). | `save_related_functions.c` |
+| `FUN_08090df0` at `0x08090df0`, `FUN_08090f38` at `0x08090f38` | Signed/unsigned division helpers used by the library. Not save I/O. They were MMIO-adjacent seeds only. | `save_related_functions.c` |
 
 The bit-level framing explains the file byte reversal. Data bits are shifted out and reassembled MSB-first inside each 8-byte block. The emulator `.sav` image preserves the serial order, so each block appears byte-reversed against the RAM buffer. §4 proves this with in-game default values.
 
@@ -89,7 +89,7 @@ The bit-level framing explains the file byte reversal. Data bits are shifted out
 | `FUN_0808bbb4` at `0x0808bbb4` | EEPROM init | Sets the present flag to `1` and calls `FUN_0808bc28`, which calls the identify routine `func_0x080908ec(0x40)`. Called once from the boot function. |
 | `FUN_0808bbc8` at `0x0808bbc8`, `FUN_0808bbd4` at `0x0808bbd4` | Lock/unlock thunks | Called before and after every save-manager transfer. Their leaf bodies were not recovered beyond empty thunks `FUN_0808bc34`/`FUN_0808bc38`, so their exact effect is `UNKNOWN`. |
 
-Mapping method: `ghidra/callgraph.json` records no callers for `FUN_0808bc3c`/`FUN_0808bce8` because the save manager calls them through the guarded wrappers `FUN_0808bbe0`/`FUN_0808bc04` as `func_0x…` indirect references. The mappings above come from reading the bodies in [decompiled.c](ghidra/decompiled.c), not from graph edges alone.
+Mapping method: `ghidra/callgraph.json` records no callers for `FUN_0808bc3c`/`FUN_0808bce8` because the save manager calls them through the guarded wrappers `FUN_0808bbe0`/`FUN_0808bc04` as `func_0x…` indirect references. The mappings above come from reading the bodies in `decompiled.c`, not from graph edges alone.
 
 ### 3.3 Checksum, string, and memory helpers
 
@@ -110,7 +110,7 @@ Exact RAM addresses of the save buffers are `UNKNOWN`. The decompilation names b
 
 | Function | Role | Callers (mapping method) |
 |---|---|---|
-| `FUN_0800023c` at `0x0800023c` | Boot / main entry | Root; no callers. Text-read in [decompiled.c](ghidra/decompiled.c). |
+| `FUN_0800023c` at `0x0800023c` | Boot / main entry | Root; no callers. Text-read in `decompiled.c`. |
 | `FUN_0800de34` at `0x0800de34` | Count valid slot headers | Boot function (`func_0x0800de34()` call). Text search. |
 | `FUN_0800d8c4` at `0x0800d8c4` | Load global block | Boot function. Text search; graph shows no edge due to indirect call. |
 | `FUN_0800d838` at `0x0800d838` | Create/reset global block | Boot function, on global load failure. Text search. |
@@ -148,7 +148,7 @@ The emulator `.sav` stores each 8-byte EEPROM block byte-reversed relative to RA
 
 ### 4.3 Checksum formula
 
-Decompiled proof, from `FUN_08087c68` in [decompiled.c](ghidra/decompiled.c):
+Decompiled proof, from `FUN_08087c68` in `decompiled.c`:
 
 ```c
 void FUN_08087c68(byte *param_1, int param_2) {
@@ -253,4 +253,4 @@ Predictions use only the traced loader logic. No gameplay/UI claim is made for u
 
 ---
 
-*Deliverable B is [save-format.json](save-format.json), generated from the same evidence.*
+*Deliverable B is `save-format.json`, generated from the same evidence.*

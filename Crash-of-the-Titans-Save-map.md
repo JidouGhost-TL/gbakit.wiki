@@ -7,8 +7,8 @@
 - ROM SHA-256: `8442dd6172714f20212af582db1510963c4e02a2132299920d9e2dadbf954f41`
 - Engine/SDK community: `comm-006`
 - SDK save tag in ROM: `EEPROM_V124@16529924`
-- Samples: [cap-00-future-0.sav](saves/cap-00-future-0.sav), [cap-01-future-1.sav](saves/cap-01-future-1.sav)
-- Code evidence: [decompiled.c](ghidra/decompiled.c), [save_related_functions.c](ghidra/save_related_functions.c), [callgraph.json](ghidra/callgraph.json)
+- Samples: `cap-00-future-0.sav`, `cap-01-future-1.sav`
+- Code evidence: `decompiled.c`, `save_related_functions.c`, `callgraph.json`
 
 All findings below are derived only from the workspace files and standard GBA hardware addresses.
 No third-party game-specific source was used.
@@ -69,7 +69,7 @@ MEDIUM (not HIGH) is assigned because the physical media, header format and inte
 | Fill after RAM clear | `0x00` (RAM only) | `FUN_08028874` zero-fills allocations via `FUN_080285f0`; EEPROM itself is never bulk-erased by traced code |
 
 There is no SRAM (`0x0E000000`) or Flash (`0x5555`/`0x2AAA`) access in any save function.
-`FUN_08043a3c`, listed next to the seeds in [save_related_functions.c](ghidra/save_related_functions.c), is an unsigned modulo helper and is not part of the save system.
+`FUN_08043a3c`, listed next to the seeds in `save_related_functions.c`, is an unsigned modulo helper and is not part of the save system.
 
 ### Geometry
 
@@ -112,8 +112,8 @@ Both samples confirm the geometry byte-for-byte: non-`0xFF` content exists only 
 
 Two sources were cross-checked for every edge:
 
-1. [callgraph.json](ghidra/callgraph.json) (307 functions).
-2. Textual references in [decompiled.c](ghidra/decompiled.c), including `func_0x........` alias calls.
+1. `callgraph.json` (307 functions).
+2. Textual references in `decompiled.c`, including `func_0x........` alias calls.
 
 The callgraph is incomplete for this subsystem.
 It records no callers for `0x08043628`, `0x08043788`, `0x08043614`, `0x0800a59c`, `0x0800a5e4`, `0x080327b4`, `0x080327e0`, `0x08032828` (as caller edges), `0x0803242c`, `0x08021390` and `0x08026658`.

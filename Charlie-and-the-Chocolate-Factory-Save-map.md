@@ -2,7 +2,7 @@
 
 # GBA Save Format Report — Charlie and the Chocolate Factory (USA) (En,Fr,Es,Nl) (`BCFE-r0-908aa26aa73dfd4e`)
 
-Clean-room derivation from `saves/*.sav`, [decompiled.c](ghidra/decompiled.c), [save_related_functions.c](ghidra/save_related_functions.c), and [callgraph.json](ghidra/callgraph.json) only. No third-party game data was used.
+Clean-room derivation from `saves/*.sav`, `decompiled.c`, `save_related_functions.c`, and `callgraph.json` only. No third-party game data was used.
 
 ## 1. Executive Summary & Overall Confidence
 
@@ -70,7 +70,7 @@ while ((uVar2 & 0x8000) != 0) { uVar2 = *puRam08045d3c; }  // poll DMA busy
 
 It also saves/clears a control register (`*_DAT_08045d20`) and programs a wait-state value (`*_DAT_08045d24`, masked with `*(ushort *)(*_DAT_08045d2c + 6)`). Register addresses are inferred from the standard GBA DMA3 map and the literal `0x0D000000` operand at the call site; the supplied decompilation does not resolve the `_DAT_` literal-pool values, so this mapping is `CONFIRMED_STATIC` for the pattern, not address-verified.
 
-`FUN_08045d40` at `0x08045d40` — EEPROM block **read** (role: `read`). This is the sole MMIO seed in [save_related_functions.c](ghidra/save_related_functions.c).
+`FUN_08045d40` at `0x08045d40` — EEPROM block **read** (role: `read`). This is the sole MMIO seed in `save_related_functions.c`.
 
 - Rejects addresses `>= *(ushort *)(*_DAT_08045d58 + 4)` (device block count from the config struct chosen by `FUN_08045c78`).
 - Builds a serial bitstream on the stack: two `1` start bits, then the block address MSB-first over `*(byte *)(*_DAT_08045dec + 8)` address bits.

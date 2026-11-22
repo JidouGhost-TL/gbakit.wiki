@@ -2,7 +2,7 @@
 
 # GBA Save Format Report — Rayman - Hoodlums' Revenge (Europe) (BRYP)
 
-Clean-room analysis. Sources used only: `saves/*.sav` (2 × 512 B), `saves/hexdump_and_diffs.txt`, [ghidra/decompiled.c](ghidra/decompiled.c), [ghidra/save_related_functions.c](ghidra/save_related_functions.c), [ghidra/callgraph.json](ghidra/callgraph.json), and standard GBA hardware addresses from PACKET.md. No third-party game data was used.
+Clean-room analysis. Sources used only: `saves/*.sav` (2 × 512 B), `saves/hexdump_and_diffs.txt`, `ghidra/decompiled.c`, `ghidra/save_related_functions.c`, `ghidra/callgraph.json`, and standard GBA hardware addresses from PACKET.md. No third-party game data was used.
 
 Release: `BRYP-r0-7669b9f2630d5eca`, game code `BRYP`, ROM SHA-256 `7669b9f2630d5eca543be5bc29ea0e2c81fd0557a1231079978854d432eeb95a`.
 
@@ -28,7 +28,7 @@ Unknown / hypothesis (`HYPOTHESIS` / `UNKNOWN`):
 
 - Semantics of global bytes `+3..+7`, the six 16-byte sub-entries in the global record, and all slot payload bytes `+3..+99`. Both samples contain freshly initialized, otherwise empty saves (all payload bytes are `0x00`), so no populated field can be named honestly.
 - The numeric RAM mirror address. Ghidra shows the buffer only through unresolved literal-pool pointers (e.g. `_DAT_08025df4`, `_DAT_08025d50`); without the ROM bytes the `0x02xxxxxx`/`0x03xxxxxx` value cannot be read from this workspace. The buffer is proven contiguous (see §3), only its base address is unknown.
-- Gameplay callers that mutate slot/global payload and invoke the flush functions outside the traced init/load paths. No such direct callers exist in [callgraph.json](ghidra/callgraph.json) or in the 223 decompiled functions (see §3.4).
+- Gameplay callers that mutate slot/global payload and invoke the flush functions outside the traced init/load paths. No such direct callers exist in `callgraph.json` or in the 223 decompiled functions (see §3.4).
 
 ## 2. Physical Media, Slot Geometry & Redundancy
 
@@ -98,7 +98,7 @@ All addresses are ROM `0x08xxxxxx`. `FUN_08042c08`/`FUN_08042c0c` are unrecovere
 | `FUN_0803c4e4` (`0x0803c4e4`) | EEPROM type select | `param == 4` selects the 512-byte configuration struct (address-bit count at `config+8`, block count at `config+4`); `0x40` selects the larger config; other values select a third and return `1`. Called as `FUN_0803c4e4(4)` by `FUN_08034e8c`. |
 | `FUN_08034e8c` (`0x08034e8c`) | Save-bus init | Single call `func_0x0803c4e4(4)`: fixes this title to the 512-byte EEPROM geometry. No callers in the traced graph (entry/init path). |
 
-No SRAM (`0x0E000000`) byte-copy loop and no Flash `0x5555`/`0x2AAA` command sequence exists anywhere in the decompilation; the only save-bus MMIO target is `0x0D000000` (EEPROM) plus DMA3 registers. `FUN_08042e4c` in [save_related_functions.c](ghidra/save_related_functions.c) is an integer modulo routine and is a false-positive seed, unrelated to saves.
+No SRAM (`0x0E000000`) byte-copy loop and no Flash `0x5555`/`0x2AAA` command sequence exists anywhere in the decompilation; the only save-bus MMIO target is `0x0D000000` (EEPROM) plus DMA3 registers. `FUN_08042e4c` in `save_related_functions.c` is an integer modulo routine and is a false-positive seed, unrelated to saves.
 
 ### 3.2 Range serializer / deserializer
 
@@ -115,7 +115,7 @@ The trailing `2` argument at wrapper call sites is passed by every save call sit
 
 ### 3.3 Record-level functions and caller chains
 
-How callers were mapped: (a) direct `func_0x…`/`FUN_…` call sites were extracted from [ghidra/decompiled.c](ghidra/decompiled.c) text; (b) each was cross-checked against [ghidra/callgraph.json](ghidra/callgraph.json) `callers`/`callees`; (c) call-site **arguments** (EEPROM offset, length, buffer) were read from the call-site lines, which is how the geometry in §2.1 was derived. Note the callgraph under-reports edges where Ghidra emitted `func_0x…` thunks or unrecovered jumptable tail-calls (e.g. it lists no callees for `FUN_08025cc4`, while the text clearly calls `FUN_08025e50` and `FUN_08025d64`); where text and graph disagree, the text is cited.
+How callers were mapped: (a) direct `func_0x…`/`FUN_…` call sites were extracted from `ghidra/decompiled.c` text; (b) each was cross-checked against `ghidra/callgraph.json` `callers`/`callees`; (c) call-site **arguments** (EEPROM offset, length, buffer) were read from the call-site lines, which is how the geometry in §2.1 was derived. Note the callgraph under-reports edges where Ghidra emitted `func_0x…` thunks or unrecovered jumptable tail-calls (e.g. it lists no callees for `FUN_08025cc4`, while the text clearly calls `FUN_08025e50` and `FUN_08025d64`); where text and graph disagree, the text is cited.
 
 | Function | Role | Callers (mapped) | What it does to the RAM struct before flushing |
 |---|---|---|---|
@@ -255,4 +255,4 @@ Predictions 1, 4, 6, 9, 10, 11 follow directly from `FUN_08025dd8` control flow 
 
 ---
 
-*Verification artifacts: the Python script in §4.3 was executed against both files in `saves/` in this workspace; output reproduced verbatim. All function addresses, call-site arguments, and callgraph edges were taken from [ghidra/decompiled.c](ghidra/decompiled.c), [ghidra/save_related_functions.c](ghidra/save_related_functions.c), and [ghidra/callgraph.json](ghidra/callgraph.json) as cited per claim.*
+*Verification artifacts: the Python script in §4.3 was executed against both files in `saves/` in this workspace; output reproduced verbatim. All function addresses, call-site arguments, and callgraph edges were taken from `ghidra/decompiled.c`, `ghidra/save_related_functions.c`, and `ghidra/callgraph.json` as cited per claim.*

@@ -6,10 +6,10 @@
 - Game code / header family: `AA9E` / `AA9`
 - ROM SHA-256: `b9e396aa5c7ab395066c7242747085a9bec2b789d43b49c7e4ae96ddd1e47661`
 - Corpus: `saves/sav-00-f1723.sav`, `saves/sav-01-f1828.sav` (512 B each),
-  [pre-computed hexdumps/diffs](saves/hexdump_and_diffs.txt),
-  [trace-guided decompilation (221 functions)](ghidra/decompiled.c),
-  [pre-extracted save functions](ghidra/save_related_functions.c),
-  [call graph](ghidra/callgraph.json), and 6 paired save-state identity files in `states/`.
+  pre-computed hexdumps/diffs,
+  trace-guided decompilation (221 functions),
+  pre-extracted save functions,
+  call graph, and 6 paired save-state identity files in `states/`.
 - Clean-room basis: only the files above plus standard GBA hardware addresses
   (EEPROM bus `0x0D000000`, DMA3 registers `0x040000D4..0x040000DC`, EWRAM `0x02000000`,
   IWRAM `0x03000000`). No third-party game-specific material was used.
@@ -51,7 +51,7 @@ Open / unknown (stated plainly):
 - **No EEPROM write (program) driver exists in the corpus.** The only bus function is a
   read: it DMAs an address/command bitstream to `0x0D000000`, then DMAs `0x44` halfwords
   back. No function DMAs a 64-bit data payload *to* the EEPROM, and no other literal
-  `0x0D000000` reference exists in [the decompilation](ghidra/decompiled.c). Consequently
+  `0x0D000000` reference exists in the decompilation. Consequently
   every field's `.sav` *writer* is unattributed, no slot-writing or generation-counter
   logic can be proven, and "how each caller mutates the RAM struct before flushing"
   can only be answered for the load/default paths that were traced, not for a flush path.
@@ -91,7 +91,7 @@ covering byte `0x00` of the file, but is labelled static-inferred, not byte-veri
 
 There is no evidence for SRAM (`0x0E000000` byte copies) or Flash (`0x5555`/`0x2AAA`
 command sequences): neither literal, nor any `0x0E000000` reference, occurs in
-[the decompilation](ghidra/decompiled.c). The EEPROM hypothesis is the only one with a driver.
+the decompilation. The EEPROM hypothesis is the only one with a driver.
 
 ## 3. Save Writer, Reader & Caller-Chain Architecture
 
@@ -99,16 +99,16 @@ command sequences): neither literal, nor any `0x0E000000` reference, occurs in
 
 Two sources were cross-checked:
 
-1. [The call graph](ghidra/callgraph.json) (221 nodes). It records the edge
+1. The call graph (221 nodes). It records the edge
    `0x080e8488 -> 0x080e8408` and `callers: [0x080e8488]` for `0x080e8408`, but it records
    **no callers and no callees** for `0x080ce3cc`, `0x080ce710`, `0x080ce8d0`,
    `0x080e7654`, or `0x080e8488`. This is because those calls go through Ghidra's
    `func_0x08xxxxxx` pseudo-names and unrecovered jumptables
    (`WARNING: Could not recover jumptable`), which the graph builder did not resolve.
-2. Textual `func_0x08xxxxxx(...)` call sites in [the decompilation](ghidra/decompiled.c),
+2. Textual `func_0x08xxxxxx(...)` call sites in the decompilation,
    which recover exactly the edges the graph misses. Each chain below cites the line of
    the call site so the mapping is auditable. Line numbers refer to
-   [the decompilation](ghidra/decompiled.c) in the workspace.
+   the decompilation in the workspace.
 
 Any caller not reachable by either method is reported as "no caller in corpus", never guessed.
 
@@ -256,7 +256,7 @@ Callers: textual only, `FUN_080ce3cc` (twice: read-failure and checksum-failure 
 ### 3.8 Other searched-and-rejected driver families
 
 - SRAM/Flash: no `0x0E000000`, `0x5555`, `0x2AAA`, or WAITCNT (`0x04000204`) reference in
-  [the decompilation](ghidra/decompiled.c). Rejected.
+  the decompilation. Rejected.
 - Other DMA3 users: `FUN_080e8408` is called only by `FUN_080e8488`. No second save driver.
 - `FUN_080e8a6c`/`FUN_080e8ad0` (end of the decompilation) are RAM memcpy/memset helpers
   (word/byte copies and byte fills), not save I/O; they never reference `0x0D000000`.

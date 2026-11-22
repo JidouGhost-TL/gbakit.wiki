@@ -16,8 +16,8 @@ Overall confidence: **MEDIUM**.
 
 Proven to **HIGH** confidence, by both decompiled code and the real `.sav` bytes:
 
-- The save medium is a 512-byte EEPROM (`EEPROM 4K`, SDK tag `EEPROM_V124`, see §2), accessed as 64 blocks of 8 bytes through a serial bitstream clocked out/in by DMA3 to `0x0D000000` in [FUN_08047484](ghidra/decompiled.c:9599), [FUN_08047504](ghidra/decompiled.c:9630) and [FUN_080475c8](ghidra/decompiled.c:9704).
-- The file layout is a 16-byte global header at `0x00`, followed by three contiguous 160-byte save slots at `0x10`, `0xB0`, `0x150`, and 16 unused bytes at `0x1F0`. This geometry is derived arithmetically from the block arguments in [FUN_08017f30](ghidra/decompiled.c) (`slot*0x14+2` blocks, `0x14` blocks), [FUN_08018064](ghidra/decompiled.c) / [FUN_08017fa8](ghidra/decompiled.c) (blocks 0–1 = header), and [FUN_080178a0](ghidra/decompiled.c) (slot start blocks 2, 22, 42, step `0x14`), and it matches the non-`0xFF` spans of both samples exactly.
+- The save medium is a 512-byte EEPROM (`EEPROM 4K`, SDK tag `EEPROM_V124`, see §2), accessed as 64 blocks of 8 bytes through a serial bitstream clocked out/in by DMA3 to `0x0D000000` in `FUN_08047484`, `FUN_08047504` and `FUN_080475c8`.
+- The file layout is a 16-byte global header at `0x00`, followed by three contiguous 160-byte save slots at `0x10`, `0xB0`, `0x150`, and 16 unused bytes at `0x1F0`. This geometry is derived arithmetically from the block arguments in `FUN_08017f30` (`slot*0x14+2` blocks, `0x14` blocks), `FUN_08018064` / `FUN_08017fa8` (blocks 0–1 = header), and `FUN_080178a0` (slot start blocks 2, 22, 42, step `0x14`), and it matches the non-`0xFF` spans of both samples exactly.
 - The 8-byte magic `7800OGEL` at offset `0x00`, and the 16-bit additive header checksum at offset `0x0E` (sum of the eight big-endian-interpreted words ≡ 0 mod 65536; stored word is the two's-complement negation of the sum of the other seven). The exact Python verification against both files is in §4: computed `0xFF80` = stored `0xFF80` in both samples; the little-endian interpretation was tested and fails in both, so the byte order claim is falsified-tested, not assumed.
 - The complete low-level writer/reader/verify chain and the header load/create/flush chain (§3), including the fact that both available samples are in the "blank-initialised" state: header valid, and only the first 8 bytes of each slot ever written (all zero), with the remaining 152 bytes of each slot still at the `0xFF` fill. Consequently all three slots fail the game's own slot-validity sum (`0xFFB4 ≠ 0`, §4) and would be treated as empty/invalid on load.
 
@@ -38,7 +38,7 @@ What remains open, and why the overall grade is not HIGH:
 | Media kind | EEPROM, 512 bytes total (`eeprom512`) | `PACKET.md` §1 (`EEPROM 4K`, `retained_sav_bytes: 512`); both `.sav` files are exactly 512 bytes; driver uses `0x0D000000` serial EEPROM access via DMA3, not `0x0E000000` SRAM/Flash |
 | SDK tag | `EEPROM_V124@3148296` | `PACKET.md` §1 (tag string as found in ROM; the `@3148296` suffix is reproduced as given and is not interpreted further) |
 | Fill / erased byte | `0xFF` (473 of 512 bytes in each sample) | Direct byte count, §4 output |
-| Block geometry | 64 blocks × 8 bytes; one EEPROM access transfers one block = 4 × `u16` = 64 data bits | [FUN_08047504](ghidra/decompiled.c:9630) / [FUN_080475c8](ghidra/decompiled.c:9704) assemble/disassemble exactly 4 words per call; multi-block wrappers step the RAM pointer by 8 and the block index by 1 |
+| Block geometry | 64 blocks × 8 bytes; one EEPROM access transfers one block = 4 × `u16` = 64 data bits | `FUN_08047504` / `FUN_080475c8` assemble/disassemble exactly 4 words per call; multi-block wrappers step the RAM pointer by 8 and the block index by 1 |
 | Address width | Read from the EEPROM descriptor byte at `descriptor+8` in both driver functions; block index is bounds-checked against the `u16` at `descriptor+4` | `FUN_08047504`, `FUN_080475c8`. The descriptor values themselves are not in the workspace; a 64-block device implies a 6-bit block address, which is consistent with the stream lengths (address bits + 3 for read, address bits + 0x43 for write), but the descriptor bytes were not observed, so 6 bits is `CONFIRMED_STATIC` by arithmetic on stream lengths, not directly read |
 | Header | Byte `0x00`–`0x0F`, blocks 0–1, 16 bytes | `FUN_0801811c(0,2,...)` / `FUN_08018198(0,2,...)` in `FUN_080180b4`, `FUN_08018064`, `FUN_08017fa8` |
 | Slot 0 | Byte `0x10`–`0xAF`, blocks 2–21, 160 bytes (`0xA0`) | `FUN_08017f30`: start block `0*0x14+2 = 2`, count `0x14` |
@@ -57,11 +57,11 @@ All addresses are ROM addresses (`0x08xxxxxx`). "How mapped" states the evidence
 
 ### 3.1 Low-level hardware I/O driver
 
-#### [FUN_08047484 — DMA3 transfer engine](ghidra/decompiled.c:9599)
+#### FUN_08047484 — DMA3 transfer engine
 
 Signature: `FUN_08047484(src, dst, count)`. It saves an interrupt/DMA-enable halfword (`*_DAT_080474e4`), clears it, programs the DMA3 registers through the `_DAT_080474f4` (source), `_DAT_080474f8` (destination) and `_DAT_080474fc` (control/count) pointers with `count & 0xFFFF | 0x80000000` (DMA enable bit 31), applies a WAITCNT-related mask/or from `*_DAT_080474f0 + 6`, then busy-waits while bit `0x8000` of the control high halfword is set, and restores the saved enable value. One of the two addresses at every call site is `0x0D000000`, the GBA EEPROM serial data register/window. Callers (CG + TXT): `FUN_08047504`, `FUN_080475c8`. This is the standard Nintendo EEPROM-library DMA routine: the EEPROM is a 1-bit serial device, so each DMA halfword carries one serial bit in its LSB.
 
-#### [FUN_08047504 — EEPROM read one block (8 bytes)](ghidra/decompiled.c:9630)
+#### FUN_08047504 — EEPROM read one block (8 bytes)
 
 Signature: `FUN_08047504(block_index, ram_dst)`. Behaviour:
 
@@ -73,19 +73,19 @@ Signature: `FUN_08047504(block_index, ram_dst)`. Behaviour:
 
 Callers: `FUN_08047728` (CG + TXT) and `FUN_0801811c` (TXT; CG omits this edge).
 
-#### [FUN_080475c8 — EEPROM write one block (8 bytes) + write-complete wait](ghidra/decompiled.c:9704)
+#### FUN_080475c8 — EEPROM write one block (8 bytes) + write-complete wait
 
 Signature: `FUN_080475c8(block_index, ram_src, wait_flag)`. It expands the four source `u16`s and the block address into a serial bitstream terminated by `0, 1` (start + write opcode), sends `addr_bits + 0x43` halfwords (start + 2 opcode bits + address + 64 data bits) to `0x0D000000` via `FUN_08047484`, then polls the EEPROM data line (`uRam0d000000 & 1`) with a timeout accumulated from a timer register (`*_DAT_080476b4`, wrap `0xE4`, limit `0x88`) until the device signals write completion; with `wait_flag != 0` it waits for an additional cycle. Returns 0 on success, a non-zero library value on timeout. Callers: only via the wrapper `FUN_080475b4` (TXT).
 
-#### [FUN_080475b4 — write-block wrapper](ghidra/save_related_functions.c:196)
+#### FUN_080475b4 — write-block wrapper
 
 Calls `func_0x080475c8(param_1, param_2, 1)` — i.e. always requests the write-complete wait. Caller: `FUN_08018198` (TXT).
 
-#### [FUN_08047728 — EEPROM verify one block](ghidra/decompiled.c:9794)
+#### FUN_08047728 — EEPROM verify one block
 
 Reads the block back with `FUN_08047504` into a 4-word stack buffer and compares all four `u16`s against the source buffer. Returns 0 on match, `0x8000` on first mismatch. Caller: `FUN_08018198` (TXT).
 
-#### [FUN_0804743c — EEPROM access-mode set](ghidra/decompiled.c) , [FUN_08018220 — enter EEPROM access](ghidra/decompiled.c) , [FUN_0801826c — leave EEPROM access](ghidra/decompiled.c)
+#### FUN_0804743c — EEPROM access-mode set , FUN_08018220 — enter EEPROM access , FUN_0801826c — leave EEPROM access
 
 `FUN_08018220` saves a WAITCNT-class global (`*_DAT_0801825c = *_DAT_08018260`), writes a saved-state halfword, zeroes the control global, and calls `FUN_0804743c(4)`, whose `param == 4` branch stores a constant through `_DAT_08047450` — consistent with selecting the EEPROM wait-state/addressing mode before a burst of serial transfers. `FUN_0801826c` restores the saved global. Every multi-block transfer (§3.2) is bracketed by this pair. The exact register fields cannot be resolved further because the `_DAT_` values are not in the workspace (`CONFIRMED_STATIC` for the bracketing role, `UNKNOWN` for the exact bit fields).
 
@@ -93,11 +93,11 @@ There is **no** SRAM byte-copy driver, **no** Flash `0x5555`/`0x2AAA` command se
 
 ### 3.2 Multi-block transfer wrappers
 
-#### [FUN_0801811c — read N blocks](ghidra/decompiled.c)
+#### FUN_0801811c — read N blocks
 
 Signature: `FUN_0801811c(start_block, block_count, ram_dst)`. Calls `FUN_08018220`, then per block calls `FUN_08047504(block, dst)`, retrying a failing block while a counter starting at 3 has not run out (up to 4 attempts per block), advancing `dst += 8`, `block += 1`. Calls `FUN_0801826c` and returns `last_error == 0` as a boolean (1 = success). Callers (TXT): `FUN_08017f30`, `FUN_08017fa8`, `FUN_080180b4`. CG lists no callers/callees for this function — the edges are text-only, which is stated here rather than silently relying on the graph.
 
-#### [FUN_08018198 — write N blocks with verify](ghidra/decompiled.c)
+#### FUN_08018198 — write N blocks with verify
 
 Same loop shape, but each block is written with `FUN_080475b4` and immediately verified with `FUN_08047728`; the block is retried while verify/write fails and the retry counter lasts. Callers (TXT): `FUN_080178a0` (count 1 per slot — blanking), `FUN_08017fa8` (count 2 — header), `FUN_08018064` (count 2 — header). **No caller passes a slot-sized count of 20.** That absence is the basis for the "no traced full-slot writer" finding in §1.
 
@@ -105,19 +105,19 @@ Same loop shape, but each block is written with `FUN_080475b4` and immediately v
 
 The save manager is a RAM struct reached through several literal-pool pointers (`_DAT_0801790c`, `_DAT_08017a00`, `_DAT_08017f2c`, `_DAT_08017f6c`, `_DAT_08018024`, `_DAT_080180ac`, `_DAT_080180f0`). Their offsets are used identically (`+0x10` slot-buffer pointer, `+0x14` descriptors, `+0x2C` validity array), so they are treated as aliases for one manager object; whether they are literally the same pointer value cannot be proven from the workspace. Offsets below are offsets from that manager base. The first 16 bytes of the manager are the header's RAM mirror — proven by `FUN_08017fa8`, which checksums, compares and writes exactly those 16 bytes as EEPROM blocks 0–1.
 
-#### [FUN_08018028 — sum16](ghidra/decompiled.c)
+#### FUN_08018028 — sum16
 
 `FUN_08018028(ushort *p, uint byte_len)`: sums `byte_len >> 1` consecutive `u16` words, masking to 16 bits after each addition (`uVar1 = *param_1 + uVar1 & 0xFFFF`). Returns the 16-bit sum. This is the only checksum routine in the save path; there is no CRC, XOR-fold, or complement table anywhere in the traced save functions. Callers (CG + TXT): `FUN_08017ee8`, `FUN_08017fa8`, `FUN_08018064`, `FUN_080180b4`.
 
-#### [FUN_08018064 — create default header and write it](ghidra/decompiled.c)
+#### FUN_08018064 — create default header and write it
 
 Copies a 16-byte ROM template (`_DAT_080180b0`, source of the `7800OGEL` magic and default field values) into the header mirror with the memcpy `FUN_08013828`, computes `sVar2 = FUN_08018028(mirror, 0x10)`, stores `*(short*)(mirror + 0xE) = -sVar2`, and writes blocks 0–1 with `FUN_08018198(0, 2, mirror)`. Caller: `FUN_080178a0` (TXT) on the invalid-header path. Note it does not explicitly zero offset `0x0E` before summing, unlike `FUN_08017fa8`; the stored result is still correct in both observed files (§4), which implies the template's checksum field contributes consistently — the template bytes themselves are not in the workspace, so this detail is `CONFIRMED_STATIC` for the algorithm and `UNKNOWN` for the template contents beyond the magic.
 
-#### [FUN_080180b4 — validate header on load](ghidra/decompiled.c)
+#### FUN_080180b4 — validate header on load
 
 Reads blocks 0–1 into the header mirror (`FUN_0801811c(0, 2, mirror)`). Returns 0 (invalid) if the read fails **or** `FUN_08018028(mirror, 0x10) != 0`. Otherwise byte-compares the first 8 mirror bytes against the ROM constant at `pcRam08018118` (the magic) and returns 1 only if all 8 match. Caller: `FUN_080178a0` (TXT).
 
-#### [FUN_08017fa8 — flush header if changed](ghidra/decompiled.c)
+#### FUN_08017fa8 — flush header if changed
 
 1. Reads the current EEPROM header into a 16-byte stack buffer: `FUN_0801811c(0, 2, &stack)`. If that read fails, returns failure without writing.
 2. Mutates the RAM mirror: `*(u16*)(mirror + 0xE) = 0`, then `*(short*)(mirror + 0xE) = -FUN_08018028(mirror, 0x10)`.
@@ -128,7 +128,7 @@ This is the **only traced writer of a checksummed save region**, and the only tr
 
 Caller (CG + TXT): `FUN_0802c960`, which executes `FUN_0801bd2c(); FUN_08017fa8(); FUN_0801bd50();`. `FUN_0801bd2c` and `FUN_0801bd50` are one-line wrappers around `func_0x08044420` / `func_0x080443f0`, neither of which is among the 294 decompiled functions, so their role (plausibly a lock/unlock or sound/task bracket) is `UNKNOWN`. `FUN_0802c960` itself has no callers in the callgraph and no textual caller; its trigger context (menu exit, autosave point, etc.) is `UNKNOWN`.
 
-#### [FUN_080178a0 — save-manager initialisation / load orchestrator](ghidra/decompiled.c)
+#### FUN_080178a0 — save-manager initialisation / load orchestrator
 
 1. Allocates the shared slot buffer: `*(manager + 0x10) = FUN_080135d0(0xA0)` (heap allocator; `FUN_080135d0` aligns, calls the heap in `FUN_08013538`, and zero-fills via `FUN_080137a0`).
 2. `iVar3 = FUN_080180b4()` — validate header (§3.3).
@@ -138,23 +138,23 @@ Caller (CG + TXT): `FUN_0802c960`, which executes `FUN_0801bd2c(); FUN_08017fa8(
 
 `FUN_080178a0` has no callers in the callgraph and no textual caller in the corpus; it is reached through an unrecovered jumptable/function-pointer path. Boot-time init is the natural reading, labelled `HYPOTHESIS` for the trigger, `CONFIRMED_STATIC` for the body.
 
-#### [FUN_08017948 — zero slot buffer](ghidra/decompiled.c)
+#### FUN_08017948 — zero slot buffer
 
 `FUN_080137a0(*(manager + 0x10), 0, 0xA0)` — memsets the shared slot buffer to zero. (`FUN_080137a0` is a byte-value fill routine.) Callers (CG records `FUN_08017f30`; TXT shows the call in `FUN_08017948`'s own definition and its use from `FUN_080178a0`): used on the blank-initialisation path before the one-block slot writes.
 
-#### [FUN_08017f30 — load one slot into the shared buffer](ghidra/decompiled.c)
+#### FUN_08017f30 — load one slot into the shared buffer
 
 First zero-fills the shared buffer (`FUN_08017948();`, corroborated by the callgraph edge `0x08017f30 → FUN_08017948`), then calls `FUN_0801811c(slot*0x14 + 2, 0x14, *(manager + 0x10))`: reads the slot's full 20 blocks into the shared heap buffer, overwriting whatever slot was there before. Caller: `FUN_08017eac` (TXT).
 
-#### [FUN_08017ee8 — slot validity flag](ghidra/decompiled.c)
+#### FUN_08017ee8 — slot validity flag
 
 Computes `sVar2 = FUN_08018028(*(manager + 0x10), 0xA0)` over the just-loaded slot buffer and writes `*(u32*)(manager + 0x2C + 4*slot) = (sVar2 == 0)`. So each slot carries the same sum-to-zero integrity rule as the header, over its full 160 bytes. Caller: `FUN_08017eac` (TXT).
 
-#### [FUN_080179c0 — post-load per-slot activation](ghidra/decompiled.c)
+#### FUN_080179c0 — post-load per-slot activation
 
 If `*(manager + 0x2C + 4*slot) == 0` (invalid): memsets the 8-byte descriptor at `manager + 0x14 + 8*slot` to zero. Else: stores `*(manager + 0x3C) = *(manager + 0x10)`, `*(manager + 0x40) = 0`, and calls `func_0x0802c164(manager + 0x14 + 8*slot)`. `0x0802c164` is **not** among the 294 decompiled functions, so what activation does with the descriptor is `UNKNOWN`. Caller (CG + TXT): `FUN_08017eac`.
 
-#### [FUN_08017eac — load all slots](ghidra/decompiled.c)
+#### FUN_08017eac — load all slots
 
 For `slot = 0,1,2`: `FUN_08017f30(slot); FUN_08017ee8(slot); FUN_080179c0(slot);`. Caller: `FUN_080178a0` (TXT). Because the slot buffer is shared, after this loop the buffer holds slot 2's data; per-slot state survives only in the descriptors at `manager+0x14` and validity flags at `manager+0x2C`.
 
@@ -179,7 +179,7 @@ Excluded seed: `FUN_08047c5c` is an arithmetic divide/modulo helper with no MMIO
 
 ### 4.2 Header checksum — exact algorithm
 
-From [FUN_08018028](ghidra/decompiled.c) (sum), [FUN_08017fa8](ghidra/decompiled.c) and [FUN_08018064](ghidra/decompiled.c) (store), [FUN_080180b4](ghidra/decompiled.c) (validate):
+From `FUN_08018028` (sum), `FUN_08017fa8` and `FUN_08018064` (store), `FUN_080180b4` (validate):
 
 - Algorithm: 16-bit additive sum (`sum16`), two's-complement negation on store. No seed, no final XOR, no CRC.
 - Covered range: the entire region including the stored word — file bytes `0x00–0x0F` for the header (8 words). Validation succeeds iff `sum(words) & 0xFFFF == 0`.
@@ -271,4 +271,4 @@ Predictions that would falsify the core findings: if #2 is accepted, the checksu
 
 ---
 
-*End of report. Companion machine-readable deliverable: [save-format.json](save-format.json). Verification script used for §4 was run from `/tmp/verify_save.py` and its output is reproduced verbatim above.*
+*End of report. Companion machine-readable deliverable: `save-format.json`. Verification script used for §4 was run from `/tmp/verify_save.py` and its output is reproduced verbatim above.*

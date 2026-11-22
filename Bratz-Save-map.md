@@ -4,7 +4,7 @@
 
 Release key: `A2RE-r0-fb4811eac43aa876` · ROM SHA-256: `fb4811eac43aa8763d7ebae1ef8296bcbc71da9623331990a42c6209d1c7e93f` · Game code: `A2RE`
 
-All findings derive only from this workspace: [sav-00-f1402.sav](saves/sav-00-f1402.sav), [decompiled.c](ghidra/decompiled.c), [save_related_functions.c](ghidra/save_related_functions.c), [callgraph.json](ghidra/callgraph.json), and standard GBA hardware addresses given in the packet. No third-party game-specific source was used.
+All findings derive only from this workspace: `sav-00-f1402.sav`, `decompiled.c`, `save_related_functions.c`, `callgraph.json`, and standard GBA hardware addresses given in the packet. No third-party game-specific source was used.
 
 ## 1. Executive Summary & Overall Confidence
 
@@ -20,9 +20,9 @@ Proven (code + bytes agree):
 Not proven / open (stated plainly):
 
 - **The checksum seed constants are unresolved.** Readers load the seed from literal-pool words (`_DAT_08011b98` for slots, `_DAT_0800a730` for global) whose values are not present anywhere in this workspace. With seed = 0, the sample slot 0 does **not** verify: computed `0x000001FC` vs stored `0x00000000`. The seed that would make slot 0 verify is `0xFFFFFE04`, but deriving a seed from the sample is fitting, not proof. The checksum is therefore `CONFIRMED_STATIC` for formula/range/storage, **not** `CONFIRMED_VERIFIED`.
-- **No EEPROM write function exists in the 237 traced functions.** There is no write-bitstream builder, no serializer, and no checksum-store anywhere in [decompiled.c](ghidra/decompiled.c). The likely writer callees (`func_0x0800cdec`, `func_0x08006d74`) are called from the main state machine but were never traced/decompiled. Every writer claim in this report is marked accordingly.
+- **No EEPROM write function exists in the 237 traced functions.** There is no write-bitstream builder, no serializer, and no checksum-store anywhere in `decompiled.c`. The likely writer callees (`func_0x0800cdec`, `func_0x08006d74`) are called from the main state machine but were never traced/decompiled. Every writer claim in this report is marked accordingly.
 - **No magic signature is checked by any traced code.** Byte `0x41` at offset 0 is a masked field byte (`& 7` = 1), not a verified magic.
-- Two of the three MMIO seeds in [save_related_functions.c](ghidra/save_related_functions.c) (`0x080256ee`, `0x0802fa44`) are false positives: register-block initializers / garbled audio-DMA code with no EEPROM traffic. Only the `0x0802dbb8` / `0x0802dc38` cluster is save I/O.
+- Two of the three MMIO seeds in `save_related_functions.c` (`0x080256ee`, `0x0802fa44`) are false positives: register-block initializers / garbled audio-DMA code with no EEPROM traffic. Only the `0x0802dbb8` / `0x0802dc38` cluster is save I/O.
 
 ## 2. Physical Media, Slot Geometry & Redundancy
 
@@ -51,11 +51,11 @@ RAM layout of the load buffers (base = the game-state struct pointer threaded th
 
 ### 3.1 How callers were mapped
 
-[callgraph.json](ghidra/callgraph.json) contains only `FUN_`→`FUN_` direct edges (237 nodes). The decompiled C also calls the same addresses through Ghidra's unresolved thunk spelling `func_0x080XXXXX`. I mapped callers by address equality: `func_0x0802dc38` at a call site **is** `FUN_0802dc38`. This matters because the callgraph lists `FUN_0802b9ac` callees as only `0x08024938`, silently dropping its `func_0x0802dc38` and `func_0x0802fa44` calls; the C text is authoritative. Conversely, several `func_0x…` targets (e.g. `func_0x0802e5a4`, the 9-byte copy) have no `FUN_` body in the corpus at all and are treated as untraced.
+`callgraph.json` contains only `FUN_`→`FUN_` direct edges (237 nodes). The decompiled C also calls the same addresses through Ghidra's unresolved thunk spelling `func_0x080XXXXX`. I mapped callers by address equality: `func_0x0802dc38` at a call site **is** `FUN_0802dc38`. This matters because the callgraph lists `FUN_0802b9ac` callees as only `0x08024938`, silently dropping its `func_0x0802dc38` and `func_0x0802fa44` calls; the C text is authoritative. Conversely, several `func_0x…` targets (e.g. `func_0x0802e5a4`, the 9-byte copy) have no `FUN_` body in the corpus at all and are treated as untraced.
 
 ### 3.2 Low-level hardware I/O driver
 
-**`FUN_0802dbb8(src, dst, count)` — DMA3 transfer engine** ([decompiled.c:7927](ghidra/decompiled.c:7927)).
+**`FUN_0802dbb8(src, dst, count)` — DMA3 transfer engine** (decompiled.c:7927).
 
 ```c
 *_DAT_0802dc28 = param_1;                       // DMA3 SAD  (inferred 0x040000D4)
@@ -66,7 +66,7 @@ while ((cnt_high & 0x8000) != 0) { /* poll busy */ }
 
 The three literal-pool pointers are not resolved in the corpus; the SAD/DAD/CNT assignment is inferred from the packet's DMA3 base `0x040000D4` and the canonical register order, and from the save/restore of a control word in `*_DAT_0802dc18`. Confidence: `CONFIRMED_STATIC` for "this programs a DMA channel and polls bit 15 of its control high halfword"; the exact `0x040000D4/D8/DC` mapping is a hardware-spec inference.
 
-**`FUN_0802dc38(block, ram_ptr)` — EEPROM read one 8-byte block** ([decompiled.c:7958](ghidra/decompiled.c:7958)).
+**`FUN_0802dc38(block, ram_ptr)` — EEPROM read one 8-byte block** (decompiled.c:7958).
 
 - Rejects `block >= *(u16*)(type_struct + 4)` (EEPROM block count).
 - Builds a bitstream on the stack: address bits MSB-first (count from `*(byte*)(type_struct + 8)`), preceded by two `1` bits (read header), then:
@@ -74,7 +74,7 @@ The three literal-pool pointers are not resolved in the corpus; the SAD/DAD/CNT 
   - `FUN_0802dbb8(0x0D000000, bitstream, 0x44)` — DMA **from** the EEPROM window, 68 halfwords (4 dummy + 64 data bits).
 - Unpacks 64 bits into 4 `u16`s at `ram_ptr + 6, +4, +2, +0` (descending). Returns 0 on success via the (unrecovered) tail jump; the only caller tests `!= 0` as failure.
 
-**`FUN_0802b9ac(eeprom_block, ram_ptr, byte_len)` — EEPROM bulk read** ([decompiled.c:7775](ghidra/decompiled.c:7775)).
+**`FUN_0802b9ac(eeprom_block, ram_ptr, byte_len)` — EEPROM bulk read** (decompiled.c:7775).
 
 - Calls `func_0x0802da4c(4)` first (bus-config helper; with argument 4 it copies one literal-pool word to another — exact register unresolved, treated as EEPROM bus setup, `HYPOTHESIS`).
 - Loops `i` while `byte_len >> 3 > i`: `func_0x0802dc38(eeprom_block + i, ram_ptr + i*8)`. Length is therefore rounded down to whole 8-byte blocks.
@@ -84,7 +84,7 @@ The three literal-pool pointers are not resolved in the corpus; the SAD/DAD/CNT 
 
 ### 3.3 Serialization / deserialization & checksum routines
 
-**`FUN_08011794(base, slot)` — slot load + validate + unpack** ([decompiled.c:1117](ghidra/decompiled.c:1117)). This is the deserializer.
+**`FUN_08011794(base, slot)` — slot load + validate + unpack** (decompiled.c:1117). This is the deserializer.
 
 1. `buf = base + 0x44 + slot*0x20`; `func_0x0802b9ac(slot << 2, buf, 0x20)`.
 2. `sum = _DAT_08011b98; for (i = 0; i < 0x1C; i++) sum += buf[i];` (seed unresolved).
@@ -92,15 +92,15 @@ The three literal-pool pointers are not resolved in the corpus; the SAD/DAD/CNT 
 4. On failure: clear the unpacked RAM fields to defaults (same defaults as `FUN_08010226`), zero the 9-byte field at `base+0x30` and the whole slot buffer (via `FUN_0802e10c`, a zero-fill), then retry (max 3 reads). Returns 1 = valid, 0 = invalid after retries (return value via unrecovered jumptable; callers ignore it).
 5. On success: unpack `buf` into the RAM struct (exact bit mapping in §5).
 
-**`FUN_0800a328(base, unused)` — global block load + validate** ([decompiled.c:595](ghidra/decompiled.c:595)).
+**`FUN_0800a328(base, unused)` — global block load + validate** (decompiled.c:595).
 
 1. `buf = base + 0xB0`; `func_0x0802b9ac(0xC, buf, 0x138)`.
 2. `sum = _DAT_0800a730; for (i = 0; i < 0x134; i++) sum += buf[i];` (seed unresolved).
 3. Valid iff `*(i32*)(base + 0x1E4) == sum`. On failure zero the 312-byte buffer and retry (3 attempts). No field unpacking happens here — consumers read `base + 0xB0 …` directly (no such consumer offsets were found in the corpus beyond this reader, so global field semantics are `UNKNOWN`).
 
-**`FUN_08010226(base)` — RAM defaults / "new game" reset** ([decompiled.c:635](ghidra/decompiled.c:635)). Zeroes the same fields the slot unpacker writes and sets `*(u32*)(base+0xC)` fields to constants (`+0x40`, `+0x2E00` after masking, i.e. field values 4 and 0x17=23 in the bits 4–8 and 9–14 lanes). It does **not** touch EEPROM. Note the sample's bytes 3 (=4) and 2 (=0x17) numerically echo these defaults, but they sit in different lanes than the reader's map (reader takes bits 4–8 from file byte 4, bits 9–14 from file byte 5); I do not claim the sample encodes the defaults.
+**`FUN_08010226(base)` — RAM defaults / "new game" reset** (decompiled.c:635). Zeroes the same fields the slot unpacker writes and sets `*(u32*)(base+0xC)` fields to constants (`+0x40`, `+0x2E00` after masking, i.e. field values 4 and 0x17=23 in the bits 4–8 and 9–14 lanes). It does **not** touch EEPROM. Note the sample's bytes 3 (=4) and 2 (=0x17) numerically echo these defaults, but they sit in different lanes than the reader's map (reader takes bits 4–8 from file byte 4, bits 9–14 from file byte 5); I do not claim the sample encodes the defaults.
 
-**Zero-fill helpers.** `FUN_0802e10c(ptr, len)` and `FUN_0802e0c4(ptr, len)` ([decompiled.c:8822](ghidra/decompiled.c:8822)) write only zero bytes (word-optimized memset-0). `func_0x0802e5a4(dst, src, n)` is the untraced copy used for the 9-byte field; its (dst, src, 9) shape at [decompiled.c:1198](ghidra/decompiled.c:1198) is the only evidence for direction.
+**Zero-fill helpers.** `FUN_0802e10c(ptr, len)` and `FUN_0802e0c4(ptr, len)` (decompiled.c:8822) write only zero bytes (word-optimized memset-0). `func_0x0802e5a4(dst, src, n)` is the untraced copy used for the 9-byte field; its (dst, src, 9) shape at decompiled.c:1198 is the only evidence for direction.
 
 ### 3.4 ALL traced callers (complete chains)
 
@@ -122,13 +122,13 @@ How each caller mutates RAM before/after the flush points: `FUN_080145da` create
 
 Chain B — gameplay mutation of the save-derived RAM fields (traced handlers, EEPROM flush untraced):
 
-- `FUN_080119d2` itself reads/writes the bitfields at `base+8` / `base+0xC` throughout its switch (e.g. `(param_1[2] & 0x1FFFF) >> 0x10` as a mode index), tests slot occupancy via `base + slot*0x20 + 0x4B`, and in its slot-management branch calls `FUN_08010226(base)` (reset fields), then the **untraced** `func_0x0800cdec(base, slot)` and `func_0x08006d74(base, slot)` ([decompiled.c:2283](ghidra/decompiled.c:2283)). These two are the prime writer candidates: right place (slot context), right arguments (struct + slot index), absent bodies. **Unproven.**
-- `func_0x08010770(base)` ([decompiled.c:2239](ghidra/decompiled.c:2239)) runs when at least one slot is occupied; `func_0x08010298(base)` ([decompiled.c:2254](ghidra/decompiled.c:2254)) runs in the "no occupied slot" branch. Either could contain the flush; both are untraced.
+- `FUN_080119d2` itself reads/writes the bitfields at `base+8` / `base+0xC` throughout its switch (e.g. `(param_1[2] & 0x1FFFF) >> 0x10` as a mode index), tests slot occupancy via `base + slot*0x20 + 0x4B`, and in its slot-management branch calls `FUN_08010226(base)` (reset fields), then the **untraced** `func_0x0800cdec(base, slot)` and `func_0x08006d74(base, slot)` (decompiled.c:2283). These two are the prime writer candidates: right place (slot context), right arguments (struct + slot index), absent bodies. **Unproven.**
+- `func_0x08010770(base)` (decompiled.c:2239) runs when at least one slot is occupied; `func_0x08010298(base)` (decompiled.c:2254) runs in the "no occupied slot" branch. Either could contain the flush; both are untraced.
 - Defined handlers `FUN_080112dc`, `FUN_08006bfe`, `FUN_08006cd8` receive the same base pointer from `FUN_080119d2` (lines 1327–1329) and mutate gameplay fields, but contain no EEPROM, checksum, or slot-buffer (`+0x44`) references. They are **not** writers as far as the corpus shows.
 
 Chain C — non-save seed functions (traced and dismissed):
 
-- `FUN_080256ee` ([decompiled.c:5101](ghidra/decompiled.c:5101)): bitfield init of a register struct; called as `func_0x080256ee` from `FUN_0800019c` only. No DMA/EEPROM.
+- `FUN_080256ee` (decompiled.c:5101): bitfield init of a register struct; called as `func_0x080256ee` from `FUN_0800019c` only. No DMA/EEPROM.
 - `FUN_0802fa44`: decompiler reports "Control flow encountered bad instruction data" and overlapping instructions; its readable fragments touch `0x04000084`, `0x04000100`, `0x040000C4/D0` (audio/timer/DMA status area) and call `FUN_0802c9f4`/`FUN_0802dbb8` with garbage operands. Treated as an audio-DMA routine corrupted in decompilation — **excluded** from the save architecture. `FUN_0802c9f4` / `FUN_0802cae0` (version-string check `param_4 != 0x38`, vtable alloc) belong to the same audio/library cluster.
 
 ### 3.5 Writer architecture (what can and cannot be said)
@@ -139,11 +139,11 @@ The serializer that packs `base+8`/`base+0xC` bitfields back into the 32-byte sl
 
 ### Magic signatures
 
-**None.** No traced function compares any save byte against a constant signature. The slot loader validates *only* the seeded sum; the global loader likewise. Byte 0 of the sample (`0x41`, `'A'`) is consumed as `& 7` (= 1) by the unpacker. Listing it as a magic would be a guess, so `magic_signatures` in [save-format.json](save-format.json) is empty and the `0x41` observation is recorded as a field value.
+**None.** No traced function compares any save byte against a constant signature. The slot loader validates *only* the seeded sum; the global loader likewise. Byte 0 of the sample (`0x41`, `'A'`) is consumed as `& 7` (= 1) by the unpacker. Listing it as a magic would be a guess, so `magic_signatures` in `save-format.json` is empty and the `0x41` observation is recorded as a field value.
 
 ### Checksum formula (from decompiled C)
 
-Slot checksum — [decompiled.c:1145](ghidra/decompiled.c:1145):
+Slot checksum — decompiled.c:1145:
 
 ```c
 iVar4 = _DAT_08011b98;                                  // seed: VALUE NOT IN CORPUS
@@ -153,7 +153,7 @@ bVar5 = *(int *)(slot_base + 0x60) != iVar4;            // stored u32_le at slot
 ```
 
 - Algorithm: `sum8` with a 32-bit seed, little-endian storage. Covered range: slot bytes `0x00..0x1B` (28 bytes). Stored at slot offset `0x1C`, size 4.
-- Global checksum — [decompiled.c:622](ghidra/decompiled.c:622): identical shape, seed `_DAT_0800a730` (also not in corpus), covered `0x00..0x133` of the global block (308 bytes), stored `u32_le` at file offset `96 + 308 = 404`.
+- Global checksum — decompiled.c:622: identical shape, seed `_DAT_0800a730` (also not in corpus), covered `0x00..0x133` of the global block (308 bytes), stored `u32_le` at file offset `96 + 308 = 404`.
 
 ### Python verification against the real .sav (executed)
 

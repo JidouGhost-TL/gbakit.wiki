@@ -113,7 +113,7 @@ There are **no ASCII magics** (matches PACKET §1 `ascii_magic_strings: []`). Tw
 
 - **Algorithm:** 8-bit additive sum, stored as ones' complement (`~sum & 0xFF`). No CRC, no XOR-fold, no seed. Byte order irrelevant (addition commutative). Stored size 1 byte.
 - **Global:** `CK(G+0) = ~(G+1+…+G+7) & 0xFF`, file offset `0x07`, covering file `0x00–0x06`. Invariant: `sum(file 0..7) == 0xFF`.
-  - Proof: [FUN_08000770](ghidra/decompiled.c) sums 7 bytes and stores `~bVar1` before an 8-byte `FUN_0828b1b8` write; `FUN_080007bc` recomputes `~sum(bytes 1..7)` and compares to byte 0 in RAM frame.
+  - Proof: `FUN_08000770` sums 7 bytes and stores `~bVar1` before an 8-byte `FUN_0828b1b8` write; `FUN_080007bc` recomputes `~sum(bytes 1..7)` and compares to byte 0 in RAM frame.
 - **Per-slot:** `CK(S+0) = ~(S+1+…+S+127) & 0xFF`, file offsets `0x0F / 0x8F / 0x10F`, covering the slot's remaining 127 RAM bytes.
   - Proof: `FUN_08000240` sums `0x7F` bytes from `S+1`, compares `~sum` to `S+0` and `S+2==1`; on failure re-inits, recomputes over 127 bytes, stores `~sum`, writes `0x80` bytes.
 - **Word byte-reversal:** file byte `k` of each 8-byte word = RAM byte `7-k` of that word. Proven because, in the straight file frame, the slot check would need marker `S+2==0x00` (contradicting code), while in the reversed frame stored `FE`, marker `01`, init `FF`/`u32=1`, and global marker `03` all match simultaneously.

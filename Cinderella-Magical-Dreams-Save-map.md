@@ -6,7 +6,7 @@
 - Game code / header family: `BCDP` / `BCD`
 - ROM SHA-256: `7d8f07b7b1ecec94fff6f34c12b919520215f38dd3f3cd7d4bb7008e12bf3c02`
 - Engine / SDK community: `comm-020`
-- Evidence used (workspace only): `PACKET.md`, [hexdump_and_diffs.txt](saves/hexdump_and_diffs.txt), [cap-00-future-0.sav](saves/cap-00-future-0.sav), [cap-01-future-1.sav](saves/cap-01-future-1.sav), [decompiled.c](ghidra/decompiled.c), [save_related_functions.c](ghidra/save_related_functions.c), [callgraph.json](ghidra/callgraph.json). No third-party game data was used.
+- Evidence used (workspace only): `PACKET.md`, `hexdump_and_diffs.txt`, `cap-00-future-0.sav`, `cap-01-future-1.sav`, `decompiled.c`, `save_related_functions.c`, `callgraph.json`. No third-party game data was used.
 
 ## 1. Executive Summary & Overall Confidence
 
@@ -39,7 +39,7 @@ Corpus limits: only 2 snapshots, of which 1 is blank (all `0xFF`) and 1 is a val
 | Generation / sequence counter | none | no counter field is incremented anywhere in the serialize path |
 | Selection rule | not applicable (single copy). Validity rule: seeded byte-sum at image `+0x44` must match (see §4); on mismatch the loader substitutes factory defaults in RAM (it does **not** rewrite the EEPROM at load time) | `FUN_0801ee34` |
 | Used range in `.sav` | file `0x00–0x47` (72 bytes); `0x48–0x1FF` remains `0xFF` in both snapshots | hexdump + Python scan |
-| Active (non-`0xFF`) ranges, valid snapshot | `0x00–0x03`, `0x08–0x13`, `0x18–0x23`, `0x28–0x47` (60 bytes differ from blank; written `0x00` bytes count as active) | [hexdump_and_diffs.txt](saves/hexdump_and_diffs.txt) |
+| Active (non-`0xFF`) ranges, valid snapshot | `0x00–0x03`, `0x08–0x13`, `0x18–0x23`, `0x28–0x47` (60 bytes differ from blank; written `0x00` bytes count as active) | `hexdump_and_diffs.txt` |
 
 ### File layout vs. RAM layout (byte-order transform)
 
@@ -55,7 +55,7 @@ Defaults manufactured by the loader on checksum failure (`FUN_0801ee34`, decompi
 
 ## 3. Save Writer, Reader & Caller-Chain Architecture
 
-How callers were mapped: (a) direct edges in [callgraph.json](ghidra/callgraph.json); (b) textual `FUN_`/`func_0x` references in [decompiled.c](ghidra/decompiled.c) — necessary because several real calls are emitted as `func_0x08029674`-style tail/jumptable calls that the callgraph records as "no callers" for the EEPROM high-level wrappers (e.g. `FUN_08029674` and `FUN_0802971a` show `callers: []` in the graph but are called textually from `FUN_0801ef34` line 4866 and `FUN_0801ee34` line 4741); (c) constant tracking (`0x48` length, offset `0`, device type `0`) at each call site. Every `UNRECOVERED_JUMPTABLE` tail in this codebase is a return-by-jump, so callees listed from the decompiled bodies are the operative edges.
+How callers were mapped: (a) direct edges in `callgraph.json`; (b) textual `FUN_`/`func_0x` references in `decompiled.c` — necessary because several real calls are emitted as `func_0x08029674`-style tail/jumptable calls that the callgraph records as "no callers" for the EEPROM high-level wrappers (e.g. `FUN_08029674` and `FUN_0802971a` show `callers: []` in the graph but are called textually from `FUN_0801ef34` line 4866 and `FUN_0801ee34` line 4741); (c) constant tracking (`0x48` length, offset `0`, device type `0`) at each call site. Every `UNRECOVERED_JUMPTABLE` tail in this codebase is a return-by-jump, so callees listed from the decompiled bodies are the operative edges.
 
 ### 3.1 Low-level hardware I/O driver (EEPROM serial via DMA3)
 

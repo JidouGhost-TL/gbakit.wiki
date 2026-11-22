@@ -27,8 +27,8 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [AirForce Delta Storm](AirForce-Delta-Storm) | `AAKE` | `comm-066` | **VRAM/PRAM probe** |
 | [Aladdin](Aladdin) | `AJ6J` | `comm-076` | **VRAM/PRAM probe** |
 | [Aladdin](Aladdin-BADP) | `BADP` | `comm-076` | **Save format** · **Verified checksum** |
-| [All-Star Baseball 2004](All-Star-Baseball-2004) | `ASNB` | `comm-009` | **Save format** · **Verified checksum** |
-| [All-Star Baseball 2004](All-Star-Baseball-2004-AA3E) | `AA3E` | `comm-009` | **Save format** · **Verified checksum** |
+| [All-Star Baseball 2004](All-Star-Baseball-2004) | `AA3E` | `comm-009` | **Save format** · **Verified checksum** |
+| [All-Star Baseball 2004](All-Star-Baseball-2004-ASNB) | `ASNB` | `comm-009` | **Save format** · **Verified checksum** |
 | [Arthur and the Invisibles](Arthur-and-the-Invisibles) | `B2NE` | `comm-003` | **Save format** · **Verified checksum** · BIOS assets |
 | [ATV - Quad Power Racing](ATV-Quad-Power-Racing) | `AQRE` | `comm-023` | **VRAM/PRAM probe** |
 
@@ -105,9 +105,9 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
-| [Fantastic 4](Fantastic-4) | `BF4X` | `comm-008` | **DirectSound (9 samples)** |
+| [Fantastic 4](Fantastic-4) | `BF4P` | `comm-008` | **DirectSound (9 samples)** |
+| [Fantastic 4](Fantastic-4-BF4X) | `BF4X` | `comm-008` | **DirectSound (9 samples)** |
 | [Fantastic 4](Fantastic-4-BF4E) | `BF4E` | `comm-008` | **DirectSound (9 samples)** · BIOS assets |
-| [Fantastic 4](Fantastic-4-BF4P) | `BF4P` | `comm-008` | **DirectSound (9 samples)** |
 | [Fantastic 4 - Flame On](Fantastic-4-Flame-On) | `BH4P` | `comm-008` | **DirectSound (5 samples)** |
 | [Fantastic 4 - Flame On](Fantastic-4-Flame-On-BH4E) | `BH4E` | `comm-008` | **DirectSound (5 samples)** |
 | [Fantastici 4, I](Fantastici-4-I) | `BF4I` | `comm-008` | **DirectSound (9 samples)** |
@@ -184,14 +184,14 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Megaman & Bass](Megaman-and-Bass) | `A6ME` | `comm-062` | **VRAM/PRAM probe** |
 | [Megaman Zero 2](Megaman-Zero-2) | `A62E` | `comm-021` | **VRAM/PRAM probe** · BIOS assets |
 | [Metal Max 2 Kai](Metal-Max-2-Kai) | `A9TJ` | `comm-022` | **VRAM/PRAM probe** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission) | `BMXE` | `comm-047` | **DirectSound (77 samples)** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP) | `BMXP` | `comm-047` | **DirectSound (77 samples)** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE) | `BMXE` | `comm-047` | **DirectSound (77 samples)** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission) | `BMXP` | `comm-047` | **DirectSound (77 samples)** |
 | [Metroid - Zero Mission](Metroid-Zero-Mission-BMXJ) | `BMXJ` | `comm-047` | **DirectSound (77 samples)** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP-2) | `BMXP` | `comm-047` | **DirectSound (77 samples)** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP-3) | `BMXP` | `comm-047` | **DirectSound (77 samples)** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE-2) | `BMXE` | `comm-047` | **DirectSound (77 samples)** · BIOS assets |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE) | `BMXE` | `comm-047` | **DirectSound (77 samples)** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP) | `BMXP` | `comm-047` | **DirectSound (77 samples)** |
 | [Metroid - Zero Mission](Metroid-Zero-Mission-BMXJ-2) | `BMXJ` | `comm-047` | **DirectSound (77 samples)** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP-2) | `BMXP` | `comm-047` | **DirectSound (77 samples)** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE-2) | `BMXE` | `comm-047` | **DirectSound (77 samples)** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE-3) | `BMXE` | `comm-047` | **DirectSound (77 samples)** · BIOS assets |
 | [Metroid Fusion](Metroid-Fusion) | `METJ` | `comm-047` | **DirectSound (111 samples)** · BIOS assets |
 | [Metroid Fusion](Metroid-Fusion-METJ) | `METJ` | `comm-047` | **DirectSound (111 samples)** |
 | [Mickey to Minnie no Magical Quest 2](Mickey-to-Minnie-no-Magical-Quest-2) | `A29J` | `comm-040` | **VRAM/PRAM probe** |

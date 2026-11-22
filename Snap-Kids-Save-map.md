@@ -14,7 +14,7 @@
 
 Proven (code + bytes, or code with an unambiguous hardware constant):
 
-- The save medium is byte-wide SRAM at `0x0E000000`, written and read as one 32,768-byte (`0x8000`) image. This is literal in `FUN_08000f54` and `FUN_08000e90` in [decompiled.c](ghidra/decompiled.c:412).
+- The save medium is byte-wide SRAM at `0x0E000000`, written and read as one 32,768-byte (`0x8000`) image. This is literal in `FUN_08000f54` and `FUN_08000e90` in `decompiled.c`.
 - The only low-level SRAM write primitive in the traced corpus is `FUN_080e30f8(src, dst, len)`, a byte copy that first touches a WAITCNT-style register. The only traced SRAM writer is `FUN_08000f54`; the only traced SRAM reader/validator is `FUN_08000e90`.
 - The integrity algorithm in code is an 8-bit additive sum (`FUN_08000c4c`), recomputed/stored by `FUN_08000c64`, read back by `FUN_08000c38`, and checked in `FUN_08000e90`. No CRC, XOR-fold, complement, Flash `0x5555/0x2AAA` command sequence, or EEPROM/DMA3 serial protocol exists in the traced save path.
 - `cap-00-future-0.sav` is an erased image: all 32,768 bytes are `0xFF` (SHA-256 `2d864c0b789a43214eee8524d3182075125e5ca2cd527f3582ec87ffd94076bc`). `cap-01-future-1.sav` is the sole populated image (SHA-256 `0e85437812fc7acf3dc0fbf31278ca0ba0682a3ee6fb7cc0fb7f718bb64630ab`).

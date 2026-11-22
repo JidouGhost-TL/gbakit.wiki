@@ -4,7 +4,7 @@
 
 - Release key: `AFFE-r0-c952ccc0bd0f6599`, Game code: `AFFE` / `AFF`
 - ROM SHA-256: `c952ccc0bd0f65990db2c6ad0f309484d790691fcbdbae23d2cb29af4aa27989`
-- Corpus: [sav-00-f1157.sav](saves/sav-00-f1157.sav) (512 B), [decompiled.c](ghidra/decompiled.c) (172 functions), [callgraph.json](ghidra/callgraph.json), [save_related_functions.c](ghidra/save_related_functions.c)
+- Corpus: `sav-00-f1157.sav` (512 B), `decompiled.c` (172 functions), `callgraph.json`, `save_related_functions.c`
 - Method: only workspace files plus standard GBA hardware addresses from the packet were used. No third-party game-specific source was used.
 
 ## 1. Executive Summary & Overall Confidence
@@ -26,8 +26,8 @@ Static-only (`CONFIRMED_STATIC`):
 
 Open / not proven:
 
-- **No EEPROM write function exists in the 172 traced functions.** The writer was not executed during the trace that produced [decompiled.c](ghidra/decompiled.c). One unresolved external, `func_0x0804576c`, is called from `FUN_08045820` after a flag byte is set to `0xFF` and is the only in-corpus candidate for a flush/save routine; its body is absent, so it is a hypothesis, not a finding.
-- Absolute EWRAM/IWRAM addresses of the staging and live buffers are not recoverable from the text: Ghidra left every pointer as an unresolved `_DAT_080xxxxx` literal-pool entry. All RAM references below are therefore given as **offsets from the slot/staging buffer base**, with `ram_addr: null` in [save-format.json](save-format.json).
+- **No EEPROM write function exists in the 172 traced functions.** The writer was not executed during the trace that produced `decompiled.c`. One unresolved external, `func_0x0804576c`, is called from `FUN_08045820` after a flag byte is set to `0xFF` and is the only in-corpus candidate for a flush/save routine; its body is absent, so it is a hypothesis, not a finding.
+- Absolute EWRAM/IWRAM addresses of the staging and live buffers are not recoverable from the text: Ghidra left every pointer as an unresolved `_DAT_080xxxxx` literal-pool entry. All RAM references below are therefore given as **offsets from the slot/staging buffer base**, with `ram_addr: null` in `save-format.json`.
 - Semantics of most numeric fields (scores vs. stage/character IDs vs. options) are hypotheses. Byte values, offsets, and ASCII are verified; meanings are not.
 - Only one `.sav` sample exists, so cross-save variation, the generation-counter behaviour, and slot-1-as-primary behaviour cannot be observed directly.
 
@@ -36,7 +36,7 @@ Open / not proven:
 | Property | Value | Evidence |
 |---|---|---|
 | Media kind | EEPROM (serial, via DMA3 at `0x0D000000`) | `FUN_0806b280` DMAs a bitstream to/from `0xd000000`; packet media tag `EEPROM 4K` |
-| File / device size | 512 bytes | [sav-00-f1157.sav](saves/sav-00-f1157.sav) is 512 B; reader addresses 64 blocks of 8 B |
+| File / device size | 512 bytes | `sav-00-f1157.sav` is 512 B; reader addresses 64 blocks of 8 B |
 | SDK save tag | none detected | Packet §1 |
 | Fill bytes | `0xFF` = erased/never-written (whole slot 1); `0xE5` = intra-slot padding fill in RAM image | File `0x100..0x1FF` all `0xFF`; logical `0x74..0xFB` all `0xE5` |
 | Slot size | 256 bytes = 32 EEPROM blocks × 8 B | `FUN_08045958` loops `iVar3 = 0..0x1F`, calling `func_0x0806b280(addr, base + iVar3*8)` |
@@ -74,11 +74,11 @@ There is no separate global-config copy: the `0x74`-byte live struct (records pl
 
 ### 3.1 How callers were mapped
 
-Two sources were cross-checked. [callgraph.json](ghidra/callgraph.json) only records edges Ghidra resolved as `FUN_080xxxxx`; calls emitted as `func_0x080xxxxx` (unresolved/thunk targets) are missing from it. Example: the callgraph lists `FUN_08045820` callees as only `0x0800a880, 0x0804568c`, but the decompiled text shows it also calls `func_0x08045a58()` and `func_0x0804576c()`. Every `func_0x…` reference in [decompiled.c](ghidra/decompiled.c) was therefore extracted with Python and merged with the callgraph before drawing any chain. Conversely the callgraph confirms `FUN_0806b200`'s only caller is `FUN_0806b280`, and `FUN_08045958`'s only resolved caller is `FUN_08045a58`.
+Two sources were cross-checked. `callgraph.json` only records edges Ghidra resolved as `FUN_080xxxxx`; calls emitted as `func_0x080xxxxx` (unresolved/thunk targets) are missing from it. Example: the callgraph lists `FUN_08045820` callees as only `0x0800a880, 0x0804568c`, but the decompiled text shows it also calls `func_0x08045a58()` and `func_0x0804576c()`. Every `func_0x…` reference in `decompiled.c` was therefore extracted with Python and merged with the callgraph before drawing any chain. Conversely the callgraph confirms `FUN_0806b200`'s only caller is `FUN_0806b280`, and `FUN_08045958`'s only resolved caller is `FUN_08045a58`.
 
 ### 3.2 Low-level hardware I/O driver
 
-`FUN_0806b200(src, dst, count)` at `0x0806b200` — DMA3 driver (in [save_related_functions.c](ghidra/save_related_functions.c) and [decompiled.c](ghidra/decompiled.c)):
+`FUN_0806b200(src, dst, count)` at `0x0806b200` — DMA3 driver (in `save_related_functions.c` and `decompiled.c`):
 
 ```c
 saved = *_DAT_0806b260; *_DAT_0806b260 = 0;                       // suspend DMA3
@@ -99,7 +99,7 @@ The exact register addresses are unresolved `_DAT_` literals; assignment to the 
 4. `FUN_0806b200(0x0D000000, bitstream, 0x44)` — DMA back 68 halfwords (4 dummy bits + 64 data bits), each halfword carrying one bit in bit 0.
 5. Reconstructs four `u16`s MSB-first (`uVar4 = uVar4<<1 | *puVar5 & 1`, 16 bits each) and stores them descending at `ram_dst+6, +4, +2, +0`. This descending store plus MSB-first packing is exactly why each 8-byte file block is reversed in the RAM image.
 
-There is **no EEPROM write counterpart in the corpus**: no function sends a write opcode (the two leading bits here are both `1`, the read command), sends 64 data bits to `0x0D000000`, or polls an EEPROM busy bit. `FUN_0806b588` / `FUN_0806b4f0` in the seed file are signed divide/modulo helpers, and `FUN_08000270` is a 32-byte-block `memcpy`; none touches EEPROM. This is consistent with a trace-guided decompilation (172 functions actually executed around boot/load at frames 1106–1157 per [states](states)); a save triggered later in gameplay would not be captured.
+There is **no EEPROM write counterpart in the corpus**: no function sends a write opcode (the two leading bits here are both `1`, the read command), sends 64 data bits to `0x0D000000`, or polls an EEPROM busy bit. `FUN_0806b588` / `FUN_0806b4f0` in the seed file are signed divide/modulo helpers, and `FUN_08000270` is a 32-byte-block `memcpy`; none touches EEPROM. This is consistent with a trace-guided decompilation (172 functions actually executed around boot/load at frames 1106–1157 per states); a save triggered later in gameplay would not be captured.
 
 ### 3.3 Serialization, deserialization & checksum routines
 
@@ -224,7 +224,7 @@ Slot-level summary: payload `0x00..0x73` is the only part ever copied to the liv
 
 ## 6. Save Fuzzing & Counterfactual Verification Plan
 
-General repair rule for every mutation below: edit the **logical** image, recompute word 127 as `(-sum(u16LE words 0..126)) & 0xFFFF`, store it little-endian at logical `0xFE`, keep word 126 = `0x55A6`, then map back to the file by reversing each 8-byte block (equivalently, edit file bytes and check `sum(u16BE file slot) & 0xFFFF == 0`). Reload by cold-booting from the paired states: use [sav-00-pre.ss](states/sav-00-pre.ss.identity.json) (frame 1106, before the save appears) versus [sav-00-post.ss](states/sav-00-post.ss.identity.json) / gameplay state (frame 1157) as the unmutated control; the packet's cold-reload probe (`save_preserved: true`) is the baseline expectation.
+General repair rule for every mutation below: edit the **logical** image, recompute word 127 as `(-sum(u16LE words 0..126)) & 0xFFFF`, store it little-endian at logical `0xFE`, keep word 126 = `0x55A6`, then map back to the file by reversing each 8-byte block (equivalently, edit file bytes and check `sum(u16BE file slot) & 0xFFFF == 0`). Reload by cold-booting from the paired states: use `sav-00-pre.ss` (frame 1106, before the save appears) versus `sav-00-post.ss` / gameplay state (frame 1157) as the unmutated control; the packet's cold-reload probe (`save_preserved: true`) is the baseline expectation.
 
 | # | Mutation (logical offset) | Checksum repair? | Predicted observable effect if the mapping is right |
 |---|---|---|---|

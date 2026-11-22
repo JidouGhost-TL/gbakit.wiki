@@ -5,7 +5,7 @@
 Release key `AKAJ-r0-be5421eda8eac576` · Game code `AKAJ` / header family `AKA` · Community `comm-002`
 ROM SHA-256 `be5421eda8eac576fa64210c4779194ed8ead7853593ea9c533508ccb809879e` (from packet; ROM not present in workspace)
 
-Evidence base used, and only used: `PACKET.md`, `saves/cap-00-future-0.sav`, `saves/cap-01-future-1.sav`, [hexdump_and_diffs.txt](saves/hexdump_and_diffs.txt), `ghidra/decompiled.c` (200 functions), `ghidra/save_related_functions.c` (17 functions, 6 MMIO seeds), `ghidra/callgraph.json` (200 nodes), and standard GBA hardware addresses supplied in the packet. No third-party game wiki, decompilation, or cheat table was used. Confidence labels: `CONFIRMED_VERIFIED` = decompiled code **and** `.sav` bytes agree; `CONFIRMED_STATIC` = explicit in decompiled code, not directly observable in the two `.sav` samples; `HYPOTHESIS` = consistent inference; `UNKNOWN` = not recoverable from this workspace.
+Evidence base used, and only used: `PACKET.md`, `saves/cap-00-future-0.sav`, `saves/cap-01-future-1.sav`, `hexdump_and_diffs.txt`, `ghidra/decompiled.c` (200 functions), `ghidra/save_related_functions.c` (17 functions, 6 MMIO seeds), `ghidra/callgraph.json` (200 nodes), and standard GBA hardware addresses supplied in the packet. No third-party game wiki, decompilation, or cheat table was used. Confidence labels: `CONFIRMED_VERIFIED` = decompiled code **and** `.sav` bytes agree; `CONFIRMED_STATIC` = explicit in decompiled code, not directly observable in the two `.sav` samples; `HYPOTHESIS` = consistent inference; `UNKNOWN` = not recoverable from this workspace.
 
 ---
 

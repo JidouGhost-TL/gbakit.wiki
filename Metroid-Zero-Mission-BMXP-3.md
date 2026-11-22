@@ -1,16 +1,16 @@
 # Metroid - Zero Mission
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMXP-r0-87e37f07695b5593.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMXP-r0-0d061ff36c62ebbf.html)**
 
-- **Full Release Title:** Metroid - Zero Mission (Europe) (En,Fr,De,Es,It) (Virtual Console)
+- **Full Release Title:** Metroid - Zero Mission (Europe) (En,Fr,De,Es,It)
 - **Game Code / Family:** `BMXP` / `BMX`
-- **Release Key:** `BMXP-r0-87e37f07695b5593`
+- **Release Key:** `BMXP-r0-0d061ff36c62ebbf`
 - **Engine / SDK Community:** `comm-047`
 - **Battery Save Media:** `SRAM 256K`
 
 ## Screenshots
 
-![Boot](screenshots/BMXP-r0-87e37f07695b5593-boot.png) ![Loaded](screenshots/BMXP-r0-87e37f07695b5593-loaded.png)
+![Boot](screenshots/BMXP-r0-0d061ff36c62ebbf-boot.png) ![Loaded](screenshots/BMXP-r0-0d061ff36c62ebbf-loaded.png)
 
 ## Assets, Graphics & Audio
 

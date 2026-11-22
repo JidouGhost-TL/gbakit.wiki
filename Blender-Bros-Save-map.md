@@ -17,14 +17,14 @@
 Proven by both code and `.sav` bytes (verified):
 
 - Media is byte-wide SRAM at `0x0E000000`, total dumped size 32 KiB (256 Kbit), fill byte `0xFF`.
-- Three slot geometries carved out of SRAM: slot 0 at `0x0000` size `0x100`, slot 1 at `0x0400` size `0x100`, slot 2 at `0x0800` size `0x300` (`FUN_08005970` offset table + `FUN_08005958` size table in [decompiled.c](ghidra/decompiled.c:4082)).
-- An 8-byte magic `BLEN0911` at slot offset `0x00`, compared byte-by-byte by `FUN_080059c8` against a ROM-resident string (`_DAT_080059e0`) in [decompiled.c](ghidra/decompiled.c:4158).
-- A 16-bit additive byte checksum: stored little-endian at slot offset `0x08`, covering bytes `[0x10, slot_size)`, computed by `FUN_08005990` and read back by `FUN_080059c0` (`*(u16*)(buf+8)`) in [decompiled.c](ghidra/decompiled.c:4119). Recomputed in Python against the real `.sav`: slot 0 stored `0x70a1` == computed `0x70a1` (see §4 for full output). Alternative covered ranges (`[0,0x100)`, `[0,8)`, `[8,0x100)`) were falsified.
+- Three slot geometries carved out of SRAM: slot 0 at `0x0000` size `0x100`, slot 1 at `0x0400` size `0x100`, slot 2 at `0x0800` size `0x300` (`FUN_08005970` offset table + `FUN_08005958` size table in `decompiled.c`).
+- An 8-byte magic `BLEN0911` at slot offset `0x00`, compared byte-by-byte by `FUN_080059c8` against a ROM-resident string (`_DAT_080059e0`) in `decompiled.c`.
+- A 16-bit additive byte checksum: stored little-endian at slot offset `0x08`, covering bytes `0x10, slot_size)`, computed by `FUN_08005990` and read back by `FUN_080059c0` (`*(u16*)(buf+8)`) in [decompiled.c. Recomputed in Python against the real `.sav`: slot 0 stored `0x70a1` == computed `0x70a1` (see §4 for full output). Alternative covered ranges (`[0,0x100)`, `[0,8)`, `[8,0x100)`) were falsified.
 - Reader/validator `FUN_08005b64` returns status `0` = valid & populated, `1` = empty (`*(u32*)(buf+0x10)==0`), `2` = invalid (magic mismatch, `buf[0x0A]==0`, or checksum mismatch). Only slot 0 in the sample is populated; slots 1 and 2 are fully erased (`0xFF`).
 
 Static-only (code present, no second sample to confirm on bytes):
 
-- The dispatcher `FUN_08005bc8(op, slot)` in [decompiled.c](ghidra/decompiled.c:4238): `op=3` → validated read (`FUN_08005b64`), `op=1` → `func_0x08005a64(slot, 0)`, `op=4` → `func_0x08005a64(slot, 1)`, `op=2` → `func_0x08005af8(slot)`. The `op=1/4` pair (flag `0`/`1`) and `op=2` are almost certainly write and erase/init, but their bodies were **not recovered** — `0x08005a64` and `0x08005af8` lie in the un-decompiled gap between `FUN_08005a14` (`0x08005a14`) and `FUN_08005b64` (`0x08005b64`), appear only as `func_0x…` call targets, and have no entry in `ghidra/callgraph.json`. Their exact roles are therefore labelled `HYPOTHESIS`, never verified.
+- The dispatcher `FUN_08005bc8(op, slot)` in `decompiled.c`: `op=3` → validated read (`FUN_08005b64`), `op=1` → `func_0x08005a64(slot, 0)`, `op=4` → `func_0x08005a64(slot, 1)`, `op=2` → `func_0x08005af8(slot)`. The `op=1/4` pair (flag `0`/`1`) and `op=2` are almost certainly write and erase/init, but their bodies were **not recovered** — `0x08005a64` and `0x08005af8` lie in the un-decompiled gap between `FUN_08005a14` (`0x08005a14`) and `FUN_08005b64` (`0x08005b64`), appear only as `func_0x…` call targets, and have no entry in `ghidra/callgraph.json`. Their exact roles are therefore labelled `HYPOTHESIS`, never verified.
 - The only recovered caller of the dispatcher is the boot/init routine `FUN_0803d6bc`, and it only ever calls `op=3` (read/validate). No recovered caller invokes a write/erase op; write callers most likely reach the dispatcher through the many `UNRECOVERED_JUMPTABLE` indirect calls, so the write-side caller chain cannot be closed from this corpus.
 
 Unknown / open:
@@ -38,7 +38,7 @@ Unknown / open:
 
 | Property | Value | Evidence |
 |---|---|---|
-| Media kind | SRAM (byte-wide, `0x0E000000`) | `FUN_08005a14` computes `FUN_08005970(slot) + 0x0E000000` as the copy source in [decompiled.c](ghidra/decompiled.c:4184). No Flash `0x5555/0x2AAA` command sequence and no EEPROM DMA3 (`0x040000D4`) bitstream exists anywhere in `decompiled.c` (searched). |
+| Media kind | SRAM (byte-wide, `0x0E000000`) | `FUN_08005a14` computes `FUN_08005970(slot) + 0x0E000000` as the copy source in `decompiled.c`. No Flash `0x5555/0x2AAA` command sequence and no EEPROM DMA3 (`0x040000D4`) bitstream exists anywhere in `decompiled.c` (searched). |
 | Total size | 32,768 B (256 Kbit) | `saves/sav-00-f1162.sav` is exactly 32,768 B; PACKET.md reports `SRAM 256K`. |
 | SDK tag | `SRAM_V112` | PACKET.md §1 (`SRAM_V112@409428` in ROM). Not independently re-derivable from the workspace files (no ROM binary is present); recorded as reported. |
 | Fill / erased byte | `0xFF` | 32,625 of 32,768 bytes in the sample are `0xFF`; slots 1/2 and all inter-slot gaps are uniformly `0xFF`. |
@@ -74,22 +74,22 @@ Redundancy & selection:
 | Addr | Role | Evidence |
 |---|---|---|
 | `0x08005940` | Low-level SRAM copy trampoline. Takes `(SRAM_addr, RAM_buf, size)` (args dropped by Ghidra) and forwards to `FUN_0805e6a4`. | Called only by `0x08005a14` with `0x0E000000`-based source. |
-| `0x0805e6a4` | Copy engine used by `0x08005940`. Copies a small routine to the stack (`uStack_90`) and tail-calls `func_0x08061968(src, dst, len, stack_routine)` — the classic pattern for executing a byte-copy loop from RAM while accessing 8-bit SRAM. Body of `0x08061968` itself is an unrecovered jumptable. | [decompiled.c](ghidra/decompiled.c:8527) |
+| `0x0805e6a4` | Copy engine used by `0x08005940`. Copies a small routine to the stack (`uStack_90`) and tail-calls `func_0x08061968(src, dst, len, stack_routine)` — the classic pattern for executing a byte-copy loop from RAM while accessing 8-bit SRAM. Body of `0x08061968` itself is an unrecovered jumptable. | `decompiled.c` |
 | `0x08005958` | Slot size table: `0x300` iff slot==2 else `0x100`. | §2 |
 | `0x08005970` | Slot offset table: slot1→`0x400`, slot2→`0x800`, else `0`. | §2 |
-| `0x08005990` | Checksum compute: 16-bit sum of bytes `buf[0x10 .. size)`. | §4 |
-| `0x080059c0` | Checksum load: `return *(u16*)(buf+8);` | [decompiled.c](ghidra/decompiled.c:4147) |
-| `0x080059c8` | Magic compare: 8 bytes at `buf[0..8)` vs ROM string at `_DAT_080059e0`; returns 0 on match, 1 on mismatch. | [decompiled.c](ghidra/decompiled.c:4158) |
-| `0x08005a14` | SRAM read: `FUN_08005940(FUN_08005970(slot)+0x0E000000, ram_buf, FUN_08005958(slot))`. Despite the seed file labelling the cluster "save-bus", this direction is provably SRAM→RAM: the `0x0E000000` address is the first (source) argument of the copy. | [decompiled.c](ghidra/decompiled.c:4184) |
-| `0x08005a64` | **Unrecovered.** Dispatcher targets for `op=1` (flag 0) and `op=4` (flag 1). Hypothesised writer (see §3.3). | Call sites only, [decompiled.c](ghidra/decompiled.c:4238) |
+| `0x08005990` | Checksum compute: 16-bit sum of bytes `buf0x10 .. size)`. | §4 |
+| `0x080059c0` | Checksum load: `return *(u16*)(buf+8);` | [decompiled.c |
+| `0x080059c8` | Magic compare: 8 bytes at `buf0..8)` vs ROM string at `_DAT_080059e0`; returns 0 on match, 1 on mismatch. | [decompiled.c |
+| `0x08005a14` | SRAM read: `FUN_08005940(FUN_08005970(slot)+0x0E000000, ram_buf, FUN_08005958(slot))`. Despite the seed file labelling the cluster "save-bus", this direction is provably SRAM→RAM: the `0x0E000000` address is the first (source) argument of the copy. | `decompiled.c` |
+| `0x08005a64` | **Unrecovered.** Dispatcher targets for `op=1` (flag 0) and `op=4` (flag 1). Hypothesised writer (see §3.3). | Call sites only, `decompiled.c` |
 | `0x08005af8` | **Unrecovered.** Dispatcher target for `op=2`. Hypothesised erase/init. | Call sites only |
-| `0x08005b64` | Validated load: allocate → `0x08005a14` read → magic/flag/checksum/empty checks → free → return status 0/1/2. | [decompiled.c](ghidra/decompiled.c:4203) |
-| `0x08005bc8` | Dispatcher: `op` 1→`0x08005a64(slot,0)`, 2→`0x08005af8(slot)`, 3→`0x08005b64(slot)`, 4→`0x08005a64(slot,1)`, else 0. | [decompiled.c](ghidra/decompiled.c:4238) |
-| `0x080050d8` | Heap alloc wrapper (`FUN_08005038` best-fit allocator over a linked free list, 16-byte aligned, 16-byte block header). Used by the reader to obtain the slot-sized bounce buffer. | [decompiled.c](ghidra/decompiled.c:3831) |
-| `0x08005174` | Heap free wrapper (`FUN_080050fc`). Called by the reader before returning. | [decompiled.c](ghidra/decompiled.c:3899) |
+| `0x08005b64` | Validated load: allocate → `0x08005a14` read → magic/flag/checksum/empty checks → free → return status 0/1/2. | `decompiled.c` |
+| `0x08005bc8` | Dispatcher: `op` 1→`0x08005a64(slot,0)`, 2→`0x08005af8(slot)`, 3→`0x08005b64(slot)`, 4→`0x08005a64(slot,1)`, else 0. | `decompiled.c` |
+| `0x080050d8` | Heap alloc wrapper (`FUN_08005038` best-fit allocator over a linked free list, 16-byte aligned, 16-byte block header). Used by the reader to obtain the slot-sized bounce buffer. | `decompiled.c` |
+| `0x08005174` | Heap free wrapper (`FUN_080050fc`). Called by the reader before returning. | `decompiled.c` |
 | `0x0803d6bc` | Boot/init prober: the only recovered caller of the dispatcher. | §3.2 |
-| `0x0803d864` | Thin thunk: `FUN_0803d6bc()` then indirect jump. Sole caller of `0x0803d6bc`; itself has no recovered callers (entry via jumptable). | [decompiled.c](ghidra/decompiled.c:5922) |
-| `0x08061ea8` | **Not save-related.** Listed as an MMIO seed in `save_related_functions.c`, but the body is a signed software divide/remainder helper (shift-and-subtract loop). It has no callers and touches no save address. Recorded here so it is not mistaken for an EEPROM routine. | [save_related_functions.c](ghidra/save_related_functions.c:147) |
+| `0x0803d864` | Thin thunk: `FUN_0803d6bc()` then indirect jump. Sole caller of `0x0803d6bc`; itself has no recovered callers (entry via jumptable). | `decompiled.c` |
+| `0x08061ea8` | **Not save-related.** Listed as an MMIO seed in `save_related_functions.c`, but the body is a signed software divide/remainder helper (shift-and-subtract loop). It has no callers and touches no save address. Recorded here so it is not mistaken for an EEPROM routine. | `save_related_functions.c` |
 
 There is no Flash driver (no `0x5555/0x2AAA` unlock writes anywhere) and no EEPROM driver (no DMA3-to-`0x0D000000` serial stream anywhere). Exactly one address in the whole decompilation references the save bus: `0x0E000000` in `FUN_08005a14`.
 
@@ -147,13 +147,13 @@ Order matters: an erased slot (`0xFF…`) fails magic → `2`; a slot with a val
 ### Magic
 
 - Bytes (slot offset `0x00`, 8 bytes): `42 4C 45 4E 30 39 31 31` = ASCII `BLEN0911`.
-- Code proof: `FUN_080059c8` loops `iVar2` from 0 to 7 comparing `*(char*)(buf+iVar2)` against `*(char*)(iVar2 + _DAT_080059e0)`, returning 1 at the first mismatch and 0 after all 8 match ([decompiled.c](ghidra/decompiled.c:4158)). The literal value of `_DAT_080059e0` (a ROM string pointer) cannot be read from the decompilation alone; identifying it as `BLEN0911` rests on the `.sav`, whose slot 0 the reader-side logic accepts and whose checksum verifies (below). The `0911` suffix is plausibly a format version, but with a single sample that reading is a hypothesis.
+- Code proof: `FUN_080059c8` loops `iVar2` from 0 to 7 comparing `*(char*)(buf+iVar2)` against `*(char*)(iVar2 + _DAT_080059e0)`, returning 1 at the first mismatch and 0 after all 8 match (`decompiled.c`). The literal value of `_DAT_080059e0` (a ROM string pointer) cannot be read from the decompilation alone; identifying it as `BLEN0911` rests on the `.sav`, whose slot 0 the reader-side logic accepts and whose checksum verifies (below). The `0911` suffix is plausibly a format version, but with a single sample that reading is a hypothesis.
 - Byte proof: slot 0 of `sav-00-f1162.sav` begins `42 4c 45 4e 30 39 31 31` (`saves/hexdump_and_diffs.txt` and direct scan).
 
 ### Checksum
 
 - Algorithm: 16-bit additive sum of unsigned bytes. Accumulator is a `short` (`sVar1 = sVar1 + (ushort)*pbVar3`), i.e. arithmetic modulo 65536. No XOR, CRC, complement, seed, or final negation.
-- Covered range: slot-relative bytes `[0x10, size)` — from `pbVar3 = (byte*)(param_2 + 0x10)` with count `FUN_08005958(slot) - 0x10` ([decompiled.c](ghidra/decompiled.c:4119)). The header (`0x00–0x0F`) is excluded, so the magic and the stored checksum itself never feed back into the sum.
+- Covered range: slot-relative bytes `0x10, size)` — from `pbVar3 = (byte*)(param_2 + 0x10)` with count `FUN_08005958(slot) - 0x10` ([decompiled.c). The header (`0x00–0x0F`) is excluded, so the magic and the stored checksum itself never feed back into the sum.
 - Stored location: slot offset `0x08`, `u16_le`, read by `FUN_080059c0` as `*(undefined2*)(param_2 + 8)` on the little-endian ARM target.
 - Formula: `stored == (Σ buf[i] for i in [0x10, size)) & 0xFFFF`.
 
