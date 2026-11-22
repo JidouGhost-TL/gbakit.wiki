@@ -4,7 +4,7 @@ Clean-room documentation of Game Boy Advance (AGB) binary formats, BIOS compress
 
 > **Clean-Room Policy:** All findings in this wiki are derived strictly from original cartridge bytes, trace-guided headless Ghidra decompilation, headless mGBA execution/memory probes, and controlled save-file experiments. Zero third-party game-specific decompilations, symbol maps, or cheat tables are used.
 
-## Corpus Research Snapshot (2026-11-22 00:52 UTC)
+## Corpus Research Snapshot (2026-11-22 02:24 UTC)
 
 | Research Area | Measured Coverage |
 | --- | --- |
