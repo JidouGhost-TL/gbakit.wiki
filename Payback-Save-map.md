@@ -1,5 +1,9 @@
 > **[← Back to Payback](Payback)** · **[Save Data Index](Save-Data)** · Release Key: `BPKP-r0-c2705bbcc193dc87` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/payback/payback.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/payback/save-format.json) (`gbakit-save-research/1`).
+
 # Payback (Europe) (En,Fr,De,Es,It) — Clean-Room GBA Save Format Report
 
 Release key: `BPKP-r0-c2705bbcc193dc87`. Game code `BPKP`.

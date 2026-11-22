@@ -1,5 +1,9 @@
 > **[← Back to Charlie and the Chocolate Factory](Charlie-and-the-Chocolate-Factory)** · **[Save Data Index](Save-Data)** · Release Key: `BCFE-r0-908aa26aa73dfd4e` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/charlie-and-the-chocolate-factory/charlie-and-the-chocolate-factory.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/charlie-and-the-chocolate-factory/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format Report — Charlie and the Chocolate Factory (USA) (En,Fr,Es,Nl) (`BCFE-r0-908aa26aa73dfd4e`)
 
 Clean-room derivation from `saves/*.sav`, `decompiled.c`, `save_related_functions.c`, and `callgraph.json` only. No third-party game data was used.

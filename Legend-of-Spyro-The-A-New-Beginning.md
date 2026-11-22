@@ -16,5 +16,7 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Legend of Spyro, The - A New Beginning Save Map](Legend-of-Spyro-The-A-New-Beginning-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/legend-of-spyro-the-a-new-beginning/legend-of-spyro-the-a-new-beginning.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/legend-of-spyro-the-a-new-beginning/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `36` · **Caller Chains:** `7` · **Python-Verified Checksums:** `2`

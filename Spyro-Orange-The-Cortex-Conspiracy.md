@@ -16,6 +16,8 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Spyro Orange - The Cortex Conspiracy Save Map](Spyro-Orange-The-Cortex-Conspiracy-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/spyro-orange-the-cortex-conspiracy/spyro-orange-the-cortex-conspiracy.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/spyro-orange-the-cortex-conspiracy/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `20` · **Caller Chains:** `4` · **Python-Verified Checksums:** `1`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`

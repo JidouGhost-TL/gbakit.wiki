@@ -1,5 +1,9 @@
 > **[← Back to Bionicle Heroes](Bionicle-Heroes)** · **[Save Data Index](Save-Data)** · Release Key: `BIHP-r0-a199b7d391f34608` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/bionicle-heroes/bionicle-heroes.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/bionicle-heroes/save-format.json) (`gbakit-save-research/1`).
+
 # Bionicle Heroes (Europe) (En,Fr,De,Es,It,Da) — Clean-Room GBA Save Format Report
 
 - Release key: `BIHP-r0-a199b7d391f34608`

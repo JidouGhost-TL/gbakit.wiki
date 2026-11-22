@@ -1,5 +1,9 @@
 > **[← Back to All-Star Baseball 2004](All-Star-Baseball-2004)** · **[Save Data Index](Save-Data)** · Release Key: `AA3E-r0-8f637c204f2aec1f` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/all-star-baseball-2004/all-star-baseball-2004.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/all-star-baseball-2004/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Clean-Room Save Format Report — All-Star Baseball 2004 (USA) (Beta 2)
 
 - Release key: `AA3E-r0-8f637c204f2aec1f`

@@ -1,5 +1,9 @@
 > **[← Back to Lord of the Rings, The - The Two Towers](Lord-of-the-Rings-The-The-Two-Towers)** · **[Save Data Index](Save-Data)** · Release Key: `ALPE-r0-0c74d49252fce1e7` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/lord-of-the-rings-the-the-two-towers/lord-of-the-rings-the-the-two-towers.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/lord-of-the-rings-the-the-two-towers/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format Report — Lord of the Rings, The - The Two Towers (USA, Europe) (En,Fr,De,Es,It,Nl)
 
 Release key: `ALPE-r0-0c74d49252fce1e7` · Game code `ALPE` · ROM SHA-256 `0c74d49252fce1e7ce76b89810cdced6b0d374e6bfcef8fe910891b09d80ac79`

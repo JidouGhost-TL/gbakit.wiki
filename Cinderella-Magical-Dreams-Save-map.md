@@ -1,5 +1,9 @@
 > **[← Back to Cinderella - Magical Dreams](Cinderella-Magical-Dreams)** · **[Save Data Index](Save-Data)** · Release Key: `BCDP-r0-7d8f07b7b1ecec94` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/cinderella-magical-dreams/cinderella-magical-dreams.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/cinderella-magical-dreams/save-format.json) (`gbakit-save-research/1`).
+
 # Cinderella - Magical Dreams (Europe) (En,Fr,De,Es,It) — Clean-Room GBA Save Format Report
 
 - Release key: `BCDP-r0-7d8f07b7b1ecec94`

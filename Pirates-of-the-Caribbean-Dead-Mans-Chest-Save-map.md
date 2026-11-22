@@ -1,5 +1,9 @@
 > **[← Back to Pirates of the Caribbean - Dead Man's Chest](Pirates-of-the-Caribbean-Dead-Mans-Chest)** · **[Save Data Index](Save-Data)** · Release Key: `B8QE-r0-55c61cd0ab12c4c8` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/pirates-of-the-caribbean-dead-mans-chest/pirates-of-the-caribbean-dead-mans-chest.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pirates-of-the-caribbean-dead-mans-chest/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Clean-Room Save Format Report — Pirates of the Caribbean: Dead Man's Chest (B8QE)
 
 Release key `B8QE-r0-55c61cd0ab12c4c8` · Game code `B8QE` / header family `B8Q` · ROM SHA-256 `55c61cd0ab12c4c8e1cd4f7888f8f54e0f977816b17b789ef0706b319c495cae` · Community `comm-006`

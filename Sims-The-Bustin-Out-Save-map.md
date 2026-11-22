@@ -1,5 +1,9 @@
 > **[← Back to Sims, The - Bustin' Out](Sims-The-Bustin-Out)** · **[Save Data Index](Save-Data)** · Release Key: `ASIE-r1-c1fc9976b968336f` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/sims-the-bustin-out/sims-the-bustin-out.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/sims-the-bustin-out/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format Report — Sims, The - Bustin' Out (USA) (En,Fr,De,Es,It,Nl) (Rev 1)
 
 Release key: `ASIE-r1-c1fc9976b968336f` · Game code: `ASIE` · ROM SHA-256: `c1fc9976b968336f7f65ba8a13d5e796e41908d047ee1aa6b247ca4222e76427`

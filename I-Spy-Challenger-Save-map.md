@@ -1,5 +1,9 @@
 > **[← Back to I Spy Challenger!](I-Spy-Challenger)** · **[Save Data Index](Save-Data)** · Release Key: `A4CE-r0-24c222bb1813f24e` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/i-spy-challenger/i-spy-challenger.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/i-spy-challenger/save-format.json) (`gbakit-save-research/1`).
+
 # I Spy Challenger! (USA) — Clean-Room GBA Save Format Report
 
 Release key: `A4CE-r0-24c222bb1813f24e` · Game code `A4CE` · ROM SHA-256 `24c222bb1813f24eb7ef737b9b43417452b196dcc46293351fd1bc56771936be`

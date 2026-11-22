@@ -16,5 +16,7 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Hatena Satena Save Map](Hatena-Satena-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/hatena-satena/hatena-satena.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/hatena-satena/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `19` · **Caller Chains:** `7` · **Python-Verified Checksums:** `2`

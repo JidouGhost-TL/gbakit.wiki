@@ -1,5 +1,9 @@
 > **[← Back to Harry Potter and the Sorcerer's Stone](Harry-Potter-and-the-Sorcerers-Stone)** · **[Save Data Index](Save-Data)** · Release Key: `AHRE-r0-9532eeccbeeb09e3` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/harry-potter-and-the-sorcerers-stone/harry-potter-and-the-sorcerers-stone.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/harry-potter-and-the-sorcerers-stone/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format Reverse-Engineering Report — Harry Potter and the Sorcerer's Stone (USA, Europe) (En,Fr,De,Es,It,Nl,Pt,Sv,No,Da)
 
 Release key: `AHRE-r0-9532eeccbeeb09e3`. Game code `AHRE`, header family `AHR`. ROM SHA-256 `9532eeccbeeb09e36706b53a362239f9db59935799b62d089e93f9d5381058d8`. Engine/SDK community `comm-004`.

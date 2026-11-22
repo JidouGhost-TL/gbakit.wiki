@@ -1,5 +1,9 @@
 > **[← Back to Disney Sports - Basketball](Disney-Sports-Basketball)** · **[Save Data Index](Save-Data)** · Release Key: `A2AE-r0-2257e2afd309b29a` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/disney-sports-basketball/disney-sports-basketball.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/disney-sports-basketball/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format Report — Disney Sports - Basketball (USA) (`A2AE-r0-2257e2afd309b29a`)
 
 Clean-room analysis. Sources used, and only these: `PACKET.md`, `saves/*.sav`, `saves/hexdump_and_diffs.txt`, `states/*.identity.json`, save-related functions, `decompiled.c`, and `callgraph.json`, plus standard GBA hardware addresses given in the packet. No third-party game-specific source was used.

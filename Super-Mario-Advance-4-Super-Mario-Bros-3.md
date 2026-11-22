@@ -16,6 +16,8 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Super Mario Advance 4 - Super Mario Bros. 3 Save Map](Super-Mario-Advance-4-Super-Mario-Bros-3-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (131,072 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/super-mario-advance-4-super-mario-bros-3/super-mario-advance-4-super-mario-bros-3.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/super-mario-advance-4-super-mario-bros-3/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `16` · **Caller Chains:** `6` · **Python-Verified Checksums:** `3`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`

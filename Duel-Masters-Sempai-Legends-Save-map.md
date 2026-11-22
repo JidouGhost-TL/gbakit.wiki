@@ -1,5 +1,9 @@
 > **[← Back to Duel Masters - Sempai Legends](Duel-Masters-Sempai-Legends)** · **[Save Data Index](Save-Data)** · Release Key: `AA9E-r0-b9e396aa5c7ab395` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/duel-masters-sempai-legends/duel-masters-sempai-legends.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/duel-masters-sempai-legends/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Clean-Room Save Format Report — Duel Masters - Sempai Legends (USA)
 
 - Release key: `AA9E-r0-b9e396aa5c7ab395`

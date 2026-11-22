@@ -16,5 +16,7 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Meet the Robinsons Save Map](Meet-the-Robinsons-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/meet-the-robinsons/meet-the-robinsons.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/meet-the-robinsons/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `14` · **Caller Chains:** `5` · **Python-Verified Checksums:** `1`

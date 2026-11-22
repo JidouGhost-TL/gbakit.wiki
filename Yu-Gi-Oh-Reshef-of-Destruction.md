@@ -16,6 +16,8 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Yu-Gi-Oh! - Reshef of Destruction Save Map](Yu-Gi-Oh-Reshef-of-Destruction-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/yu-gi-oh-reshef-of-destruction/yu-gi-oh-reshef-of-destruction.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/yu-gi-oh-reshef-of-destruction/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `7` · **Caller Chains:** `3` · **Python-Verified Checksums:** `2`
 

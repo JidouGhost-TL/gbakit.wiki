@@ -16,6 +16,8 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Danny Phantom - The Ultimate Enemy Save Map](Danny-Phantom-The-Ultimate-Enemy-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/danny-phantom-the-ultimate-enemy/danny-phantom-the-ultimate-enemy.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/danny-phantom-the-ultimate-enemy/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `15` · **Caller Chains:** `3` · **Python-Verified Checksums:** `1`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`

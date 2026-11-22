@@ -1,5 +1,9 @@
 > **[← Back to Sims 2, The - Pets](Sims-2-The-Pets)** · **[Save Data Index](Save-Data)** · Release Key: `B4OX-r0-ff7ba5c9a372373c` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (65,536 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/sims-2-the-pets/sims-2-the-pets.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/sims-2-the-pets/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format Report — Sims 2, The - Pets (Europe) (En,Fr,De,Es,It,Nl)
 
 Release key: `B4OX-r0-ff7ba5c9a372373c` · Game code: `B4OX` · ROM SHA-256: `ff7ba5c9a372373cf2c223fb87b00ddb8d1f3914a077c96076db1f594e4c0d9f`

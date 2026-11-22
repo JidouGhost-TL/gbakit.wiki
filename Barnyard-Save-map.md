@@ -1,5 +1,9 @@
 > **[← Back to Barnyard](Barnyard)** · **[Save Data Index](Save-Data)** · Release Key: `BBYX-r0-6ff7310164563ca8` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/barnyard/barnyard.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/barnyard/save-format.json) (`gbakit-save-research/1`).
+
 # Barnyard (Europe) (En,Fr,De,Es,It,Nl) — Clean-Room GBA Save Format Report
 
 Release key: `BBYX-r0-6ff7310164563ca8`. ROM SHA-256: `6ff7310164563ca80d4b4df2da4dd9d638e77237715e141e146ca6503d3ff07f`. Game code `BBYX`, header family `BBY`, community `comm-003`.

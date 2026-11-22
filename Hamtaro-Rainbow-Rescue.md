@@ -16,6 +16,8 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Hamtaro - Rainbow Rescue Save Map](Hamtaro-Rainbow-Rescue-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/hamtaro-rainbow-rescue/hamtaro-rainbow-rescue.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/hamtaro-rainbow-rescue/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `21` · **Caller Chains:** `3` · **Python-Verified Checksums:** `1`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`

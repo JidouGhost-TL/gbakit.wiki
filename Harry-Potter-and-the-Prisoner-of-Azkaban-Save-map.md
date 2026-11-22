@@ -1,5 +1,9 @@
 > **[← Back to Harry Potter and the Prisoner of Azkaban](Harry-Potter-and-the-Prisoner-of-Azkaban)** · **[Save Data Index](Save-Data)** · Release Key: `BHTE-r0-f596a7b90af7504c` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/harry-potter-and-the-prisoner-of-azkaban/harry-potter-and-the-prisoner-of-azkaban.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/harry-potter-and-the-prisoner-of-azkaban/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format Report — Harry Potter and the Prisoner of Azkaban (USA, Europe) (En,Fr,De,Es,It,Nl,Da)
 
 Clean-room analysis. Sources used only: `PACKET.md`, `saves/cap-00-future-0.sav`, `saves/cap-01-retained-3.sav`, `saves/hexdump_and_diffs.txt`, `ghidra/decompiled.c` (220 functions), `ghidra/save_related_functions.c`, `ghidra/callgraph.json`, and standard GBA hardware facts stated in `PACKET.md`. No third-party game-specific material was used.

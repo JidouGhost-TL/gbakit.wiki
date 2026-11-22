@@ -16,6 +16,8 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Mini Moni. - Mika no Happy Morning Chatty Save Map](Mini-Moni-Mika-no-Happy-Morning-Chatty-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/mini-moni-mika-no-happy-morning-chatty/mini-moni-mika-no-happy-morning-chatty.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/mini-moni-mika-no-happy-morning-chatty/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `8` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 

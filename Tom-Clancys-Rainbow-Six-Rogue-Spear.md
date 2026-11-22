@@ -16,6 +16,8 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Tom Clancy's Rainbow Six - Rogue Spear Save Map](Tom-Clancys-Rainbow-Six-Rogue-Spear-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/tom-clancys-rainbow-six-rogue-spear/tom-clancys-rainbow-six-rogue-spear.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/tom-clancys-rainbow-six-rogue-spear/save-format.json)
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `50` · **Caller Chains:** `5` · **Python-Verified Checksums:** `2`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`

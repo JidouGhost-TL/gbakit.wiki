@@ -16,5 +16,7 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Crash Bandicoot Purple - Ripto's Rampage Save Map](Crash-Bandicoot-Purple-Riptos-Rampage-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/crash-bandicoot-purple-riptos-rampage/crash-bandicoot-purple-riptos-rampage.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/crash-bandicoot-purple-riptos-rampage/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `23` · **Caller Chains:** `6` · **Python-Verified Checksums:** `1`

@@ -1,5 +1,9 @@
 > **[← Back to Brother Bear](Brother-Bear)** · **[Save Data Index](Save-Data)** · Release Key: `BBRE-r0-aebaac20a98b6ba8` · Confidence: `LOW`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/brother-bear/brother-bear.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/brother-bear/save-format.json) (`gbakit-save-research/1`).
+
 # Brother Bear (USA) — Clean-Room GBA Save Format Report
 
 Release key: `BBRE-r0-aebaac20a98b6ba8` · Game code `BBRE` / header family `BBR`

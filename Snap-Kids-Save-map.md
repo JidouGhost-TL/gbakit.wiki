@@ -1,5 +1,9 @@
 > **[← Back to Snap Kid's](Snap-Kids)** · **[Save Data Index](Save-Data)** · Release Key: `AEAJ-r0-2147033af285ca33` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/snap-kids/snap-kids.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/snap-kids/save-format.json) (`gbakit-save-research/1`).
+
 # Snap Kid's (Japan) — Clean-Room GBA Save Format Report
 
 - Release key: `AEAJ-r0-2147033af285ca33`

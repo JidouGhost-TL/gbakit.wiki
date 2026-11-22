@@ -1,5 +1,9 @@
 > **[← Back to Driv3r](Driv3r)** · **[Save Data Index](Save-Data)** · Release Key: `B3RE-r0-86dbaa89aaaad0ae` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/driv3r/driv3r.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/driv3r/save-format.json) (`gbakit-save-research/1`).
+
 # Driv3r (USA) — Clean-Room GBA Save Format Report
 
 - Release key: `B3RE-r0-86dbaa89aaaad0ae`

@@ -1,5 +1,9 @@
 > **[← Back to Hamtaro - Ham-Ham Games](Hamtaro-Ham-Ham-Games)** · **[Save Data Index](Save-Data)** · Release Key: `B85A-r0-2b20acddd425242b` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/hamtaro-ham-ham-games/hamtaro-ham-ham-games.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/hamtaro-ham-ham-games/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format Report — Hamtaro - Ham-Ham Games (Japan, USA) (En,Ja)
 
 - Release key: `B85A-r0-2b20acddd425242b`, game code `B85A`, header family `B85`, community `comm-001`

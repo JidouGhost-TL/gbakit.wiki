@@ -16,5 +16,7 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Game & Watch Gallery 4 Save Map](Game-and-Watch-Gallery-4-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/game-and-watch-gallery-4/game-and-watch-gallery-4.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/game-and-watch-gallery-4/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `20` · **Caller Chains:** `5` · **Python-Verified Checksums:** `1`

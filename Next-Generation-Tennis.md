@@ -16,6 +16,8 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Next Generation Tennis Save Map](Next-Generation-Tennis-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/next-generation-tennis/next-generation-tennis.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/next-generation-tennis/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `25` · **Caller Chains:** `3` · **Python-Verified Checksums:** `3`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`

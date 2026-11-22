@@ -1,5 +1,9 @@
 > **[← Back to Urbz, The - Sims in the City](Urbz-The-Sims-in-the-City)** · **[Save Data Index](Save-Data)** · Release Key: `BOCE-r0-60ee5a1720b5a61f` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (65,536 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/urbz-the-sims-in-the-city/urbz-the-sims-in-the-city.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/urbz-the-sims-in-the-city/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Clean-Room Save Format Report — Urbz, The - Sims in the City (USA, Europe) (En,Fr,De,Es,It,Nl)
 
 Release key `BOCE-r0-60ee5a1720b5a61f` · Game code `BOCE` · ROM SHA-256 `60ee5a1720b5a61f62fb11e501b9e4f6596478469942be88b395ae0a76bf06dd`

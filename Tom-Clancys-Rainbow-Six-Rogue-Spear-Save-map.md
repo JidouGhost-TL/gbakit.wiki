@@ -1,5 +1,9 @@
 > **[← Back to Tom Clancy's Rainbow Six - Rogue Spear](Tom-Clancys-Rainbow-Six-Rogue-Spear)** · **[Save Data Index](Save-Data)** · Release Key: `AR6E-r0-4bc38c2edb9cae07` · Confidence: `HIGH`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/tom-clancys-rainbow-six-rogue-spear/tom-clancys-rainbow-six-rogue-spear.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/tom-clancys-rainbow-six-rogue-spear/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format Report — Tom Clancy's Rainbow Six - Rogue Spear (USA) (En,Fr,De,Es,It) (`AR6E`)
 
 Clean-room analysis derived only from `saves/*.sav`, `ghidra/decompiled.c` (255 functions), `ghidra/save_related_functions.c`, and `ghidra/callgraph.json` in this workspace, plus standard GBA hardware addresses. No third-party game data was used.

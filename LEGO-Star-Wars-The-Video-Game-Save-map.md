@@ -1,5 +1,9 @@
 > **[← Back to LEGO Star Wars - The Video Game](LEGO-Star-Wars-The-Video-Game)** · **[Save Data Index](Save-Data)** · Release Key: `BLWE-r0-15f383f118a142fa` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/lego-star-wars-the-video-game/lego-star-wars-the-video-game.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/lego-star-wars-the-video-game/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format — Clean-Room Reverse-Engineering Report
 
 - Title: LEGO Star Wars - The Video Game (USA, Europe) (En,Fr,De,Es,It,Nl,Da)

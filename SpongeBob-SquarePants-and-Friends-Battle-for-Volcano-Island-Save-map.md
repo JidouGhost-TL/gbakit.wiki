@@ -1,5 +1,9 @@
 > **[← Back to SpongeBob SquarePants and Friends - Battle for Volcano Island](SpongeBob-SquarePants-and-Friends-Battle-for-Volcano-Island)** · **[Save Data Index](Save-Data)** · Release Key: `BNVP-r0-6e37f1cb4eaf5067` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/spongebob-squarepants-and-friends-battle-for-volcano-island/spongebob-squarepants-and-friends-battle-for-volcano-island.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/spongebob-squarepants-and-friends-battle-for-volcano-island/save-format.json) (`gbakit-save-research/1`).
+
 # SAVE-FORMAT-REPORT — SpongeBob SquarePants and Friends: Battle for Volcano Island (Europe) (En,Fr,De,Es,It,Nl)
 
 - Release key: `BNVP-r0-6e37f1cb4eaf5067`

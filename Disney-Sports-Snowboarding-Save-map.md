@@ -1,5 +1,9 @@
 > **[← Back to Disney Sports - Snowboarding](Disney-Sports-Snowboarding)** · **[Save Data Index](Save-Data)** · Release Key: `A5DE-r0-919f99362d732528` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/disney-sports-snowboarding/disney-sports-snowboarding.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/disney-sports-snowboarding/save-format.json) (`gbakit-save-research/1`).
+
 # Disney Sports - Snowboarding (USA) — Clean-Room GBA Save Format Report
 
 - Release key: `A5DE-r0-919f99362d732528`

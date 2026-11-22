@@ -1,5 +1,9 @@
 > **[← Back to Hamtaro - Rainbow Rescue](Hamtaro-Rainbow-Rescue)** · **[Save Data Index](Save-Data)** · Release Key: `A84E-r0-2e3a8e3962c9d5fb` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/hamtaro-rainbow-rescue/hamtaro-rainbow-rescue.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/hamtaro-rainbow-rescue/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format Report — Hamtaro - Rainbow Rescue (USA) (Proto) (2003-07-29)
 
 Release key `A84E-r0-2e3a8e3962c9d5fb`. Game code `A84E`. ROM SHA-256 `2e3a8e3962c9d5fb0b7df6eff828995c9630a04d659945f797985e1a77fe053f`.

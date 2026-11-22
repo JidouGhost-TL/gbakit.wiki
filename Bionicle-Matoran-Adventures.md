@@ -16,6 +16,8 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Bionicle - Matoran Adventures Save Map](Bionicle-Matoran-Adventures-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/bionicle-matoran-adventures/bionicle-matoran-adventures.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/bionicle-matoran-adventures/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `22` · **Caller Chains:** `2` · **Python-Verified Checksums:** `1`
 

@@ -16,6 +16,8 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Disney Sports - Snowboarding Save Map](Disney-Sports-Snowboarding-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/disney-sports-snowboarding/disney-sports-snowboarding.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/disney-sports-snowboarding/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `13` · **Caller Chains:** `1` · **Python-Verified Checksums:** `0`
 

@@ -1,5 +1,9 @@
 > **[← Back to Legend of Spyro, The - A New Beginning](Legend-of-Spyro-The-A-New-Beginning)** · **[Save Data Index](Save-Data)** · Release Key: `B3YP-r0-0dc54e9f679d2dd6` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/legend-of-spyro-the-a-new-beginning/legend-of-spyro-the-a-new-beginning.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/legend-of-spyro-the-a-new-beginning/save-format.json) (`gbakit-save-research/1`).
+
 # Legend of Spyro: A New Beginning (Europe) — Clean-Room GBA Save Format Report
 
 - Release key: `B3YP-r0-0dc54e9f679d2dd6`

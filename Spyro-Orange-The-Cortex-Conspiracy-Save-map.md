@@ -1,5 +1,9 @@
 > **[← Back to Spyro Orange - The Cortex Conspiracy](Spyro-Orange-The-Cortex-Conspiracy)** · **[Save Data Index](Save-Data)** · Release Key: `BSTE-r1-974ff2bab4e5d7d2` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/spyro-orange-the-cortex-conspiracy/spyro-orange-the-cortex-conspiracy.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/spyro-orange-the-cortex-conspiracy/save-format.json) (`gbakit-save-research/1`).
+
 # Spyro Orange — The Cortex Conspiracy (USA) (Rev 1) — Clean-Room GBA Save Format Report
 
 Release key: `BSTE-r1-974ff2bab4e5d7d2` · ROM SHA-256 `974ff2bab4e5d7d20e42184ab4c179cf3d0beda247648ad102d4a3b80b0dd3c9` · Game code `BSTE`

@@ -1,5 +1,9 @@
 > **[← Back to Lemony Snicket's A Series of Unfortunate Events](Lemony-Snickets-A-Series-of-Unfortunate-Events)** · **[Save Data Index](Save-Data)** · Release Key: `BLYX-r0-135e13f36b883066` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/lemony-snickets-a-series-of-unfortunate-events/lemony-snickets-a-series-of-unfortunate-events.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/lemony-snickets-a-series-of-unfortunate-events/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format Report — Lemony Snicket's A Series of Unfortunate Events (Europe) (Fr,Es)
 
 Release key: `BLYX-r0-135e13f36b883066` · Game code `BLYX` · ROM SHA-256 `135e13f36b8830662130d7b6019714e876e16a384afd9a4533a7bce1fd2305d5`

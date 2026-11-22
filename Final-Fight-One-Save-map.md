@@ -1,5 +1,9 @@
 > **[← Back to Final Fight One](Final-Fight-One)** · **[Save Data Index](Save-Data)** · Release Key: `AFFE-r0-c952ccc0bd0f6599` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/final-fight-one/final-fight-one.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/final-fight-one/save-format.json) (`gbakit-save-research/1`).
+
 # Final Fight One (USA) — Clean-Room GBA Save Format Report
 
 - Release key: `AFFE-r0-c952ccc0bd0f6599`, Game code: `AFFE` / `AFF`

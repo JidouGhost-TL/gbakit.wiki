@@ -1,5 +1,9 @@
 > **[← Back to Matantei Loki Ragnarok - Gensou no Labyrinth](Matantei-Loki-Ragnarok-Gensou-no-Labyrinth)** · **[Save Data Index](Save-Data)** · Release Key: `BMRJ-r0-b2aa51f3f655eb48` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/matantei-loki-ragnarok-gensou-no-labyrinth/matantei-loki-ragnarok-gensou-no-labyrinth.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/matantei-loki-ragnarok-gensou-no-labyrinth/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format Report — Matantei Loki Ragnarok: Gensou no Labyrinth (Japan)
 
 - Release key: `BMRJ-r0-b2aa51f3f655eb48`

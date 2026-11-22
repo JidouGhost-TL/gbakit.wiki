@@ -1,5 +1,9 @@
 > **[← Back to Arthur and the Invisibles](Arthur-and-the-Invisibles)** · **[Save Data Index](Save-Data)** · Release Key: `B2NE-r0-c17e876e6caf7300` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/arthur-and-the-invisibles/arthur-and-the-invisibles.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/arthur-and-the-invisibles/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format — Clean-Room Reverse-Engineering Report
 
 **Title:** Arthur and the Invisibles (USA) (En,Fr,Es) · **Release key:** `B2NE-r0-c17e876e6caf7300` · **Game code:** `B2NE` / family `B2N`

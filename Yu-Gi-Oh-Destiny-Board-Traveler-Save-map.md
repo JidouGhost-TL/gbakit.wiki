@@ -1,5 +1,9 @@
 > **[← Back to Yu-Gi-Oh! - Destiny Board Traveler](Yu-Gi-Oh-Destiny-Board-Traveler)** · **[Save Data Index](Save-Data)** · Release Key: `BYDP-r0-c21b68917037ee1d` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/yu-gi-oh-destiny-board-traveler/yu-gi-oh-destiny-board-traveler.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/yu-gi-oh-destiny-board-traveler/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format — Clean-Room Reverse-Engineering Report
 
 - **Title:** Yu-Gi-Oh! - Destiny Board Traveler (Europe) (En,Fr,De,Es,It)

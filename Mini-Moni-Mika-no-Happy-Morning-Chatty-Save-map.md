@@ -1,5 +1,9 @@
 > **[← Back to Mini Moni. - Mika no Happy Morning Chatty](Mini-Moni-Mika-no-Happy-Morning-Chatty)** · **[Save Data Index](Save-Data)** · Release Key: `AHCJ-r0-07686d054252b4e2` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/mini-moni-mika-no-happy-morning-chatty/mini-moni-mika-no-happy-morning-chatty.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/mini-moni-mika-no-happy-morning-chatty/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format Report — Mini Moni. - Mika no Happy Morning Chatty (Japan)
 
 - **Release Key:** `AHCJ-r0-07686d054252b4e2`

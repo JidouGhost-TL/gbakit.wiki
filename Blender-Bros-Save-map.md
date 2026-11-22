@@ -1,5 +1,9 @@
 > **[← Back to Blender Bros.](Blender-Bros)** · **[Save Data Index](Save-Data)** · Release Key: `ABRE-r0-5d9a18f14392d823` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/blender-bros/blender-bros.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/blender-bros/save-format.json) (`gbakit-save-research/1`).
+
 # Blender Bros. (USA) — Clean-Room GBA Save Format Report
 
 - Release key: `ABRE-r0-5d9a18f14392d823`

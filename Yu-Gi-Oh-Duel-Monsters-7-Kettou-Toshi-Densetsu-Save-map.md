@@ -1,5 +1,9 @@
 > **[← Back to Yu-Gi-Oh! Duel Monsters 7 - Kettou Toshi Densetsu](Yu-Gi-Oh-Duel-Monsters-7-Kettou-Toshi-Densetsu)** · **[Save Data Index](Save-Data)** · Release Key: `AY7J-r0-a60ea170e5daaee6` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/yu-gi-oh-duel-monsters-7-kettou-toshi-densetsu/yu-gi-oh-duel-monsters-7-kettou-toshi-densetsu.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/yu-gi-oh-duel-monsters-7-kettou-toshi-densetsu/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format — Clean-Room Reverse-Engineering Report
 
 - **Title:** Yu-Gi-Oh! Duel Monsters 7 - Kettou Toshi Densetsu (Japan)

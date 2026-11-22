@@ -1,5 +1,9 @@
 > **[← Back to Fire Emblem - Rekka no Ken](Fire-Emblem-Rekka-no-Ken)** · **[Save Data Index](Save-Data)** · Release Key: `AFEJ-r0-f08ba500343d0663` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/fire-emblem-rekka-no-ken/fire-emblem-rekka-no-ken.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/fire-emblem-rekka-no-ken/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Clean-Room Save Format Report — Fire Emblem - Rekka no Ken (Japan) (Beta) (2003-02-19)
 
 Release key: `AFEJ-r0-f08ba500343d0663` · Game code `AFEJ` / header family `AFE` · Community `comm-009`

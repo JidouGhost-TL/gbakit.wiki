@@ -16,6 +16,8 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Shaman King Card Game - Chou Senjiryakketsu 2 Save Map](Shaman-King-Card-Game-Chou-Senjiryakketsu-2-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/shaman-king-card-game-chou-senjiryakketsu-2/shaman-king-card-game-chou-senjiryakketsu-2.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/shaman-king-card-game-chou-senjiryakketsu-2/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `40` · **Caller Chains:** `7` · **Python-Verified Checksums:** `4`
 

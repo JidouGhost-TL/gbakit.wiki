@@ -1,5 +1,9 @@
 > **[← Back to Hatena Satena](Hatena-Satena)** · **[Save Data Index](Save-Data)** · Release Key: `AHSJ-r0-88b5a70aa7357bc8` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/hatena-satena/hatena-satena.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/hatena-satena/save-format.json) (`gbakit-save-research/1`).
+
 # SAVE-FORMAT-REPORT — Hatena Satena (Japan) `AHSJ-r0-88b5a70aa7357bc8`
 
 Clean-room derivation only: workspace `.sav` bytes, `ghidra/decompiled.c` (372 functions),

@@ -1,5 +1,9 @@
 > **[← Back to Eragon](Eragon)** · **[Save Data Index](Save-Data)** · Release Key: `BENP-r0-bc9657122bd0e6b6` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/eragon/eragon.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/eragon/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Clean-Room Save Format Report — Eragon (Europe) (En,Fr,De,Es,It)
 
 Release key `BENP-r0-bc9657122bd0e6b6` · Game code `BENP` · Header family `BEN` · ROM SHA-256 `bc9657122bd0e6b67436cf645d873f849dd00bede737e15832746d2ba6623f2a` · Community `comm-006`

@@ -1,5 +1,9 @@
 > **[← Back to Shaman King Card Game - Chou Senjiryakketsu 2](Shaman-King-Card-Game-Chou-Senjiryakketsu-2)** · **[Save Data Index](Save-Data)** · Release Key: `AKAJ-r0-be5421eda8eac576` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/shaman-king-card-game-chou-senjiryakketsu-2/shaman-king-card-game-chou-senjiryakketsu-2.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/shaman-king-card-game-chou-senjiryakketsu-2/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Clean-Room Save Format Report — Shaman King Card Game - Chou Senjiryakketsu 2 (Japan)
 
 Release key `AKAJ-r0-be5421eda8eac576` · Game code `AKAJ` / header family `AKA` · Community `comm-002`

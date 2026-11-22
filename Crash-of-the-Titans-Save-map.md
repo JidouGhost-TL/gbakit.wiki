@@ -1,5 +1,9 @@
 > **[← Back to Crash of the Titans](Crash-of-the-Titans)** · **[Save Data Index](Save-Data)** · Release Key: `BQCE-r0-8442dd6172714f20` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/crash-of-the-titans/crash-of-the-titans.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/crash-of-the-titans/save-format.json) (`gbakit-save-research/1`).
+
 # Crash of the Titans (USA) (En,Fr) — Clean-Room GBA Save Format Report
 
 - Release key: `BQCE-r0-8442dd6172714f20`

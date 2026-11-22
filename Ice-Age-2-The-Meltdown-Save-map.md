@@ -1,5 +1,9 @@
 > **[← Back to Ice Age 2 - The Meltdown](Ice-Age-2-The-Meltdown)** · **[Save Data Index](Save-Data)** · Release Key: `BIAP-r0-d45e90e663b787b5` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/ice-age-2-the-meltdown/ice-age-2-the-meltdown.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/ice-age-2-the-meltdown/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format — Clean-Room Reverse-Engineering Report
 
 - Title: Ice Age 2 - The Meltdown (Europe) (En,Fr,De,Es,It,Nl)

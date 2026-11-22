@@ -1,5 +1,9 @@
 > **[← Back to DK - King of Swing](DK-King-of-Swing)** · **[Save Data Index](Save-Data)** · Release Key: `BBKP-r0-e19a05e73a548d7c` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/dk-king-of-swing/dk-king-of-swing.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/dk-king-of-swing/save-format.json) (`gbakit-save-research/1`).
+
 # DK - King of Swing (Europe) (En,Fr,De,Es,It) — Clean-Room GBA Save Format Report
 
 Release key: `BBKP-r0-e19a05e73a548d7c` · Game code `BBKP` · ROM SHA-256 `e19a05e73a548d7c17c8e3b8258069bb0109892962289895fa35e55a0c5e57c3`

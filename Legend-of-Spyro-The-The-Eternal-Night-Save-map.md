@@ -1,5 +1,9 @@
 > **[← Back to Legend of Spyro, The - The Eternal Night](Legend-of-Spyro-The-The-Eternal-Night)** · **[Save Data Index](Save-Data)** · Release Key: `BU7P-r0-85dbd52c64339fa2` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/legend-of-spyro-the-the-eternal-night/legend-of-spyro-the-the-eternal-night.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/legend-of-spyro-the-the-eternal-night/save-format.json) (`gbakit-save-research/1`).
+
 # Legend of Spyro: The Eternal Night (Europe) — Clean-Room GBA Save Format Report
 
 Release `BU7P-r0-85dbd52c64339fa2` · Game code `BU7P` · ROM SHA-256 `85dbd52c64339fa2bd618e864e2a4d7033f522a9fd502321714e377a61ac8d09`

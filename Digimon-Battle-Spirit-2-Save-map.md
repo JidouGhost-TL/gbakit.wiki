@@ -1,5 +1,9 @@
 > **[← Back to Digimon - Battle Spirit 2](Digimon-Battle-Spirit-2)** · **[Save Data Index](Save-Data)** · Release Key: `BDSP-r0-6362b9ea3f4c9955` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/digimon-battle-spirit-2/digimon-battle-spirit-2.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/digimon-battle-spirit-2/save-format.json) (`gbakit-save-research/1`).
+
 # Digimon - Battle Spirit 2 (Europe) (En,Fr,De,Es,It) — Clean-Room GBA Save Format Report
 
 - Release key: `BDSP-r0-6362b9ea3f4c9955`

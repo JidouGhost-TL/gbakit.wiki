@@ -1,5 +1,9 @@
 > **[← Back to Galidor - Defenders of the Outer Dimension](Galidor-Defenders-of-the-Outer-Dimension)** · **[Save Data Index](Save-Data)** · Release Key: `AG8E-r0-f78f2dee2a7af91c` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/galidor-defenders-of-the-outer-dimension/galidor-defenders-of-the-outer-dimension.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/galidor-defenders-of-the-outer-dimension/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format Report — Galidor: Defenders of the Outer Dimension (USA) (En,Fr,De,Es,It,Nl,Sv,Da)
 
 Release `AG8E-r0-f78f2dee2a7af91c` · Game code `AG8E` · ROM SHA-256 `f78f2dee2a7af91c6787b566df20ac8c293b4ee5f366f96ae426a6e9b47031e4`

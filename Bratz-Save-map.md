@@ -1,5 +1,9 @@
 > **[← Back to Bratz](Bratz)** · **[Save Data Index](Save-Data)** · Release Key: `A2RE-r0-fb4811eac43aa876` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/bratz/bratz.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/bratz/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Clean-Room Save Format Report — Bratz (USA) (En,Fr,Es)
 
 Release key: `A2RE-r0-fb4811eac43aa876` · ROM SHA-256: `fb4811eac43aa8763d7ebae1ef8296bcbc71da9623331990a42c6209d1c7e93f` · Game code: `A2RE`

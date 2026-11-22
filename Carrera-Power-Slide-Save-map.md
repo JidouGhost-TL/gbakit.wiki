@@ -1,5 +1,9 @@
 > **[← Back to Carrera Power Slide](Carrera-Power-Slide)** · **[Save Data Index](Save-Data)** · Release Key: `AEDP-r0-02fe39fba2efb64f` · Confidence: `HIGH`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/carrera-power-slide/carrera-power-slide.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/carrera-power-slide/save-format.json) (`gbakit-save-research/1`).
+
 # Carrera Power Slide (Europe) (En,Fr,De,Es,It,Nl) — Clean-Room GBA Save Format Report
 
 Release key: `AEDP-r0-02fe39fba2efb64f` · Game code `AEDP` · ROM SHA-256 `02fe39fba2efb64f19834398f0622e9f74286a09a0aff6e4b4bb35925bab1098`

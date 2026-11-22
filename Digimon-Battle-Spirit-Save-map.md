@@ -1,5 +1,9 @@
 > **[← Back to Digimon - Battle Spirit](Digimon-Battle-Spirit)** · **[Save Data Index](Save-Data)** · Release Key: `A8SP-r0-2bd62ed8e9a35a42` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/digimon-battle-spirit/digimon-battle-spirit.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/digimon-battle-spirit/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format Reverse-Engineering Report — Digimon - Battle Spirit (Europe) (En,Fr,De,Es,It)
 
 - Release key: `A8SP-r0-2bd62ed8e9a35a42`

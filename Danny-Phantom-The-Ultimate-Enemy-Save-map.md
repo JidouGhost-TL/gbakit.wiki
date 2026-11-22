@@ -1,5 +1,9 @@
 > **[← Back to Danny Phantom - The Ultimate Enemy](Danny-Phantom-The-Ultimate-Enemy)** · **[Save Data Index](Save-Data)** · Release Key: `BUEE-r0-a88c36755e56a773` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/danny-phantom-the-ultimate-enemy/danny-phantom-the-ultimate-enemy.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/danny-phantom-the-ultimate-enemy/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Clean-Room Save Format Report — Danny Phantom: The Ultimate Enemy (USA)
 
 - **Release key:** `BUEE-r0-a88c36755e56a773`

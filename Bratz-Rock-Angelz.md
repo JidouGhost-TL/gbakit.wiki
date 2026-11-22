@@ -16,6 +16,8 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Bratz - Rock Angelz Save Map](Bratz-Rock-Angelz-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/bratz-rock-angelz/bratz-rock-angelz.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/bratz-rock-angelz/save-format.json)
 - **Confidence:** `LOW`
 - **Mapped Fields:** `7` · **Caller Chains:** `2` · **Python-Verified Checksums:** `1`
 

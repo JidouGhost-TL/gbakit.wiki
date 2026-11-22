@@ -1,5 +1,9 @@
 > **[← Back to Meet the Robinsons](Meet-the-Robinsons)** · **[Save Data Index](Save-Data)** · Release Key: `BRHP-r0-c259a7dc6c47be37` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/meet-the-robinsons/meet-the-robinsons.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/meet-the-robinsons/save-format.json) (`gbakit-save-research/1`).
+
 # Meet the Robinsons (Europe) (En,Fr,De,Es,It,Nl) — Clean-Room GBA Save Format Report
 
 Release key: `BRHP-r0-c259a7dc6c47be37` · Game code `BRHP` / header family `BRH` · ROM SHA-256 `c259a7dc6c47be3795428b2e5866de603e7c79bc28899a606663adfd65eedaf0` · Community `comm-001`

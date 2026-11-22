@@ -1,5 +1,9 @@
 > **[← Back to Game & Watch Gallery 4](Game-and-Watch-Gallery-4)** · **[Save Data Index](Save-Data)** · Release Key: `AQWE-r0-8166a4d8a307999d` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/game-and-watch-gallery-4/game-and-watch-gallery-4.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/game-and-watch-gallery-4/save-format.json) (`gbakit-save-research/1`).
+
 # Game & Watch Gallery 4 (USA) — Clean-Room GBA Save Format Report
 
 - Release key: `AQWE-r0-8166a4d8a307999d` · Game code `AQWE` · ROM SHA-256 `8166a4d8a307999d8d37843a9b7ebc9cfbc18bd2a4376b2832daa08104ccb6ee`

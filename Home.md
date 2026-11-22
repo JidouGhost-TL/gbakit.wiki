@@ -25,11 +25,11 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
 | [AirForce Delta Storm](AirForce-Delta-Storm) | `AAKE` | `comm-066` | **VRAM/PRAM probe** |
-| [Aladdin](Aladdin) | `AJ6J` | `comm-076` | **VRAM/PRAM probe** |
-| [Aladdin](Aladdin-BADP) | `BADP` | `comm-076` | **Save format** · **Verified checksum** |
-| [All-Star Baseball 2004](All-Star-Baseball-2004) | `AA3E` | `comm-009` | **Save format** · **Verified checksum** |
-| [All-Star Baseball 2004](All-Star-Baseball-2004-ASNB) | `ASNB` | `comm-009` | **Save format** · **Verified checksum** |
-| [Arthur and the Invisibles](Arthur-and-the-Invisibles) | `B2NE` | `comm-003` | **Save format** · **Verified checksum** · BIOS assets |
+| [Aladdin](Aladdin) | `BADP` | `comm-076` | **Save file + format** · **Verified checksum** |
+| [Aladdin](Aladdin-AJ6J) | `AJ6J` | `comm-076` | **VRAM/PRAM probe** |
+| [All-Star Baseball 2004](All-Star-Baseball-2004) | `AA3E` | `comm-009` | **Save file + format** · **Verified checksum** |
+| [All-Star Baseball 2004](All-Star-Baseball-2004-ASNB) | `ASNB` | `comm-009` | **Save file + format** · **Verified checksum** |
+| [Arthur and the Invisibles](Arthur-and-the-Invisibles) | `B2NE` | `comm-003` | **Save file + format** · **Verified checksum** · BIOS assets |
 | [ATV - Quad Power Racing](ATV-Quad-Power-Racing) | `AQRE` | `comm-023` | **VRAM/PRAM probe** |
 
 ### B
@@ -38,34 +38,34 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | --- | --- | --- | --- |
 | [Backyard Baseball](Backyard-Baseball) | `ACKE` | `comm-053` | **VRAM/PRAM probe** |
 | [Barbie as The Island Princess](Barbie-as-The-Island-Princess) | `BBNE` | `comm-088` | **VRAM/PRAM probe** · BIOS assets |
-| [Barnyard](Barnyard) | `BBYX` | `comm-003` | **Save format** · **Verified checksum** |
+| [Barnyard](Barnyard) | `BBYX` | `comm-003` | **Save file + format** · **Verified checksum** |
 | [Baseball Advance](Baseball-Advance) | `ABPE` | `comm-068` | **VRAM/PRAM probe** |
-| [Bionicle - Matoran Adventures](Bionicle-Matoran-Adventures) | `A5AE` | `—` | **Save format** · **Verified checksum** |
-| [Bionicle Heroes](Bionicle-Heroes) | `BIHP` | `comm-006` | **Save format** · **Verified checksum** |
+| [Bionicle - Matoran Adventures](Bionicle-Matoran-Adventures) | `A5AE` | `—` | **Save file + format** · **Verified checksum** |
+| [Bionicle Heroes](Bionicle-Heroes) | `BIHP` | `comm-006` | **Save file + format** · **Verified checksum** |
 | [bit Generations - Boundish](bit-Generations-Boundish) | `BVDJ` | `comm-091` | **VRAM/PRAM probe** |
 | [bit Generations - Dialhex](bit-Generations-Dialhex) | `BVBJ` | `comm-090` | **VRAM/PRAM probe** |
-| [Blender Bros.](Blender-Bros) | `ABRE` | `comm-010` | **Save format** · **Verified checksum** · BIOS assets |
+| [Blender Bros.](Blender-Bros) | `ABRE` | `comm-010` | **Save file + format** · **Verified checksum** · BIOS assets |
 | [Bomberman Max 2 - Blue Advance](Bomberman-Max-2-Blue-Advance) | `AMHE` | `comm-079` | **VRAM/PRAM probe** · BIOS assets |
 | [Bookworm](Bookworm) | `BKWE` | `comm-003` | **DirectSound (6 samples)** |
 | [Bouken Yuuki Pluster World - Pluston GP](Bouken-Yuuki-Pluster-World-Pluston-GP) | `A2PJ` | `comm-010` | **VRAM/PRAM probe** · BIOS assets |
-| [Bratz](Bratz) | `A2RE` | `comm-020` | **Save format** · **VRAM/PRAM probe** · BIOS assets |
-| [Bratz - Rock Angelz](Bratz-Rock-Angelz) | `BRRE` | `comm-001` | **Save format** · **Verified checksum** |
+| [Bratz](Bratz) | `A2RE` | `comm-020` | **Save file + format** · **VRAM/PRAM probe** · BIOS assets |
+| [Bratz - Rock Angelz](Bratz-Rock-Angelz) | `BRRE` | `comm-001` | **Save file + format** · **Verified checksum** |
 | [Breath of Fire II](Breath-of-Fire-II) | `AB2E` | `comm-067` | **VRAM/PRAM probe** · BIOS assets |
-| [Brother Bear](Brother-Bear) | `BBRE` | `comm-005` | **Save format** · **Verified checksum** · BIOS assets |
+| [Brother Bear](Brother-Bear) | `BBRE` | `comm-005` | **Save file + format** · **Verified checksum** · BIOS assets |
 | [Bubble Bobble - Old & New](Bubble-Bobble-Old-and-New) | `A2BJ` | `comm-002` | **VRAM/PRAM probe** · BIOS assets |
 
 ### C
 
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
-| [Carrera Power Slide](Carrera-Power-Slide) | `AEDP` | `comm-004` | **Save format** · **Verified checksum** · BIOS assets |
+| [Carrera Power Slide](Carrera-Power-Slide) | `AEDP` | `comm-004` | **Save file + format** · **Verified checksum** · BIOS assets |
 | [Castlevania - Aria of Sorrow](Castlevania-Aria-of-Sorrow) | `A2CE` | `comm-048` | **VRAM/PRAM probe** · BIOS assets |
-| [Charlie and the Chocolate Factory](Charlie-and-the-Chocolate-Factory) | `BCFE` | `comm-029` | **Save format** · **Verified checksum** · BIOS assets |
+| [Charlie and the Chocolate Factory](Charlie-and-the-Chocolate-Factory) | `BCFE` | `comm-029` | **Save file + format** · **Verified checksum** · BIOS assets |
 | [Chicken Shoot](Chicken-Shoot) | `B6FE` | `comm-087` | **VRAM/PRAM probe** · **DirectSound (2 samples)** |
-| [Cinderella - Magical Dreams](Cinderella-Magical-Dreams) | `BCDP` | `comm-020` | **Save format** · **Verified checksum** |
+| [Cinderella - Magical Dreams](Cinderella-Magical-Dreams) | `BCDP` | `comm-020` | **Save file + format** · **Verified checksum** |
 | [Colin McRae Rally 2.0](Colin-McRae-Rally-2-0) | `ACME` | `comm-070` | **VRAM/PRAM probe** · BIOS assets |
-| [Crash Bandicoot Purple - Ripto's Rampage](Crash-Bandicoot-Purple-Riptos-Rampage) | `BD4E` | `comm-005` | **Save format** · **Verified checksum** |
-| [Crash of the Titans](Crash-of-the-Titans) | `BQCE` | `comm-006` | **Save format** · **Verified checksum** · BIOS assets |
+| [Crash Bandicoot Purple - Ripto's Rampage](Crash-Bandicoot-Purple-Riptos-Rampage) | `BD4E` | `comm-005` | **Save file + format** · **Verified checksum** |
+| [Crash of the Titans](Crash-of-the-Titans) | `BQCE` | `comm-006` | **Save file + format** · **Verified checksum** · BIOS assets |
 | [Crazy Chase](Crazy-Chase) | `ACCE` | `comm-035` | **VRAM/PRAM probe** · BIOS assets |
 | [Crazy Taxi - Catch a Ride](Crazy-Taxi-Catch-a-Ride) | `A3CE` | `comm-060` | **VRAM/PRAM probe** · BIOS assets |
 | [Cubix - Robots for Everyone - Clash 'N Bash](Cubix-Robots-for-Everyone-Clash-N-Bash) | `ACXE` | `comm-025` | **VRAM/PRAM probe** |
@@ -75,51 +75,51 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
 | [Dai-mahjong.](Dai-mahjong) | `AHMJ` | `comm-075` | **VRAM/PRAM probe** · BIOS assets |
-| [Danny Phantom - The Ultimate Enemy](Danny-Phantom-The-Ultimate-Enemy) | `BUEE` | `comm-001` | **Save format** · **Verified checksum** |
+| [Danny Phantom - The Ultimate Enemy](Danny-Phantom-The-Ultimate-Enemy) | `BUEE` | `comm-001` | **Save file + format** · **Verified checksum** |
 | [Derby Stallion Advance](Derby-Stallion-Advance) | `A8PJ` | `comm-063` | **VRAM/PRAM probe** · BIOS assets |
 | [Di Gi Charat - DigiCommunication](Di-Gi-Charat-DigiCommunication) | `A3OJ` | `comm-050` | **VRAM/PRAM probe** |
-| [Digimon - Battle Spirit](Digimon-Battle-Spirit) | `A8SP` | `comm-011` | **Save format** · **Verified checksum** |
-| [Digimon - Battle Spirit 2](Digimon-Battle-Spirit-2) | `BDSP` | `comm-011` | **Save format** · **Verified checksum** |
-| [Disney Sports - Basketball](Disney-Sports-Basketball) | `A2AE` | `comm-009` | **Save format** · **VRAM/PRAM probe** · BIOS assets |
-| [Disney Sports - Snowboarding](Disney-Sports-Snowboarding) | `A5DE` | `comm-009` | **Save format** · BIOS assets |
-| [DK - King of Swing](DK-King-of-Swing) | `BBKP` | `comm-001` | **Save format** · **Verified checksum** |
+| [Digimon - Battle Spirit](Digimon-Battle-Spirit) | `A8SP` | `comm-011` | **Save file + format** · **Verified checksum** |
+| [Digimon - Battle Spirit 2](Digimon-Battle-Spirit-2) | `BDSP` | `comm-011` | **Save file + format** · **Verified checksum** |
+| [Disney Sports - Basketball](Disney-Sports-Basketball) | `A2AE` | `comm-009` | **Save file + format** · **VRAM/PRAM probe** · BIOS assets |
+| [Disney Sports - Snowboarding](Disney-Sports-Snowboarding) | `A5DE` | `comm-009` | **Save file + format** · BIOS assets |
+| [DK - King of Swing](DK-King-of-Swing) | `BBKP` | `comm-001` | **Save file + format** · **Verified checksum** |
 | [Doom II](Doom-II) | `A9DE` | `comm-008` | **VRAM/PRAM probe** |
 | [Doraemon - Dokodemo Walker](Doraemon-Dokodemo-Walker) | `ADPJ` | `comm-054` | **VRAM/PRAM probe** |
 | [Dragon Ball Z - The Legacy of Goku II](Dragon-Ball-Z-The-Legacy-of-Goku-II) | `ALFE` | `comm-024` | **VRAM/PRAM probe** |
 | [Dragon Quest Monsters - Caravan Heart](Dragon-Quest-Monsters-Caravan-Heart) | `A9HJ` | `comm-065` | **VRAM/PRAM probe** · BIOS assets |
 | [Drake & Josh](Drake-and-Josh) | `AJYE` | `comm-015` | **VRAM/PRAM probe** |
-| [Driv3r](Driv3r) | `B3RE` | `comm-003` | **Save format** · **Verified checksum** · BIOS assets |
+| [Driv3r](Driv3r) | `B3RE` | `comm-003` | **Save file + format** · **Verified checksum** · BIOS assets |
 | [Driven](Driven) | `ADVE` | `comm-071` | **VRAM/PRAM probe** · BIOS assets |
 | [Driver 2 Advance](Driver-2-Advance) | `ADUE` | `comm-036` | **VRAM/PRAM probe** · BIOS assets |
-| [Duel Masters - Sempai Legends](Duel-Masters-Sempai-Legends) | `AA9E` | `comm-003` | **Save format** · **Verified checksum** · BIOS assets |
+| [Duel Masters - Sempai Legends](Duel-Masters-Sempai-Legends) | `AA9E` | `comm-003` | **Save file + format** · **Verified checksum** · BIOS assets |
 
 ### E
 
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
 | [E.T. - The Extra-Terrestrial](E-T-The-Extra-Terrestrial) | `AETE` | `comm-072` | **VRAM/PRAM probe** |
-| [Eragon](Eragon) | `BENP` | `comm-006` | **Save format** · **Verified checksum** |
+| [Eragon](Eragon) | `BENP` | `comm-006` | **Save file + format** · **Verified checksum** |
 | [EZ-Talk - Shokyuu Hen 1](EZ-Talk-Shokyuu-Hen-1) | `A22J` | `comm-011` | **VRAM/PRAM probe** |
 
 ### F
 
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
-| [Fantastic 4](Fantastic-4) | `BF4P` | `comm-008` | **DirectSound (9 samples)** |
-| [Fantastic 4](Fantastic-4-BF4X) | `BF4X` | `comm-008` | **DirectSound (9 samples)** |
+| [Fantastic 4](Fantastic-4) | `BF4X` | `comm-008` | **DirectSound (9 samples)** |
+| [Fantastic 4](Fantastic-4-BF4P) | `BF4P` | `comm-008` | **DirectSound (9 samples)** |
 | [Fantastic 4](Fantastic-4-BF4E) | `BF4E` | `comm-008` | **DirectSound (9 samples)** · BIOS assets |
-| [Fantastic 4 - Flame On](Fantastic-4-Flame-On) | `BH4P` | `comm-008` | **DirectSound (5 samples)** |
-| [Fantastic 4 - Flame On](Fantastic-4-Flame-On-BH4E) | `BH4E` | `comm-008` | **DirectSound (5 samples)** |
+| [Fantastic 4 - Flame On](Fantastic-4-Flame-On) | `BH4E` | `comm-008` | **DirectSound (5 samples)** |
+| [Fantastic 4 - Flame On](Fantastic-4-Flame-On-BH4P) | `BH4P` | `comm-008` | **DirectSound (5 samples)** |
 | [Fantastici 4, I](Fantastici-4-I) | `BF4I` | `comm-008` | **DirectSound (9 samples)** |
-| [Final Fight One](Final-Fight-One) | `AFFE` | `—` | **Save format** · **Verified checksum** |
-| [Fire Emblem - Rekka no Ken](Fire-Emblem-Rekka-no-Ken) | `AFEJ` | `comm-009` | **Save format** · **Verified checksum** |
+| [Final Fight One](Final-Fight-One) | `AFFE` | `—` | **Save file + format** · **Verified checksum** |
+| [Fire Emblem - Rekka no Ken](Fire-Emblem-Rekka-no-Ken) | `AFEJ` | `comm-009` | **Save file + format** · **Verified checksum** |
 
 ### G
 
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
-| [Galidor - Defenders of the Outer Dimension](Galidor-Defenders-of-the-Outer-Dimension) | `AG8E` | `comm-004` | **Save format** · **Verified checksum** · BIOS assets |
-| [Game & Watch Gallery 4](Game-and-Watch-Gallery-4) | `AQWE` | `comm-011` | **Save format** · **Verified checksum** |
+| [Galidor - Defenders of the Outer Dimension](Galidor-Defenders-of-the-Outer-Dimension) | `AG8E` | `comm-004` | **Save file + format** · **Verified checksum** · BIOS assets |
+| [Game & Watch Gallery 4](Game-and-Watch-Gallery-4) | `AQWE` | `comm-011` | **Save file + format** · **Verified checksum** |
 | [Golden Sun - Die Vergessene Epoche](Golden-Sun-Die-Vergessene-Epoche) | `AGFD` | `comm-046` | **VRAM/PRAM probe** |
 | [Guilty Gear X - Advance Edition](Guilty-Gear-X-Advance-Edition) | `AGXE` | `comm-073` | **VRAM/PRAM probe** |
 | [Gyakuten Saiban 2](Gyakuten-Saiban-2) | `A3GJ` | `comm-049` | **VRAM/PRAM probe** · BIOS assets |
@@ -131,12 +131,12 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Hajime no Ippo - The Fighting!](Hajime-no-Ippo-The-Fighting) | `A2HJ` | `comm-001` | **VRAM/PRAM probe** |
 | [Hamster Club 4 - Shigetchi Daidassou](Hamster-Club-4-Shigetchi-Daidassou) | `A4KJ` | `comm-043` | **VRAM/PRAM probe** · BIOS assets |
 | [Hamster Monogatari 3 GBA](Hamster-Monogatari-3-GBA) | `A83J` | `comm-012` | **VRAM/PRAM probe** |
-| [Hamtaro - Ham-Ham Games](Hamtaro-Ham-Ham-Games) | `B85A` | `comm-001` | **Save format** |
-| [Hamtaro - Rainbow Rescue](Hamtaro-Rainbow-Rescue) | `A84E` | `comm-001` | **Save format** · **Verified checksum** · BIOS assets |
-| [Happy Feet](Happy-Feet) | `BH3P` | `comm-015` | **Save format** · **Verified checksum** |
-| [Harry Potter and the Prisoner of Azkaban](Harry-Potter-and-the-Prisoner-of-Azkaban) | `BHTE` | `comm-006` | **Save format** · **Verified checksum** · BIOS assets |
-| [Harry Potter and the Sorcerer's Stone](Harry-Potter-and-the-Sorcerers-Stone) | `AHRE` | `comm-004` | **Save format** · **Verified checksum** · BIOS assets |
-| [Hatena Satena](Hatena-Satena) | `AHSJ` | `—` | **Save format** · **Verified checksum** |
+| [Hamtaro - Ham-Ham Games](Hamtaro-Ham-Ham-Games) | `B85A` | `comm-001` | **Save file + format** |
+| [Hamtaro - Rainbow Rescue](Hamtaro-Rainbow-Rescue) | `A84E` | `comm-001` | **Save file + format** · **Verified checksum** · BIOS assets |
+| [Happy Feet](Happy-Feet) | `BH3P` | `comm-015` | **Save file + format** · **Verified checksum** |
+| [Harry Potter and the Prisoner of Azkaban](Harry-Potter-and-the-Prisoner-of-Azkaban) | `BHTE` | `comm-006` | **Save file + format** · **Verified checksum** · BIOS assets |
+| [Harry Potter and the Sorcerer's Stone](Harry-Potter-and-the-Sorcerers-Stone) | `AHRE` | `comm-004` | **Save file + format** · **Verified checksum** · BIOS assets |
+| [Hatena Satena](Hatena-Satena) | `AHSJ` | `—` | **Save file + format** · **Verified checksum** |
 | [Hello Kitty Collection - Miracle Fashion Maker](Hello-Kitty-Collection-Miracle-Fashion-Maker) | `AKTJ` | `comm-027` | **VRAM/PRAM probe** · BIOS assets |
 | [High Heat Major League Baseball 2003](High-Heat-Major-League-Baseball-2003) | `AHHE` | `comm-074` | **VRAM/PRAM probe** |
 | [Hunter X Hunter - Minna Tomodachi Daisakusen!!](Hunter-X-Hunter-Minna-Tomodachi-Daisakusen) | `A8NJ` | `comm-014` | **VRAM/PRAM probe** |
@@ -145,8 +145,8 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
-| [I Spy Challenger!](I-Spy-Challenger) | `A4CE` | `—` | **Save format** · **Verified checksum** · **DirectSound (31 samples)** |
-| [Ice Age 2 - The Meltdown](Ice-Age-2-The-Meltdown) | `BIAP` | `comm-006` | **Save format** · **Verified checksum** |
+| [I Spy Challenger!](I-Spy-Challenger) | `A4CE` | `—` | **Save file + format** · **Verified checksum** · **DirectSound (31 samples)** |
+| [Ice Age 2 - The Meltdown](Ice-Age-2-The-Meltdown) | `BIAP` | `comm-006` | **Save file + format** · **Verified checksum** |
 | [IK+](IK) | `A3KE` | `comm-033` | **VRAM/PRAM probe** |
 | [Inuyasha - Naraku no Wana! Mayoi no Mori no Shoutaijou](Inuyasha-Naraku-no-Wana-Mayoi-no-Mori-no-Shoutaijou) | `AIYJ` | `comm-039` | **VRAM/PRAM probe** |
 | [Iridion II](Iridion-II) | `1234` | `comm-005` | **VRAM/PRAM probe** · BIOS assets |
@@ -163,14 +163,14 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
-| [Legend of Spyro, The - A New Beginning](Legend-of-Spyro-The-A-New-Beginning) | `B3YP` | `comm-003` | **Save format** · **Verified checksum** |
-| [Legend of Spyro, The - The Eternal Night](Legend-of-Spyro-The-The-Eternal-Night) | `BU7P` | `comm-006` | **Save format** · **Verified checksum** |
+| [Legend of Spyro, The - A New Beginning](Legend-of-Spyro-The-A-New-Beginning) | `B3YP` | `comm-003` | **Save file + format** · **Verified checksum** |
+| [Legend of Spyro, The - The Eternal Night](Legend-of-Spyro-The-The-Eternal-Night) | `BU7P` | `comm-006` | **Save file + format** · **Verified checksum** |
 | [Legends of Wrestling II](Legends-of-Wrestling-II) | `A2LE` | `comm-004` | **VRAM/PRAM probe** · BIOS assets |
-| [LEGO Star Wars - The Video Game](LEGO-Star-Wars-The-Video-Game) | `BLWE` | `comm-006` | **Save format** · **Verified checksum** · BIOS assets |
-| [Lemony Snicket's A Series of Unfortunate Events](Lemony-Snickets-A-Series-of-Unfortunate-Events) | `BLYX` | `comm-006` | **Save format** · **Verified checksum** |
+| [LEGO Star Wars - The Video Game](LEGO-Star-Wars-The-Video-Game) | `BLWE` | `comm-006` | **Save file + format** · **Verified checksum** · BIOS assets |
+| [Lemony Snicket's A Series of Unfortunate Events](Lemony-Snickets-A-Series-of-Unfortunate-Events) | `BLYX` | `comm-006` | **Save file + format** · **Verified checksum** |
 | [Little Buster Q](Little-Buster-Q) | `ALQJ` | `comm-078` | **VRAM/PRAM probe** · BIOS assets |
 | [Little Einsteins](Little-Einsteins) | `BEIE` | `comm-089` | **VRAM/PRAM probe** · BIOS assets |
-| [Lord of the Rings, The - The Two Towers](Lord-of-the-Rings-The-The-Two-Towers) | `ALPE` | `comm-004` | **Save format** · **Verified checksum** · BIOS assets |
+| [Lord of the Rings, The - The Two Towers](Lord-of-the-Rings-The-The-Two-Towers) | `ALPE` | `comm-004` | **Save file + format** · **Verified checksum** · BIOS assets |
 
 ### M
 
@@ -178,24 +178,24 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | --- | --- | --- | --- |
 | [Madden NFL 2002](Madden-NFL-2002) | `A2ME` | `comm-032` | **VRAM/PRAM probe** |
 | [Magi Nation](Magi-Nation) | `A2IJ` | `comm-007` | **VRAM/PRAM probe** |
-| [Matantei Loki Ragnarok - Gensou no Labyrinth](Matantei-Loki-Ragnarok-Gensou-no-Labyrinth) | `BMRJ` | `comm-002` | **Save format** |
+| [Matantei Loki Ragnarok - Gensou no Labyrinth](Matantei-Loki-Ragnarok-Gensou-no-Labyrinth) | `BMRJ` | `comm-002` | **Save file + format** |
 | [Medarot Ni Core - Kabuto](Medarot-Ni-Core-Kabuto) | `A5KJ` | `comm-013` | **VRAM/PRAM probe** · BIOS assets |
-| [Meet the Robinsons](Meet-the-Robinsons) | `BRHP` | `comm-001` | **Save format** · **Verified checksum** |
+| [Meet the Robinsons](Meet-the-Robinsons) | `BRHP` | `comm-001` | **Save file + format** · **Verified checksum** |
 | [Megaman & Bass](Megaman-and-Bass) | `A6ME` | `comm-062` | **VRAM/PRAM probe** |
 | [Megaman Zero 2](Megaman-Zero-2) | `A62E` | `comm-021` | **VRAM/PRAM probe** · BIOS assets |
 | [Metal Max 2 Kai](Metal-Max-2-Kai) | `A9TJ` | `comm-022` | **VRAM/PRAM probe** |
 | [Metroid - Zero Mission](Metroid-Zero-Mission) | `BMXP` | `comm-047` | **DirectSound (77 samples)** |
 | [Metroid - Zero Mission](Metroid-Zero-Mission-BMXJ) | `BMXJ` | `comm-047` | **DirectSound (77 samples)** |
 | [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE) | `BMXE` | `comm-047` | **DirectSound (77 samples)** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP) | `BMXP` | `comm-047` | **DirectSound (77 samples)** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE-2) | `BMXE` | `comm-047` | **DirectSound (77 samples)** · BIOS assets |
 | [Metroid - Zero Mission](Metroid-Zero-Mission-BMXJ-2) | `BMXJ` | `comm-047` | **DirectSound (77 samples)** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE-3) | `BMXE` | `comm-047` | **DirectSound (77 samples)** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP) | `BMXP` | `comm-047` | **DirectSound (77 samples)** |
 | [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP-2) | `BMXP` | `comm-047` | **DirectSound (77 samples)** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE-2) | `BMXE` | `comm-047` | **DirectSound (77 samples)** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE-3) | `BMXE` | `comm-047` | **DirectSound (77 samples)** · BIOS assets |
-| [Metroid Fusion](Metroid-Fusion) | `METJ` | `comm-047` | **DirectSound (111 samples)** · BIOS assets |
-| [Metroid Fusion](Metroid-Fusion-METJ) | `METJ` | `comm-047` | **DirectSound (111 samples)** |
+| [Metroid Fusion](Metroid-Fusion) | `METJ` | `comm-047` | **DirectSound (111 samples)** |
+| [Metroid Fusion](Metroid-Fusion-METJ) | `METJ` | `comm-047` | **DirectSound (111 samples)** · BIOS assets |
 | [Mickey to Minnie no Magical Quest 2](Mickey-to-Minnie-no-Magical-Quest-2) | `A29J` | `comm-040` | **VRAM/PRAM probe** |
-| [Mini Moni. - Mika no Happy Morning Chatty](Mini-Moni-Mika-no-Happy-Morning-Chatty) | `AHCJ` | `comm-011` | **Save format** |
+| [Mini Moni. - Mika no Happy Morning Chatty](Mini-Moni-Mika-no-Happy-Morning-Chatty) | `AHCJ` | `comm-011` | **Save file + format** |
 | [Mini Moni. - Onegai Ohoshi-sama!](Mini-Moni-Onegai-Ohoshi-sama) | `AOHJ` | `comm-080` | **VRAM/PRAM probe** |
 | [Minna no Soft Series - Zooo](Minna-no-Soft-Series-Zooo) | `BMZJ` | `comm-057` | **VRAM/PRAM probe** |
 | [Miteluode - Lingdian Renwu](Miteluode-Lingdian-Renwu) | `BMXC` | `comm-047` | **DirectSound (77 samples)** |
@@ -209,7 +209,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
 | [Naruto - Konoha Senki](Naruto-Konoha-Senki) | `AUEJ` | `comm-056` | **VRAM/PRAM probe** · BIOS assets |
-| [Next Generation Tennis](Next-Generation-Tennis) | `ATXP` | `comm-008` | **Save format** · **Verified checksum** · BIOS assets |
+| [Next Generation Tennis](Next-Generation-Tennis) | `ATXP` | `comm-008` | **Save file + format** · **Verified checksum** · BIOS assets |
 | [NFL Blitz 2002](NFL-Blitz-2002) | `ABZE` | `comm-006` | **VRAM/PRAM probe** · BIOS assets |
 
 ### O
@@ -224,13 +224,13 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
-| [Payback](Payback) | `BPKP` | `—` | **Save format** · **Verified checksum** |
+| [Payback](Payback) | `BPKP` | `—` | **Save file + format** · **Verified checksum** |
 | [Pinball Tycoon](Pinball-Tycoon) | `A2TE` | `comm-041` | **VRAM/PRAM probe** |
 | [Pinobee & Phoebee](Pinobee-and-Phoebee) | `AP6J` | `comm-028` | **VRAM/PRAM probe** |
-| [Pirates of the Caribbean - Dead Man's Chest](Pirates-of-the-Caribbean-Dead-Mans-Chest) | `B8QE` | `comm-006` | **Save format** · **Verified checksum** · BIOS assets |
+| [Pirates of the Caribbean - Dead Man's Chest](Pirates-of-the-Caribbean-Dead-Mans-Chest) | `B8QE` | `comm-006` | **Save file + format** · **Verified checksum** · BIOS assets |
 | [Pitfall - L'Expedition Perdue](Pitfall-LExpedition-Perdue) | `BPHF` | `comm-008` | **DirectSound (7 samples)** |
-| [Pitfall - The Lost Expedition](Pitfall-The-Lost-Expedition) | `BPHE` | `comm-008` | **DirectSound (7 samples)** |
-| [Pitfall - The Lost Expedition](Pitfall-The-Lost-Expedition-BPHP) | `BPHP` | `comm-008` | **DirectSound (7 samples)** |
+| [Pitfall - The Lost Expedition](Pitfall-The-Lost-Expedition) | `BPHP` | `comm-008` | **DirectSound (7 samples)** |
+| [Pitfall - The Lost Expedition](Pitfall-The-Lost-Expedition-BPHE) | `BPHE` | `comm-008` | **DirectSound (7 samples)** |
 | [Polly Pocket! - Super Splash Island](Polly-Pocket-Super-Splash-Island) | `AOTE` | `comm-081` | **VRAM/PRAM probe** · BIOS assets |
 | [Power Pro Kun Pocket 5](Power-Pro-Kun-Pocket-5) | `A5PJ` | `comm-030` | **VRAM/PRAM probe** |
 | [Pro Yakyuu Team o Tsukurou! Advance](Pro-Yakyuu-Team-o-Tsukurou-Advance) | `ALMJ` | `comm-077` | **VRAM/PRAM probe** · BIOS assets |
@@ -239,9 +239,9 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
-| [Rayman - Hoodlums' Revenge](Rayman-Hoodlums-Revenge) | `BRYP` | `comm-004` | **Save format** · **Verified checksum** |
+| [Rayman - Hoodlums' Revenge](Rayman-Hoodlums-Revenge) | `BRYP` | `comm-004` | **Save file + format** · **Verified checksum** |
 | [Revenge of Shinobi, The](Revenge-of-Shinobi-The) | `A3RE` | `comm-029` | **VRAM/PRAM probe** · BIOS assets |
-| [Robots](Robots) | `BRTP` | `comm-006` | **Save format** · **Verified checksum** |
+| [Robots](Robots) | `BRTP` | `comm-006` | **Save file + format** · **Verified checksum** |
 | [Rocky](Rocky) | `AR8E` | `comm-082` | **VRAM/PRAM probe** · BIOS assets |
 
 ### S
@@ -251,30 +251,30 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Sabrina the Teenage Witch - Potion Commotion](Sabrina-the-Teenage-Witch-Potion-Commotion) | `A3BE` | `comm-019` | **VRAM/PRAM probe** · BIOS assets |
 | [Salt Lake 2002](Salt-Lake-2002) | `AS5E` | `comm-083` | **VRAM/PRAM probe** · BIOS assets |
 | [Serious Sam Advance](Serious-Sam-Advance) | `AENE` | `comm-044` | **VRAM/PRAM probe** · BIOS assets |
-| [Shaman King Card Game - Chou Senjiryakketsu 2](Shaman-King-Card-Game-Chou-Senjiryakketsu-2) | `AKAJ` | `comm-002` | **Save format** · **Verified checksum** · BIOS assets |
+| [Shaman King Card Game - Chou Senjiryakketsu 2](Shaman-King-Card-Game-Chou-Senjiryakketsu-2) | `AKAJ` | `comm-002` | **Save file + format** · **Verified checksum** · BIOS assets |
 | [Shimura Ken no Baka Tonosama - Bakushou Tenka Touitsu Game](Shimura-Ken-no-Baka-Tonosama-Bakushou-Tenka-Touitsu-Game) | `A64J` | `comm-034` | **VRAM/PRAM probe** |
 | [Shin Megami Tensei - Devil Children - Puzzle de Call!](Shin-Megami-Tensei-Devil-Children-Puzzle-de-Call) | `A8ZJ` | `comm-064` | **VRAM/PRAM probe** · BIOS assets |
 | [Shrek - Hassle at the Castle](Shrek-Hassle-at-the-Castle) | `AH4E` | `comm-037` | **VRAM/PRAM probe** · BIOS assets |
 | [SimCity 2000](SimCity-2000) | `A5CE` | `comm-017` | **VRAM/PRAM probe** · BIOS assets |
-| [Sims 2, The - Pets](Sims-2-The-Pets) | `B4OX` | `comm-015` | **Save format** · **Verified checksum** |
-| [Sims, The - Bustin' Out](Sims-The-Bustin-Out) | `ASIE` | `comm-006` | **Save format** · **Verified checksum** |
-| [Snap Kid's](Snap-Kids) | `AEAJ` | `—` | **Save format** · **Verified checksum** |
+| [Sims 2, The - Pets](Sims-2-The-Pets) | `B4OX` | `comm-015` | **Save file + format** · **Verified checksum** |
+| [Sims, The - Bustin' Out](Sims-The-Bustin-Out) | `ASIE` | `comm-006` | **Save file + format** · **Verified checksum** |
+| [Snap Kid's](Snap-Kids) | `AEAJ` | `—` | **Save file + format** · **Verified checksum** |
 | [Sonic Advance 2](Sonic-Advance-2) | `A2NE` | `comm-016` | **VRAM/PRAM probe** · BIOS assets |
 | [Space Channel 5 - Ulala's Cosmic Attack](Space-Channel-5-Ulalas-Cosmic-Attack) | `A5UE` | `comm-061` | **VRAM/PRAM probe** · BIOS assets |
 | [Spider-Man - Battle for New York](Spider-Man-Battle-for-New-York) | `BC9E` | `unclustered` | **DirectSound (6 samples)** |
 | [Spider-Man 2](Spider-Man-2) | `BSPI` | `comm-004` | **DirectSound (12 samples)** |
 | [Spider-Man 2](Spider-Man-2-BSPE) | `BSPE` | `comm-004` | **DirectSound (12 samples)** · BIOS assets |
-| [SpongeBob SquarePants and Friends - Battle for Volcano Island](SpongeBob-SquarePants-and-Friends-Battle-for-Volcano-Island) | `BNVP` | `comm-003` | **Save format** · **Verified checksum** |
+| [SpongeBob SquarePants and Friends - Battle for Volcano Island](SpongeBob-SquarePants-and-Friends-Battle-for-Volcano-Island) | `BNVP` | `comm-003` | **Save file + format** · **Verified checksum** |
 | [Spyro 2 - Season of Flame](Spyro-2-Season-of-Flame) | `A2SE` | `comm-003` | **VRAM/PRAM probe** · BIOS assets |
-| [Spyro Orange - The Cortex Conspiracy](Spyro-Orange-The-Cortex-Conspiracy) | `BSTE` | `comm-005` | **Save format** · **Verified checksum** |
+| [Spyro Orange - The Cortex Conspiracy](Spyro-Orange-The-Cortex-Conspiracy) | `BSTE` | `comm-005` | **Save file + format** · **Verified checksum** |
 | [Strawberry Shortcake - Sweet Dreams](Strawberry-Shortcake-Sweet-Dreams) | `B4TE` | `comm-031` | **VRAM/PRAM probe** · BIOS assets |
-| [Super Mario Advance 4 - Super Mario Bros. 3](Super-Mario-Advance-4-Super-Mario-Bros-3) | `AX4P` | `comm-001` | **Save format** · **Verified checksum** |
+| [Super Mario Advance 4 - Super Mario Bros. 3](Super-Mario-Advance-4-Super-Mario-Bros-3) | `AX4P` | `comm-001` | **Save file + format** · **Verified checksum** |
 
 ### T
 
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
-| [Tom Clancy's Rainbow Six - Rogue Spear](Tom-Clancys-Rainbow-Six-Rogue-Spear) | `AR6E` | `comm-007` | **Save format** · **Verified checksum** |
+| [Tom Clancy's Rainbow Six - Rogue Spear](Tom-Clancys-Rainbow-Six-Rogue-Spear) | `AR6E` | `comm-007` | **Save file + format** · **Verified checksum** |
 | [Top Gun - Combat Zones](Top-Gun-Combat-Zones) | `A2YE` | `comm-042` | **VRAM/PRAM probe** · BIOS assets |
 | [Top Gun - Firestorm Advance](Top-Gun-Firestorm-Advance) | `ATGE` | `comm-026` | **VRAM/PRAM probe** |
 
@@ -282,7 +282,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
-| [Urbz, The - Sims in the City](Urbz-The-Sims-in-the-City) | `BOCE` | `comm-006` | **Save format** · **Verified checksum** · BIOS assets |
+| [Urbz, The - Sims in the City](Urbz-The-Sims-in-the-City) | `BOCE` | `comm-006` | **Save file + format** · **Verified checksum** · BIOS assets |
 
 ### W
 
@@ -296,9 +296,9 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
-| [Yu-Gi-Oh! - Destiny Board Traveler](Yu-Gi-Oh-Destiny-Board-Traveler) | `BYDP` | `comm-001` | **Save format** · **Verified checksum** |
-| [Yu-Gi-Oh! - Reshef of Destruction](Yu-Gi-Oh-Reshef-of-Destruction) | `AY8E` | `comm-002` | **Save format** · **Verified checksum** · BIOS assets |
-| [Yu-Gi-Oh! Duel Monsters 7 - Kettou Toshi Densetsu](Yu-Gi-Oh-Duel-Monsters-7-Kettou-Toshi-Densetsu) | `AY7J` | `comm-002` | **Save format** · **Verified checksum** |
+| [Yu-Gi-Oh! - Destiny Board Traveler](Yu-Gi-Oh-Destiny-Board-Traveler) | `BYDP` | `comm-001` | **Save file + format** · **Verified checksum** |
+| [Yu-Gi-Oh! - Reshef of Destruction](Yu-Gi-Oh-Reshef-of-Destruction) | `AY8E` | `comm-002` | **Save file + format** · **Verified checksum** · BIOS assets |
+| [Yu-Gi-Oh! Duel Monsters 7 - Kettou Toshi Densetsu](Yu-Gi-Oh-Duel-Monsters-7-Kettou-Toshi-Densetsu) | `AY7J` | `comm-002` | **Save file + format** · **Verified checksum** |
 
 ### Z
 

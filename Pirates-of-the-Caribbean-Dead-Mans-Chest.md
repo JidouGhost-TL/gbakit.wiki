@@ -16,6 +16,8 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Pirates of the Caribbean - Dead Man's Chest Save Map](Pirates-of-the-Caribbean-Dead-Mans-Chest-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/pirates-of-the-caribbean-dead-mans-chest/pirates-of-the-caribbean-dead-mans-chest.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pirates-of-the-caribbean-dead-mans-chest/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `15` · **Caller Chains:** `5` · **Python-Verified Checksums:** `1`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`

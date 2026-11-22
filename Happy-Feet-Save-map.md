@@ -1,5 +1,9 @@
 > **[← Back to Happy Feet](Happy-Feet)** · **[Save Data Index](Save-Data)** · Release Key: `BH3P-r0-486e6f7427252adc` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/happy-feet/happy-feet.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/happy-feet/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format Reverse-Engineering Report — Happy Feet (Europe) (En,Fr,De,Es,It)
 
 - **Release Key:** `BH3P-r0-486e6f7427252adc`

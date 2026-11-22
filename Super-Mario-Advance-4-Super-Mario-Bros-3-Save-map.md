@@ -1,5 +1,9 @@
 > **[← Back to Super Mario Advance 4 - Super Mario Bros. 3](Super-Mario-Advance-4-Super-Mario-Bros-3)** · **[Save Data Index](Save-Data)** · Release Key: `AX4P-r0-8f5f0f3dc8dc2cc5` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (131,072 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/super-mario-advance-4-super-mario-bros-3/super-mario-advance-4-super-mario-bros-3.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/super-mario-advance-4-super-mario-bros-3/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format — Clean-Room Reverse-Engineering Report
 
 - **Title:** Super Mario Advance 4 — Super Mario Bros. 3 (Europe) (En,Fr,De,Es,It)

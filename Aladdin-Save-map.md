@@ -1,4 +1,8 @@
-> **[← Back to Aladdin](Aladdin-BADP)** · **[Save Data Index](Save-Data)** · Release Key: `BADP-r0-f42b1216b27bc47f` · Confidence: `MEDIUM`
+> **[← Back to Aladdin](Aladdin)** · **[Save Data Index](Save-Data)** · Release Key: `BADP-r0-f42b1216b27bc47f` · Confidence: `MEDIUM`
+
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/aladdin/aladdin.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/aladdin/save-format.json) (`gbakit-save-research/1`).
 
 # GBA Save Format Reverse-Engineering Report — Aladdin (Europe) (En,Fr,De,Es) (`BADP`)
 

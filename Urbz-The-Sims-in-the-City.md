@@ -16,6 +16,8 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Urbz, The - Sims in the City Save Map](Urbz-The-Sims-in-the-City-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (65,536 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/urbz-the-sims-in-the-city/urbz-the-sims-in-the-city.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/urbz-the-sims-in-the-city/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `25` · **Caller Chains:** `7` · **Python-Verified Checksums:** `2`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`

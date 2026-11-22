@@ -1,5 +1,9 @@
 > **[← Back to Bionicle - Matoran Adventures](Bionicle-Matoran-Adventures)** · **[Save Data Index](Save-Data)** · Release Key: `A5AE-r0-a0df916402b36c0b` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/bionicle-matoran-adventures/bionicle-matoran-adventures.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/bionicle-matoran-adventures/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Clean-Room Save Format Report — Bionicle: Matoran Adventures (USA, Europe) (En,Fr,De,Es,It,Nl,Sv,Da)
 
 - Release key: `A5AE-r0-a0df916402b36c0b`

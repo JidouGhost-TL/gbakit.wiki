@@ -1,5 +1,9 @@
 > **[← Back to Next Generation Tennis](Next-Generation-Tennis)** · **[Save Data Index](Save-Data)** · Release Key: `ATXP-r0-1780c4b6b73ce6e8` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/next-generation-tennis/next-generation-tennis.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/next-generation-tennis/save-format.json) (`gbakit-save-research/1`).
+
 # Next Generation Tennis (Europe) (En,Fr,De,Es,It,Pt) — Clean-Room GBA Save Format Report
 
 - Release key: `ATXP-r0-1780c4b6b73ce6e8`

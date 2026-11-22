@@ -1,5 +1,9 @@
 > **[← Back to Rayman - Hoodlums' Revenge](Rayman-Hoodlums-Revenge)** · **[Save Data Index](Save-Data)** · Release Key: `BRYP-r0-7669b9f2630d5eca` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/rayman-hoodlums-revenge/rayman-hoodlums-revenge.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/rayman-hoodlums-revenge/save-format.json) (`gbakit-save-research/1`).
+
 # GBA Save Format Report — Rayman - Hoodlums' Revenge (Europe) (BRYP)
 
 Clean-room analysis. Sources used only: `saves/*.sav` (2 × 512 B), `saves/hexdump_and_diffs.txt`, `ghidra/decompiled.c`, `ghidra/save_related_functions.c`, `ghidra/callgraph.json`, and standard GBA hardware addresses from PACKET.md. No third-party game data was used.

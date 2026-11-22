@@ -16,5 +16,7 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Barnyard Save Map](Barnyard-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/barnyard/barnyard.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/barnyard/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `12` · **Caller Chains:** `5` · **Python-Verified Checksums:** `1`

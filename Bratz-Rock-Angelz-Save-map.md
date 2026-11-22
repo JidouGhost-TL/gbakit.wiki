@@ -1,5 +1,9 @@
 > **[← Back to Bratz - Rock Angelz](Bratz-Rock-Angelz)** · **[Save Data Index](Save-Data)** · Release Key: `BRRE-r0-08f5dc54324dd7e9` · Confidence: `LOW`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/bratz-rock-angelz/bratz-rock-angelz.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/bratz-rock-angelz/save-format.json) (`gbakit-save-research/1`).
+
 # SAVE-FORMAT-REPORT — Bratz - Rock Angelz (USA, Europe) — Clean-Room GBA Save Format Analysis
 
 - **Title:** Bratz - Rock Angelz (USA, Europe)

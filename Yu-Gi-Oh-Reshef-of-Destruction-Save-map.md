@@ -1,5 +1,9 @@
 > **[← Back to Yu-Gi-Oh! - Reshef of Destruction](Yu-Gi-Oh-Reshef-of-Destruction)** · **[Save Data Index](Save-Data)** · Release Key: `AY8E-r0-b64014de39862621` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/yu-gi-oh-reshef-of-destruction/yu-gi-oh-reshef-of-destruction.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/yu-gi-oh-reshef-of-destruction/save-format.json) (`gbakit-save-research/1`).
+
 # Yu-Gi-Oh! - Reshef of Destruction (USA) — Clean-Room GBA Save Format Report
 
 Release Key: `AY8E-r0-b64014de39862621` · ROM SHA-256: `b64014de3986262114d7c6797bf92b97938d8bf2464f2b96071b3b41c25f4b8f`

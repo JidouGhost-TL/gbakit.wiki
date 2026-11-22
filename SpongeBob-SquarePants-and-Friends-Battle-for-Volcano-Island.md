@@ -16,5 +16,7 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[SpongeBob SquarePants and Friends - Battle for Volcano Island Save Map](SpongeBob-SquarePants-and-Friends-Battle-for-Volcano-Island-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/spongebob-squarepants-and-friends-battle-for-volcano-island/spongebob-squarepants-and-friends-battle-for-volcano-island.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/spongebob-squarepants-and-friends-battle-for-volcano-island/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `14` · **Caller Chains:** `6` · **Python-Verified Checksums:** `1`

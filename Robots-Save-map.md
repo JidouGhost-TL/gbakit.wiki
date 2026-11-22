@@ -1,5 +1,9 @@
 > **[← Back to Robots](Robots)** · **[Save Data Index](Save-Data)** · Release Key: `BRTP-r0-4ecd011cf0d9174c` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/robots/robots.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/robots/save-format.json) (`gbakit-save-research/1`).
+
 # Robots (Europe) (En,Fr,De,Es,It) — Clean-Room GBA Save Format Report
 
 - **Release Key:** `BRTP-r0-4ecd011cf0d9174c`

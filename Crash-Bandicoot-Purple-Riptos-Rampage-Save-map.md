@@ -1,5 +1,9 @@
 > **[← Back to Crash Bandicoot Purple - Ripto's Rampage](Crash-Bandicoot-Purple-Riptos-Rampage)** · **[Save Data Index](Save-Data)** · Release Key: `BD4E-r1-9600098f85758fe3` · Confidence: `MEDIUM`
 
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/crash-bandicoot-purple-riptos-rampage/crash-bandicoot-purple-riptos-rampage.sav) — raw battery-save dump captured from clean-room emulation.
+
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/crash-bandicoot-purple-riptos-rampage/save-format.json) (`gbakit-save-research/1`).
+
 # SAVE-FORMAT-REPORT — Crash Bandicoot Purple: Ripto's Rampage (USA) (Rev 1) — BD4E
 
 Clean-room analysis. Sources used only: `PACKET.md`, `saves/cap-00-future-0.sav`, `saves/cap-01-future-1.sav`, `saves/hexdump_and_diffs.txt`, `ghidra/decompiled.c` (421 functions), `ghidra/callgraph.json`, `ghidra/save_related_functions.c`. Plus standard GBA hardware facts named in the packet (EEPROM at `0x0D000000` via DMA3 `0x040000D4`, EWRAM `0x02000000`, IWRAM `0x03000000`). No third-party game-specific material was used. `states/` contains no save states.
