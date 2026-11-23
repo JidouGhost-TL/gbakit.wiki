@@ -201,3 +201,118 @@ python3 scripts/extract_corpus_multiboot.py \
 | `AGB TEST PRG` | `AGBJ` | 472 B | `0x0200010C` | Yes | Diagnostic | Sonic Advance + Sonic Battle | `9942b538...` |
 
 *(642 unique standalone MultiBoot binaries cataloged across 429 retail titles in `data/corpus-multiboot-catalog.json`)*
+
+---
+
+## 7. MultiBoot SIO 16-Bit Protocol Specification & Virtual Bootloader Architecture
+
+The Game Boy Advance Single-Cartridge MultiBoot protocol (`SWI 0x25`) executes over the standard 16-bit Multi-Play serial bus (`RCNT = 0x0000`, `SIOCNT` mode bits 12-13 = `10b`) clocked at **115,200 baud** (cycle period: 5,755 CPU clock cycles / ~343.02 µs latency per 16-bit transfer).
+
+### Master/Slave Handshake State Machine
+
+```
+      +-------------------------------------------------------------+
+      |               Master (Cartridge Host Unit 0)                |
+      +-------------------------------------------------------------+
+                                     |
+               Phase 1: Slave Detection (Broadcast 0x6200)
+                                     v
+       Master Word: 0x6200  <=================>  Slave Word: 0x7202
+                                     |
+               Phase 2: Header Stream (96 16-bit halfwords)
+                                     v
+       Master: header[i]    ==================>  Slave: ((96-i)<<8) | client_id
+                                     |
+               Phase 3: Seed & Key Exchange
+                                     v
+       Master: 0x6300|pal   ==================>  Slave: 0x7300 | client_seed
+       Master: 0x6400|chk   ==================>  Slave: 0x7300 | client_id
+                                     |
+               Phase 4: Encrypted EWRAM Payload Streaming
+                                     v
+       Master: EncLow16     ==================>  Slave: (4*i) | client_id
+       Master: EncHigh16    ==================>  Slave: (4*i + 2) | client_id
+                                     |
+               Phase 5: 16-Bit CRC Checksum Validation
+                                     v
+       Master: 0x0065 (End) ==================>  Slave: 0x0074 (Wait) -> 0x0075 (Ready)
+       Master: 0x0066 (CRC) ==================>  Slave: 0x0075 (Ready)
+       Master: crcC         <=================>  Slave: crcC (CRC-16 Authenticated)
+                                     |
+               Phase 6: Execution Handoff
+                                     v
+       Master: 0x0000 (Done) =================>  Slave: BIOS jumps to 0x020000C0
+```
+
+### Complete 7-Phase Packet Format & Sequence Table
+
+| Phase | Master Word (`SIOMULTI0`) | Slave Word (`SIOMULTI1`) | Protocol Meaning & Hardware Action |
+| --- | --- | --- | --- |
+| **1. Listening** | `0x0000` | `0x7202` | Client BIOS in MultiBoot listening loop (`Start+Select`). Bit 1 indicates Slave 1 connected. |
+| **2. Initiation** | `0x6200` (`CMD_POLL`) | `0x7202` | Master broadcasts multi-boot initiation command. Slave acknowledges readiness. |
+| **3. Header Stream** | `header[i]` (halfword 0..95) | `((96 - i) << 8) \| 1` | Streams 192 bytes of cartridge header (`0x00`..`0xBF`) to client EWRAM `0x02000000`. Slave decrements remaining count. |
+| **4. Palette & Seed** | `0x6300 \| palette` | `0x7300 \| client_seed` | Master transmits palette selection byte; Slave returns pseudo-random client entropy byte (`0x22`). |
+| **5. Confirmation** | `0x6400 \| handshake_chk` | `0x7300 \| client_id` | Master sends handshake confirmation byte (`0x11 + client_seed`); Slave returns unit identifier (`0x01`). |
+| **6. Encrypted Stream** | `data & 0xFFFF` (low 16) | `(i << 2) \| client_id` | Word `i` encrypted low halfword streamed into EWRAM. Slave echos byte offset. |
+| | `(data >> 16) & 0xFFFF` (high 16) | `((i << 2) + 2) \| client_id` | Word `i` encrypted high halfword streamed into EWRAM. Slave echos high halfword offset. |
+| **7. CRC Handshake** | `0x0065` (`CMD_ROM_END`) | `0x0074` (`ACK_ROM_END_WAIT`) | Master signals ROM payload transfer completion. Slave begins final CRC calculation. |
+| | `0x0065` (`CMD_ROM_END`) | `0x0075` (`ACK_ROM_END_READY`) | Slave signals completion of internal CRC computation. |
+| | `0x0066` (`CMD_FINAL_CRC`) | `0x0075` (`ACK_ROM_END_READY`) | Master announces that computed 16-bit CRC checksum value follows next. |
+| | `crcC` (`0x5494`) | `crcC` (`0x5494`) | Master and Slave exchange calculated CRC-16 checksums. Strict match required. |
+| **8. Handoff** | `0x0000` | `0x0000` | Master releases link bus. Slave BIOS transfers execution to EWRAM entrypoint `0x020000C0`. |
+
+### Cryptographic Algorithms & Checksum Equations
+
+#### 1. Seed Initialization & Progression
+The initial 32-bit encryption seed is derived from the master palette byte and slave client bytes:
+$$\text{seed}_0 = \text{palette} \mid (\text{client}_0 \ll 8) \mid (\text{client}_1 \ll 16) \mid (\text{client}_2 \ll 24)$$
+
+For each 32-bit payload word index $i \ge 0$, the pseudo-random seed progresses via the 32-bit linear congruential generator:
+$$\text{seed}_{i+1} = (\text{seed}_i \times \mathtt{0x6F646573} + 1) \bmod 2^{32}$$
+
+#### 2. Word Encryption & Decryption
+Each plain 32-bit word $W_i$ from payload address `0x000000C0 + 4*i` is scrambled symmetrically using address compensation and the evolved seed:
+$$\text{base}_i = W_i \oplus (\mathtt{0xFE000000} - 4i) \oplus \text{seed}_{i+1}$$
+$$\text{encrypted\_word}_i = \text{base}_i \oplus \mathtt{0x6465646F}$$
+
+- **Transmitted Low Halfword:** $\text{encrypted\_word}_i \ \& \ \mathtt{0xFFFF}$
+- **Transmitted High Halfword:** $(\text{encrypted\_word}_i \gg 16) \ \& \ \mathtt{0xFFFF}$
+
+Decryption operates by identical inverse operations:
+$$\text{base}_i = (\text{low} \mid (\text{high} \ll 16)) \oplus \mathtt{0x6465646F}$$
+$$W_i = \text{base}_i \oplus (\mathtt{0xFE000000} - 4i) \oplus \text{seed}_{i+1}$$
+
+#### 3. 16-Bit Running Polynomial CRC-16 Accumulator
+The MultiBoot CRC-16 accumulator begins with seed value `0xFFF8` and iterates bitwise over every plain 32-bit payload word with polynomial divisor `0xA517`:
+$$\text{CRC}_0 = \mathtt{0xFFF8}$$
+For each bit $b \in [0..31]$ of plain word $W$:
+$$\text{bit} = (\text{CRC} \oplus W) \ \& \ 1$$
+$$W = W \gg 1, \quad \text{CRC} = \text{CRC} \gg 1$$
+$$\text{if } \text{bit} \neq 0: \quad \text{CRC} = \text{CRC} \oplus \mathtt{0xA517}$$
+
+---
+
+## 8. Milestone 31 MultiBoot Handshake Progression Gallery
+
+Dual-instance progression verified over virtual SIO IPC socket tunnels connecting Master cartridge host (*Mario Kart: Super Circuit*, `AMKE`) and Slave console (blank GBA media running BIOS `SWI 0x25` MultiBoot bootstrap).
+
+| Milestone Stage | Master (Cartridge Host) | Slave (MultiBoot Client) | 480x160 Side-by-Side Dual Composite |
+| --- | --- | --- | --- |
+| **1. Boot (Frame 60)**<br>Slave BIOS listening mode (`0x7202`) | <img src="assets/link-sessions/MULTIBOOT/master_boot.png" width="180" /> | <img src="assets/link-sessions/MULTIBOOT/slave_boot.png" width="180" /> | <img src="assets/link-sessions/MULTIBOOT/dual_boot.png" width="360" /> |
+| **2. Handshake (Frame 180)**<br>Initiation `0x6200` & Header stream | <img src="assets/link-sessions/MULTIBOOT/master_handshake.png" width="180" /> | <img src="assets/link-sessions/MULTIBOOT/slave_handshake.png" width="180" /> | <img src="assets/link-sessions/MULTIBOOT/dual_handshake.png" width="360" /> |
+| **3. Streaming (Frame 270)**<br>Encrypted packets into EWRAM `0x02000000` | <img src="assets/link-sessions/MULTIBOOT/master_streaming.png" width="180" /> | <img src="assets/link-sessions/MULTIBOOT/slave_streaming.png" width="180" /> | <img src="assets/link-sessions/MULTIBOOT/dual_streaming.png" width="360" /> |
+| **4. Slave Running (Frame 360)**<br>CRC validated (`0x5494`), jump to `0x020000C0` | <img src="assets/link-sessions/MULTIBOOT/master_slave_running.png" width="180" /> | <img src="assets/link-sessions/MULTIBOOT/slave_slave_running.png" width="180" /> | <img src="assets/link-sessions/MULTIBOOT/dual_slave_running.png" width="360" /> |
+
+### gbakit MultiBoot Tooling Commands
+
+```bash
+# Serve standalone MultiBoot payload over virtual SIO socket:
+gbakit multiboot serve data/multiboot/mario-kart-amke.mb --socket /tmp/sio_mb.sock --baud 115200
+
+# Inspect and verify MultiBoot session verification ledger:
+gbakit link dissect data/multiboot-handshake-verification.json
+
+# Extract full JSON protocol analysis:
+gbakit link dissect data/multiboot-handshake-verification.json --json
+```
+

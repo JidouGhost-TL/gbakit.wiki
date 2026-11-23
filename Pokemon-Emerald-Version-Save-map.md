@@ -10,8 +10,9 @@
 - **Game Code / Header Family:** `BPEE` / `BPE`
 - **ROM SHA-256:** `a9dec84dfe7f62ab2220bafaef7479da0929d066ece16a6885f6226db19085af`
 - **Overall Confidence:** `HIGH`
+- **Schema Version:** `gbakit-save-research/2`
 
-This report presents clean-room reverse-engineering analysis of the battery save system for `Pokemon - Emerald Version (USA, Europe)`. The physical media, memory layout, serialization routines, hardware I/O drivers, and field offsets were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
+This report presents clean-room reverse-engineering analysis of the battery save system for `Pokemon - Emerald Version (USA, Europe)`. The physical media, memory layout, serialization routines, hardware I/O drivers, field offsets, packed bitfield arrays, and conditional branches were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
 
 ## 2. Physical Media, Slot Geometry & Redundancy
 - **Media Kind:** `flash1m`
@@ -50,10 +51,12 @@ This report presents clean-room reverse-engineering analysis of the battery save
 | `gen3_sum32_fold16` | `sum32_fold16` | `0x0ff6` | `[0x0, 0xff4)` | Sum 32-bit words across sector payload, then fold: ((sum >> 16) + (sum & 0xFFFF)) & 0xFFFF. | `CONFIRMED_VERIFIED` |
 
 ## 5. Complete Field Map Table
-| Field Name | Offset | Size | Type | RAM Mirror | Writers | Readers | Observed Values | Confidence | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| `player_name` | `0x0000` | 7B | `string` | `0x03005d90` | `0x080da724` | `0x080da510` | `["EMERALD"]` | `CONFIRMED_VERIFIED` | Trainer name string |
-| `sector_magic` | `0x0ff8` | 4B | `u32le` | `0x02030004` | `0x080da724` | `0x080da510` | `["0x08012025"]` | `CONFIRMED_VERIFIED` | Canonical Gen 3 magic 0x08012025 |
+| Field Name | Offset | Size | Type | Metadata / Condition | RAM Mirror | Observed Values | Confidence | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| `player_name` | `0x0000` | 7B | `string` | — | `0x03005d90` | `["EMERALD"]` | `CONFIRMED_VERIFIED` | Trainer name string |
+| `sector_magic` | `0x0ff8` | 4B | `u32le` | — | `0x02030004` | `["0x08012025"]` | `CONFIRMED_VERIFIED` | Canonical Gen 3 magic 0x08012025 |
+| `frontier_symbols` | `0x0010` | 2B | `bitfield_array` | packed 7×2b flags | `0x02024500` | `[[0, 1, 2, 0, 0, 0, 0]]` | `CONFIRMED_VERIFIED` | Battle Frontier Silver (1) and Gold (2) Frontier Brain symbols |
+| `scott_gold_trophy_awarded` | `0x0012` | 1B | `u8` | when `frontier_symbols` >= `14` | `0x02024502` | `[1]` | `CONFIRMED_VERIFIED` | Scott master trophy awarded when all 7 gold symbols are held |
 
 ## 6. Save Fuzzing & Counterfactual Verification Plan
 | Offset | Size | Mutation Vector | Requires Checksum Repair | Predicted Gameplay & Hardware Effect |

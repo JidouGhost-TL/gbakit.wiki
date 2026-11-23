@@ -1,6 +1,6 @@
 # WarioWare - Twisted!
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/RZWE-r0-ee1f05e0dde1ca1c.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/RZWE-r0-ee1f05e0dde1ca1c.html)** · **[Save Format Map](WarioWare-Twisted-Save-map)**
 
 - **Full Release Title:** WarioWare - Twisted! (USA, Australia)
 - **Game Code / Family:** `RZWE` / `RZW`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/RZWE-r0-ee1f05e0dde1ca1c-boot.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[WarioWare - Twisted! Save Map](WarioWare-Twisted-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/warioware-twisted/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `6` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
 ## Cartridge Hardware & Physical Peripherals
 

@@ -1,17 +1,17 @@
 # Pokemon - 10th Anniversary Distribution
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BUUJ-r0-f3d88b18ac03239f.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BUUJ-r0-d44fedc2b80480e2.html)**
 
-- **Full Release Title:** Pokemon - 10th Anniversary Distribution (Europe) (Kiosk)
+- **Full Release Title:** Pokemon - 10th Anniversary Distribution (Italy) (Kiosk)
 - **Game Code / Family:** `BUUJ` / `BUU`
-- **Release Key:** `BUUJ-r0-f3d88b18ac03239f`
+- **Release Key:** `BUUJ-r0-d44fedc2b80480e2`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 
 ## Cartridge Hardware & Physical Peripherals
 
 - **Physical Peripherals:** ⏰ Real-Time Clock (RTC)
-- **RTC SDK Signature:** `SIIRTC_V001` at offset `0x005f14`
+- **RTC SDK Signature:** `SIIRTC_V001` at offset `0x005fa0`
 - **Cartridge GPIO Register:** `0x080000C4` (`GPIO_PORT_DIRECTION`) · `4` load references in code
 - **Cartridge GPIO Register:** `0x080000C6` (`GPIO_PORT_DATA`) · `4` load references in code
 - **Cartridge GPIO Register:** `0x080000C8` (`GPIO_PORT_CONTROL`) · `2` load references in code

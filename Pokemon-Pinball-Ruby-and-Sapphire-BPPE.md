@@ -1,6 +1,6 @@
 # Pokemon Pinball - Ruby & Sapphire
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BPPE-r0-1a2bbb845456873d.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BPPE-r0-1a2bbb845456873d.html)** · **[Save Format Map](Pokemon-Pinball-Ruby-and-Sapphire-BPPE-Save-map)**
 
 - **Full Release Title:** Pokemon Pinball - Ruby & Sapphire (USA)
 - **Game Code / Family:** `BPPE` / `BPP`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/BPPE-r0-1a2bbb845456873d-boot.png) ![Loaded](screenshots/BPPE-r0-1a2bbb845456873d-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Pokemon Pinball - Ruby & Sapphire Save Map](Pokemon-Pinball-Ruby-and-Sapphire-BPPE-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pokemon-pinball-ruby-and-sapphire-bppe/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `7` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
 ## Assets, Graphics & Audio
 

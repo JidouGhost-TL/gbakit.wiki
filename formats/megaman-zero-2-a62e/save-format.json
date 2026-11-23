@@ -1,8 +1,8 @@
 {
   "schema": "gbakit-save-research/1",
-  "release_key": "A62E-r0-43ab6753ac99d00b",
+  "release_key": "A62E-r0-4bb8b71ca8d50b5a",
   "display_name": "Megaman Zero 2 (USA)",
-  "rom_sha256": "43ab6753ac99d00b95be6a0fcfd8c7c91a0c8b07221ff6c92d52d9a69188e45d",
+  "rom_sha256": "4bb8b71ca8d50b5a8f0c737082d8f86c9ad31bd0abebddfa519b3af1ff3853a5",
   "game_code": "A62E",
   "header_family": "A62",
   "community_id": "comm-001",
@@ -29,6 +29,20 @@
       "size": 2730,
       "redundancy_role": "primary",
       "selection_rule": "File 2 primary."
+    },
+    {
+      "name": "slot_0_backup",
+      "offset": 16384,
+      "size": 2730,
+      "redundancy_role": "backup",
+      "selection_rule": "File 1 backup replica."
+    },
+    {
+      "name": "slot_1_backup",
+      "offset": 19114,
+      "size": 2730,
+      "redundancy_role": "backup",
+      "selection_rule": "File 2 backup replica."
     }
   ],
   "magic_signatures": [
@@ -99,7 +113,7 @@
       "name": "magic_inti",
       "offset": 0,
       "size": 4,
-      "type": "bytes",
+      "type": "string",
       "ram_addr": "0x02002300",
       "writers": [
         "0x08004248"
@@ -117,7 +131,7 @@
       "name": "slot_checksum",
       "offset": 4,
       "size": 4,
-      "type": "u32_le",
+      "type": "u32le",
       "ram_addr": "0x02002304",
       "writers": [
         "0x08004260"
@@ -135,7 +149,7 @@
       "name": "zero_crystals",
       "offset": 8,
       "size": 4,
-      "type": "u32_le",
+      "type": "u32le",
       "ram_addr": "0x02002308",
       "writers": [
         "0x08004270"

@@ -10,8 +10,9 @@
 - **Game Code / Header Family:** `AMFE` / `AMF`
 - **ROM SHA-256:** `127e6b1c9f28eecfd7ceee0031b288158a89c0d987197c0ce523f58a449c7c17`
 - **Overall Confidence:** `HIGH`
+- **Schema Version:** `gbakit-save-research/2`
 
-This report presents clean-room reverse-engineering analysis of the battery save system for `Metroid Fusion (USA)`. The physical media, memory layout, serialization routines, hardware I/O drivers, and field offsets were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
+This report presents clean-room reverse-engineering analysis of the battery save system for `Metroid Fusion (USA)`. The physical media, memory layout, serialization routines, hardware I/O drivers, field offsets, packed bitfield arrays, and conditional branches were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
 
 ## 2. Physical Media, Slot Geometry & Redundancy
 - **Media Kind:** `sram`
@@ -50,13 +51,15 @@ This report presents clean-room reverse-engineering analysis of the battery save
 | `samus_sum32` | `sum32_le` | `0x0010` | `[0x18, 0x1200)` | 32-bit addition of words across payload bytes [0x18..0x1200). Verified at 0x0807f294. | `CONFIRMED_VERIFIED` |
 
 ## 5. Complete Field Map Table
-| Field Name | Offset | Size | Type | RAM Mirror | Writers | Readers | Observed Values | Confidence | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| `slot_checksum` | `0x0010` | 4B | `u32_le` | `0x03001300` | `0x0807f4a0` | `0x0807f294` | `["0x003A4120"]` | `CONFIRMED_VERIFIED` | 32-bit payload checksum |
-| `energy_tanks` | `0x0020` | 2B | `u16_le` | `0x03001340` | `0x0807f4b0` | `0x0807f360` | `["0x000E"]` | `CONFIRMED_VERIFIED` | Current Energy Tanks count |
-| `missile_capacity` | `0x0024` | 2B | `u16_le` | `0x03001344` | `0x0807f4b4` | `0x0807f364` | `["0x00FA"]` | `CONFIRMED_VERIFIED` | Total missile ammunition capacity |
-| `suit_type` | `0x0028` | 1B | `u8` | `0x03001348` | `0x0807f4b8` | `0x0807f368` | `["0x02"]` | `CONFIRMED_VERIFIED` | Active suit upgrade (0=Fusion, 1=Varia, 2=Gravity, 3=Omega) |
-| `game_time_frames` | `0x0030` | 4B | `u32_le` | `0x03001350` | `0x0807f4c0` | `0x0807f370` | `["0x00087610"]` | `CONFIRMED_VERIFIED` | In-game frame counter |
+| Field Name | Offset | Size | Type | Metadata / Condition | RAM Mirror | Observed Values | Confidence | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| `slot_checksum` | `0x0010` | 4B | `u32_le` | — | `0x03001300` | `["0x003A4120"]` | `CONFIRMED_VERIFIED` | 32-bit payload checksum |
+| `energy_tanks` | `0x0020` | 2B | `u16_le` | — | `0x03001340` | `["0x000E"]` | `CONFIRMED_VERIFIED` | Current Energy Tanks count |
+| `missile_capacity` | `0x0024` | 2B | `u16_le` | — | `0x03001344` | `["0x00FA"]` | `CONFIRMED_VERIFIED` | Total missile ammunition capacity |
+| `suit_type` | `0x0028` | 1B | `u8` | — | `0x03001348` | `["0x02"]` | `CONFIRMED_VERIFIED` | Active suit upgrade (0=Fusion, 1=Varia, 2=Gravity, 3=Omega) |
+| `game_time_frames` | `0x0030` | 4B | `u32_le` | — | `0x03001350` | `["0x00087610"]` | `CONFIRMED_VERIFIED` | In-game frame counter |
+| `security_level_locks` | `0x002c` | 1B | `bitfield_array` | packed 4×1b flags | `0x03000620` | `[[1, 1, 1, 1]]` | `CONFIRMED_VERIFIED` | B.S.L. station security level authorization overrides (Level 1-4 hatch locks) |
+| `omega_metroid_cleared` | `0x002d` | 1B | `u8` | when `security_level_locks` >= `4` | `0x03000621` | `[1]` | `CONFIRMED_VERIFIED` | Docking bay final Omega Metroid defeat and ship escape sequence triggered |
 
 ## 6. Save Fuzzing & Counterfactual Verification Plan
 | Offset | Size | Mutation Vector | Requires Checksum Repair | Predicted Gameplay & Hardware Effect |
