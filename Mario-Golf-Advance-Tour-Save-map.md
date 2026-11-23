@@ -1,8 +1,8 @@
-> **[← Back to Mario Golf - Advance Tour](Mario-Golf-Advance-Tour-BMGU)** · **[Save Data Index](Save-Data)** · Release Key: `BMGU-r0-95549077594083a8` · Confidence: `MEDIUM`
+> **[← Back to Mario Golf - Advance Tour](Mario-Golf-Advance-Tour)** · **[Save Data Index](Save-Data)** · Release Key: `BMGU-r0-95549077594083a8` · Confidence: `MEDIUM`
 
-**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/mario-golf-advance-tour-bmgu/mario-golf-advance-tour-bmgu.sav) — raw battery-save dump captured from clean-room emulation.
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/mario-golf-advance-tour/mario-golf-advance-tour.sav) — raw battery-save dump captured from clean-room emulation.
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/mario-golf-advance-tour-bmgu/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/mario-golf-advance-tour/save-format.json) (`gbakit-save-research/1`).
 
 # Mario Golf - Advance Tour (Australia) — Clean-Room Save Format Report
 

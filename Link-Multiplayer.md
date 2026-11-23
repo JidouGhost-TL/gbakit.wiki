@@ -218,9 +218,9 @@ The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into t
 | [Pokemon - Sapphire Version](Pokemon-Sapphire-Version-AXPE-2) | `AXPE` | **🎮 4P Link** · **📺 Joybus** · **💾 MultiBoot** | Cable Club trading and link battling with Ruby and Emerald. |
 | [Pokemon - Emerald Version](Pokemon-Emerald-Version) | `BPEE` | **🎮 4P Link** · **📺 Joybus** · **📡 Wireless** · **💾 MultiBoot** | Battle Frontier Multi-Battle mode, wireless Union Room, Berry Crusher. |
 | [Golden Sun](Golden-Sun) | `AGSE` | **🎮 4P Link** · **💾 MultiBoot** | Link battle arena duel mode using saved party data. |
-| **Golden Sun: The Lost Age** | `AGFE` | **🎮 4P Link** · **💾 MultiBoot** | Serial link cable character transfer and arena battling. |
+| [Golden Sun: The Lost Age](Golden-Sun-The-Lost-Age-AGFE) | `AGFE` | **🎮 4P Link** · **💾 MultiBoot** | Serial link cable character transfer and arena battling. |
 | **Sonic Advance** | `ASOE` | **🎮 4P Link** · **💾 MultiBoot** | 4-player competitive race mode and single-cartridge Chao hunt. |
-| [Kirby & The Amazing Mirror](Kirby-and-The-Amazing-Mirror) | `B8KE` | **🎮 4P Link** · **💾 MultiBoot** | 4-player cooperative labyrinth exploration and Cell Phone warp summons. |
+| [Kirby & The Amazing Mirror](Kirby-and-The-Amazing-Mirror-B8KE) | `B8KE` | **🎮 4P Link** · **💾 MultiBoot** | 4-player cooperative labyrinth exploration and Cell Phone warp summons. |
 | **F-Zero: Maximum Velocity** | `AFZE` | **🎮 4P Link** · **💾 MultiBoot** | High-speed 4-player futuristic hovercar Grand Prix. |
 
 ### Top Featured GameCube Joybus Titles (DOL-011 Link Cable)
@@ -233,8 +233,8 @@ The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into t
 | [Pokemon Ruby & Sapphire](Pokemon-Ruby-Version-AXVE-2) | `AXVE` | *Pokemon Colosseum / XD* | Uploads 3D party pokemon for colosseum battles and trade transfers. |
 | [Mario Golf: Advance Tour](Mario-Golf-Advance-Tour-BMGE-2) | `BMGE` | *Mario Golf: Toadstool Tour* | Transfers custom GBA golfers with gained experience levels into 3D GameCube tournaments. |
 | [Mario Tennis: Power Tour](Mario-Tennis-Power-Tour-BTME) | `BTME` | *Mario Power Tennis* | Transfers customized RPG tennis characters into GameCube tournaments. |
-| **Sonic Advance 3** | `B3SE` | *Sonic Adventure 2: Battle* | Transfers virtual pet Chao into the GBA Tiny Chao Garden for handheld nurturing. |
-| [Mega Man Zero 3](Megaman-Zero-3) | `BZ3E` | *Mega Man Network Transmission* | Unlocks hidden cyber-elf cards, chip customizers, and battle modifications. |
+| [Sonic Advance 3](Sonic-Advance-3) | `B3SE` | *Sonic Adventure 2: Battle* | Transfers virtual pet Chao into the GBA Tiny Chao Garden for handheld nurturing. |
+| [Mega Man Zero 3](Megaman-Zero-3-BZ3E) | `BZ3E` | *Mega Man Network Transmission* | Unlocks hidden cyber-elf cards, chip customizers, and battle modifications. |
 
 ### Top Featured Nintendo Wireless Adapter Titles (AGB-015 RFU)
 
@@ -247,7 +247,7 @@ The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into t
 | [Mega Man Battle Network 5: Team Colonel](Megaman-Battle-Network-5-Team-Colonel-BRKE) | `BRKE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Wireless cross-team battling and Navi chip distribution. |
 | [Shin Bokura no Taiyou: Gyakushuu no Sabata (Boktai 3)](Shin-Bokura-no-Taiyou-Gyakushuu-no-Sabata) | `U33J` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless sunlight energy transfer, Crossover Battles with Mega Man, multiplayer co-op. |
 | [Sennen Kazoku](Sennen-Kazoku-BKAJ-2) | `BKAJ` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Nintendo spiritual successor to Tamagotchi with wireless family visiting. |
-| [Digimon Racing](Digimon-Racing) | `BDGP` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless 4-player kart racing and item combat across radio channels. |
+| [Digimon Racing](Digimon-Racing-BDGP) | `BDGP` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless 4-player kart racing and item combat across radio channels. |
 | [Classic NES Series: Dr. Mario](Classic-NES-Series-Dr-Mario) | `FDME` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Wireless 2-player competitive pill matching and virus clearing. |
 
 ---
@@ -380,4 +380,3 @@ gbakit link dissect data/advance-wars-link-verification.json --json
 - **Register Shift Maps:** Reconstructs full 4-node `SIOMULTI0..3` register snapshots for every transfer.
 - **Protocol Classification:** Automatically identifies Pokemon Cable Club, Advance Wars Link, MultiBoot, and standard multi-play protocols.
 - **Checksum Integrity:** Validates additive word checksums and CRC-16 signatures across all packet exchanges.
-
