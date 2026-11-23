@@ -19,7 +19,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/brother-bear/brother-bear.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/brother-bear/save-format.json)
 - **Confidence:** `LOW`
-- **Mapped Fields:** `14` · **Caller Chains:** `5` · **Python-Verified Checksums:** `1`
+- **Mapped Fields:** `14` · **Caller Chains:** `5` · **Python-Verified Checksums:** `2`
 
 ## Assets, Graphics & Audio
 

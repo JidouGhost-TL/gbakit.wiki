@@ -1,16 +1,16 @@
 # Sonic Pinball Party
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A3VE-r0-5690eb0a58ac2461.html)** · **[Save Format Map](Sonic-Pinball-Party-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A86J-r0-cd45bf565840e4b3.html)** · **[Save Format Map](Sonic-Pinball-Party-Save-map)**
 
-- **Full Release Title:** Sonic Pinball Party (USA) (En,Ja,Fr,De,Es,It)
-- **Game Code / Family:** `A3VE` / `A3V`
-- **Release Key:** `A3VE-r0-5690eb0a58ac2461`
+- **Full Release Title:** Sonic Pinball Party (Japan) (En,Ja,Fr,De,Es,It)
+- **Game Code / Family:** `A86J` / `A86`
+- **Release Key:** `A86J-r0-cd45bf565840e4b3`
 - **Engine / SDK Community:** `comm-016`
 - **Battery Save Media:** `Flash 512K`
 
 ## Screenshots
 
-![Boot](screenshots/A3VE-r0-5690eb0a58ac2461-boot.png) ![Loaded](screenshots/A3VE-r0-5690eb0a58ac2461-loaded.png)
+![Boot](screenshots/A86J-r0-cd45bf565840e4b3-boot.png) ![Loaded](screenshots/A86J-r0-cd45bf565840e4b3-loaded.png)
 
 ## Battery Save Format
 
@@ -19,7 +19,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (65,536 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/sonic-pinball-party/sonic-pinball-party.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/sonic-pinball-party/save-format.json)
 - **Confidence:** `MEDIUM`
-- **Mapped Fields:** `14` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
+- **Mapped Fields:** `31` · **Caller Chains:** `5` · **Python-Verified Checksums:** `1`
 
 ## Assets, Graphics & Audio
 

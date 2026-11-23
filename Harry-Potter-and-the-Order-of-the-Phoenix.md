@@ -1,0 +1,26 @@
+# Harry Potter and the Order of the Phoenix
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BJXE-r0-34391a3e3c7e2956.html)** · **[Save Format Map](Harry-Potter-and-the-Order-of-the-Phoenix-Save-map)**
+
+- **Full Release Title:** Harry Potter and the Order of the Phoenix (USA, Europe) (En,Fr,De,Es,It,Nl,Da)
+- **Game Code / Family:** `BJXE` / `BJX`
+- **Release Key:** `BJXE-r0-34391a3e3c7e2956`
+- **Engine / SDK Community:** `comm-006`
+- **Battery Save Media:** `EEPROM 4K`
+
+## Screenshots
+
+![Boot](screenshots/BJXE-r0-34391a3e3c7e2956-boot.png) ![Loaded](screenshots/BJXE-r0-34391a3e3c7e2956-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Harry Potter and the Order of the Phoenix Save Map](Harry-Potter-and-the-Order-of-the-Phoenix-Save-map)**.
+
+- **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/harry-potter-and-the-order-of-the-phoenix/harry-potter-and-the-order-of-the-phoenix.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/harry-potter-and-the-order-of-the-phoenix/save-format.json)
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `6` · **Caller Chains:** `3` · **Python-Verified Checksums:** `2`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `1` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V124`

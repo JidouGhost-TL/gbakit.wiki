@@ -19,7 +19,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/premier-action-soccer/premier-action-soccer.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/premier-action-soccer/save-format.json)
 - **Confidence:** `MEDIUM`
-- **Mapped Fields:** `6` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
+- **Mapped Fields:** `6` · **Caller Chains:** `2` · **Python-Verified Checksums:** `1`
 
 ## Assets, Graphics & Audio
 

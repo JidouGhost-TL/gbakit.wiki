@@ -19,4 +19,4 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/yu-gi-oh-duel-monsters-gx-mezase-duel-king/yu-gi-oh-duel-monsters-gx-mezase-duel-king.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/yu-gi-oh-duel-monsters-gx-mezase-duel-king/save-format.json)
 - **Confidence:** `LOW`
-- **Mapped Fields:** `21` · **Caller Chains:** `8` · **Python-Verified Checksums:** `0`
+- **Mapped Fields:** `21` · **Caller Chains:** `8` · **Python-Verified Checksums:** `2`

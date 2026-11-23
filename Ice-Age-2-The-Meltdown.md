@@ -19,5 +19,5 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/ice-age-2-the-meltdown/ice-age-2-the-meltdown.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/ice-age-2-the-meltdown/save-format.json)
 - **Confidence:** `MEDIUM`
-- **Mapped Fields:** `12` · **Caller Chains:** `6` · **Python-Verified Checksums:** `1`
+- **Mapped Fields:** `12` · **Caller Chains:** `6` · **Python-Verified Checksums:** `2`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`

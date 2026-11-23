@@ -19,7 +19,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/matantei-loki-ragnarok-gensou-no-labyrinth/matantei-loki-ragnarok-gensou-no-labyrinth.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/matantei-loki-ragnarok-gensou-no-labyrinth/save-format.json)
 - **Confidence:** `MEDIUM`
-- **Mapped Fields:** `10` · **Caller Chains:** `5` · **Python-Verified Checksums:** `0`
+- **Mapped Fields:** `10` · **Caller Chains:** `5` · **Python-Verified Checksums:** `1`
 
 ## Assets, Graphics & Audio
 

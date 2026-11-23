@@ -15,4 +15,4 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (65,536 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/advance-wars-2-black-hole-rising/advance-wars-2-black-hole-rising.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/advance-wars-2-black-hole-rising/save-format.json)
 - **Confidence:** `MEDIUM`
-- **Mapped Fields:** `19` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
+- **Mapped Fields:** `19` · **Caller Chains:** `2` · **Python-Verified Checksums:** `2`

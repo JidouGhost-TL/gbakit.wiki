@@ -19,4 +19,4 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/penny-racers/penny-racers.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/penny-racers/save-format.json)
 - **Confidence:** `MEDIUM`
-- **Mapped Fields:** `15` · **Caller Chains:** `5` · **Python-Verified Checksums:** `0`
+- **Mapped Fields:** `15` · **Caller Chains:** `5` · **Python-Verified Checksums:** `1`

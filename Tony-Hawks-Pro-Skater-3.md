@@ -19,4 +19,4 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/tony-hawks-pro-skater-3/tony-hawks-pro-skater-3.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/tony-hawks-pro-skater-3/save-format.json)
 - **Confidence:** `MEDIUM`
-- **Mapped Fields:** `7` · **Caller Chains:** `6` · **Python-Verified Checksums:** `0`
+- **Mapped Fields:** `7` · **Caller Chains:** `6` · **Python-Verified Checksums:** `1`

@@ -1,32 +1,90 @@
 {
   "schema": "gbakit-save-research/1",
-  "release_key": "A3VE-r0-5690eb0a58ac2461",
-  "display_name": "Sonic Pinball Party (USA) (En,Ja,Fr,De,Es,It)",
-  "rom_sha256": "5690eb0a58ac24616fd6747a8aedddc7777f28d6f3579cb4428ea8fa5d30208b",
-  "game_code": "A3VE",
-  "header_family": "A3V",
+  "release_key": "A86J-r0-cd45bf565840e4b3",
+  "display_name": "Sonic Pinball Party (Japan) (En,Ja,Fr,De,Es,It)",
+  "rom_sha256": "cd45bf565840e4b32e40e9262acf66ca15be072d5191447e326e48ad2de41565",
+  "game_code": "A86J",
+  "header_family": "A86",
   "community_id": "comm-016",
   "overall_confidence": "MEDIUM",
   "media": {
     "kind": "flash512",
     "size_bytes": 65536,
-    "sdk_tags": ["FLASH512_V131@2922592"],
+    "sdk_tags": [
+      "FLASH512_V131@2922596"
+    ],
     "fill_byte": "0xff"
   },
   "slots_and_copies": [
     {
-      "name": "slot_0",
+      "name": "sector_0",
       "offset": 0,
       "size": 4096,
       "redundancy_role": "primary",
-      "selection_rule": "Compare 4-byte LE sequence counter at record offset 0x08 against slot_1's counter; the sector with the numerically higher value is the authoritative/newest copy (observed: slot_0 counter=1 stayed while slot_1 counter=2 was written as the newer copy)."
+      "selection_rule": "Ring of 10 rotating 0x1000 sectors. Loader (FUN_08048dd0) reads sectors 0..9, keeps those with magic SONIC_PB and checksum match, selects the one with the largest 64-bit sequence counter at +8; writer (FUN_08049644) writes sector (seq-1)%10. Sampled files only populate sectors 0-1; sectors 2-9 are 0xFF."
     },
     {
-      "name": "slot_1",
+      "name": "sector_1",
       "offset": 4096,
       "size": 4096,
       "redundancy_role": "backup",
-      "selection_rule": "Holds the previous-generation copy once slot_0 has been superseded; becomes authoritative once its counter exceeds the other slot's."
+      "selection_rule": "Ring of 10 rotating 0x1000 sectors. Loader (FUN_08048dd0) reads sectors 0..9, keeps those with magic SONIC_PB and checksum match, selects the one with the largest 64-bit sequence counter at +8; writer (FUN_08049644) writes sector (seq-1)%10. Sampled files only populate sectors 0-1; sectors 2-9 are 0xFF."
+    },
+    {
+      "name": "sector_2",
+      "offset": 8192,
+      "size": 4096,
+      "redundancy_role": "backup",
+      "selection_rule": "Ring of 10 rotating 0x1000 sectors. Loader (FUN_08048dd0) reads sectors 0..9, keeps those with magic SONIC_PB and checksum match, selects the one with the largest 64-bit sequence counter at +8; writer (FUN_08049644) writes sector (seq-1)%10. Sampled files only populate sectors 0-1; sectors 2-9 are 0xFF."
+    },
+    {
+      "name": "sector_3",
+      "offset": 12288,
+      "size": 4096,
+      "redundancy_role": "backup",
+      "selection_rule": "Ring of 10 rotating 0x1000 sectors. Loader (FUN_08048dd0) reads sectors 0..9, keeps those with magic SONIC_PB and checksum match, selects the one with the largest 64-bit sequence counter at +8; writer (FUN_08049644) writes sector (seq-1)%10. Sampled files only populate sectors 0-1; sectors 2-9 are 0xFF."
+    },
+    {
+      "name": "sector_4",
+      "offset": 16384,
+      "size": 4096,
+      "redundancy_role": "backup",
+      "selection_rule": "Ring of 10 rotating 0x1000 sectors. Loader (FUN_08048dd0) reads sectors 0..9, keeps those with magic SONIC_PB and checksum match, selects the one with the largest 64-bit sequence counter at +8; writer (FUN_08049644) writes sector (seq-1)%10. Sampled files only populate sectors 0-1; sectors 2-9 are 0xFF."
+    },
+    {
+      "name": "sector_5",
+      "offset": 20480,
+      "size": 4096,
+      "redundancy_role": "backup",
+      "selection_rule": "Ring of 10 rotating 0x1000 sectors. Loader (FUN_08048dd0) reads sectors 0..9, keeps those with magic SONIC_PB and checksum match, selects the one with the largest 64-bit sequence counter at +8; writer (FUN_08049644) writes sector (seq-1)%10. Sampled files only populate sectors 0-1; sectors 2-9 are 0xFF."
+    },
+    {
+      "name": "sector_6",
+      "offset": 24576,
+      "size": 4096,
+      "redundancy_role": "backup",
+      "selection_rule": "Ring of 10 rotating 0x1000 sectors. Loader (FUN_08048dd0) reads sectors 0..9, keeps those with magic SONIC_PB and checksum match, selects the one with the largest 64-bit sequence counter at +8; writer (FUN_08049644) writes sector (seq-1)%10. Sampled files only populate sectors 0-1; sectors 2-9 are 0xFF."
+    },
+    {
+      "name": "sector_7",
+      "offset": 28672,
+      "size": 4096,
+      "redundancy_role": "backup",
+      "selection_rule": "Ring of 10 rotating 0x1000 sectors. Loader (FUN_08048dd0) reads sectors 0..9, keeps those with magic SONIC_PB and checksum match, selects the one with the largest 64-bit sequence counter at +8; writer (FUN_08049644) writes sector (seq-1)%10. Sampled files only populate sectors 0-1; sectors 2-9 are 0xFF."
+    },
+    {
+      "name": "sector_8",
+      "offset": 32768,
+      "size": 4096,
+      "redundancy_role": "backup",
+      "selection_rule": "Ring of 10 rotating 0x1000 sectors. Loader (FUN_08048dd0) reads sectors 0..9, keeps those with magic SONIC_PB and checksum match, selects the one with the largest 64-bit sequence counter at +8; writer (FUN_08049644) writes sector (seq-1)%10. Sampled files only populate sectors 0-1; sectors 2-9 are 0xFF."
+    },
+    {
+      "name": "sector_9",
+      "offset": 36864,
+      "size": 4096,
+      "redundancy_role": "backup",
+      "selection_rule": "Ring of 10 rotating 0x1000 sectors. Loader (FUN_08048dd0) reads sectors 0..9, keeps those with magic SONIC_PB and checksum match, selects the one with the largest 64-bit sequence counter at +8; writer (FUN_08049644) writes sector (seq-1)%10. Sampled files only populate sectors 0-1; sectors 2-9 are 0xFF."
     }
   ],
   "magic_signatures": [
@@ -34,296 +92,956 @@
       "offset": 0,
       "bytes_hex": "534f4e49435f5042",
       "ascii": "SONIC_PB",
-      "verified_in_code": false,
+      "verified_in_code": true,
       "verified_in_sav": true,
-      "function_addrs": []
+      "function_addrs": [
+        "0x080494cc",
+        "0x08048dd0"
+      ]
     }
   ],
   "checksums": [
     {
-      "name": "sector_trailer_candidate",
-      "algorithm": "unknown",
-      "formula_detail": "Candidate 2-byte trailer at sector offset 0x0FFE-0x0FFF was tested against sum8, sum16_le, xor8, xor16_le, two's-complement sum16, and crc32 over the sector body (0x0000-0x0FFD); none matched. The trailer value (0x3901 LE) is also identical across both observed generations even though the sequence counter at 0x08 changed, which positively rules out any checksum formula over the full sector body for this field. No algorithm could be confirmed.",
+      "name": "header_sum4_be",
+      "algorithm": "sum16_le",
+      "formula_detail": "s=(b[0]+b[1]+b[2]+b[3])&0xFFFF (=sum of 'SONI'=0x53+0x4F+0x4E+0x49=0x0139 for every valid copy, since magic is constant); stored BIG-ENDIAN: byte at 0xFFE=s>>8, byte at 0xFFF=s&0xFF. FUN_0804971c loops exactly 4 bytes from the save-struct base. This is a near-constant magic-derived check word, NOT a payload integrity check: sequence, config, field_0x014 and all score bytes are outside the covered range (full-block sum 0xD2C7/0xD2C8 does not match stored). Algorithm enum says sum16_le for the accumulation; storage byte order is BE as detailed here.",
       "stored_offset": 4094,
       "stored_size": 2,
       "covered_start": 0,
-      "covered_end": 4093,
-      "function_addrs": [],
-      "verified_on_samples": [
-        {"file": "saves/cap-00-future-0.sav", "stored_hex": "0139", "computed_hex": "e2", "match": false},
-        {"file": "saves/cap-01-future-1.sav (slot_0)", "stored_hex": "0139", "computed_hex": "e2", "match": false},
-        {"file": "saves/cap-01-future-1.sav (slot_1)", "stored_hex": "0139", "computed_hex": "e3", "match": false}
+      "covered_end": 4,
+      "function_addrs": [
+        "0x0804971c",
+        "0x080494cc",
+        "0x08049644",
+        "0x08048dd0"
       ],
-      "confidence": "UNKNOWN"
+      "verified_on_samples": [
+        {
+          "file": "cap-00-future-0.sav#sector0",
+          "stored_hex": "0x0139",
+          "computed_hex": "0x0139",
+          "match": true
+        },
+        {
+          "file": "cap-01-future-1.sav#sector0",
+          "stored_hex": "0x0139",
+          "computed_hex": "0x0139",
+          "match": true
+        },
+        {
+          "file": "cap-01-future-1.sav#sector1",
+          "stored_hex": "0x0139",
+          "computed_hex": "0x0139",
+          "match": true
+        }
+      ],
+      "confidence": "CONFIRMED_VERIFIED"
     }
   ],
   "io_driver_functions": [
-    {"addr": "0x0805ff44", "role": "read", "callers": ["0x08060420"], "notes": "Flash chip-ID probe: issues software-ID-entry command (0xAA,0x55,0x90) to the flash command ports, reads 2 manufacturer/device ID bytes via func_0x080608a4 from the 0x0E000000 flash bus, then issues ID-exit (0xF0,0xF0) and tail-jumps through an unresolved vendor-driver jump table."},
-    {"addr": "0x08060420", "role": "write", "callers": [], "notes": "Flash driver dispatcher/init. Calls FUN_0805ff44 for chip ID, scans a vendor-driver descriptor table comparing a 16-bit chip-ID field at struct offset 0x28, copies 5 function-pointer fields from the matched descriptor into globals, tail-jumps into the matched driver. No caller found anywhere in the 129-function decompiled corpus."},
-    {"addr": "0x08060134", "role": "read", "callers": ["0x080605b0"], "notes": "Generic parametric-length 16-bit word copy from a source pointer into a caller-supplied stack buffer; used by FUN_080605b0 to snapshot/restore a buffer around the destructive sector-erase operation."},
-    {"addr": "0x080605b0", "role": "erase", "callers": [], "notes": "Sector erase + program entry point. For sector index < 0x10: writes flash sector-erase command sequence 0xAA,0x55,0x80,0xAA,0x55,0x30 to the standard command addresses, computes sector base as (sector_index << shift) + 0x0E000000, calls FUN_08060134, then func_0x0806089c(2, sector_base, 0xFF, ...) to program/verify. No caller found in the traced corpus."},
-    {"addr": "0x08060198", "role": "write", "callers": [], "notes": "Bank-aware flash write wrapper; for bank values > 0xF calls out-of-corpus func_0x0805ff20(bank) to switch banks before computing the flash address and calling func_0x0806089c. Bank-switch branch is dead code on this title's actual 512K (single-bank) flash chip; driver code is shared/generic across Flash512/1M SDK titles."},
-    {"addr": "0x080602fc", "role": "read", "callers": [], "notes": "Bank-aware flash read wrapper; mirror image of 0x08060198 for reads. Same single-bank caveat applies."},
-    {"addr": "0x080612a0", "role": "write", "callers": [], "notes": "Generic unsigned 32-bit division/remainder runtime helper. Matched the MMIO-adjacent seed heuristic but contains no flash/EEPROM/SRAM address reference anywhere in its body; included here only for completeness/transparency, not treated as save-specific in the field map."}
+    {
+      "addr": "0x0805ff48",
+      "role": "read",
+      "callers": [
+        "0x08060424"
+      ],
+      "notes": "Flash identify: writes 0xAA@0x5555,0x55@0x2AAA,0x90 (ID entry), reads maker/device bytes via FUN_080608a8 from flash base 0x0E000000, then 0xF0 reset (twice). AgbFlash-style."
+    },
+    {
+      "addr": "0x08060424",
+      "role": "read",
+      "callers": [
+        "0x08048d98"
+      ],
+      "notes": "IdentifyFlash wrapper: sets WAITCNT bits (|3), calls FUN_0805ff48, scans flash-type table (entry+0x28 name/id field) and copies the matched 0x14-byte device descriptor to globals. Returns matched flag used by FUN_08048d98."
+    },
+    {
+      "addr": "0x08060138",
+      "role": "read",
+      "callers": [
+        "0x080605b4",
+        "0x0805ff48"
+      ],
+      "notes": "Copies the RAM-resident flash driver stub from ROM to a stack/RAM buffer (driver is executed from RAM, hence UNRECOVERED_JUMPTABLE thunks at 0x08060894-0x080608d0)."
+    },
+    {
+      "addr": "0x0806019c",
+      "role": "read",
+      "callers": [
+        "0x08048dd0"
+      ],
+      "notes": "ReadFlash(sector, offset, dst, size): flash addr = (sector << device_shift) + offset + 0x0E000000; via thunk FUN_080608a0. Loader always calls (sector,0,ram_buf,0x1000). 128KB parts (size word==0x20000) first switch bank via FUN_0805ff24."
+    },
+    {
+      "addr": "0x08060300",
+      "role": "write",
+      "callers": [
+        "0x080492e8",
+        "0x08049644"
+      ],
+      "notes": "WriteFlash/ProgramFlash(sector, src_ram, size): flash addr=(sector<<shift)+0x0E000000; via thunk FUN_080608a0. Save paths always write the full 0x1000 struct."
+    },
+    {
+      "addr": "0x080605b4",
+      "role": "erase",
+      "callers": [],
+      "notes": "EraseFlashSector(sector): only for sector<0x10; unlock 0xAA/0x55, command 0x80, unlock again, 0x30 at sector address; polls via FUN_080608a0. No direct static caller in callgraph - reached through the RAM-driver thunk layer (FUN_0806089c pre-write step)."
+    },
+    {
+      "addr": "0x08060650",
+      "role": "write",
+      "callers": [],
+      "notes": "Single-byte/word flash program helper: unlock, 0xA0 program command, writes one unit, verifies via FUN_080608a0. Not used by the 0x1000 save path (static-only)."
+    },
+    {
+      "addr": "0x0806000c",
+      "role": "write",
+      "callers": [
+        "0x080492e8",
+        "0x08049644"
+      ],
+      "notes": "Selects flash type/timeout profile (called with type=3 and an out-pointer before every save/init write). Name-level semantics HYPOTHESIS; call pattern CONFIRMED_STATIC."
+    },
+    {
+      "addr": "0x0806089c",
+      "role": "erase",
+      "callers": [
+        "0x080492e8",
+        "0x08049644"
+      ],
+      "notes": "RAM-driver thunk invoked up to 3 times before WriteFlash; on success (returns 0) the write proceeds. Erase-and/or-verify step (exact opcode unrecovered - jumptable into RAM copy)."
+    },
+    {
+      "addr": "0x08060898",
+      "role": "erase",
+      "callers": [
+        "0x080492e8"
+      ],
+      "notes": "RAM-driver thunk called once per sector 0..9 during factory init (FUN_080492e8). Per-sector erase/prepare step (HYPOTHESIS on exact opcode)."
+    },
+    {
+      "addr": "0x0804971c",
+      "role": "checksum",
+      "callers": [
+        "0x08048dd0",
+        "0x080494cc",
+        "0x08049644"
+      ],
+      "notes": "sum16 of save-struct bytes [0,4); see checksums[0]."
+    },
+    {
+      "addr": "0x0805feb8",
+      "role": "serialize",
+      "callers": [
+        "0x08048dd0",
+        "0x080494cc"
+      ],
+      "notes": "BIOS SWI 0x0B (CpuSet) wrapper used as memcpy to stage score tables between the RAM working table (+0x1E0) and the save struct (+0x22C), 8 units per entry x 20 entries x 4 tables."
+    },
+    {
+      "addr": "0x08030e8c",
+      "role": "serialize",
+      "callers": [
+        "0x080494cc"
+      ],
+      "notes": "Builds factory-default score tables in the RAM working buffer: 4 tables x 20 entries, score=1000000000-50000000*i (64-bit pair), name chars at entry+8."
+    },
+    {
+      "addr": "0x080494cc",
+      "role": "serialize",
+      "callers": [
+        "0x08048dd0",
+        "0x080492e8"
+      ],
+      "notes": "Default/factory save-struct initialiser: clears struct, writes magic, seq=1, field_0x014=100, config defaults, score tables, checksum."
+    },
+    {
+      "addr": "0x08048dd0",
+      "role": "deserialize",
+      "callers": [
+        "0x08006ef4"
+      ],
+      "notes": "LoadSave: scans sectors 0..9, validates magic+checksum, selects max sequence, stages scores/config/byte-arrays into RAM mirrors, then calls FUN_08049d50."
+    },
+    {
+      "addr": "0x08049644",
+      "role": "write",
+      "callers": [
+        "0x080498f4",
+        "0x08049d50"
+      ],
+      "notes": "SaveGame: increments 64-bit sequence, recomputes checksum, sector=(seq-1)%10 (FUN_08060ef8 64-bit modulo), FUN_0806000c(3,..), up to 3 attempts of FUN_0806089c then FUN_08060300 write of 0x1000 bytes."
+    },
+    {
+      "addr": "0x08060ef8",
+      "role": "checksum",
+      "callers": [
+        "0x08049644"
+      ],
+      "notes": "64-bit division/modulo helper; used as (seq-1) mod 10 to choose the ring sector. Not a checksum - listed to prevent misclassification."
+    }
   ],
   "caller_chains": [
     {
-      "entry_caller": "0x08060420",
-      "chain": ["0x08060420", "0x0805ff44"],
-      "trigger_context": "UNKNOWN - no caller of 0x08060420 exists anywhere in the 129-function traced decompilation (ghidra/callgraph.json reports callers: [] for this address).",
-      "ram_fields_updated": [],
-      "how_mapped": "Queried ghidra/callgraph.json for the callers array of every one of the 7 save-related seed functions, then grepped ghidra/decompiled.c (all 129 functions) for any literal FUN_0x08060420 / func_0x08060420 reference outside the seed set itself; none found. Also walked the only two callerless 'root' functions in the graph (0x08006ef4 boot/init, and 0x08029018 / 0x080298a8) and confirmed by address-range inspection that the latter two write exclusively to VRAM/BG-tile addresses (0x06000000 family), i.e. graphics decompression, not save I/O."
+      "entry_caller": "0x08006ef4",
+      "chain": [
+        "0x08006ef4",
+        "0x08048dd0",
+        "0x08048d98",
+        "0x08060424",
+        "0x0805ff48"
+      ],
+      "trigger_context": "Boot/init main (FUN_08006ef4) calls LoadSave FUN_08048dd0 at line 2477 after early hardware init; FUN_08048d98 zeroes the RAM save buffer and identifies the flash chip first",
+      "ram_fields_updated": [
+        "RAM save buffer zeroed; flash device descriptor globals"
+      ],
+      "how_mapped": "Direct func_ call sites in ghidra/decompiled.c (0x08048dd0 call at line 2477; FUN_08048d98->func_0x08060424 at line 3253) cross-checked in callgraph.json"
     },
     {
-      "entry_caller": "0x080605b0",
-      "chain": ["0x080605b0", "0x08060134"],
-      "trigger_context": "UNKNOWN - no caller of 0x080605b0 (sector erase+program) exists in the traced corpus.",
-      "ram_fields_updated": [],
-      "how_mapped": "Same callgraph.json + full-corpus grep method as above, applied to 0x080605b0."
+      "entry_caller": "0x08048dd0",
+      "chain": [
+        "0x08048dd0",
+        "0x0806019c",
+        "0x0804971c",
+        "0x08049d50"
+      ],
+      "trigger_context": "Load: ReadFlash each sector 0..9 into RAM buffer, compare 8-byte magic, compare FUN_0804971c() to BE word at +0xFFE, keep max-sequence valid sector, re-read it, stage fields into RAM mirrors",
+      "ram_fields_updated": [
+        "struct+0x14 -> RAM global",
+        "struct+0x30..0x35, +0x36..0x39, +0x3A..0x49 -> three RAM byte arrays",
+        "score tables struct+0x22C -> RAM working table +0x1E0",
+        "struct+0xCC/+0xCE -> RAM +0x80/+0x82; struct checksum-adjacent u16 -> RAM +0x6E0",
+        "FUN_0803a09c syncs struct+0x18..0x24 config into RAM u16 array"
+      ],
+      "how_mapped": "Function body FUN_08048dd0 lines 3265-3405; every copy loop and offset read directly from decompiled C"
+    },
+    {
+      "entry_caller": "0x08048dd0",
+      "chain": [
+        "0x08048dd0",
+        "0x080492e8",
+        "0x080494cc",
+        "0x08030e8c",
+        "0x0804971c",
+        "0x08060300"
+      ],
+      "trigger_context": "No valid sector found at boot: factory init. FUN_080492e8 prepares sectors 0..9 (FUN_08060898 thunk), FUN_080494cc builds default struct, FUN_080492e8 writes sector 0 via WriteFlash",
+      "ram_fields_updated": [
+        "Entire default save struct (magic, seq=1, defaults, factory score tables, checksum)"
+      ],
+      "how_mapped": "FUN_080492e8 lines 3412-3460 and FUN_080494cc lines 3467-3553"
+    },
+    {
+      "entry_caller": "0x080498f4",
+      "chain": [
+        "0x080498f4",
+        "0x08049644",
+        "0x0804971c",
+        "0x08060ef8",
+        "0x0806000c",
+        "0x0806089c",
+        "0x08060300"
+      ],
+      "trigger_context": "Explicit save entry (no static caller in callgraph.json - reached via jumptable/state machine): mirrors RAM+0x6E0 into RAM+0x72C, then if a global flag is nonzero calls SaveGame FUN_08049644",
+      "ram_fields_updated": [
+        "RAM+0x72C = RAM+0x6E0 (u16) before flush; inside SaveGame: seq+1, checksum bytes at +0xFFE/+0xFFF"
+      ],
+      "how_mapped": "FUN_080498f4 lines 3639-3657; FUN_08049644 lines 3560-3609"
+    },
+    {
+      "entry_caller": "0x08049d50",
+      "chain": [
+        "0x08049d50",
+        "0x08049644"
+      ],
+      "trigger_context": "Deferred/pending save: if save-struct byte +0x11 != 0 and FUN_0805dbdc() <= a threshold global, stores that value at +0x14, clears +0x11, and saves. Also called at the end of LoadSave",
+      "ram_fields_updated": [
+        "struct+0x14 = FUN_0805dbdc() result; struct+0x11 = 0; then seq/checksum via SaveGame"
+      ],
+      "how_mapped": "FUN_08049d50 lines 3664-3686"
     }
   ],
   "fields": [
     {
-      "name": "magic_signature",
+      "name": "magic",
       "offset": 0,
       "size": 8,
       "type": "ascii",
       "ram_addr": null,
-      "writers": [],
-      "readers": [],
-      "observed_values": {"ascii": "SONIC_PB"},
-      "update_mechanism": "UNKNOWN - no writer function found in traced corpus",
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x08048dd0"
+      ],
+      "observed_values": {
+        "cap-00 sector0": "SONIC_PB",
+        "cap-01 sector0": "SONIC_PB",
+        "cap-01 sector1": "SONIC_PB"
+      },
+      "update_mechanism": "Set once by FUN_080494cc default-init (8-byte copy into struct+0); never rewritten by save path",
       "confidence": "CONFIRMED_VERIFIED",
-      "evidence": "Identical bytes 534f4e49435f5042 present at absolute offset 0x0000 and 0x1000 in both saves/cap-00-future-0.sav and saves/cap-01-future-1.sav."
+      "evidence": "FUN_080494cc copies 8 bytes to struct+0; FUN_08048dd0 compares first 8 bytes per sector; present verbatim in all 3 valid .sav copies"
     },
     {
-      "name": "sequence_counter",
+      "name": "sequence_counter_64",
       "offset": 8,
-      "size": 4,
+      "size": 8,
       "type": "u32_le",
       "ram_addr": null,
-      "writers": [],
-      "readers": [],
-      "observed_values": {"cap-00_slot0": 1, "cap-01_slot0": 1, "cap-01_slot1": 2},
-      "update_mechanism": "Inferred to increment by 1 each time the alternate sector is committed, implementing an A/B ping-pong redundancy scheme; the responsible writer function is not present in the traced 129-function corpus.",
+      "writers": [
+        "0x08049644"
+      ],
+      "readers": [
+        "0x08048dd0"
+      ],
+      "observed_values": {
+        "cap-00 sector0": 1,
+        "cap-01 sector0": 1,
+        "cap-01 sector1": 2
+      },
+      "update_mechanism": "FUN_08049644 increments 64-bit pair at +8/+0xC (low+carry into high) before each flush; target sector=(seq-1)%10",
       "confidence": "CONFIRMED_VERIFIED",
-      "evidence": "Byte-level diff: cap-00 slot0 == cap-01 slot0 exactly; cap-01 slot0 vs slot1 differ only at this 4-byte field (0x01000000 -> 0x02000000 as raw LE32)."
+      "evidence": "FUN_080494cc sets +8=1,+0xC=0; FUN_08049644 64-bit increment; FUN_08048dd0 picks valid sector with largest pair; .sav sectors differ only at byte 0x08 (1 vs 2)"
     },
     {
-      "name": "reserved_block_0x0c",
-      "offset": 12,
-      "size": 8,
+      "name": "reserved_0x010",
+      "offset": 16,
+      "size": 1,
+      "type": "u8",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [],
+      "observed_values": {
+        "all_valid_copies": 0
+      },
+      "update_mechanism": "Set 0 by FUN_080494cc",
+      "confidence": "CONFIRMED_STATIC",
+      "evidence": "FUN_080494cc *(u8*)(struct+0x10)=0"
+    },
+    {
+      "name": "pending_update_flag_0x011",
+      "offset": 17,
+      "size": 1,
+      "type": "u8",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc",
+        "0x08049d50"
+      ],
+      "readers": [
+        "0x08049d50"
+      ],
+      "observed_values": {
+        "all_valid_copies": 0
+      },
+      "update_mechanism": "Set 0 by init; FUN_08049d50: if byte+0x11!=0 and FUN_0805dbdc()<=threshold, writes that value to +0x14, clears +0x11, calls Save (FUN_08049644)",
+      "confidence": "CONFIRMED_STATIC",
+      "evidence": "FUN_080494cc/FUN_08049d50 decompiled bodies; observed 0 (no pending update at capture)"
+    },
+    {
+      "name": "reserved_0x012",
+      "offset": 18,
+      "size": 2,
       "type": "bytes",
       "ram_addr": null,
-      "writers": [],
+      "writers": [
+        "0x080494cc"
+      ],
       "readers": [],
-      "observed_values": {"hex": "0000000000000000"},
-      "update_mechanism": "UNKNOWN",
+      "observed_values": {
+        "all_valid_copies": "00 00"
+      },
+      "update_mechanism": "Zero-filled by FUN_080494cc whole-struct clear",
       "confidence": "HYPOTHESIS",
-      "evidence": "Constant zero in all observed samples; no mutation evidence available to confirm purpose."
+      "evidence": "Zero in all copies; no named writer/reader traced"
     },
     {
-      "name": "unknown_counter_0x14",
+      "name": "field_0x014",
       "offset": 20,
       "size": 4,
       "type": "u32_le",
       "ram_addr": null,
-      "writers": [],
-      "readers": [],
-      "observed_values": {"value": 100},
-      "update_mechanism": "UNKNOWN",
-      "confidence": "HYPOTHESIS",
-      "evidence": "Constant value 0x64 (100 decimal) across both samples; value of 100 is suggestive of a percentage/max-count default but unconfirmed."
+      "writers": [
+        "0x080494cc",
+        "0x08049d50"
+      ],
+      "readers": [
+        "0x08048dd0"
+      ],
+      "observed_values": {
+        "all_valid_copies": 100
+      },
+      "update_mechanism": "Default 100 (FUN_080494cc); conditionally overwritten by FUN_08049d50 with FUN_0805dbdc() return when pending flag set; copied to a RAM global by loader (*(global)=*(struct+0x14))",
+      "confidence": "CONFIRMED_STATIC",
+      "evidence": "FUN_080494cc *(u32*)(+0x14)=100; FUN_08049d50 *(u32*)(+0x14)=uVar3; observed 100 in all copies. Semantics of the value (score/time/counter) UNKNOWN"
     },
     {
-      "name": "unknown_pair_0x18",
+      "name": "config_u16_0x018",
       "offset": 24,
-      "size": 4,
-      "type": "bytes",
+      "size": 2,
+      "type": "u16_le",
       "ram_addr": null,
-      "writers": [],
-      "readers": [],
-      "observed_values": {"u16_le_pair": [8, 1]},
-      "update_mechanism": "UNKNOWN",
-      "confidence": "HYPOTHESIS",
-      "evidence": "Constant across both samples."
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x0803a09c"
+      ],
+      "observed_values": {
+        "all_valid_copies": 8
+      },
+      "update_mechanism": "Default set by FUN_080494cc; after load FUN_0803a09c copies struct+0x18..0x24 into a 7-entry RAM u16 array (or defaults if flag word is 0)",
+      "confidence": "CONFIRMED_STATIC",
+      "evidence": "FUN_080494cc +0x18=8; FUN_0803a09c index0. Meaning UNKNOWN"
     },
     {
-      "name": "unknown_pair_0x1c",
+      "name": "config_u16_0x01a",
+      "offset": 26,
+      "size": 2,
+      "type": "u16_le",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x0803a09c"
+      ],
+      "observed_values": {
+        "all_valid_copies": 1
+      },
+      "update_mechanism": "As config_u16_0x018 (index1)",
+      "confidence": "CONFIRMED_STATIC",
+      "evidence": "FUN_080494cc +0x1A=1; FUN_0803a09c index1"
+    },
+    {
+      "name": "config_u16_0x01c",
       "offset": 28,
-      "size": 4,
-      "type": "bytes",
+      "size": 2,
+      "type": "u16_le",
       "ram_addr": null,
-      "writers": [],
-      "readers": [],
-      "observed_values": {"u16_le_pair": [32, 1]},
-      "update_mechanism": "UNKNOWN",
-      "confidence": "HYPOTHESIS",
-      "evidence": "Constant across both samples."
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x0803a09c"
+      ],
+      "observed_values": {
+        "all_valid_copies": 32
+      },
+      "update_mechanism": "As config_u16_0x018 (index2)",
+      "confidence": "CONFIRMED_STATIC",
+      "evidence": "FUN_080494cc +0x1C=0x20; FUN_0803a09c index2"
     },
     {
-      "name": "unknown_pair_0x20",
+      "name": "config_u16_0x01e",
+      "offset": 30,
+      "size": 2,
+      "type": "u16_le",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x0803a09c"
+      ],
+      "observed_values": {
+        "all_valid_copies": 1
+      },
+      "update_mechanism": "As config_u16_0x018 (index3)",
+      "confidence": "CONFIRMED_STATIC",
+      "evidence": "FUN_080494cc +0x1E=1; FUN_0803a09c index3"
+    },
+    {
+      "name": "config_u16_0x020",
       "offset": 32,
-      "size": 4,
+      "size": 2,
+      "type": "u16_le",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x0803a09c"
+      ],
+      "observed_values": {
+        "all_valid_copies": 512
+      },
+      "update_mechanism": "As config_u16_0x018 (index4)",
+      "confidence": "CONFIRMED_STATIC",
+      "evidence": "FUN_080494cc +0x20=0x200; FUN_0803a09c index4"
+    },
+    {
+      "name": "config_u16_0x022",
+      "offset": 34,
+      "size": 2,
+      "type": "u16_le",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x0803a09c"
+      ],
+      "observed_values": {
+        "all_valid_copies": 256
+      },
+      "update_mechanism": "As config_u16_0x018 (index5)",
+      "confidence": "CONFIRMED_STATIC",
+      "evidence": "FUN_080494cc +0x22=0x100; FUN_0803a09c index5"
+    },
+    {
+      "name": "config_u16_0x024",
+      "offset": 36,
+      "size": 2,
+      "type": "u16_le",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x0803a09c"
+      ],
+      "observed_values": {
+        "all_valid_copies": 2
+      },
+      "update_mechanism": "As config_u16_0x018 (index6)",
+      "confidence": "CONFIRMED_STATIC",
+      "evidence": "FUN_080494cc +0x24=2; FUN_0803a09c index6"
+    },
+    {
+      "name": "reserved_0x026",
+      "offset": 38,
+      "size": 10,
       "type": "bytes",
       "ram_addr": null,
-      "writers": [],
-      "readers": [],
-      "observed_values": {"u16_le_pair": [512, 258]},
-      "update_mechanism": "UNKNOWN",
-      "confidence": "HYPOTHESIS",
-      "evidence": "Constant across both samples."
-    },
-    {
-      "name": "option_flags_0x2c",
-      "offset": 44,
-      "size": 4,
-      "type": "bitflags",
-      "ram_addr": null,
-      "writers": [],
-      "readers": [],
-      "observed_values": {"bytes": [1, 1, 0, 1]},
-      "update_mechanism": "UNKNOWN",
-      "confidence": "HYPOTHESIS",
-      "evidence": "Constant across both samples; plausibly option/menu toggles given this is a multi-language (En,Ja,Fr,De,Es,It) release, but not confirmed by any code reference."
-    },
-    {
-      "name": "option_flags_0xcc",
-      "offset": 204,
-      "size": 3,
-      "type": "bitflags",
-      "ram_addr": null,
-      "writers": [],
-      "readers": [],
-      "observed_values": {"bytes": [1, 1, 1]},
-      "update_mechanism": "UNKNOWN",
-      "confidence": "HYPOTHESIS",
-      "evidence": "Constant across both samples; mirrors the 0x2c cluster pattern."
-    },
-    {
-      "name": "highscore_table_board1",
-      "offset": 560,
-      "size": 320,
-      "type": "bytes",
-      "ram_addr": null,
-      "writers": [],
+      "writers": [
+        "0x080494cc"
+      ],
       "readers": [],
       "observed_values": {
-        "record_layout": "16 bytes: u32_le zero, 3-char ASCII name + NUL, u32_le zero, u32_le score",
-        "entries": [
-          {"name": "SON", "score": 950000000}, {"name": "TAI", "score": 900000000},
-          {"name": "KNU", "score": 850000000}, {"name": "AMY", "score": 800000000},
-          {"name": "CLA", "score": 750000000}, {"name": "ELL", "score": 700000000},
-          {"name": "NIG", "score": 650000000}, {"name": "AMI", "score": 600000000},
-          {"name": "BIN", "score": 550000000}, {"name": "BON", "score": 500000000},
-          {"name": "CHU", "score": 450000000}, {"name": "REA", "score": 400000000},
-          {"name": "WIS", "score": 350000000}, {"name": "CHA", "score": 300000000},
-          {"name": "PIA", "score": 250000000}, {"name": "EGG", "score": 200000000},
-          {"name": "RIO", "score": 150000000}, {"name": "SHA", "score": 100000000},
-          {"name": "ROU", "score": 50000000}, {"name": "SEG", "score": 1000000000}
-        ]
+        "all_valid_copies": "all 0x00"
       },
-      "update_mechanism": "UNKNOWN - no writer function found in traced corpus",
-      "confidence": "CONFIRMED_VERIFIED",
-      "evidence": "Parsed directly from saves/cap-00-future-0.sav bytes 0x230-0x36f with struct.unpack_from; confirmed exact arithmetic progression (constant -50,000,000 step) across all transitions."
-    },
-    {
-      "name": "highscore_table_board2",
-      "offset": 880,
-      "size": 320,
-      "type": "bytes",
-      "ram_addr": null,
-      "writers": [],
-      "readers": [],
-      "observed_values": {"note": "Byte-for-byte identical to highscore_table_board1 (offset 0x370-0x4AF)"},
-      "update_mechanism": "UNKNOWN",
-      "confidence": "CONFIRMED_VERIFIED",
-      "evidence": "data[0x370:0x4B0] == data[0x230:0x370] verified by direct Python equality check."
-    },
-    {
-      "name": "highscore_table_board3",
-      "offset": 1200,
-      "size": 320,
-      "type": "bytes",
-      "ram_addr": null,
-      "writers": [],
-      "readers": [],
-      "observed_values": {"note": "Byte-for-byte identical to highscore_table_board1 (offset 0x4B0-0x5EF)"},
-      "update_mechanism": "UNKNOWN",
-      "confidence": "CONFIRMED_VERIFIED",
-      "evidence": "data[0x4B0:0x5F0] == data[0x230:0x370] verified by direct Python equality check."
-    },
-    {
-      "name": "highscore_table_board4_or_counter",
-      "offset": 1520,
-      "size": 320,
-      "type": "bytes",
-      "ram_addr": null,
-      "writers": [],
-      "readers": [],
-      "observed_values": {"note": "Identical to the other 3 blocks for its first 19 entries; final 'SEG' entry's score field is 1 instead of 1000000000 (offset 0x728, 4 bytes LE)."},
-      "update_mechanism": "UNKNOWN",
+      "update_mechanism": "Zero-filled by init clear",
       "confidence": "HYPOTHESIS",
-      "evidence": "Byte-range diff against the canonical 320-byte block isolates exactly one differing 4-byte field; semantic interpretation (4th leaderboard vs. a plays/credits counter reusing the struct slot) is unresolved."
+      "evidence": "Zero in all copies; no traced reader/writer"
     },
     {
-      "name": "sector_trailer",
+      "name": "byte_array_0x030",
+      "offset": 48,
+      "size": 6,
+      "type": "bytes",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x08048dd0"
+      ],
+      "observed_values": {
+        "all_valid_copies": "01 01 00 01 00 00"
+      },
+      "update_mechanism": "Defaults +0x30=1,+0x31=1,+0x32=0,+0x33=1,+0x34=0,+0x35=0 (FUN_080494cc); loader byte-copies struct+0x30..0x35 to a RAM global",
+      "confidence": "CONFIRMED_STATIC",
+      "evidence": "FUN_080494cc assignments; FUN_08048dd0 6-byte copy loop. Per-byte semantics UNKNOWN"
+    },
+    {
+      "name": "byte_array_0x036",
+      "offset": 54,
+      "size": 4,
+      "type": "bytes",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x08048dd0"
+      ],
+      "observed_values": {
+        "all_valid_copies": "00 00 00 00"
+      },
+      "update_mechanism": "Zero default; loader byte-copies struct+0x36..0x39 to a second RAM global",
+      "confidence": "CONFIRMED_STATIC",
+      "evidence": "FUN_08048dd0 4-byte copy loop from +0x36"
+    },
+    {
+      "name": "byte_array_0x03a",
+      "offset": 58,
+      "size": 16,
+      "type": "bytes",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x08048dd0"
+      ],
+      "observed_values": {
+        "all_valid_copies": "all 0x00"
+      },
+      "update_mechanism": "Zero default; loader byte-copies struct+0x3A..0x49 to a third RAM global",
+      "confidence": "CONFIRMED_STATIC",
+      "evidence": "FUN_08048dd0 16-byte copy loop from +0x3A"
+    },
+    {
+      "name": "reserved_0x04a",
+      "offset": 74,
+      "size": 130,
+      "type": "bytes",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [],
+      "observed_values": {
+        "all_valid_copies": "all 0x00"
+      },
+      "update_mechanism": "Zero-filled by init clear",
+      "confidence": "UNKNOWN",
+      "evidence": "No traced reader/writer; zero in all copies"
+    },
+    {
+      "name": "field_u16_0x0cc",
+      "offset": 204,
+      "size": 2,
+      "type": "u16_le",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x08048dd0"
+      ],
+      "observed_values": {
+        "all_valid_copies": 1
+      },
+      "update_mechanism": "Default 1 (FUN_080494cc); loader copies struct+0xCC to RAM struct+0x80",
+      "confidence": "CONFIRMED_STATIC",
+      "evidence": "FUN_080494cc +0xCC=1; FUN_08048dd0 *(u16*)(ram+0x80)=*(u16*)(sav+0xCC)"
+    },
+    {
+      "name": "field_u16_0x0ce",
+      "offset": 206,
+      "size": 2,
+      "type": "u16_le",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x08048dd0"
+      ],
+      "observed_values": {
+        "all_valid_copies": 1
+      },
+      "update_mechanism": "Default 1; loader copies struct+0xCE to RAM struct+0x82",
+      "confidence": "CONFIRMED_STATIC",
+      "evidence": "FUN_080494cc +0xCE=1; FUN_08048dd0 *(u16*)(ram+0x82)=*(u16*)(sav+0xCE)"
+    },
+    {
+      "name": "field_u16_0x0d0",
+      "offset": 208,
+      "size": 2,
+      "type": "u16_le",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [],
+      "observed_values": {
+        "all_valid_copies": 1
+      },
+      "update_mechanism": "Default 1 (FUN_080494cc)",
+      "confidence": "CONFIRMED_STATIC",
+      "evidence": "FUN_080494cc +0xD0=1"
+    },
+    {
+      "name": "field_u16_0x0d2_hypothesised",
+      "offset": 210,
+      "size": 2,
+      "type": "u16_le",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x08048dd0",
+        "0x080498f4"
+      ],
+      "observed_values": {
+        "all_valid_copies": 0
+      },
+      "update_mechanism": "Default 0 via a _DAT-relative store in FUN_080494cc (exact offset unresolved, 0xD2 is the next free slot); loader copies *(u16*)(sav+_DAT_offset) to RAM+0x6E0, and FUN_080498f4 copies RAM+0x6E0 to RAM+0x72C before saving",
+      "confidence": "HYPOTHESIS",
+      "evidence": "FUN_080494cc *(u16*)(struct+_DAT_08049634)=0 with unresolved DAT constant; FUN_08048dd0 *(u16*)(ram+0x6E0)=*(u16*)(sav+_DAT_08049078); FUN_080498f4 mirror copy. Exact offset not provable from DAT stubs"
+    },
+    {
+      "name": "reserved_0x0d4",
+      "offset": 212,
+      "size": 344,
+      "type": "bytes",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [],
+      "observed_values": {
+        "all_valid_copies": "all 0x00"
+      },
+      "update_mechanism": "Zero-filled by init clear; in-RAM score tables live at RAM+0x1E0 in a separate working buffer, only score data is staged into the save struct at +0x22C",
+      "confidence": "UNKNOWN",
+      "evidence": "Zero in all copies; no traced reader/writer in save struct"
+    },
+    {
+      "name": "score_table_0",
+      "offset": 556,
+      "size": 320,
+      "type": "bytes",
+      "ram_addr": null,
+      "writers": [
+        "0x08030e8c",
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x08048dd0"
+      ],
+      "observed_values": {
+        "entries": "20 x {u64_le score, 8-byte name}",
+        "entry0": "score=1000000000 name=SON",
+        "entry19": "score=50000000 name=SEG"
+      },
+      "update_mechanism": "FUN_08030e8c fills RAM working table (20 entries/table, score=1000000000-50000000*i, 3-char names); FUN_080494cc stages it into save struct at +0x22C+g*0x140 via FUN_0805feb8 (BIOS SWI 0x0B CpuSet); loader stages it back to RAM+0x1E0",
+      "confidence": "CONFIRMED_VERIFIED",
+      "evidence": "FUN_08030e8c/FUN_080494cc/FUN_08048dd0 bodies; all 4 tables byte-identical factory defaults in every valid .sav copy"
+    },
+    {
+      "name": "score_table_1",
+      "offset": 876,
+      "size": 320,
+      "type": "bytes",
+      "ram_addr": null,
+      "writers": [
+        "0x08030e8c",
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x08048dd0"
+      ],
+      "observed_values": {
+        "entries": "20 x {u64_le score, 8-byte name}",
+        "entry0": "score=1000000000 name=SON",
+        "entry19": "score=50000000 name=SEG"
+      },
+      "update_mechanism": "FUN_08030e8c fills RAM working table (20 entries/table, score=1000000000-50000000*i, 3-char names); FUN_080494cc stages it into save struct at +0x22C+g*0x140 via FUN_0805feb8 (BIOS SWI 0x0B CpuSet); loader stages it back to RAM+0x1E0",
+      "confidence": "CONFIRMED_VERIFIED",
+      "evidence": "FUN_08030e8c/FUN_080494cc/FUN_08048dd0 bodies; all 4 tables byte-identical factory defaults in every valid .sav copy"
+    },
+    {
+      "name": "score_table_2",
+      "offset": 1196,
+      "size": 320,
+      "type": "bytes",
+      "ram_addr": null,
+      "writers": [
+        "0x08030e8c",
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x08048dd0"
+      ],
+      "observed_values": {
+        "entries": "20 x {u64_le score, 8-byte name}",
+        "entry0": "score=1000000000 name=SON",
+        "entry19": "score=50000000 name=SEG"
+      },
+      "update_mechanism": "FUN_08030e8c fills RAM working table (20 entries/table, score=1000000000-50000000*i, 3-char names); FUN_080494cc stages it into save struct at +0x22C+g*0x140 via FUN_0805feb8 (BIOS SWI 0x0B CpuSet); loader stages it back to RAM+0x1E0",
+      "confidence": "CONFIRMED_VERIFIED",
+      "evidence": "FUN_08030e8c/FUN_080494cc/FUN_08048dd0 bodies; all 4 tables byte-identical factory defaults in every valid .sav copy"
+    },
+    {
+      "name": "score_table_3",
+      "offset": 1516,
+      "size": 320,
+      "type": "bytes",
+      "ram_addr": null,
+      "writers": [
+        "0x08030e8c",
+        "0x080494cc"
+      ],
+      "readers": [
+        "0x08048dd0"
+      ],
+      "observed_values": {
+        "entries": "20 x {u64_le score, 8-byte name}",
+        "entry0": "score=1000000000 name=SON",
+        "entry19": "score=50000000 name=SEG"
+      },
+      "update_mechanism": "FUN_08030e8c fills RAM working table (20 entries/table, score=1000000000-50000000*i, 3-char names); FUN_080494cc stages it into save struct at +0x22C+g*0x140 via FUN_0805feb8 (BIOS SWI 0x0B CpuSet); loader stages it back to RAM+0x1E0",
+      "confidence": "CONFIRMED_VERIFIED",
+      "evidence": "FUN_08030e8c/FUN_080494cc/FUN_08048dd0 bodies; all 4 tables byte-identical factory defaults in every valid .sav copy"
+    },
+    {
+      "name": "score_entry_template",
+      "offset": 556,
+      "size": 16,
+      "type": "bytes",
+      "ram_addr": null,
+      "writers": [
+        "0x08030e8c"
+      ],
+      "readers": [
+        "0x08048dd0"
+      ],
+      "observed_values": {
+        "layout": "+0 u64_le score (observed hi word always 0), +8 char[8] name (3 letters, NUL-padded); table stride 0x140, entry stride 0x10, tables at 0x22C/0x36C/0x4AC/0x5EC"
+      },
+      "update_mechanism": "Per-entry score+name in RAM table at RAM+0x1E0+entry*0x10 (FUN_08030e8c writes score pair at +0 and name chars at +8)",
+      "confidence": "CONFIRMED_VERIFIED",
+      "evidence": "Parsed all 80 entries in cap-01: scores 1e9 down to 5e7 step 5e7, names SON/TAI/KNU/AMY/CLA/ELL/NIG/AMI/BIN/BON/CHU/REA/WIS/CHA/PIA/EGG/RIO/SHA/ROU/SEG in every table"
+    },
+    {
+      "name": "reserved_0x72c",
+      "offset": 1836,
+      "size": 210,
+      "type": "bytes",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [],
+      "observed_values": {
+        "all_valid_copies": "all 0x00"
+      },
+      "update_mechanism": "Zero-filled",
+      "confidence": "UNKNOWN",
+      "evidence": "Zero in all copies. Note RAM-side mirror offset +0x72C exists (FUN_080498f4) but that is the RAM working struct, not this file offset"
+    },
+    {
+      "name": "reserved_tail_0x7fe",
+      "offset": 2046,
+      "size": 2048,
+      "type": "bytes",
+      "ram_addr": null,
+      "writers": [
+        "0x080494cc"
+      ],
+      "readers": [],
+      "observed_values": {
+        "all_valid_copies": "all 0x00"
+      },
+      "update_mechanism": "Zero-filled by init clear (struct is a full 0x1000 sector image)",
+      "confidence": "UNKNOWN",
+      "evidence": "Zero in all copies; no traced reader/writer"
+    },
+    {
+      "name": "checksum_be",
       "offset": 4094,
       "size": 2,
-      "type": "bytes",
+      "type": "u16_be",
       "ram_addr": null,
-      "writers": [],
-      "readers": [],
-      "observed_values": {"hex": "0139"},
-      "update_mechanism": "UNKNOWN - checksum hypothesis tested and disproven, see checksums[0]",
-      "confidence": "UNKNOWN",
-      "evidence": "Constant 0x0139 (BE)/0x3901(LE) across both generations despite body mutation at offset 0x08, which rules out a whole-sector-body checksum under every tested formula."
+      "writers": [
+        "0x080494cc",
+        "0x08049644"
+      ],
+      "readers": [
+        "0x08048dd0"
+      ],
+      "observed_values": {
+        "all_valid_copies": "01 39 (BE 0x0139)"
+      },
+      "update_mechanism": "FUN_0804971c returns (s16) sum of struct bytes [0,4); writers store high byte at +0xFFE and low byte at +0xFFF (big-endian pair)",
+      "confidence": "CONFIRMED_VERIFIED",
+      "evidence": "FUN_0804971c 4-iteration byte-sum loop; FUN_080494cc/FUN_08049644 hi/lo byte stores; Python: stored 0x0139 == sum(b[0:4]) on all 3 valid copies, full-block sum 0xD2C7/0xD2C8 does NOT match"
     }
   ],
   "fuzzing_targets": [
     {
-      "offset": 8,
-      "size": 4,
-      "mutation": "Set slot_0's sequence counter to 3 while slot_1 remains at 2 (counters now 3 and 2 respectively, inverting which physical slot holds the higher value).",
-      "requires_checksum_repair": false,
-      "predicted_effect": "If 'highest counter wins' is correct, the game should treat slot_0 as authoritative on next boot despite it being the physically older-written slot; if it instead keeps using slot_1, the hypothesis is falsified in favor of a simpler last-physical-slot-written rule."
-    },
-    {
       "offset": 0,
       "size": 1,
-      "mutation": "Corrupt the first magic byte (0x53 -> 0x00) in both slot_0 and slot_1.",
+      "mutation": "Change one magic byte in the newest sector (e.g. sector1 0x1000 'S'->'X')",
       "requires_checksum_repair": false,
-      "predicted_effect": "If the magic is checked on boot, the game should treat the save as absent/corrupt and boot to factory defaults; if it loads anyway, the magic is unused for validation."
-    },
-    {
-      "offset": 876,
-      "size": 4,
-      "mutation": "Change the 'SEG' entry's score field (absolute offset 0x36c, the last 16-byte record of highscore_table_board1) from 1,000,000,000 to 1, leaving the board2/board3 duplicate blocks (offsets 0x370-0x4AF and 0x4B0-0x5EF) untouched.",
-      "requires_checksum_repair": false,
-      "predicted_effect": "If each 320-byte block is read independently per pinball board, only one board's UI should reflect the change; if all three/four show it, the blocks are aliased through a shared pointer rather than independent per-board structures."
-    },
-    {
-      "offset": 1824,
-      "size": 4,
-      "mutation": "Toggle the divergent field at absolute offset 0x728 (within highscore_table_board4_or_counter) between 0, 1, and a large value such as 999999.",
-      "requires_checksum_repair": false,
-      "predicted_effect": "If this is a plays/credits counter, only a count-related UI element should change and no leaderboard should update; if a leaderboard updates, it is a genuine 4th high-score table whose top entry has simply never been beaten."
+      "predicted_effect": "Sector rejected by loader magic compare (FUN_08048dd0); game falls back to the older valid sector (sector0, seq=1) instead of factory reset, because one valid copy remains"
     },
     {
       "offset": 4094,
       "size": 2,
-      "mutation": "Flip each bit of the sector_trailer field independently (16 single-bit-flip variants) on an otherwise-untouched sector.",
+      "mutation": "Corrupt checksum bytes at sector+0xFFE in the newest sector only",
       "requires_checksum_repair": false,
-      "predicted_effect": "Given the negative checksum result in checksums[0], predicted effect is no observable change in most/all variants, supporting the 'unused/leftover data' interpretation; any observed load failure or visual glitch would be a significant unexpected finding."
+      "predicted_effect": "Sector rejected (FUN_0804971c()!=stored BE word); fallback to older sector. Proves checksum is actually consulted"
+    },
+    {
+      "offset": 8,
+      "size": 4,
+      "mutation": "Set newest sector sequence low word to 0 (or raise the older sector's sequence above the newest)",
+      "requires_checksum_repair": false,
+      "predicted_effect": "No checksum repair needed (sequence is outside covered [0,4) range - key prediction). Loader selection flips to the sector now holding the largest sequence; observable as older/newer progress being loaded"
+    },
+    {
+      "offset": 556,
+      "size": 4,
+      "mutation": "Raise score_table_0 entry0 score (sector newest, 0x1000+0x22C) from 1000000000 to e.g. 2000000000",
+      "requires_checksum_repair": false,
+      "predicted_effect": "Predicted ACCEPTED with no repair because checksum covers only bytes [0,4): edited score should appear in the high-score display after reload. If the game instead resets, the checksum-coverage conclusion is falsified"
+    },
+    {
+      "offset": 564,
+      "size": 3,
+      "mutation": "Change score_table_0 entry0 name 'SON'->'XXX' in newest sector",
+      "requires_checksum_repair": false,
+      "predicted_effect": "Edited name displayed in score table; no checksum repair needed (same coverage argument)"
+    },
+    {
+      "offset": 24,
+      "size": 14,
+      "mutation": "Change one config u16 (e.g. +0x18 from 8 to 9) in newest sector",
+      "requires_checksum_repair": false,
+      "predicted_effect": "Accepted (outside covered range); FUN_0803a09c mirrors it into the RAM config array - look for the corresponding option/setting change on the options screen; identifies that u16's meaning"
+    },
+    {
+      "offset": 20,
+      "size": 4,
+      "mutation": "Change field_0x014 from 100 to e.g. 42 in newest sector",
+      "requires_checksum_repair": false,
+      "predicted_effect": "Accepted; loader copies it to a RAM global - observe which counter/display changes; if FUN_08049d50's pending flag (+0x11) is also set to 1 it will be overwritten and re-saved on boot"
+    },
+    {
+      "offset": 17,
+      "size": 1,
+      "mutation": "Set pending_update_flag +0x11 to 1 in newest sector",
+      "requires_checksum_repair": false,
+      "predicted_effect": "On boot FUN_08049d50 may overwrite +0x14 with FUN_0805dbdc() result, clear the flag and immediately write a NEW sector (next ring sector appears in the .sav, sequence+1) - observable as an unexpected new populated sector after one boot"
+    },
+    {
+      "offset": 4096,
+      "size": 4096,
+      "mutation": "Fill the entire newest sector with 0xFF (erase sector1)",
+      "requires_checksum_repair": false,
+      "predicted_effect": "Loader falls back to sector0 (seq=1); next save writes sector (2-1)%10=1 again, recreating sector1 with sequence 2 (or higher if sequence was raised first)"
+    },
+    {
+      "offset": 0,
+      "size": 1,
+      "mutation": "Corrupt magic in ALL populated sectors (repair checksum not applicable)",
+      "requires_checksum_repair": false,
+      "predicted_effect": "No valid sector: FUN_080492e8 factory init runs - default struct (seq=1, field 100, factory scores) written to sector0; all progress lost. Distinguishes fallback-to-default from fallback-to-older-copy"
+    },
+    {
+      "offset": 4094,
+      "size": 2,
+      "mutation": "Checksum-repair procedure for any mutation inside [0,4): recompute s=sum(bytes[0:4])&0xFFFF, write s>>8 at +0xFFE and s&0xFF at +0xFFF (big-endian)",
+      "requires_checksum_repair": true,
+      "predicted_effect": "A sector with edited magic-prefix bytes but repaired check word passes the FUN_0804971c gate - but note the separate 8-byte magic compare still rejects any change to bytes [0,8), so this repair is only observable combined with the magic test"
     }
   ],
   "open_questions": [
-    "No caller of the flash driver entry points (0x08060420, 0x080605b0, 0x08060198, 0x080602fc) exists anywhere in the 129-function traced decompilation; the actual save-commit game logic is outside this workspace's corpus.",
-    "No checksum/CRC algorithm could be confirmed for the sector_trailer field at offset 0x0FFE; its invariance across the observed sequence-counter increment actively disproves a whole-body-checksum hypothesis.",
-    "Semantic meaning of header fields at offsets 0x0C, 0x14, 0x18, 0x1C, 0x20, 0x2C, 0xCC is unmapped (constant across both samples; no mutation evidence available to infer purpose).",
-    "Whether the save scheme uses only sectors 0-1 (simple two-slot ping-pong) or cycles through all 16 available 4KB sectors for wear-leveling cannot be determined from only two capture snapshots.",
-    "Whether the 4th 320-byte block (highscore_table_board4_or_counter) is a genuine 4th leaderboard or a counter reusing the high-score record struct layout is unresolved.",
-    "func_0x0805ff20 (bank-select helper referenced by the bank-aware flash wrappers) has no definition anywhere in ghidra/decompiled.c and could not be analyzed.",
-    "The byte-program-and-verify trampoline func_0x0806089c and related stubs (0x08060890, 0x08060894, 0x08060898, 0x080608cc) are unresolved register-indirect jump targets; their actual program-loop implementation (and any verify-toggle-bit polling) was not recoverable in this corpus."
+    "Exact RAM mirror address of the save struct: Ghidra output uses unresolved _DAT_08049xxx/_DAT_08048xxx pointer constants, so no 0x02xxxxxx/0x03xxxxxx address can be honestly assigned from this corpus (all ram_addr fields are null for this reason)",
+    "Semantics of field_0x014 (default 100), the 7 config u16s at 0x18..0x24, byte arrays at 0x30/0x36/0x3A, and u16 fields at 0xCC/0xCE/0xD0: writers/readers and defaults are proven, meanings are not (no string/UI references in the traced functions)",
+    "Exact file offset of the u16 stored via _DAT_08049634 in FUN_080494cc and read via _DAT_08049078 in FUN_08048dd0 (hypothesised 0xD2, the only unassigned slot in that field cluster)",
+    "Exact opcodes behind RAM-driver thunks FUN_08060898/FUN_0806089c (erase vs verify) - the driver executes from a RAM copy (FUN_08060138) and its jumptable was not recovered",
+    "Whether sectors 2..9 of the ring are ever populated in longer play (only sectors 0..1 observed; ring size 10 is static-proven from the loader scan and (seq-1)%10 writer, but not yet observed in a .sav)",
+    "FUN_0805dbdc() return semantics (value written to field_0x014 by FUN_08049d50) - its body is outside the save-related extraction and was not traced",
+    "Selection-rule edge case in FUN_08048dd0: the max-sequence comparison ((seq_high!=0)||(best_low<seq_low)) may mishandle wrap/high-word cases; untested with crafted sequences"
   ]
 }

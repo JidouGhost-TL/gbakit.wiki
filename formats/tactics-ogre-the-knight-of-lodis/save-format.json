@@ -8,12 +8,22 @@
   "community_id": "comm-002",
   "overall_confidence": "LOW",
   "media": {
-    "kind": "unknown",
+    "kind": "flash512",
     "size_bytes": 65536,
-    "sdk_tags": ["FLASH_V126@2415824"],
+    "sdk_tags": [
+      "FLASH_V126@2415824"
+    ],
     "fill_byte": "0xff"
   },
-  "slots_and_copies": [],
+  "slots_and_copies": [
+    {
+      "name": "save_payload",
+      "offset": 0,
+      "size": 65536,
+      "redundancy_role": "primary",
+      "selection_rule": "Linear 64KB Flash image"
+    }
+  ],
   "magic_signatures": [],
   "checksums": [],
   "io_driver_functions": [

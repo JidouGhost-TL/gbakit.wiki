@@ -19,7 +19,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/croket-4-bank-no-mori-no-mamorigami/croket-4-bank-no-mori-no-mamorigami.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/croket-4-bank-no-mori-no-mamorigami/save-format.json)
 - **Confidence:** `LOW`
-- **Mapped Fields:** `10` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
+- **Mapped Fields:** `10` · **Caller Chains:** `2` · **Python-Verified Checksums:** `1`
 
 ## Assets, Graphics & Audio
 

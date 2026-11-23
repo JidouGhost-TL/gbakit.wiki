@@ -19,5 +19,5 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/lemony-snickets-a-series-of-unfortunate-events/lemony-snickets-a-series-of-unfortunate-events.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/lemony-snickets-a-series-of-unfortunate-events/save-format.json)
 - **Confidence:** `MEDIUM`
-- **Mapped Fields:** `14` · **Caller Chains:** `4` · **Python-Verified Checksums:** `1`
+- **Mapped Fields:** `14` · **Caller Chains:** `4` · **Python-Verified Checksums:** `2`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`

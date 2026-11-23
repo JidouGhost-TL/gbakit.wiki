@@ -15,4 +15,4 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/mario-pinball-land/mario-pinball-land.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/mario-pinball-land/save-format.json)
 - **Confidence:** `MEDIUM`
-- **Mapped Fields:** `15` · **Caller Chains:** `4` · **Python-Verified Checksums:** `0`
+- **Mapped Fields:** `15` · **Caller Chains:** `4` · **Python-Verified Checksums:** `2`

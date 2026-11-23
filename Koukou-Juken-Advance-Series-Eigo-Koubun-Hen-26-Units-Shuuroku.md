@@ -19,7 +19,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/koukou-juken-advance-series-eigo-koubun-hen-26-units-shuuroku/koukou-juken-advance-series-eigo-koubun-hen-26-units-shuuroku.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/koukou-juken-advance-series-eigo-koubun-hen-26-units-shuuroku/save-format.json)
 - **Confidence:** `MEDIUM`
-- **Mapped Fields:** `6` · **Caller Chains:** `4` · **Python-Verified Checksums:** `0`
+- **Mapped Fields:** `6` · **Caller Chains:** `4` · **Python-Verified Checksums:** `1`
 
 ## Assets, Graphics & Audio
 

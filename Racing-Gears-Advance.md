@@ -19,4 +19,4 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/racing-gears-advance/racing-gears-advance.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/racing-gears-advance/save-format.json)
 - **Confidence:** `MEDIUM`
-- **Mapped Fields:** `7` · **Caller Chains:** `5` · **Python-Verified Checksums:** `0`
+- **Mapped Fields:** `7` · **Caller Chains:** `5` · **Python-Verified Checksums:** `2`

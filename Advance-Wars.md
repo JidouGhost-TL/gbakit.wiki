@@ -15,4 +15,4 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (65,536 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/advance-wars/advance-wars.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/advance-wars/save-format.json)
 - **Confidence:** `MEDIUM`
-- **Mapped Fields:** `13` · **Caller Chains:** `2` · **Python-Verified Checksums:** `1`
+- **Mapped Fields:** `13` · **Caller Chains:** `2` · **Python-Verified Checksums:** `2`

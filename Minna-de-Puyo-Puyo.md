@@ -19,4 +19,4 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/minna-de-puyo-puyo/minna-de-puyo-puyo.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/minna-de-puyo-puyo/save-format.json)
 - **Confidence:** `MEDIUM`
-- **Mapped Fields:** `15` · **Caller Chains:** `1` · **Python-Verified Checksums:** `0`
+- **Mapped Fields:** `15` · **Caller Chains:** `1` · **Python-Verified Checksums:** `3`

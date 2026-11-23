@@ -15,4 +15,4 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/hoshi-no-kirby-yume-no-izumi-deluxe/hoshi-no-kirby-yume-no-izumi-deluxe.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/hoshi-no-kirby-yume-no-izumi-deluxe/save-format.json)
 - **Confidence:** `LOW`
-- **Mapped Fields:** `6` · **Caller Chains:** `0` · **Python-Verified Checksums:** `0`
+- **Mapped Fields:** `6` · **Caller Chains:** `0` · **Python-Verified Checksums:** `1`

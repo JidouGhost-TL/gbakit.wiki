@@ -19,4 +19,4 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/legend-of-zelda-the-a-link-to-the-past-and-four-swords/legend-of-zelda-the-a-link-to-the-past-and-four-swords.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/legend-of-zelda-the-a-link-to-the-past-and-four-swords/save-format.json)
 - **Confidence:** `MEDIUM`
-- **Mapped Fields:** `16` · **Caller Chains:** `4` · **Python-Verified Checksums:** `0`
+- **Mapped Fields:** `16` · **Caller Chains:** `4` · **Python-Verified Checksums:** `1`
