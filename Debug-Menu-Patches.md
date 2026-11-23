@@ -1,6 +1,6 @@
-# Clean-Room Verified GBA Debug Menus (45 Titles)
+# Clean-Room Verified GBA Debug Menus (50 Titles)
 
-The `gbakit` project maintains an embedded registry of **45 clean-room verified debug menu micro-patches** across retail Game Boy Advance software.
+The `gbakit` project maintains an embedded registry of **50 clean-room verified debug menu micro-patches** across retail Game Boy Advance software.
 
 Every patch in this registry is reverse-engineered strictly from local retail ROM binaries and static Ghidra control-flow analysis—never external decompile repositories or proprietary SDKs. Each patch is verified live in headless mGBA emulation with exact frame stepping, RGB palette distribution analysis, and gamepad input responsiveness tests.
 
@@ -11,6 +11,16 @@ Every patch in this registry is reverse-engineered strictly from local retail RO
 ### Listing All Verified Debug Menus
 ```bash
 gbakit patch list-debug-menus
+```
+
+### In-Engine Patch Verification
+Validate ROM headers, verify patch records, validate original bytes match patch expected bytes, compute IPS and patched ROM SHA-256 hashes, and verify clean-room patch application:
+```bash
+# Human-readable verification report:
+gbakit patch test zelda_alttp.gba
+
+# Machine-readable JSON verification output:
+gbakit patch test zelda_alttp.gba --json
 ```
 
 ### Applying a Debug Menu Patch to a ROM
@@ -31,16 +41,25 @@ GBA developers employed distinct architecture patterns for hiding or disabling d
 
 | Hook Type | Mechanism | Typical Size | Engine Example |
 |---|---|---|---|
-| `thumb_imm_scene_override` | Override initial scene ID register (`movs r0, #debug_scene`) | 2 bytes | Konami (*Castlevania: Aria of Sorrow*, *Harmony of Dissonance*), Rocket Company (*Dino Device 2*) |
+| `thumb_imm_scene_override` | Override initial scene ID register (`movs r0, #debug_scene`) | 2 bytes | Konami (*Castlevania: Aria of Sorrow*, *Harmony of Dissonance*), Rocket Company (*Dino Device 2*), Nintendo/Capcom (*The Legend of Zelda: ALttP*, *Super Mario Advance*, *WarioWare*) |
 | `thumb_imm_mode_override` | Override initial boot mode index (`movs r0, #debug_mode`) | 2 bytes | Konami (*ESPN Golf*), Taito / Jupit (*Jurassic Park Tour*) |
 | `thumb_branch_nop_override` | Replace conditional branch (`beq`/`bne`) with `nop` (`0xC046`) | 2 bytes | Nintendo / AlphaDream (*Hamtaro*), Intelligent Systems (*Fire Emblem 8*) |
-| `thumb_branch_override` | Force unconditional branch (`b #debug_launcher`) | 2 bytes | *American Bass Challenge* |
+| `thumb_branch_override` | Force unconditional branch or developer bypass | 2 bytes | *American Bass Challenge*, Intelligent Systems (*Advance Wars 2*, *Fire Emblem 7*) |
 | `task_descriptor_override` | Redirect root scene descriptor table pointer | 2–4 bytes | Matrix / TOSE (*Final Fantasy IV Advance*), Digital Eclipse (*Spyro*) |
 | `func_ptr_table_triplet` | Replace function pointer triplet `{init, tick, draw}` | 12 bytes | Natsume (*Car Battler Joe*) |
 
 ---
 
-## Complete Verified Debug Menu Registry (45 Titles)
+## Complete Verified Debug Menu Registry (50 Titles)
+
+### Wave 10 (Landmark 50-Patch Milestone)
+| Code | Title | Hook Type | Target Handler | Description |
+|---|---|---|---|---|
+| `AZLE` | The Legend of Zelda: A Link to the Past & Four Swords | `thumb_imm_scene_override` | `0x080310B5` | Mode 3 Game Select / Mode Selection screen dispatcher (`0x0000B1BE`: `00 78` -> `03 20`) |
+| `AW2E` | Advance Wars 2: Black Hole Rising | `thumb_branch_override` | `0x08036E54` | Developer boot routine button check bypass into test mode (`0x00036DB2`: `1d d0` -> `00 00`) |
+| `AZWE` | WarioWare, Inc.: Mega Microgame$! | `thumb_imm_scene_override` | `0x08016D88` | Mode 6 Developer Debug / Test Menu dispatcher (`0x0000032A`: `68 5e` -> `06 20`) |
+| `AE7E` | Fire Emblem | `thumb_branch_override` | `0x08012602` | Intelligent Systems GAMECTRL developer button check bypass to `Proc_Goto(proc, 0x0F)` (`0x000125FC`: `03 d1` -> `c0 46`) |
+| `AMAE` | Super Mario Advance | `thumb_imm_scene_override` | `0x0801AB45` | Mode 1 Game Select Menu dispatcher (`0x00001C78`: `11 78` -> `01 21`) |
 
 ### Wave 9 (Milestone 25)
 | Code | Title | Hook Type | Target Handler | Description |

@@ -3,7 +3,9 @@
 - **[Home (A–Z Game Directory)](Home)**
 - **[Getting Started with `gbakit`](Getting-Started)**
 - **[Architecture (`gbakit` + `formatkit`)](Architecture)**
+- **[Verified Debug Menus (50)](Debug-Menu-Patches)**
 - **[Cartridge Hardware &amp; Physical Sensors (78)](Cartridge-Hardware)**
+  - [Hardware Sensors Bridge: Solar, Tilt &amp; Gyro](Hardware-Sensors)
 - **[Link Cable &amp; Multiplayer (3082)](Link-Multiplayer)**
   - [Nintendo Wireless Adapter RFU (123)](Wireless-Adapter-RFU)
   - [GameCube Joybus Protocol (894)](GameCube-Joybus)

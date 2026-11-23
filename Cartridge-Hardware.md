@@ -1,5 +1,7 @@
 # Cartridge Hardware & Physical Sensors Reference
 
+> **[Hardware Sensors Bridge: Solar, Tilt & Gyro Subsystems](Hardware-Sensors)** · Clean-room register specifications, circuit pinouts, ADC conversion protocols, and injection test bridge commands.
+
 Comprehensive clean-room reference for physical hardware peripherals integrated directly onto Game Boy Advance cartridge printed circuit boards (PCBs), including Real-Time Clocks (RTC), optical photodiode solar sensors, dual-axis motion accelerometers, piezoelectric gyroscopes, and built-in or Joybus vibration motors.
 
 ## Hardware Summary
