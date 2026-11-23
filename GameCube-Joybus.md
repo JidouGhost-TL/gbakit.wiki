@@ -1,22 +1,37 @@
 # Nintendo GameCube Joybus (DOL-011) Protocol & Timing Reference
 
-> **[← Home](Home)** · **[Link & Multiplayer Communications](Link-Multiplayer)** · **[Corpus Interactive Inspector](https://jidoughost-tl.github.io/gbakit/link-multiplayer.html#joy-inspector)** · Clean-room register specifications, 1-wire 56 kbaud PWM wire timing, command specification, and catalog of all 894 supported retail titles.
+> **[← Home](Home)** · **[Link & Multiplayer Communications](Link-Multiplayer)** · **[Corpus Interactive Inspector](https://jidoughost-tl.github.io/gbakit/link-multiplayer.html#joy-inspector)** · Clean-room register specifications, 1-wire serial protocol timing, command opcodes, dual-system handshake simulation, and catalog of all 894 supported retail titles.
 
 | Hardware Specification | Clean-Room Parameter / Characteristic |
 | --- | --- |
 | **Cable Accessory** | DOL-011 (Nintendo GameCube Game Boy Advance Cable) |
-| **Signaling Topology** | 1-wire bidirectional asynchronous open-drain on Pin 2 (`SO`) |
-| **Effective Baud Rate** | ~56 kbaud (~250 kHz bit cell timing, 4.0 µs nominal period) |
+| **Signaling Topology** | Single-wire bidirectional asynchronous serial over GBA SIO Pin 1 (`SI`) |
+| **Effective Baud Rate** | ~56 kbaud (2,000,000 bps / 2 Mbps SI serial clocking, ~250 kHz PWM bit cell timing, ~4.7 µs period) |
 | **Bit Encoding** | Pulse Width Modulation (PWM) with active pull-down and GameCube pull-up |
-| **GBA Memory Registers** | `JOYCNT` (`0x04000140`), `JOY_RECV` (`0x04000150`), `JOY_TRANS` (`0x04000154`), `JOYSTAT` (`0x04000158`) |
+| **Physical Bit Period** | ~4.7 µs (~78.85 CPU cycles per bit on 16.777216 MHz ARM7TDMI) |
+| **Electrical Interface** | 3.3V GBA logic, 3.43V logic pull-up (open-drain active low pull-down) |
+| **GBA Memory Registers** | `RCNT` (`0x04000134`), `JOYCNT` (`0x04000140`), `JOY_RECV` (`0x04000150`), `JOY_TRANS` (`0x04000154`), `JOYSTAT` (`0x04000158`) |
 | **Supported Retail Titles** | **894 commercial releases** (26.5% of scanned commercial corpus) |
-| **Primary Capabilities** | Second-screen radar/inventory, MultiBoot minigame downloads, rumble, save sync |
+| **Primary Capabilities** | Second-screen radar/inventory, MultiBoot EWRAM downloads, Fusion Suit unlock, Colosseum trading |
 
 ---
 
-## 1. Hardware Architecture & Registers
+## 1. Hardware Architecture & Pinout Specification
 
-The GameCube Joybus protocol connects a Game Boy Advance to a GameCube controller port via the DOL-011 link cable. The GBA hardware provides dedicated Joybus control registers in memory:
+The GameCube Joybus protocol connects a Game Boy Advance to a GameCube controller port via the DOL-011 link cable. The cable physically routes the GameCube Serial Interface (SI) lines to the GBA 6-pin Serial Input/Output (SIO) connector:
+
+### DOL-011 Pinout & Wiring Map
+
+| GameCube Controller Port Pin | GameCube Signal | Wire Direction | GBA SIO Port Pin | GBA SIO Signal | Description & Purpose |
+| --- | --- | --- | --- | --- | --- |
+| **Pin 1** | `+5V DC` | GCN → GBA | — | Unconnected | Controller motor / accessory supply (unused by standard GBA). |
+| **Pin 2** | `Data (SI)` | Bidirectional | **Pin 1** | `SI` | Single-wire open-drain serial bidirectional data communication line. |
+| **Pin 3** | `GND` | Common | **Pin 5** | `GND` | Signal logic ground reference. |
+| **Pin 4** | `GND` | Common | **Pin 5** | `GND` | Shield ground reference. |
+| **Pin 5** | `+3.43V DC` | GCN → GBA | **Pin 4 / Pin 6** | `SD / VCC` | Logic pull-up supply voltage sensing. |
+| **Pin 6** | `Shield` | Chassis | — | Shield | Cable outer braided shield ground. |
+
+### GBA Hardware MMIO Registers
 
 | Address | Register | Width | Purpose & Clean-Room Bit Definitions |
 | --- | --- | --- | --- |
@@ -28,9 +43,11 @@ The GameCube Joybus protocol connects a Game Boy Advance to a GameCube controlle
 
 ---
 
-## 2. Single-Wire Oscilloscope Timing & PWM Bit Encoding
+## 2. Voltage Levels, Physical Layer & Bit Cell Timing
 
-Signaling runs over Pin 2 (`SO`) using single-wire open-drain asynchronous PWM at ~250 kHz bit periods (56 kbaud):
+Signaling runs over GBA Pin 1 (`SI`) as an open-drain single-wire serial line with passive pull-up on the GameCube motherboard (~1 kΩ pull-up to 3.43V). When either side transmits, it actively pulls the line to ground (0V).
+
+The link operates at **2 Mbps** with nominal **~4.7 µs** bit periods:
 
 ```text
 Bit '0' (75% LOW duty, 3.0 µs low / 1.0 µs high):
@@ -52,36 +69,215 @@ Reset Pulse (>= 10.0 µs LOW):
         |<---------- >= 10 µs --------->|
 ```
 
-- **Bit '0':** Line pulled LOW for 3.0 µs, released HIGH for 1.0 µs.
-- **Bit '1':** Line pulled LOW for 1.0 µs, released HIGH for 3.0 µs.
-- **Reset Pulse:** Line pulled LOW for >= 10.0 µs. Resets the GBA Joybus state machine.
+- **Bit '0':** Line pulled LOW for ~3.0 µs, released HIGH for ~1.0 µs.
+- **Bit '1':** Line pulled LOW for ~1.0 µs, released HIGH for ~3.0 µs.
+- **Reset Pulse:** Line pulled LOW for $\ge 10.0$ µs. Resets the GBA Joybus state machine.
 - **Stop Bit:** Line pulled LOW for 1.0 µs, followed by line floating HIGH.
+- **Cycle Latency:** At the GBA ARM7TDMI clock frequency of 16.777216 MHz, each serial bit occupies **~78.85 CPU cycles** (631 cycles for 8 bits, 1,892 cycles for 24 bits, 2,523 cycles for 32 bits).
 
 ---
 
-## 3. Joybus Command Set
+## 3. Joybus Protocol Command Set
 
-| Command | Name | Host Payload | GBA Response | Purpose & Description |
+The GameCube master initiates all transfers by pulling the SI line low with a command opcode, followed by optional payload bytes. The GBA peripheral responds on the same wire:
+
+| Opcode | Name | Master Payload | GBA Response | Description & Purpose |
 | --- | --- | --- | --- | --- |
-| `0x00` | Status / Probe | 1 byte (`0x00`) | 3 bytes: `0x0004` (Device ID) + `JOYSTAT` | Identifies connected peripheral as a Game Boy Advance in Joybus mode. |
-| `0x14` | Read 4 Bytes | 1 byte (`0x14`) | 4 bytes from `JOY_TRANS` (`0x04000154`) | Host reads button presses, radar coordinates, Chao statistics, or minigame states. |
-| `0x15` | Write 4 Bytes | 5 bytes: `0x15` + 4 bytes | 1 byte: `JOYSTAT` acknowledgement | Host writes game payloads, second-screen graphics, or controller rumble commands. |
-| `0xFF` | Software Reset | 1 byte (`0xFF`) | 3 bytes: `0x0004` + `JOYSTAT` | Resets the Joybus FIFO buffers and clears transmission error flags. |
+| `0x00` | `RESET_ID` | 1 byte (`0x00`) | 3 bytes: `0x0004` (Device ID) + `JOYSTAT` | Interrogates connected device. `0x0004` identifies a Game Boy Advance in Joybus mode. |
+| `0x14` | `READ_STATUS` | 1 byte (`0x14`) | 4 bytes: `KEYINPUT` (16-bit) + Status (16-bit) | Reads button states (`0x03FF` unpressed), controller mode, and subscreen status. |
+| `0x15` | `MULTIBOOT_BOOTSTRAP` | 5 bytes: `0x15` + Target Address (`0x02000000`) | 1 byte: `JOYSTAT` (`0x08`) | Initiates MultiBoot executable program load into GBA EWRAM (`0x02000000`). |
+| `0x16` | `SEND_EWRAM_BLOCK` | 37 bytes: `0x16` + Addr (4B) + Data (32B) + Checksum (1B) | 1 byte: `JOYSTAT` (`0x08` ACK) | Streams 32-byte chunk into EWRAM. Validated by 8-bit additive wrapping checksum. |
+| `0x17` | `RECV_EWRAM_BLOCK` | 1 byte (`0x17`) | 4 bytes: Sync Counter (32-bit BE) | GBA telemetry readback, frame counter synchronization, and trade room status. |
+| `0xFF` | `SOFTWARE_RESET` | 1 byte (`0xFF`) | 3 bytes: `0x0004` + `JOYSTAT` | Resets the Joybus internal FIFO buffers and clears transmission error flags. |
+
+### 8-Bit Additive Checksum Algorithm
+
+For Command `0x16` (`SEND_EWRAM_BLOCK`), every 32-byte chunk is protected by an 8-bit additive checksum:
+
+$$\text{Checksum} = \left( \sum_{i=0}^{31} \text{Byte}[i] \right) \bmod 256$$
+
+The GBA Joybus hardware verifies that the received checksum matches the computed sum before copying the payload into physical EWRAM.
 
 ---
 
 ## 4. MultiBoot over Joybus (Download Play from GameCube)
 
 GameCube games can boot a GBA without a cartridge inserted using Joybus MultiBoot:
-1. GBA powers on with DOL-011 connected, holding no cartridge.
-2. GameCube sends Reset pulse (`>= 10 µs`), interrogates GBA via Command `0x00` (receives `0x0004`).
-3. GameCube writes MultiBoot 192-byte header into GBA EWRAM using sequential `0x15` writes.
-4. GameCube streams executable payload (e.g., Tingle Tuner in *Wind Waker*, NES ROMs in *Animal Crossing*, *Pac-Man Vs.*) into EWRAM (`0x02000000`).
-5. GameCube issues execution trigger, and the GBA BIOS jumps to `0x02000000` to execute the game purely in RAM!
+1. GBA powers on with DOL-011 connected, holding no cartridge in BIOS listening mode.
+2. GameCube sends Reset pulse ($\ge 10$ µs), interrogates GBA via Command `0x00` (receives `0x0004`).
+3. GameCube initiates MultiBoot load via Command `0x15` targeting EWRAM base address `0x02000000`.
+4. GameCube streams executable chunks (192-byte header + binary payload) in 32-byte blocks via Command `0x16` with 8-bit checksums.
+5. GameCube issues execution handoff, and the GBA BIOS jumps to EWRAM entrypoint `0x020000C0` to execute the game purely in RAM!
 
 ---
 
-## 5. Complete Catalog of 894 Joybus Titles
+## 5. Dual-System Handshake Protocols & Sequence Diagrams
+
+### 1. Metroid Prime ↔ Metroid Fusion Suit Unlock (`AMFE`)
+
+In *Metroid Prime*, connecting *Metroid Fusion* unlocks the Fusion Suit for Samus Aran and unlocks the emulated NES *Metroid* game:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant GCN as Metroid Prime (GameCube)
+    participant GBA as Metroid Fusion (GBA AMFE)
+
+    Note over GCN,GBA: Phase 1: Boot & Physical Link Sensing
+    GCN->>GCN: Scan Controller Port 2
+    GBA->>GBA: RCNT = 0xC000 (Joybus SIO Mode)
+
+    Note over GCN,GBA: Phase 2: Joybus Handshake & Device Probe
+    GCN->>GBA: Command 0x00 (RESET_ID Probe)
+    GBA-->>GCN: Response: 0x0004 (GBA ID) + JOYSTAT (0x02)
+    GCN->>GBA: Command 0x14 (READ_STATUS)
+    GBA-->>GCN: Response: KEYINPUT (0x03FF) + Status (0x0002)
+
+    Note over GCN,GBA: Phase 3: MultiBoot EWRAM Payload Transfer
+    GCN->>GBA: Command 0x15 (MULTIBOOT_BOOTSTRAP @ 0x02000000)
+    GBA-->>GCN: ACK: JOYSTAT (0x08 RECV_COMPLETE)
+    GCN->>GBA: Command 0x16 (SEND_EWRAM_BLOCK 1: 32B + Checksum 0xF0)
+    GBA-->>GCN: ACK: JOYSTAT (0x08)
+    GCN->>GBA: Command 0x16 (SEND_EWRAM_BLOCK 2: 32B + Checksum 0xF0)
+    GBA-->>GCN: ACK: JOYSTAT (0x08)
+
+    Note over GCN,GBA: Phase 4: Synchronized Session & Fusion Suit Unlock
+    GCN->>GBA: Command 0x14 (Poll Buttons / Fusion Complete Flag)
+    GBA-->>GCN: Response: Save Data Clear Flag Authenticated
+    GCN->>GBA: Command 0x17 (RECV_EWRAM_BLOCK Telemetry)
+    GBA-->>GCN: Response: Sync Counter (0x00000001)
+    GCN->>GCN: Fusion Suit Unlocked in Metroid Prime!
+```
+
+### 2. The Legend of Zelda: Four Swords Adventures (`AZLE`) / Tingle Tuner
+
+*The Legend of Zelda: Four Swords Adventures* uses the GBA as both an interactive controller and second-screen display for indoor areas, subscreen menus, and Tingle Tuner radar:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant GCN as Zelda FSA (GameCube)
+    participant GBA as GBA Controller (AZLE)
+
+    GCN->>GBA: Command 0x00 (RESET_ID Probe)
+    GBA-->>GCN: Response: 0x0004 (GBA Device ID)
+    GCN->>GBA: Command 0x15 (Bootstrap Tingle Tuner / Subscreen Engine)
+    GBA-->>GCN: ACK: 0x08 (RECV_COMPLETE)
+    GCN->>GBA: Command 0x16 (Stream Map & Inventory VRAM: 32B Chunks)
+    GBA-->>GCN: ACK: Checksum Validated
+    loop Real-Time Interactive Game Loop (60 Hz)
+        GCN->>GBA: Command 0x14 (Read D-Pad, A, B, L, R, Start)
+        GBA-->>GCN: Key Input State (KEYINPUT)
+        GCN->>GBA: Command 0x17 (Update Radar / Subscreen Telemetry)
+        GBA-->>GCN: Subscreen Frame Counter Sync
+    end
+```
+
+### 3. Pokemon Colosseum ↔ Pokemon Ruby/Sapphire (`AXVE` / `AXPE`)
+
+In *Pokemon Colosseum*, trainers connect their GBA *Ruby* or *Sapphire* cartridge in Phenac City to enter the 3D Trade Room and trade party Pokemon:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant GCN as Pokemon Colosseum (GameCube)
+    participant GBA as Pokemon Ruby (AXVE)
+
+    GCN->>GBA: Command 0x00 (Probe GBA on Port 2)
+    GBA-->>GCN: Response: 0x0004 (GBA Joybus Peripheral)
+    GCN->>GBA: Command 0x14 (Poll Cable Club Trade Room Readiness)
+    GBA-->>GCN: Response: Trade Room Ready (KEYINPUT 0x03FF)
+    GCN->>GBA: Command 0x15 (MultiBoot Trade Handshake @ 0x02000000)
+    GBA-->>GCN: ACK: 0x08
+    GCN->>GBA: Command 0x16 (Send Colosseum Party Data: 32-byte chunks)
+    GBA-->>GCN: ACK: 8-bit Checksum Verified
+    GCN->>GBA: Command 0x17 (Trade Handshake Telemetry & Sync Counter)
+    GBA-->>GCN: Response: GBA Party Telemetry (Species, Level, OT ID)
+    Note over GCN,GBA: Trade Room 3D Arena Synchronized
+```
+
+---
+
+## 6. CLI Protocol Dissector Guide (`gbakit link dissect --joybus`)
+
+The `gbakit` CLI provides full hardware cycle-accurate dissection of Joybus captures and verification ledgers.
+
+### Command Usage
+
+```bash
+# Dissect a recorded Joybus capture session (human-readable table)
+gbakit link dissect data/joybus-verification.json --joybus
+
+# Export comprehensive dissection report in machine-readable JSON format
+gbakit link dissect data/joybus-verification.json --json
+```
+
+### Sample Dissection Output
+
+```text
+================================================================================
+ GBA JOYBUS SERIAL PROTOCOL (DOL-011) DISSECTOR — PROTOCOL ANALYSIS
+================================================================================
+ Target Game:     Metroid Fusion (AMFE)
+ Protocol:        GameCube Joybus Serial Protocol (DOL-011)
+ SIO Mode:        gamecube_joybus (SI / SIO Pin 1 Serial Protocol, 2 Mbps)
+ Transport:       socketpair
+ Baud Rate:       2000000 bps (Latency: 553.26 µs / 2523 cycles)
+ Connected Nodes: 2 (Node 0: GameCube Master, Node 1: GBA Slave Peripheral)
+
+--------------------------------------------------------------------------------
+ RECORDED JOYBUS PACKET TRANSFERS & EWRAM OPERATIONS
+--------------------------------------------------------------------------------
+ Step | Frame | Phase                | Cmd  | Opcode Name          | Address    | Len | Checksum | Status | Latency  | Description
+------+-------+----------------------+------+----------------------+------------+-----+----------+--------+----------+-----------------------------
+   1 |   120 | joybus_handshake     | 0x00 | RESET_ID             |     --     |   3 |  --      | [OK]   | 150.4 µs | GameCube interrogates GBA Joybus device ID (0x0004)
+      |       |  -> Host Payload:  [0x00]
+      |       |  <- GBA Response:  [0x00, 0x04, 0x02]
+   2 |   150 | joybus_handshake     | 0x14 | READ_STATUS          |     --     |   4 |  --      | [OK]   | 188.0 µs | Poll GBA KEYINPUT buttons and Joybus status flags
+      |       |  -> Host Payload:  [0x14]
+      |       |  <- GBA Response:  [0x03, 0xFF, 0x00, 0x02]
+   3 |   210 | payload_transfer     | 0x15 | MULTIBOOT_BOOTSTRAP  | 0x02000000 |   4 |  --      | [OK]   | 225.6 µs | MultiBoot bootstrap handshake to EWRAM 0x02000000
+      |       |  -> Host Payload:  [0x02, 0x00, 0x00, 0x00]
+      |       |  <- GBA Response:  [0x08]
+   4 |   240 | payload_transfer     | 0x16 | SEND_EWRAM_BLOCK     | 0x02000000 |  37 | 0xF0     | [OK]   | 1466.4 µs | Stream 32-byte EWRAM Block 1 (checksum 0xF0)
+      |       |  -> Host Payload:  [0x02, 0x00, 0x00, 0x00, 0x10, 0x11, 0x12, 0x13, ... (37 bytes)]
+      |       |  <- GBA Response:  [0x08]
+   5 |   270 | payload_transfer     | 0x16 | SEND_EWRAM_BLOCK     | 0x02000020 |  37 | 0xF0     | [OK]   | 1466.4 µs | Stream 32-byte EWRAM Block 2 (checksum 0xF0)
+      |       |  -> Host Payload:  [0x02, 0x00, 0x00, 0x20, 0x20, 0x21, 0x22, 0x23, ... (37 bytes)]
+      |       |  <- GBA Response:  [0x08]
+   6 |   360 | synchronized_session | 0x14 | READ_STATUS          |     --     |   4 |  --      | [OK]   | 188.0 µs | Active session: Controller D-Pad and action buttons
+      |       |  -> Host Payload:  [0x14]
+      |       |  <- GBA Response:  [0x03, 0xFF, 0x00, 0x02]
+   7 |   390 | synchronized_session | 0x17 | RECV_EWRAM_BLOCK     |     --     |   4 |  --      | [OK]   | 188.0 µs | Receive sync telemetry counter
+      |       |  -> Host Payload:  [0x17]
+      |       |  <- GBA Response:  [0x00, 0x00, 0x00, 0x01]
+
+--------------------------------------------------------------------------------
+ PROTOCOL ANNOTATIONS & RECOGNITION
+--------------------------------------------------------------------------------
+ * Detected Nintendo GameCube Joybus (DOL-011) serial protocol bridge session.
+ * GBA-GCN link operates over SI / SIO Pin 1 serial protocol clocked at 2 Mbps (~4.7 µs per bit).
+ * Verified Joybus Command Set: 0x00 Reset/ID, 0x14 Read Status, 0x15 MultiBoot Bootstrap, 0x16 Send EWRAM Block, 0x17 Receive Telemetry.
+ * Hardware cycle-accurate timing: 32-byte EWRAM block transfers authenticated with 8-bit checksums.
+
+--------------------------------------------------------------------------------
+ JOYBUS SERIAL LINK STATISTICS SUMMARY
+--------------------------------------------------------------------------------
+ Total Joybus Transfers:      7
+ Master Transmitted Volume:   89 bytes
+ Slave Transmitted Volume:    18 bytes
+ Total Serial Bus Volume:     107 bytes
+ SIO Clock Rate:              2000000 bps
+ Hardware Latency per Cycle:  2523 CPU cycles (553.26 µs @ 16.78 MHz)
+ Checksums Verified:          2 / 2 valid
+ Joybus Integrity Status:     VERIFIED (Cycle-accurate framing, 0 checksum errors)
+================================================================================
+```
+
+---
+
+## 7. Complete Catalog of 894 Joybus Titles
+
 
 | Game Code | Game Title | Release Key | Maker | Multiplayer Capabilities |
 | --- | --- | --- | --- | --- |

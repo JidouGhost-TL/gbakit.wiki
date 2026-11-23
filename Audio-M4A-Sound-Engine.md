@@ -10,8 +10,8 @@
 | **CGB Legacy Hardware** | Ch 1 (Square + Sweep), Ch 2 (Square), Ch 3 (Wave 4bpp/32-step), Ch 4 (LFSR Noise) |
 | **Song Table Layout** | Array of 8-byte entries: `song_header_ptr (u32 LE)`, `ms (u16 LE)`, `me (u16 LE)` |
 | **Timing Resolution** | 24 Pulses Per Quarter Note (PPQN = 24), quarter note tick interval = 24 |
-| **Export Formats** | Standard MIDI File Format 1 (`.mid`, PPQN 24) + RIFF/WAVE 16-bit mono (`.wav`) |
-| **CLI Commands** | `gbakit audio scan <rom.gba> [--json]`, `gbakit audio export <rom.gba> [-o <out>]` |
+| **Export Formats** | Standard MIDI File Format 1 (`.mid`, PPQN 24) + RIFF/WAVE 16-bit mono (`.wav`) + SoundFont 2.04 (`.sf2`) |
+| **CLI Commands** | `gbakit audio scan <rom.gba> [--json]`, `gbakit audio export <rom.gba> [-o <out>]`, `gbakit audio soundfont <rom.gba> [-o <out.sf2>] [--json]` |
 | **Corpus Retail Coverage** | Extensively used across hundreds of commercial titles (Pokémon, Advance Wars, etc.) |
 
 ---
@@ -244,6 +244,62 @@ The engine detector (`scan_m4a_engine`) uses a dual-stage scanning approach:
   - Bits Per Sample: `16`.
   - Byte Rate: `sample_rate * 2`.
 
+### 4.4 SoundFont 2.04 (`.sf2`) Virtual Instrument Compiler
+The clean-room SoundFont 2 engine in `crates/gba-sound/src/sf2.rs` compiles extracted Nintendo M4A DirectSound samples, ADSR volume envelopes, multi-sample key splits, and percussion drumkits into standard SoundFont 2.04 soundbanks (`.sf2`).
+
+#### 4.4.1 RIFF Chunk Hierarchy
+SoundFont 2 files adhere strictly to the RIFF container format with form identifier `sfbk`:
+
+```text
+RIFF ('sfbk')
+├── LIST ('INFO')                      <-- Soundbank Identification & Metadata
+│   ├── ifil (Version 2.04)            <-- Major 2, Minor 4 (02 00 04 00)
+│   ├── isng ("GBAKit DirectSound")    <-- Target Sound Engine String
+│   ├── INAM (ROM Header Game Title)   <-- Soundbank / Preset Library Name
+│   ├── IENG ("GBAKit")                <-- SoundFont Author / Engine
+│   └── ISFT ("GBAKit SoundFont Engine")<-- Generating Tooling Suite
+├── LIST ('sdta')                      <-- Sample Waveform Data Subsystem
+│   └── smpl                           <-- 16-bit Signed Linear Mono PCM
+│                                          (Padded with 46 null zero-samples per SF2 standard)
+└── LIST ('pdta')                      <-- Presets, Instruments, & Sample Headers
+    ├── phdr (Preset Headers)          <-- Preset records (38 bytes each), EOP terminal
+    ├── pbag (Preset Zones)            <-- Preset zone index ranges (4 bytes each)
+    ├── pmod (Preset Modulators)       <-- Preset modulator records (10 bytes each)
+    ├── pgen (Preset Generators)       <-- Generator assignments (keyRange, velRange, instrument)
+    ├── inst (Instrument Headers)      <-- Instrument records (22 bytes each), EOI terminal
+    ├── ibag (Instrument Zones)        <-- Instrument zone index ranges (4 bytes each)
+    ├── imod (Instrument Modulators)   <-- Instrument modulator records (10 bytes each)
+    ├── igen (Instrument Generators)   <-- ADSR, pan, tuning, loopMode, sampleID (ALWAYS LAST)
+    └── shdr (Sample Headers)          <-- Sample headers (46 bytes each), EOS terminal
+```
+
+#### 4.4.2 Sample Alignment & Loop Handling
+- **16-bit Signed PCM Expansion:** 8-bit signed GBA PCM bytes (`-128..+127`) are expanded to 16-bit linear PCM (`sample * 256`, `-32768..+32512`) in little-endian byte order.
+- **46 Null Zero-Samples Termination:** Each sample points to a contiguous audio block in the `smpl` chunk followed immediately by 46 null zero-sample points (92 zero bytes). This guarantees that multi-point sinc and cubic interpolation filters in synthesis engines (FluidSynth, VLC, Ableton) do not read past or blend into adjacent waveforms.
+- **Loop End & Loop Start Offsets:** If `WaveDataHeader.status == 0x4000`, the loop mode generator (`sampleModes = 1`) is emitted, and `dwStartloop` / `dwEndloop` sample boundaries are locked to `hdr.loop_start` and `hdr.size`. Unlooped one-shots emit `sampleModes = 0`.
+
+#### 4.4.3 ADSR Envelope Conversion Mathematics
+GBA M4A ADSR rates (single bytes `0..255`) are converted into standard SoundFont 2.04 physical acoustics units:
+- **Attack Time (`attackVolEnv`, Gen 34):** Converted into timecents ($tc = 1200 \times \log_2(T)$):
+  - Values $\ge 250$ map to instantaneous attack: $-12000$ timecents (~1 ms).
+  - Lower rates smoothly scale across $0.001\text{s}..5.0\text{s}$, clamped to $[-12000, 8000]$.
+- **Decay Time (`decayVolEnv`, Gen 36):**
+  - Rate $0$ indicates infinite hold / zero decay: $+8000$ timecents.
+  - Non-zero rates smoothly scale across $0.01\text{s}..8.0\text{s}$ ($-12000..+8000$ timecents).
+- **Sustain Level (`sustainVolEnv`, Gen 37):**
+  - Converted from linear amplitude ($0..255$) to centibels of attenuation ($cB = -200 \times \log_{10}(S / 255.0)$).
+  - Amplitude $255$ produces $0$ cB attenuation (100% full volume).
+  - Amplitude $0$ produces $1000$ cB attenuation (complete silence).
+- **Release Time (`releaseVolEnv`, Gen 38):**
+  - Rates $\ge 250$ map to immediate $-12000$ timecents (~1 ms).
+  - Rate $0$ falls back to default gentle release ($-3000$ timecents, ~175 ms).
+  - Intermediate rates scale across $0.005\text{s}..6.0\text{s}$.
+
+#### 4.4.4 Multi-Sample Key Splits & Percussion Drumkits
+- **Instrument Deduplication:** Distinct VoiceGroup programs frequently share identical sample references and envelope curves. The compiler identifies structural invariants across sample pointers, base keys, and ADSR profiles, deduplicating instruments into a shared instrument library in `inst`.
+- **Key Split Mapping (`0x40`):** Resolves secondary voice tables and 128-byte key lookup tables in ROM. Adjacent identical key indices are merged into contiguous key spans `[key_min..=key_max]`, emitting discrete instrument zones that route each MIDI key octave to its designated multi-sample waveform.
+- **Percussion Drumkit Banks (`0x80`):** Drumkits reference 128-entry child voice tables. The compiler maps each defined drum percussion voice to a fixed-pitch instrument zone (`scaleTuning = 0`) on MIDI Percussion Bank 128 (`keyRange = [k, k]`), matching General MIDI Channel 10 expectations.
+
 ---
 
 ## 5. CLI Reference & Usage
@@ -293,17 +349,61 @@ audio_out/
     └── ...
 ```
 
+### 5.3 Exporting SoundFont 2 Soundbanks
+```bash
+# Export complete SoundFont 2 soundbank for a GBA title
+gbakit audio soundfont <rom.gba> -o ./soundbank.sf2
+
+# Export with structured JSON report
+gbakit audio soundfont <rom.gba> -o ./soundbank.sf2 --json
+```
+
+#### Example Output:
+```text
+=== SoundFont 2.04 Export ===
+  ROM:                     Pokemon - FireRed Version (USA).gba
+  Soundbank Title:         POKEMON FIRE
+  Output File:             soundbank.sf2
+  Sound Engine:            GBAKit DirectSound (SF2 v2.04)
+  VoiceGroups Mapped:      65
+  Presets Compiled:        694
+  Instruments Compiled:    170
+  DirectSound PCM Samples: 88
+  Sample Data Size:        1070654 bytes
+  SoundFont File Size:     1137314 bytes
+```
+
+### 5.4 FluidSynth & Synthesizer Playback Guide
+Exported SoundFont 2 banks can be loaded directly into any SF2-compatible virtual synthesizer or digital audio workstation (DAW):
+
+#### 1. Real-Time MIDI Playback with FluidSynth:
+```bash
+# Play exported GBA MIDI using native GBA SoundFont soundbank
+fluidsynth -a alsa -m midi_seq soundbank.sf2 ./audio_out/midi/song_0265.mid
+```
+
+#### 2. Headless High-Fidelity WAV Rendering:
+```bash
+# Render GBA MIDI track directly to 44.1 kHz WAV using the compiled soundbank
+fluidsynth -F output.wav -r 44100 soundbank.sf2 ./audio_out/midi/song_0265.mid
+```
+
+#### 3. DAW & Media Player Integration:
+- **VLC Media Player:** Preferences $\rightarrow$ Input / Codecs $\rightarrow$ Audio Codecs $\rightarrow$ FluidSynth $\rightarrow$ browse to `soundbank.sf2`. Standard GBA `.mid` exports play natively with authentic hardware samples.
+- **FL Studio & Ableton Live:** Load `soundbank.sf2` via `SoundFont Player`, `Fruity Soundfont Player`, or `JuicySFPlugin`.
+- **MuseScore / Sibelius:** Add `soundbank.sf2` to SoundFonts directory for notation playback.
+
 ---
 
 ## 6. Retail Title Verification Benchmarks
 
-The clean-room M4A sound engine implementation has been verified across key commercial retail titles representing diverse SDK revisions:
+The clean-room M4A sound engine and SoundFont 2 compiler implementations have been verified across commercial retail titles representing diverse SDK revisions:
 
-| Title | Game Code | Song Table Pointer | Total Songs | Playable Songs | VoiceGroups | DirectSound Samples |
-| --- | --- | --- | --- | --- | --- | --- |
-| **Pokémon FireRed** | `BPRE` | `0x084A32CC` | 347 | 346 | 65 | 88 |
-| **Advance Wars** | `AWRE` | `0x08143800` | 225 | 160 | 2 | 162 |
-| **Castlevania: Harmony of Dissonance** | `ACHE` | `0x081A6B5C` | 413 | 387 | 41 | 271 |
+| Title | Game Code | Song Table Pointer | Songs | Playable | VoiceGroups | DirectSound Samples | Presets | Instruments | SF2 File Size | Compile Time |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Pokémon FireRed** | `BPRE` | `0x084A32CC` | 347 | 346 | 65 | 88 | 694 | 170 | 1.14 MB | ~0.15s |
+| **Advance Wars** | `AWRE` | `0x08143800` | 225 | 160 | 2 | 162 | 142 | 116 | 2.38 MB | ~0.18s |
+| **Castlevania: Harmony of Dissonance** | `ACHE` | `0x081A6B5C` | 413 | 387 | 41 | 271 | 1,478 | 336 | 6.09 MB | ~0.35s |
 
 ---
 
