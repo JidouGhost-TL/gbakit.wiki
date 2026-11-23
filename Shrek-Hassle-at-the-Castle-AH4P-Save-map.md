@@ -1,8 +1,8 @@
-> **[← Back to Shrek - Hassle at the Castle](Shrek-Hassle-at-the-Castle)** · **[Save Data Index](Save-Data)** · Release Key: `AH4P-r0-4d57fc66d3f893e1` · Confidence: `MEDIUM`
+> **[← Back to Shrek - Hassle at the Castle](Shrek-Hassle-at-the-Castle-AH4P)** · **[Save Data Index](Save-Data)** · Release Key: `AH4P-r0-4d57fc66d3f893e1` · Confidence: `MEDIUM`
 
-**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/shrek-hassle-at-the-castle/shrek-hassle-at-the-castle.sav) — raw battery-save dump captured from clean-room emulation.
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/shrek-hassle-at-the-castle-ah4p/shrek-hassle-at-the-castle-ah4p.sav) — raw battery-save dump captured from clean-room emulation.
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/shrek-hassle-at-the-castle/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/shrek-hassle-at-the-castle-ah4p/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room Save Format Report — Shrek: Hassle at the Castle (Europe) (AH4P)
 

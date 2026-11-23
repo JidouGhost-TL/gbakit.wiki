@@ -1,8 +1,8 @@
-> **[← Back to Bomberman Max 2 - Blue Advance](Bomberman-Max-2-Blue-Advance-AMHP)** · **[Save Data Index](Save-Data)** · Release Key: `AMHP-r0-84c73c0d0f0c68fe` · Confidence: `MEDIUM`
+> **[← Back to Bomberman Max 2 - Blue Advance](Bomberman-Max-2-Blue-Advance)** · **[Save Data Index](Save-Data)** · Release Key: `AMHP-r0-84c73c0d0f0c68fe` · Confidence: `MEDIUM`
 
-**Sample save file:** [download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/bomberman-max-2-blue-advance-amhp/bomberman-max-2-blue-advance-amhp.sav) — raw battery-save dump captured from clean-room emulation.
+**Sample save file:** [download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/bomberman-max-2-blue-advance/bomberman-max-2-blue-advance.sav) — raw battery-save dump captured from clean-room emulation.
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/bomberman-max-2-blue-advance-amhp/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/bomberman-max-2-blue-advance/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room Save Format Analysis — Bomberman Max 2: Blue Advance (Europe) (En,Fr,De)
 

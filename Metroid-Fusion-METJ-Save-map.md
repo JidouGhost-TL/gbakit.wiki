@@ -1,8 +1,8 @@
-> **[← Back to Metroid Fusion](Metroid-Fusion-METJ-2)** · **[Save Data Index](Save-Data)** · Release Key: `METJ-r0-5277658adc0f5f68` · Confidence: `MEDIUM`
+> **[← Back to Metroid Fusion](Metroid-Fusion-METJ)** · **[Save Data Index](Save-Data)** · Release Key: `METJ-r0-5277658adc0f5f68` · Confidence: `MEDIUM`
 
-**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/metroid-fusion-metj-2/metroid-fusion-metj-2.sav) — raw battery-save dump captured from clean-room emulation.
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/metroid-fusion-metj/metroid-fusion-metj.sav) — raw battery-save dump captured from clean-room emulation.
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/metroid-fusion-metj-2/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/metroid-fusion-metj/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room Save Format Report — Metroid Fusion (Europe) (En,Fr,De,Es,It) (Beta) (2002-09-11)
 

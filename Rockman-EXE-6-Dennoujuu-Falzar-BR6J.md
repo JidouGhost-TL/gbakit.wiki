@@ -1,10 +1,10 @@
 # Rockman EXE 6 - Dennoujuu Falzar
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BR6J-r0-79f89a909f645b34.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BR6J-r0-21300170c404371d.html)**
 
-- **Full Release Title:** Rockman EXE 6 - Dennoujuu Falzar (Japan) (Virtual Console)
+- **Full Release Title:** Rockman EXE 6 - Dennoujuu Falzar (Japan)
 - **Game Code / Family:** `BR6J` / `BR6`
-- **Release Key:** `BR6J-r0-79f89a909f645b34`
+- **Release Key:** `BR6J-r0-21300170c404371d`
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `SRAM 256K`
 
