@@ -1,0 +1,25 @@
+# Famicom Mini 14 - Wrecking Crew
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FWCJ-r0-156b442e17cfa1c5.html)**
+
+- **Full Release Title:** Famicom Mini 14 - Wrecking Crew (Japan)
+- **Game Code / Family:** `FWCJ` / `FWC`
+- **Release Key:** `FWCJ-r0-156b442e17cfa1c5`
+- **Engine / SDK Community:** `unclustered`
+- **Battery Save Media:** `EEPROM 64K`
+
+## Screenshots
+
+![Boot](screenshots/FWCJ-r0-156b442e17cfa1c5-boot.png) ![Loaded](screenshots/FWCJ-r0-156b442e17cfa1c5-loaded.png)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x005b7c`, `0x005eec`, `0x006044` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x000e2c`, `0x005e90`, `0x00616c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x0066bc`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x015038`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x019864`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x0066c8`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x019870`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x000892`, `0x072bd4`, `0x089734`, `0x0ac7ac` · SDK signatures: `MBOOT` at `0x0066c0`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

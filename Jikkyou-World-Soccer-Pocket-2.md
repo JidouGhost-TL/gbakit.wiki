@@ -24,3 +24,10 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 ## Assets, Graphics & Audio
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `35` · RLE (`0x30`): `147` · Compressed Pointer Tables: `2` · SDK Save Tags: `EEPROM_V122`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x000348`, `0x084864`, `0x0848a4` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x086914`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x3fed06`, `0x58b746`, `0x5dcebe`, `0x60ab06`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

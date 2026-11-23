@@ -1,0 +1,21 @@
+# Tottoko Hamutarou - Hamu-Hamu Sports
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/B85A-r0-3443f95585a844ff.html)**
+
+- **Full Release Title:** Tottoko Hamutarou - Hamu-Hamu Sports (Japan) (Demo) (Kiosk, GameCube)
+- **Game Code / Family:** `B85A` / `B85`
+- **Release Key:** `B85A-r0-3443f95585a844ff`
+- **Engine / SDK Community:** `comm-001`
+- **Battery Save Media:** `SRAM 256K`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x065224`, `0x0653ec`, `0x0654b8` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x090fe8`, `0x0910ac`, `0x094b64`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x0cbed4`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0xdbe7a4`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU_V1024` at offset `0x0deb4c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x0deb58`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x0deb64`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x9474ae`, `0x947b8a`, `0x947e28`, `0x94edf0` · SDK signatures: `MBOOT` at `0x0deb5c`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

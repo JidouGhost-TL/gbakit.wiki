@@ -24,3 +24,12 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 ## Assets, Graphics & Audio
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `614` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V124`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x014d98`, `0x014e84`, `0x0152a4` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0165c0`, `0x23b6c8`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x23b6c4`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x2c4154`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x17f6d0`, `0x1ce4a8`, `0x1ced8c`, `0x29a3f2`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

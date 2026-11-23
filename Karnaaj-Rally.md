@@ -20,3 +20,9 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/karnaaj-rally/save-format.json)
 - **Confidence:** `LOW`
 - **Mapped Fields:** `2` · **Caller Chains:** `0` · **Python-Verified Checksums:** `0`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0f67e8`, `0x0f6844`, `0x0f68ba`, `0x23efae`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

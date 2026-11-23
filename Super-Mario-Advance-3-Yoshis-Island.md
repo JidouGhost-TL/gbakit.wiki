@@ -16,3 +16,10 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/super-mario-advance-3-yoshis-island/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `19` · **Caller Chains:** `3` · **Python-Verified Checksums:** `4`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x11208c`, `0x11228c`, `0x1122a8` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x1121c8`, `0x112440`, `0x1126ec`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x13225e`, `0x25c288`, `0x299112`, `0x2a0d3a`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

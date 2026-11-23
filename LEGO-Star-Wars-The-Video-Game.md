@@ -25,3 +25,11 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 ## Assets, Graphics & Audio
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `21` · RLE (`0x30`): `392` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V124`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x96ddb0`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x96ddbc`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x3cdb66`, `0x42c4be`, `0x45b006`, `0x4fec70`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

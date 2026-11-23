@@ -1,0 +1,27 @@
+# Mario Tennis - Power Tour
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BTME-r0-bffa41f7ca1bd0c2.html)** · **[Save Format Map](Mario-Tennis-Power-Tour-BTME-Save-map)**
+
+- **Full Release Title:** Mario Tennis - Power Tour (USA, Australia) (En,Fr,De,Es,It)
+- **Game Code / Family:** `BTME` / `BTM`
+- **Release Key:** `BTME-r0-bffa41f7ca1bd0c2`
+- **Engine / SDK Community:** `comm-046`
+- **Battery Save Media:** `SRAM 256K`
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Mario Tennis - Power Tour Save Map](Mario-Tennis-Power-Tour-BTME-Save-map)**.
+
+- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/mario-tennis-power-tour-btme/mario-tennis-power-tour-btme.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/mario-tennis-power-tour-btme/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x016564`, `0x016664`, `0x016d04` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0171e4`, `0x01cea4`, `0x01cf68`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x021778`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x021784`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x041e40`, `0x076d74`, `0x089b92`, `0x0933ac` · SDK signatures: `MBOOT` at `0x02177c`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

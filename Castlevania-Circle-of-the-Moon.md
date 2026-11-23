@@ -16,3 +16,9 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/castlevania-circle-of-the-moon/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `5` · **Caller Chains:** `3` · **Python-Verified Checksums:** `1`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x12637c`, `0x13038a`, `0x17232a`, `0x18434c`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

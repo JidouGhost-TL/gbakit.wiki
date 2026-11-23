@@ -20,3 +20,12 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/shaman-king-master-of-spirits/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `47` · **Caller Chains:** `5` · **Python-Verified Checksums:** `1`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x9c8f84` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x779160`, `0x7978d8`, `0x854d4c`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x6ceb94`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x779170`
+- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0x9c401c`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

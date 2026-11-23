@@ -24,3 +24,18 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 ## Assets, Graphics & Audio
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `1` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V122`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x00035c`, `0x09aed0`, `0x09af10` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x09de8c`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x00a6b4`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x00aaa0`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x00a878`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x00aaa4`
+- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0x00a6b0`
+- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0x00a6ec`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x009e7c`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x00a6ac`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x36f33a`, `0xe727e0`, `0xebfe22`, `0xecb566`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

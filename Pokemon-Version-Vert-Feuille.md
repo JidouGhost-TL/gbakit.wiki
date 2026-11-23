@@ -1,0 +1,32 @@
+# Pokemon - Version Vert Feuille
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BPGF-r0-cc0fa93f4631d081.html)**
+
+- **Full Release Title:** Pokemon - Version Vert Feuille (France)
+- **Game Code / Family:** `BPGF` / `BPG`
+- **Release Key:** `BPGF-r0-cc0fa93f4631d081`
+- **Engine / SDK Community:** `comm-016`
+- **Battery Save Media:** `Flash 1M`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x009a8c`, `0x00a388`, `0x00afcc` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x00b254`, `0x00b82c`, `0x00b8f0`
+- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0xd24a04`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x702b50`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU_V1024` at offset `0x6f0e4c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x6f0e58`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x6f0e64`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU WAIT` at offset `0x436fa2`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU BOOT` at offset `0x436fb1`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU ERROR` at offset `0x436fc0`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU RESET` at offset `0x436fcf`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU CONFIG` at offset `0x436fde`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU START` at offset `0x436fed`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU START` at offset `0x43701a`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU SC POLL` at offset `0x436ffc`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU SP POLL` at offset `0x43700b`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU SEND ERR` at offset `0x437029`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU CP POLL` at offset `0x437038`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x1e1f76`, `0x40293c`, `0x436624`, `0x4a0e48` · SDK signatures: `MBOOT` at `0x6f0e5c`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

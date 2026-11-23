@@ -1,0 +1,21 @@
+# Classic NES Series - Xevious
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FXVE-r0-604fd742a0c19ef0.html)**
+
+- **Full Release Title:** Classic NES Series - Xevious (USA, Europe)
+- **Game Code / Family:** `FXVE` / `FXV`
+- **Release Key:** `FXVE-r0-604fd742a0c19ef0`
+- **Engine / SDK Community:** `unclustered`
+- **Battery Save Media:** `EEPROM 64K`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0056e4`, `0x005a54`, `0x005bac` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x000f6c`, `0x0059f8`, `0x005cd4`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x006224`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x01bec8`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x02029c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x006230`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x0202a8`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0009d2`, `0x030a74`, `0x0512e0`, `0x089218` · SDK signatures: `MBOOT` at `0x006228`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

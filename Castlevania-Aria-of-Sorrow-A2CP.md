@@ -20,3 +20,10 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/castlevania-aria-of-sorrow-a2cp/save-format.json)
 - **Confidence:** `LOW`
 - **Mapped Fields:** `5` · **Caller Chains:** `4` · **Python-Verified Checksums:** `0`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0d7a84`, `0x0d7ab0`, `0x0d7d10` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0d7e24`, `0x5eed30`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x29f37c`, `0x2bb4c4`, `0x2e76e6`, `0x2ea5f4`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

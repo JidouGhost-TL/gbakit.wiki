@@ -16,3 +16,10 @@
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `41` · RLE (`0x30`): `0` · Compressed Pointer Tables: `3` · SDK Save Tags: `EEPROM_V124`
 - **Live mGBA VRAM/PRAM Probe (600f):** `298` non-zero tiles · `5` active palettes · VRAM ROM matches: `0/39` · PRAM ROM matches: `1/1`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x0b2f80`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x1d1b06`, `0x35541c`, `0x36f552`, `0x372746`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

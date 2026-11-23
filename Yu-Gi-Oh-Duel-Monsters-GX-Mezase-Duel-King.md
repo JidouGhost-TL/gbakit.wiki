@@ -20,3 +20,10 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/yu-gi-oh-duel-monsters-gx-mezase-duel-king/save-format.json)
 - **Confidence:** `LOW`
 - **Mapped Fields:** `21` · **Caller Chains:** `8` · **Python-Verified Checksums:** `2`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x027c2c`, `0x0c7cf8`, `0x0dbc60` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0dd54c`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x24a118`, `0x378a82`, `0x38dd1e`, `0x1832d7c`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

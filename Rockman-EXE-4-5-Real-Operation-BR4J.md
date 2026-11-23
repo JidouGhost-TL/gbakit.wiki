@@ -20,3 +20,10 @@
 - **Cartridge GPIO Register:** `0x080000C6` (`GPIO_PORT_DATA`) · `4` load references in code
 - **Cartridge GPIO Register:** `0x080000C8` (`GPIO_PORT_CONTROL`) · `2` load references in code
 - **Hardware Reference Guide:** [Cartridge Hardware & Physical Sensors](Cartridge-Hardware)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0eb528`, `0x0eb5e8`, `0x0eb774` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0eb5f4`, `0x0ebc0c`, `0x0ebd00`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x17ea12`, `0x18856a`, `0x18cef2`, `0x2082cc`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

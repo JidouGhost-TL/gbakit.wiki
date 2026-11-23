@@ -20,3 +20,10 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/dragon-ball-z-bukuu-tougeki/save-format.json)
 - **Confidence:** `LOW`
 - **Mapped Fields:** `16` · **Caller Chains:** `2` · **Python-Verified Checksums:** `1`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x00196c`, `0x0019ec`, `0x001a18` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x001d68`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0b2b52`, `0x0bae8e`, `0x0bead0`, `0x0cdd86`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

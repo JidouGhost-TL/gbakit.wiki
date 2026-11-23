@@ -21,3 +21,17 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `13` · **Caller Chains:** `5` · **Python-Verified Checksums:** `2`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x03d690`, `0x03d74c`, `0x03d81c` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x03db5c`, `0x03dc40`, `0x03dcbc`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x01c528`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x01c52c`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x01c9f0`
+- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0x01c5e8`
+- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0x01c638`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x01c530`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x01c57c`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0eefc4`, `0x138528`, `0xa4ba12`, `0xd9a158`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

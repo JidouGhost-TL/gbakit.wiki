@@ -16,3 +16,11 @@
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `386` · RLE (`0x30`): `0` · Compressed Pointer Tables: `7` · SDK Save Tags: `EEPROM_V121`
 - **Live mGBA VRAM/PRAM Probe (600f):** `1243` non-zero tiles · `16` active palettes · VRAM ROM matches: `31/155` · PRAM ROM matches: `1/2`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x000bb4`, `0x000e08`, `0x000e64` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x000f24`, `0x000f88`, `0x000ff4`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x073648`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x067416`, `0x195304`, `0x285c8a`, `0x2abbd8`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

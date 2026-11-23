@@ -15,3 +15,9 @@
 ## Assets, Graphics & Audio
 
 - **DirectSound WaveData PCM:** `5` samples (`0` looped, `65.4 KB` PCM)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x19717a`, `0x1ea374`, `0x2c6d1a`, `0x4701a8`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

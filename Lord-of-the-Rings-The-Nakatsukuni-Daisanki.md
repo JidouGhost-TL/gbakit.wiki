@@ -1,0 +1,22 @@
+# Lord of the Rings, The - Nakatsukuni Daisanki
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/B3AJ-r0-c89385633526f32a.html)**
+
+- **Full Release Title:** Lord of the Rings, The - Nakatsukuni Daisanki (Japan)
+- **Game Code / Family:** `B3AJ` / `B3A`
+- **Release Key:** `B3AJ-r0-c89385633526f32a`
+- **Engine / SDK Community:** `comm-006`
+- **Battery Save Media:** `EEPROM 4K`
+
+## Screenshots
+
+![Boot](screenshots/B3AJ-r0-c89385633526f32a-boot.png) ![Loaded](screenshots/B3AJ-r0-c89385633526f32a-loaded.png)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x03c7d8`, `0x03c894`, `0x03cb5c` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x03ccc8`, `0x03cdac`, `0x03ce28`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0xa2b55c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0xa2b568`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0bc61a`, `0x0dc688`, `0x141652`, `0x16e9f4` · SDK signatures: `MBOOT` at `0xa2b560`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

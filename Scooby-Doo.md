@@ -20,3 +20,9 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/scooby-doo/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `9` · **Caller Chains:** `4` · **Python-Verified Checksums:** `0`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x072ed2`, `0x0c8202`, `0x12c7d0`, `0x38d444`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

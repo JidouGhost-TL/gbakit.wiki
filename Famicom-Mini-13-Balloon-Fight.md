@@ -1,0 +1,25 @@
+# Famicom Mini 13 - Balloon Fight
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FBFJ-r0-441bb0b8c083d308.html)**
+
+- **Full Release Title:** Famicom Mini 13 - Balloon Fight (Japan)
+- **Game Code / Family:** `FBFJ` / `FBF`
+- **Release Key:** `FBFJ-r0-441bb0b8c083d308`
+- **Engine / SDK Community:** `unclustered`
+- **Battery Save Media:** `EEPROM 64K`
+
+## Screenshots
+
+![Boot](screenshots/FBFJ-r0-441bb0b8c083d308-boot.png) ![Loaded](screenshots/FBFJ-r0-441bb0b8c083d308-loaded.png)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x005798`, `0x005b04`, `0x005c58` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x000e58`, `0x005aa8`, `0x005d80`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x0062d0`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x014678`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x018ad0`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x0062dc`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x018adc`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0008be`, `0x04cdb2`, `0x08ad06`, `0x0ccf8c` · SDK signatures: `MBOOT` at `0x0062d4`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

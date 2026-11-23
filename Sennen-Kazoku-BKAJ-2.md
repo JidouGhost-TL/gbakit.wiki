@@ -20,3 +20,12 @@
 - **Cartridge GPIO Register:** `0x080000C6` (`GPIO_PORT_DATA`) · `4` load references in code
 - **Cartridge GPIO Register:** `0x080000C8` (`GPIO_PORT_CONTROL`) · `2` load references in code
 - **Hardware Reference Guide:** [Cartridge Hardware & Physical Sensors](Cartridge-Hardware)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x09aec8`, `0x10cc0c`, `0x10cd44` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x10d260`, `0x24a6c8`, `0x24a78c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x580a54`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x580a60`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x07df20`, `0x257320`, `0x26a5a0`, `0x26bee2` · SDK signatures: `MBOOT` at `0x580a58`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

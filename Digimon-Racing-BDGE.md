@@ -1,0 +1,34 @@
+# Digimon Racing
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BDGE-r0-f955ffeb7bed54f7.html)**
+
+- **Full Release Title:** Digimon Racing (USA) (En,Fr,De,Es,It)
+- **Game Code / Family:** `BDGE` / `BDG`
+- **Release Key:** `BDGE-r0-f955ffeb7bed54f7`
+- **Engine / SDK Community:** `comm-006`
+- **Battery Save Media:** `EEPROM 4K`
+
+## Screenshots
+
+![Boot](screenshots/BDGE-r0-f955ffeb7bed54f7-boot.png) ![Loaded](screenshots/BDGE-r0-f955ffeb7bed54f7-loaded.png)
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `401` · RLE (`0x30`): `389` · Compressed Pointer Tables: `8` · SDK Save Tags: `EEPROM_V124`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x011d1c`, `0x011ec8`, `0x011f84` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0123b0`, `0x012494`, `0x012510`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x008180`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x0085bc`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x008184`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x00862c`
+- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0x008228`
+- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0x008258`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x008188`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x0081d4`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x7d61d4`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x7d61e0`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0d2f5a`, `0x0de486`, `0x2bcd0e`, `0x2d6234` · SDK signatures: `MBOOT` at `0x7d61d8`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

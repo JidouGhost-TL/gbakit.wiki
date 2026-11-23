@@ -18,3 +18,10 @@
 - **Cartridge Rumble Motor:** `built_in_vibration_motor` actuated by `bit_3 (0x08 on GPIO_PORT_DATA)`
 - **Gyro Sensor:** `piezoelectric_angular_rate_gyro_nec_tokin` via `cartridge_gpio_ad7466`
 - **Hardware Reference Guide:** [Cartridge Hardware & Physical Sensors](Cartridge-Hardware)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0xcb78c4`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x19ede8`, `0x2080ce`, `0x21240c`, `0x221a66`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

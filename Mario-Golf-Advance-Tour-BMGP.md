@@ -1,0 +1,25 @@
+# Mario Golf - Advance Tour
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMGP-r0-60c67a6b5026e140.html)**
+
+- **Full Release Title:** Mario Golf - Advance Tour (Europe) (Virtual Console)
+- **Game Code / Family:** `BMGP` / `BMG`
+- **Release Key:** `BMGP-r0-60c67a6b5026e140`
+- **Engine / SDK Community:** `comm-046`
+- **Battery Save Media:** `SRAM 256K`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x01839c`, `0x018494`, `0x018584` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x018fb4`, `0x019620`, `0x01edfc`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x0179d8`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x017928`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x0179e0`
+- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0x017780`
+- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0x0177e0`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x017784`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x0179dc`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x0280fc`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x028108`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x07d304`, `0x149614`, `0x14a6e0`, `0x1642e4` · SDK signatures: `MBOOT` at `0x028100`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

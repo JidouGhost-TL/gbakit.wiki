@@ -21,3 +21,10 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `16` · **Caller Chains:** `6` · **Python-Verified Checksums:** `3`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0aab40`, `0x0aadb4`, `0x0aae38` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0aad28`, `0x0aadb0`, `0x0aae34`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0eaaa6`, `0x119224`, `0x24b15c`, `0x2bc7f4` · ARM SWI 0x25 (`0xEF000025`): `0x455784`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

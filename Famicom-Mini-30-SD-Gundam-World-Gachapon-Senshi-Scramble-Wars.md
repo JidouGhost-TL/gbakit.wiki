@@ -1,0 +1,25 @@
+# Famicom Mini 30 - SD Gundam World - Gachapon Senshi Scramble Wars
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FSDJ-r0-d378703b348fe5bc.html)**
+
+- **Full Release Title:** Famicom Mini 30 - SD Gundam World - Gachapon Senshi Scramble Wars (Japan)
+- **Game Code / Family:** `FSDJ` / `FSD`
+- **Release Key:** `FSDJ-r0-d378703b348fe5bc`
+- **Engine / SDK Community:** `unclustered`
+- **Battery Save Media:** `EEPROM 64K`
+
+## Screenshots
+
+![Boot](screenshots/FSDJ-r0-d378703b348fe5bc-boot.png) ![Loaded](screenshots/FSDJ-r0-d378703b348fe5bc-loaded.png)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x005944`, `0x005cb4`, `0x005e0c` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x000f50`, `0x005c58`, `0x005f34`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x006484`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x015a4c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x019fe0`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x006490`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x019fec`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0009b6`, `0x03c52e`, `0x04fee2`, `0x06eba6` · SDK signatures: `MBOOT` at `0x006488`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

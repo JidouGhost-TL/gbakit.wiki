@@ -20,3 +20,9 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/espn-x-games-skateboarding/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `15` · **Caller Chains:** `3` · **Python-Verified Checksums:** `2`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0cd982`, `0x0fd29e`, `0x0fef66`, `0x10393c` · ARM SWI 0x25 (`0xEF000025`): `0x4b4130`, `0x639530`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

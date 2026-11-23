@@ -1,0 +1,22 @@
+# Famicom Mini Collection
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FICC-r0-8d7d91742dafaa1c.html)**
+
+- **Full Release Title:** Famicom Mini Collection (China) (En) (Proto)
+- **Game Code / Family:** `FICC` / `FIC`
+- **Release Key:** `FICC-r0-8d7d91742dafaa1c`
+- **Engine / SDK Community:** `unclustered`
+- **Battery Save Media:** `EEPROM 64K`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x1054f4`, `0x105864`, `0x1059bc` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x100e40`, `0x105808`, `0x105ae4`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x106034`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x113980`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x117c48`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x106040`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x117c54`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x138058`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x1008a6`, `0x1328aa`, `0x1648aa`, `0x16c2a8` · SDK signatures: `MBOOT` at `0x106038`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

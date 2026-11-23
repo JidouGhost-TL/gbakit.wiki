@@ -15,3 +15,10 @@
 ## Assets, Graphics & Audio
 
 - **DirectSound WaveData PCM:** `6` samples (`0` looped, `343.0 KB` PCM)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot
+- **GameCube Joybus:** RCNT mode literal `0x0000c304` (`0xC000` mode) at offset `0x00a56c`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0xa4ed9a`, `0xdc824c`, `0xe8a012`, `0xf260da`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

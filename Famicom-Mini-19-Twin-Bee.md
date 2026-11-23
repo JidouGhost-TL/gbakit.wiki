@@ -1,0 +1,25 @@
+# Famicom Mini 19 - Twin Bee
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FTWJ-r0-ad87847573efc8f3.html)**
+
+- **Full Release Title:** Famicom Mini 19 - Twin Bee (Japan)
+- **Game Code / Family:** `FTWJ` / `FTW`
+- **Release Key:** `FTWJ-r0-ad87847573efc8f3`
+- **Engine / SDK Community:** `unclustered`
+- **Battery Save Media:** `EEPROM 64K`
+
+## Screenshots
+
+![Boot](screenshots/FTWJ-r0-ad87847573efc8f3-boot.png) ![Loaded](screenshots/FTWJ-r0-ad87847573efc8f3-loaded.png)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0057d8`, `0x005b44`, `0x005c9c` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x000ea4`, `0x005ae8`, `0x005dc4`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x006314`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x024dbc`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x02927c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x006320`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x029288`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x00090a`, `0x06d1ae`, `0x06fc8a`, `0x07b404` · SDK signatures: `MBOOT` at `0x006318`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

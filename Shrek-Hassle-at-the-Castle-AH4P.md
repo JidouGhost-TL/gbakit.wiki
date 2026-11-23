@@ -20,3 +20,10 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/shrek-hassle-at-the-castle-ah4p/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `18` · **Caller Chains:** `2` · **Python-Verified Checksums:** `1`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x00a8e4`, `0x01a1cc`, `0x01a6f8` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x031c6c`, `0x031cd0`, `0x031d40`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x032baa`, `0x0611e4`, `0x19c546`, `0x1f832e`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

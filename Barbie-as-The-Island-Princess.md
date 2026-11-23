@@ -16,3 +16,10 @@
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `158` · RLE (`0x30`): `0` · Compressed Pointer Tables: `12` · SDK Save Tags: `EEPROM_V124`
 - **Live mGBA VRAM/PRAM Probe (600f):** `382` non-zero tiles · `18` active palettes · VRAM ROM matches: `0/48` · PRAM ROM matches: `0/2`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x006c38`, `0x006c44`, `0x00792c` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x007bd4`, `0x007c8c`, `0x007d10`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x50004e`, `0x5245f8`, `0x5536dc`, `0x574942`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

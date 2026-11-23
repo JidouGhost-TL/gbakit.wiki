@@ -11,3 +11,10 @@
 ## Assets, Graphics & Audio
 
 - **DirectSound WaveData PCM:** `9` samples (`1` looped, `288.3 KB` PCM)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0673c0`, `0x067ce0`, `0x067cf0` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x067b2c`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x093d02`, `0x0b4984`, `0x0c107e`, `0x141e84`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

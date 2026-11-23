@@ -1,0 +1,25 @@
+# Classic NES Series - Pac-Man
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FP7E-r0-e5dd09eb171d1081.html)**
+
+- **Full Release Title:** Classic NES Series - Pac-Man (USA, Europe)
+- **Game Code / Family:** `FP7E` / `FP7`
+- **Release Key:** `FP7E-r0-e5dd09eb171d1081`
+- **Engine / SDK Community:** `unclustered`
+- **Battery Save Media:** `EEPROM 64K`
+
+## Screenshots
+
+![Boot](screenshots/FP7E-r0-e5dd09eb171d1081-boot.png) ![Loaded](screenshots/FP7E-r0-e5dd09eb171d1081-loaded.png)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x005814`, `0x005b80`, `0x005cd4` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0010c4`, `0x005b28`, `0x005dfc`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x00634c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x01410c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x018614`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x006358`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x018620`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x000b2a`, `0x0524fc`, `0x07dc5c`, `0x091c06` · SDK signatures: `MBOOT` at `0x006350`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

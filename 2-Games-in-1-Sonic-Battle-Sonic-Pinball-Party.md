@@ -1,0 +1,34 @@
+# 2 Games in 1 - Sonic Battle + Sonic Pinball Party
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BW6P-r0-d55f76fd79b790b4.html)** · **[Save Format Map](2-Games-in-1-Sonic-Battle-Sonic-Pinball-Party-Save-map)**
+
+- **Full Release Title:** 2 Games in 1 - Sonic Battle + Sonic Pinball Party (Europe) (En,Ja,Fr,De,Es,It)
+- **Game Code / Family:** `BW6P` / `BW6`
+- **Release Key:** `BW6P-r0-d55f76fd79b790b4`
+- **Engine / SDK Community:** `comm-016`
+- **Battery Save Media:** `Flash 512K`
+
+## Screenshots
+
+![Boot](screenshots/BW6P-r0-d55f76fd79b790b4-boot.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[2 Games in 1 - Sonic Battle + Sonic Pinball Party Save Map](2-Games-in-1-Sonic-Battle-Sonic-Pinball-Party-Save-map)**.
+
+- **Sample Save File:** [Download `.sav` (65,536 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/2-games-in-1-sonic-battle-sonic-pinball-party/2-games-in-1-sonic-battle-sonic-pinball-party.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/2-games-in-1-sonic-battle-sonic-pinball-party/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `754` · RLE (`0x30`): `2` · Compressed Pointer Tables: `23` · SDK Save Tags: `FLASH512_V133`, `FLASH512_V133`, `FLASH512_V133`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0bc7f8`, `0x0bc87c`, `0x0bc950` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0bcbf8`, `0x0bcddc`, `0x0bce40`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0xfd57d0`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0bffca`, `0x144000`, `0x175984`, `0x1a45ce`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

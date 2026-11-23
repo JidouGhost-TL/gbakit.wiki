@@ -1,0 +1,25 @@
+# Famicom Mini 12 - Clu Clu Land
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FCLJ-r0-34851731cb778606.html)**
+
+- **Full Release Title:** Famicom Mini 12 - Clu Clu Land (Japan)
+- **Game Code / Family:** `FCLJ` / `FCL`
+- **Release Key:** `FCLJ-r0-34851731cb778606`
+- **Engine / SDK Community:** `unclustered`
+- **Battery Save Media:** `EEPROM 64K`
+
+## Screenshots
+
+![Boot](screenshots/FCLJ-r0-34851731cb778606-boot.png) ![Loaded](screenshots/FCLJ-r0-34851731cb778606-loaded.png)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0057a0`, `0x005b10`, `0x005c68` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x000e34`, `0x005ab4`, `0x005d90`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x0062e0`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x014640`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x018a94`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x0062ec`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x018aa0`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x00089a`, `0x05908a`, `0x06caa0`, `0x079a6e` · SDK signatures: `MBOOT` at `0x0062e4`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

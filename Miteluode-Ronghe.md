@@ -15,3 +15,10 @@
 ## Assets, Graphics & Audio
 
 - **Live mGBA VRAM/PRAM Probe (600f):** `1265` non-zero tiles · `23` active palettes · VRAM ROM matches: `0/138` · PRAM ROM matches: `3/3`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot
+- **GameCube Joybus:** RCNT mode literal `0x0000c304` (`0xC000` mode) at offset `0x07f76c`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x12b946`, `0x12bf92`, `0x14276c`, `0x15753c`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

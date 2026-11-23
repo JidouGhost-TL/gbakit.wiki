@@ -1,0 +1,21 @@
+# Classic NES Series - Donkey Kong
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FDKE-r0-eb95e91780768410.html)**
+
+- **Full Release Title:** Classic NES Series - Donkey Kong (USA, Europe)
+- **Game Code / Family:** `FDKE` / `FDK`
+- **Release Key:** `FDKE-r0-eb95e91780768410`
+- **Engine / SDK Community:** `unclustered`
+- **Battery Save Media:** `EEPROM 64K`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x005490`, `0x005800`, `0x005958` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x000e24`, `0x0057a4`, `0x005a80`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x005fd0`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x013994`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x017b3c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x005fdc`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x017b48`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x00088a`, `0x050b94`, `0x0556a0`, `0x064594` · SDK signatures: `MBOOT` at `0x005fd4`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

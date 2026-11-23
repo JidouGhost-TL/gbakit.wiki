@@ -20,3 +20,10 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/minna-de-puyo-puyo/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `15` · **Caller Chains:** `1` · **Python-Verified Checksums:** `3`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x01a320`, `0x01a37c`, `0x01a748` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x01a43c`, `0x01a4a0`, `0x01a50c`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0234a2`, `0x30658a`, `0x313c8e`, `0x342aea`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

@@ -20,3 +20,10 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/magical-quest-starring-mickey-and-minnie/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `9` · **Caller Chains:** `2` · **Python-Verified Checksums:** `1`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x02d82c`, `0x02d880`, `0x02dc2c` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x02d940`, `0x02d9a4`, `0x02da14`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x04b3f2`, `0x1dff5e`, `0x263ac0`, `0x268e20`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

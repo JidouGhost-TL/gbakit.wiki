@@ -1,0 +1,25 @@
+# Famicom Mini 18 - Makaimura
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FMKJ-r0-4a20563455d7eff5.html)**
+
+- **Full Release Title:** Famicom Mini 18 - Makaimura (Japan)
+- **Game Code / Family:** `FMKJ` / `FMK`
+- **Release Key:** `FMKJ-r0-4a20563455d7eff5`
+- **Engine / SDK Community:** `unclustered`
+- **Battery Save Media:** `EEPROM 64K`
+
+## Screenshots
+
+![Boot](screenshots/FMKJ-r0-4a20563455d7eff5-boot.png) ![Loaded](screenshots/FMKJ-r0-4a20563455d7eff5-loaded.png)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0057cc`, `0x005b38`, `0x005c8c` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x000e8c`, `0x005adc`, `0x005db4`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x006304`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x014a30`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x018ea8`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x006310`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x018eb4`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0008f2`, `0x01adae`, `0x058bca`, `0x05f9f8` · SDK signatures: `MBOOT` at `0x006308`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

@@ -16,3 +16,11 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/hoshi-no-kirby-yume-no-izumi-deluxe/save-format.json)
 - **Confidence:** `LOW`
 - **Mapped Fields:** `6` · **Caller Chains:** `0` · **Python-Verified Checksums:** `1`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x003668`, `0x0036f8`, `0x003838` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x00080c`, `0x003e78`, `0x004328`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x3396c4`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0cf22e`, `0x139efa`, `0x2533f8`, `0x25b754`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

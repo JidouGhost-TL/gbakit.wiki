@@ -22,3 +22,10 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Mapped Fields:** `22` · **Caller Chains:** `2` · **Python-Verified Checksums:** `1`
 
 ## Assets, Graphics & Audio
+
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x01ab50`, `0x208618`, `0x2b8fb0`, `0x2fcaae`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

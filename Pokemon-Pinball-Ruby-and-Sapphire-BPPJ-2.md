@@ -1,0 +1,22 @@
+# Pokemon Pinball - Ruby & Sapphire
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BPPJ-r1-67a2adc8f97b039e.html)**
+
+- **Full Release Title:** Pokemon Pinball - Ruby & Sapphire (Japan) (Rev 1)
+- **Game Code / Family:** `BPPJ` / `BPP`
+- **Release Key:** `BPPJ-r1-67a2adc8f97b039e`
+- **Engine / SDK Community:** `comm-011`
+- **Battery Save Media:** `SRAM 256K`
+
+## Cartridge Hardware & Physical Peripherals
+
+- **Physical Peripherals:** 📳 Rumble Motor
+- **Game Boy Player Joybus Rumble:** `gamecube_controller_rumble_via_joybus` via `0x04000134 (RCNT 0xC000 Joybus mode)`
+- **Hardware Reference Guide:** [Cartridge Hardware & Physical Sensors](Cartridge-Hardware)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0013d8`, `0x00165c`, `0x001954` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x001430`, `0x0014a8`, `0x001518`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x52f7c6`, `0x614d38`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

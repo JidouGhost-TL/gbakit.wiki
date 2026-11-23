@@ -16,3 +16,10 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/advance-wars/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `13` · **Caller Chains:** `2` · **Python-Verified Checksums:** `2`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x030174`, `0x030228`, `0x030284` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0304d8`, `0x06aa20`, `0x06aa84`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x07a1a2`, `0x0f615c`, `0x252cde`, `0x259aea`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

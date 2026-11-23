@@ -1,16 +1,16 @@
 # Pocket Monsters - Sapphire
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXPJ-r1-1d0d335740875c52.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXPJ-r0-812a0edaa5065fe1.html)**
 
-- **Full Release Title:** Pocket Monsters - Sapphire (Japan) (Rev 1)
+- **Full Release Title:** Pocket Monsters - Sapphire (Japan) (Pokemon Box)
 - **Game Code / Family:** `AXPJ` / `AXP`
-- **Release Key:** `AXPJ-r1-1d0d335740875c52`
+- **Release Key:** `AXPJ-r0-812a0edaa5065fe1`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 
 ## Screenshots
 
-![Boot](screenshots/AXPJ-r1-1d0d335740875c52-boot.png)
+![Boot](screenshots/AXPJ-r0-812a0edaa5065fe1-boot.png)
 
 ## Cartridge Hardware & Physical Peripherals
 
@@ -20,3 +20,12 @@
 - **Cartridge GPIO Register:** `0x080000C6` (`GPIO_PORT_DATA`) · `4` load references in code
 - **Cartridge GPIO Register:** `0x080000C8` (`GPIO_PORT_CONTROL`) · `2` load references in code
 - **Hardware Reference Guide:** [Cartridge Hardware & Physical Sensors](Cartridge-Hardware)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x004d54`, `0x005544`, `0x005cd4` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0063a0`, `0x006464`, `0x1ad82c`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x16f314`
+- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0x6a19e0`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x10d15c`, `0x169b74`, `0x200894`, `0x20f524`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

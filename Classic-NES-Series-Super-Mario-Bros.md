@@ -1,0 +1,25 @@
+# Classic NES Series - Super Mario Bros.
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FSME-r0-5e8ee5d663a77676.html)**
+
+- **Full Release Title:** Classic NES Series - Super Mario Bros. (USA, Europe)
+- **Game Code / Family:** `FSME` / `FSM`
+- **Release Key:** `FSME-r0-5e8ee5d663a77676`
+- **Engine / SDK Community:** `unclustered`
+- **Battery Save Media:** `EEPROM 64K`
+
+## Screenshots
+
+![Boot](screenshots/FSME-r0-5e8ee5d663a77676-boot.png) ![Loaded](screenshots/FSME-r0-5e8ee5d663a77676-loaded.png)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x00547c`, `0x0057ec`, `0x005944` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x000e10`, `0x005790`, `0x005a6c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x005fbc`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x013994`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x017b28`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x005fc8`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x017b34`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x000876`, `0x038054`, `0x07f142`, `0x087d26` · SDK signatures: `MBOOT` at `0x005fc0`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

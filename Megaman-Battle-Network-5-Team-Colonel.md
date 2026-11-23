@@ -1,0 +1,27 @@
+# Megaman - Battle Network 5 - Team Colonel
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRKE-r0-7df7cf6ac0236351.html)**
+
+- **Full Release Title:** Megaman - Battle Network 5 - Team Colonel (USA) (Virtual Console)
+- **Game Code / Family:** `BRKE` / `BRK`
+- **Release Key:** `BRKE-r0-7df7cf6ac0236351`
+- **Engine / SDK Community:** `comm-001`
+- **Battery Save Media:** `SRAM 256K`
+
+## Screenshots
+
+![Boot](screenshots/BRKE-r0-7df7cf6ac0236351-boot.png)
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `1184` · RLE (`0x30`): `0` · Compressed Pointer Tables: `2` · SDK Save Tags: `SRAM_V113`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x1431b0`, `0x143270`, `0x14340c` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x14327c`, `0x143898`, `0x14398c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU_V1024` at offset `0x1bc670`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x1bc67c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x1bc688`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x185406`, `0x185e52`, `0x1a4312`, `0x1b6cec` · SDK signatures: `MBOOT` at `0x1bc680`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

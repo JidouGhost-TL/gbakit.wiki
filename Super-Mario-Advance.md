@@ -16,3 +16,10 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/super-mario-advance/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `18` · **Caller Chains:** `4` · **Python-Verified Checksums:** `1`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x002398`, `0x002490`, `0x002524` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x002778`, `0x002b98`, `0x005e88`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0b68a2`, `0x1d687a`, `0x232390`, `0x2ace20`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

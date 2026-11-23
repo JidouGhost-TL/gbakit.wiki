@@ -1,0 +1,28 @@
+# Wagamama Fairy Mirumo de Pon! - Nazo no Kagi to Shinjitsu no Tobira
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BWPJ-r0-dabc403c52e5ff35.html)**
+
+- **Full Release Title:** Wagamama Fairy Mirumo de Pon! - Nazo no Kagi to Shinjitsu no Tobira (Japan)
+- **Game Code / Family:** `BWPJ` / `BWP`
+- **Release Key:** `BWPJ-r0-dabc403c52e5ff35`
+- **Engine / SDK Community:** `comm-001`
+- **Battery Save Media:** `None / unknown`
+
+## Screenshots
+
+![Boot](screenshots/BWPJ-r0-dabc403c52e5ff35-boot.png)
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_V113`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x001e0c`, `0x001e40`, `0x0020e4` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0020dc`, `0x076c30`, `0x076cf4`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x1fecec`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x1ffeec`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x1672c8`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x1672d4`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x1280a4`, `0x358726`, `0x372ecc`, `0x4af55a` · SDK signatures: `MBOOT` at `0x1672cc`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

@@ -16,3 +16,9 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/castlevania-byakuya-no-concerto/save-format.json)
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `6` · **Caller Chains:** `3` · **Python-Verified Checksums:** `0`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x1b4ef4`, `0x1ee052`, `0x21ab9e`, `0x39729a`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

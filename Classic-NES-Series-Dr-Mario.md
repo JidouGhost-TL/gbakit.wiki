@@ -1,0 +1,25 @@
+# Classic NES Series - Dr. Mario
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FDME-r0-0c8e7923a5fbb99f.html)**
+
+- **Full Release Title:** Classic NES Series - Dr. Mario (USA, Europe)
+- **Game Code / Family:** `FDME` / `FDM`
+- **Release Key:** `FDME-r0-0c8e7923a5fbb99f`
+- **Engine / SDK Community:** `unclustered`
+- **Battery Save Media:** `EEPROM 64K`
+
+## Screenshots
+
+![Boot](screenshots/FDME-r0-0c8e7923a5fbb99f-boot.png) ![Loaded](screenshots/FDME-r0-0c8e7923a5fbb99f-loaded.png)
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x005988`, `0x005cfc`, `0x005e54` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x001208`, `0x005ca0`, `0x005f7c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x0064cc`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x025d30`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x02aaec`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x0064d8`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x02aaf8`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x000c6e`, `0x03dc42`, `0x0500aa`, `0x05400e` · SDK signatures: `MBOOT` at `0x0064d0`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

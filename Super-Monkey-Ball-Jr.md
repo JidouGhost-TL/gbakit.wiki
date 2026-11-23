@@ -20,3 +20,10 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/super-monkey-ball-jr/save-format.json)
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `24` · **Caller Chains:** `4` · **Python-Verified Checksums:** `2`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x038ef4`, `0x0391b0`, `0x03937c` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x03919c`, `0x039364`, `0x03a988`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x192c86`, `0x49eede`, `0x4c6090`, `0x566fe4` · ARM SWI 0x25 (`0xEF000025`): `0x67b6ec`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)
