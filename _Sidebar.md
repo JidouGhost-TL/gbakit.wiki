@@ -10,6 +10,7 @@
   - [MultiBoot Museum (Corpus Standalone Payloads)](MultiBoot-Museum)
 - **[Save Data (173 Mapped)](Save-Data)**
 - **[Verified Debug Menus (40 Patches)](Debug-Menu-Patches)**
+- **[Ghidra Trace &amp; mGBA Test Bridge](Ghidra-Trace-Bridge)**
 - **[Common Data Formats](Common-Data-Formats)**
 - **[Engine &amp; SDK Communities (91)](Engine-SDK-Communities)**
 - **[Hardware MMIO](Ghidra-Hardware-MMIO)**

@@ -4,7 +4,7 @@ Welcome to the wiki for [gbakit](https://github.com/JidouGhost-TL/gbakit), a cle
 
 ## Using gbakit
 
-[gbakit](Getting-Started) inspects GBA cartridge headers and SDK tags, decodes/encodes all GBA BIOS compression formats (`LZ77`, `RLE`, `Huffman 4/8-bit`, `BitUnPack`, `Diff8`/`Diff16`), renders PPU graphics (`4bpp`/`8bpp` tiles, OAM sprites, text BGs, Mode 3/4, bitmap fonts), parses DirectSound & `m4a` audio, and verifies/repairs GBA battery saves (`.sav`). Start with **[Getting Started](Getting-Started)** and **[Architecture](Architecture)**.
+[gbakit](Getting-Started) inspects GBA cartridge headers and SDK tags, decodes/encodes all GBA BIOS compression formats (`LZ77`, `RLE`, `Huffman 4/8-bit`, `BitUnPack`, `Diff8`/`Diff16`), renders PPU graphics (`4bpp`/`8bpp` tiles, OAM sprites, text BGs, Mode 3/4, bitmap fonts), parses DirectSound & `m4a` audio, analyzes ROM callgraph reachability with `gbakit analyze trace`, and verifies/repairs GBA battery saves (`.sav`). Start with **[Getting Started](Getting-Started)**, **[Ghidra Trace Bridge](Ghidra-Trace-Bridge)**, and **[Architecture](Architecture)**.
 
 ## Full Corpus Browser (3,377 ROMs & 3,485 Screenshots)
 
@@ -12,7 +12,7 @@ Browse the complete searchable corpus of **3,377 GBA ROMs** (**1,708 header fami
 
 - **Launch Full Corpus Browser:** **[https://jidoughost-tl.github.io/gbakit/](https://jidoughost-tl.github.io/gbakit/)**
 
-**Browse by topic:** [Getting Started](Getting-Started) · [Cartridge Hardware](Cartridge-Hardware) (78 titles) · [Link & Multiplayer](Link-Multiplayer) (3,082 titles: [Wireless RFU](Wireless-Adapter-RFU) · [Joybus](GameCube-Joybus) · [MultiBoot Museum](MultiBoot-Museum)) · [Save data](Save-Data) (173 games) · [Verified Debug Menus](Debug-Menu-Patches) (40 titles) · [Common data formats](Common-Data-Formats) · [Engine & SDK communities](Engine-SDK-Communities) (91) · [Hardware MMIO](Ghidra-Hardware-MMIO) · [Architecture](Architecture)
+**Browse by topic:** [Getting Started](Getting-Started) · [Cartridge Hardware](Cartridge-Hardware) (78 titles) · [Link & Multiplayer](Link-Multiplayer) (3,082 titles: [Wireless RFU](Wireless-Adapter-RFU) · [Joybus](GameCube-Joybus) · [MultiBoot Museum](MultiBoot-Museum)) · [Save data](Save-Data) (173 games) · [Verified Debug Menus](Debug-Menu-Patches) (40 titles) · [Ghidra Trace Bridge](Ghidra-Trace-Bridge) · [Common data formats](Common-Data-Formats) · [Engine & SDK communities](Engine-SDK-Communities) (91) · [Hardware MMIO](Ghidra-Hardware-MMIO) · [Architecture](Architecture)
 
 ## Featured Researched Games (454 Titles)
 
