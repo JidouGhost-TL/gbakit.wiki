@@ -12,7 +12,7 @@ Browse the complete searchable corpus of **3,377 GBA ROMs** (**1,708 header fami
 
 - **Launch Full Corpus Browser:** **[https://jidoughost-tl.github.io/gbakit/](https://jidoughost-tl.github.io/gbakit/)**
 
-**Browse by topic:** [Getting Started](Getting-Started) · [Cartridge Hardware](Cartridge-Hardware) (78 titles) · [Link & Multiplayer](Link-Multiplayer) (3,082 titles: [Wireless RFU](Wireless-Adapter-RFU) · [Joybus](GameCube-Joybus) · [MultiBoot Museum](MultiBoot-Museum)) · [Save data](Save-Data) (173 games) · [Common data formats](Common-Data-Formats) · [Engine & SDK communities](Engine-SDK-Communities) (91) · [Hardware MMIO](Ghidra-Hardware-MMIO) · [Architecture](Architecture)
+**Browse by topic:** [Getting Started](Getting-Started) · [Cartridge Hardware](Cartridge-Hardware) (78 titles) · [Link & Multiplayer](Link-Multiplayer) (3,082 titles: [Wireless RFU](Wireless-Adapter-RFU) · [Joybus](GameCube-Joybus) · [MultiBoot Museum](MultiBoot-Museum)) · [Save data](Save-Data) (173 games) · [Verified Debug Menus](Debug-Menu-Patches) (40 titles) · [Common data formats](Common-Data-Formats) · [Engine & SDK communities](Engine-SDK-Communities) (91) · [Hardware MMIO](Ghidra-Hardware-MMIO) · [Architecture](Architecture)
 
 ## Featured Researched Games (454 Titles)
 
