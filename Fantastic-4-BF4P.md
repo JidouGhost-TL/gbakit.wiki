@@ -1,12 +1,20 @@
 # Fantastic 4
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BF4P-r0-b6ec89a0c9b2bf83.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BF4P-r0-b6ec89a0c9b2bf83.html)** · **[Save Format Map](Fantastic-4-BF4P-Save-map)**
 
 - **Full Release Title:** Fantastic 4 (Europe)
 - **Game Code / Family:** `BF4P` / `BF4`
 - **Release Key:** `BF4P-r0-b6ec89a0c9b2bf83`
 - **Engine / SDK Community:** `comm-008`
 - **Battery Save Media:** `EEPROM 4K`
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Fantastic 4 Save Map](Fantastic-4-BF4P-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/fantastic-4-bf4p/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

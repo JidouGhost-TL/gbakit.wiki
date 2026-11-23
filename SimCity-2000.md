@@ -1,6 +1,6 @@
 # SimCity 2000
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A5CE-r0-02a951f2918e1305.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A5CE-r0-02a951f2918e1305.html)** · **[Save Format Map](SimCity-2000-Save-map)**
 
 - **Full Release Title:** SimCity 2000 (USA)
 - **Game Code / Family:** `A5CE` / `A5C`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/A5CE-r0-02a951f2918e1305-boot.png) ![Live VRAM Tiles](screenshots/A5CE-r0-02a951f2918e1305-vram.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[SimCity 2000 Save Map](SimCity-2000-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/simcity-2000/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

@@ -1,6 +1,6 @@
 # Famicom Mini 18 - Makaimura
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FMKJ-r0-4a20563455d7eff5.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FMKJ-r0-4a20563455d7eff5.html)** · **[Save Format Map](Famicom-Mini-18-Makaimura-Save-map)**
 
 - **Full Release Title:** Famicom Mini 18 - Makaimura (Japan)
 - **Game Code / Family:** `FMKJ` / `FMK`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/FMKJ-r0-4a20563455d7eff5-boot.png) ![Loaded](screenshots/FMKJ-r0-4a20563455d7eff5-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Famicom Mini 18 - Makaimura Save Map](Famicom-Mini-18-Makaimura-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/famicom-mini-18-makaimura/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Communication & Multiplayer Capabilities
 

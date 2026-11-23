@@ -1,6 +1,6 @@
 # Di Gi Charat - DigiCommunication
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A3OJ-r0-a5e2549851554af9.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A3OJ-r0-a5e2549851554af9.html)** · **[Save Format Map](Di-Gi-Charat-DigiCommunication-Save-map)**
 
 - **Full Release Title:** Di Gi Charat - DigiCommunication (Japan)
 - **Game Code / Family:** `A3OJ` / `A3O`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/A3OJ-r0-a5e2549851554af9-boot.png) ![Loaded](screenshots/A3OJ-r0-a5e2549851554af9-loaded.png) ![Live VRAM Tiles](screenshots/A3OJ-r0-a5e2549851554af9-vram.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Di Gi Charat - DigiCommunication Save Map](Di-Gi-Charat-DigiCommunication-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/di-gi-charat-digicommunication/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

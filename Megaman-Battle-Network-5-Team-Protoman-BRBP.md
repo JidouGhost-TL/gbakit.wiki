@@ -1,10 +1,10 @@
 # Megaman - Battle Network 5 - Team Protoman
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRBP-r0-88e626b6bf6155c2.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRBP-r0-0daf07681f2f2cf4.html)**
 
-- **Full Release Title:** Megaman - Battle Network 5 - Team Protoman (Europe)
+- **Full Release Title:** Megaman - Battle Network 5 - Team Protoman (Europe) (Virtual Console)
 - **Game Code / Family:** `BRBP` / `BRB`
-- **Release Key:** `BRBP-r0-88e626b6bf6155c2`
+- **Release Key:** `BRBP-r0-0daf07681f2f2cf4`
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `SRAM 256K`
 

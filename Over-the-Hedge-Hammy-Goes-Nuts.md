@@ -1,0 +1,31 @@
+# Over the Hedge - Hammy Goes Nuts!
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BH7E-r0-097774a246b85fde.html)** · **[Save Format Map](Over-the-Hedge-Hammy-Goes-Nuts-Save-map)**
+
+- **Full Release Title:** Over the Hedge - Hammy Goes Nuts! (USA)
+- **Game Code / Family:** `BH7E` / `BH7`
+- **Release Key:** `BH7E-r0-097774a246b85fde`
+- **Engine / SDK Community:** `comm-005`
+- **Battery Save Media:** `EEPROM 4K`
+
+## Screenshots
+
+![Boot](screenshots/BH7E-r0-097774a246b85fde-boot.png) ![Loaded](screenshots/BH7E-r0-097774a246b85fde-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Over the Hedge - Hammy Goes Nuts! Save Map](Over-the-Hedge-Hammy-Goes-Nuts-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/over-the-hedge-hammy-goes-nuts/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `16` · RLE (`0x30`): `4` · Compressed Pointer Tables: `1` · SDK Save Tags: `EEPROM_V124`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus
+- **GameCube Joybus:** RCNT mode literal `0x0000c304` (`0xC000` mode) at offset `0x006fe8`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

@@ -1,6 +1,6 @@
 # Barbie as The Island Princess
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BBNE-r0-7b049b53b0926eef.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BBNE-r0-7b049b53b0926eef.html)** · **[Save Format Map](Barbie-as-The-Island-Princess-Save-map)**
 
 - **Full Release Title:** Barbie as The Island Princess (USA)
 - **Game Code / Family:** `BBNE` / `BBN`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/BBNE-r0-7b049b53b0926eef-boot.png) ![Loaded](screenshots/BBNE-r0-7b049b53b0926eef-loaded.png) ![Live VRAM Tiles](screenshots/BBNE-r0-7b049b53b0926eef-vram.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Barbie as The Island Princess Save Map](Barbie-as-The-Island-Princess-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/barbie-as-the-island-princess/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

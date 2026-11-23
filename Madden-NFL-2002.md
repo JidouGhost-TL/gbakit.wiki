@@ -1,6 +1,6 @@
 # Madden NFL 2002
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A2ME-r0-0eb0316e9eaf3848.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A2ME-r0-0eb0316e9eaf3848.html)** · **[Save Format Map](Madden-NFL-2002-Save-map)**
 
 - **Full Release Title:** Madden NFL 2002 (USA)
 - **Game Code / Family:** `A2ME` / `A2M`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/A2ME-r0-0eb0316e9eaf3848-boot.png) ![Loaded](screenshots/A2ME-r0-0eb0316e9eaf3848-loaded.png) ![Live VRAM Tiles](screenshots/A2ME-r0-0eb0316e9eaf3848-vram.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Madden NFL 2002 Save Map](Madden-NFL-2002-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/madden-nfl-2002/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

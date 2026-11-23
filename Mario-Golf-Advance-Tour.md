@@ -1,10 +1,10 @@
 # Mario Golf - Advance Tour
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMGD-r0-8e15ea4a1134c291.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMGF-r0-71f355faf7c9fb64.html)**
 
-- **Full Release Title:** Mario Golf - Advance Tour (Germany)
-- **Game Code / Family:** `BMGD` / `BMG`
-- **Release Key:** `BMGD-r0-8e15ea4a1134c291`
+- **Full Release Title:** Mario Golf - Advance Tour (France)
+- **Game Code / Family:** `BMGF` / `BMG`
+- **Release Key:** `BMGF-r0-71f355faf7c9fb64`
 - **Engine / SDK Community:** `comm-046`
 - **Battery Save Media:** `SRAM 256K`
 
@@ -21,5 +21,5 @@
 - **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x0179dc`
 - **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x0280fc`
 - **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x028108`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x07d238`, `0x149170`, `0x2c616a`, `0x43b86e` · SDK signatures: `MBOOT` at `0x028100`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x07d260`, `0x0a640e`, `0x0a6ee6`, `0x149aa8` · SDK signatures: `MBOOT` at `0x028100`
 - **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

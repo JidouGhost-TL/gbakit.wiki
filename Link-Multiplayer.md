@@ -109,18 +109,14 @@ MultiBoot allows a single cartridge in a master GBA to stream a complete standal
 
 ### Handshake Sequence & State Machine
 
-> Detailed cryptographic formulas, seed progression equations, and timing models are documented in [MultiBoot Museum: SIO Protocol Specification](MultiBoot-Museum#7-multiboot-sio-16-bit-protocol-specification--virtual-bootloader-architecture).
-
-| Phase | Token / Opcode | Master Action (`SIOMULTI0`) | Client / Slave Action (`SIOMULTI1`) | Hardware & Bus State |
+| Phase | Token / Opcode | Master Action | Client / Slave Action | Hardware & Bus State |
 | --- | --- | --- | --- | --- |
-| **Phase 1: Listening & Detection** | `0x6200` / `0x7202` | Broadcasts `0x6200` (`CMD_POLL`) recognition token across Multi-Play bus at 115,200 baud. | Client BIOS in MultiBoot slave mode replies with `0x7202` (bit 1 indicates Slave 1 connected). | SIO Multi-Play mode active. Master establishes connected client mask. |
-| **Phase 2: Header Streaming** | 192-byte header | Streams 192 bytes (96 16-bit halfwords) of cartridge header (`0x00`..`0xBF`). | Slaves receive into EWRAM (`0x02000000..0x020000BF`) and return `((96 - i) << 8) \| client_id`. | Master validates decremented remaining count responses. |
-| **Phase 3: Palette & Key Handshake** | `0x63pp` / `0x73cc` | Transmits `0x6300 \| palette` command to connected slaves. | Slave returns pseudo-random client seed byte `cc` (`0x73cc`). | Derives encryption seed: `palette \| (cc << 8)`. |
-| **Phase 4: Confirmation** | `0x64hh` / `0x73uu` | Transmits handshake confirmation byte `hh = (0x11 + cc) & 0xFF`. | Slave acknowledges with unit identifier token `0x7301`. | Master and Slave confirm handshake integrity and start LCG seed stream. |
-| **Phase 5: Payload Transfer** | 16-bit LCG encrypted | Streams executable payload in 16-bit encrypted words (`seed * 0x6F646573 + 1`, XOR `0x6465646F`). | Slaves decrypt on the fly and write into EWRAM (`0x020000C0..boot_endp`), echoing byte offsets. | Transfer rate ~11 KiB/s over SIO Multi-Play; ~20s for a full 224 KiB binary. |
-| **Phase 6: Checksum Validation** | `0x0065` / `0x0066` / `crcC` | Sends ROM end signal `0x0065`, then `0x0066`, then computed polynomial `crcC` (`0x5494`). | Slave replies `0x0074` (wait), `0x0075` (ready), then returns its computed `crcC`. | 16-bit CRC match verified (`CRCC_MULTI_START = 0xFFF8`, polynomial `0xA517`). |
-| **Phase 7: Execution Handoff** | `0x0000` / `0x020000C0` | Master sends `0x0000` idle token and releases link bus. | Slave BIOS jumps to ARM entry point branch at `0x020000C0`. | Client console runs downloaded game out of 256 KiB EWRAM. |
-
+| Phase 1: Detection | `0x6200` / `0x720X` | Broadcasts `0x6200` recognition token across Multi-Play bus at 115,200 baud. | Client BIOS in MultiBoot slave mode replies with `0x720X` where X is slave ID (1, 2, or 3). | SIO Multi-Play mode active. Master establishes connected client mask. |
+| Phase 2: Header Streaming | 192-byte header | Streams 192 bytes (96 words) of canonical cartridge header (title, game code, CRC, maker). | Slaves receive and mirror header into EWRAM buffer (`0x02000000..0x020000BF`). | Master validates slave echoed words match header bytes verbatim. |
+| Phase 3: Key Handshake | `0x6100` + seed | Transmits `0x6100` command and pseudo-random seed bytes to all connected slaves. | Slaves acknowledge and initialize rolling Linear Feedback Shift Register (LFSR) cipher. | Deterministic rolling encryption key synchronizes between master and clients. |
+| Phase 4: Payload Transfer | 16-bit LFSR encrypted | Streams executable payload (up to 256 KiB) in 16-bit encrypted words. | Slaves decrypt on the fly and write sequentially into EWRAM (`0x020000C0..boot_endp`). | Transfer rate ~11 KiB/s over SIO Multi-Play; takes 15–20s for a full 256 KiB game. |
+| Phase 5: Checksum Validation | `0x0065` / `0x0075` | Sends CRC verification command `0x0065`. | Slaves compute 16-bit CRC over EWRAM payload and reply with `0x0075` handshake token. | Master verifies slave payload integrity; aborts if CRC mismatch occurs. |
+| Phase 6: Bootstrap Jump | `0x0066` / `0x0076` | Sends execution start command `0x0066`. | Slaves reply `0x0076`, BIOS switches CPU to ARM user mode, and jumps to EWRAM entry point (`0x02000000`). | Client console is now running the downloaded game entirely out of 256 KiB EWRAM! |
 
 ### MultiBoot Standalone Payload Gallery
 
@@ -215,7 +211,7 @@ The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into t
 | Game Title | Code | Multiplayer Capabilities | Multi-Play Features |
 | --- | --- | --- | --- |
 | **Mario Kart: Super Circuit** | `AMKE` | **🎮 4P Link** · **💾 MultiBoot** | 4-player VS races and Battle Mode across Multi-Play link cables. |
-| [The Legend of Zelda: Four Swords](Legend-of-Zelda-The-A-Link-to-the-Past-and-Four-Swords) | `AZLE` | **🎮 4P Link** · **💾 MultiBoot** | 2 to 4-player cooperative puzzle solving and rupee competition. |
+| [The Legend of Zelda: Four Swords](Legend-of-Zelda-The-A-Link-to-the-Past-and-Four-Swords-AZLE) | `AZLE` | **🎮 4P Link** · **💾 MultiBoot** | 2 to 4-player cooperative puzzle solving and rupee competition. |
 | **Advance Wars** | `AWRE` | **🎮 4P Link** · **💾 MultiBoot** | Turn-based tactical multiplayer maps across linked consoles. |
 | [Advance Wars 2: Black Hole Rising](Advance-Wars-2-Black-Hole-Rising) | `AW2E` | **🎮 4P Link** · **💾 MultiBoot** | Multi-cartridge and single-cartridge link tactical combat. |
 | [Pokemon - Ruby Version](Pokemon-Ruby-Version-AXVE-2) | `AXVE` | **🎮 4P Link** · **📺 Joybus** · **💾 MultiBoot** | Cable Club battles, trades, Record Corner, and 4-player Berry Blending. |
@@ -225,14 +221,14 @@ The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into t
 | [Golden Sun: The Lost Age](Golden-Sun-The-Lost-Age-AGFE) | `AGFE` | **🎮 4P Link** · **💾 MultiBoot** | Serial link cable character transfer and arena battling. |
 | **Sonic Advance** | `ASOE` | **🎮 4P Link** · **💾 MultiBoot** | 4-player competitive race mode and single-cartridge Chao hunt. |
 | [Kirby & The Amazing Mirror](Kirby-and-The-Amazing-Mirror-B8KE) | `B8KE` | **🎮 4P Link** · **💾 MultiBoot** | 4-player cooperative labyrinth exploration and Cell Phone warp summons. |
-| **F-Zero: Maximum Velocity** | `AFZE` | **🎮 4P Link** · **💾 MultiBoot** | High-speed 4-player futuristic hovercar Grand Prix. |
+| [F-Zero: Maximum Velocity](F-Zero-Maximum-Velocity) | `AFZE` | **🎮 4P Link** · **💾 MultiBoot** | High-speed 4-player futuristic hovercar Grand Prix. |
 
 ### Top Featured GameCube Joybus Titles (DOL-011 Link Cable)
 
 | Game Title | Code | Connected GameCube Game | Joybus Connectivity Features |
 | --- | --- | --- | --- |
 | [Metroid Fusion](Metroid-Fusion) | `AMTE` | *Metroid Prime* | Unlocks the Metroid Fusion Suit skin and the complete original NES Metroid game in Metroid Prime. |
-| [Metroid: Zero Mission](Metroid-Zero-Mission-BMXE-3) | `BMXE` | *Metroid Prime 2: Echoes* | Transfers sound test soundtrack and exclusive Metroid gallery artwork to GameCube. |
+| [Metroid: Zero Mission](Metroid-Zero-Mission-BMXE-2) | `BMXE` | *Metroid Prime 2: Echoes* | Transfers sound test soundtrack and exclusive Metroid gallery artwork to GameCube. |
 | [Pokemon Pinball: Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire-BPPE) | `BPPE` | *Game Boy Player* | Sends Joybus rumble commands on `0x04000134` to vibrate GameCube controller motors. |
 | [Pokemon Ruby & Sapphire](Pokemon-Ruby-Version-AXVE-2) | `AXVE` | *Pokemon Colosseum / XD* | Uploads 3D party pokemon for colosseum battles and trade transfers. |
 | [Mario Golf: Advance Tour](Mario-Golf-Advance-Tour-BMGE-2) | `BMGE` | *Mario Golf: Toadstool Tour* | Transfers custom GBA golfers with gained experience levels into 3D GameCube tournaments. |
@@ -247,7 +243,7 @@ The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into t
 | [Pokemon - FireRed Version](Pokemon-FireRed-Version-BPRE) | `BPRE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless Union Room (up to 5 players), Direct Corner trades, battles, Berry Crusher. |
 | [Pokemon - LeafGreen Version](Pokemon-LeafGreen-Version-BPGE) | `BPGE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Seamless RF wireless connectivity with FireRed and Emerald versions. |
 | [Pokemon - Emerald Version](Pokemon-Emerald-Version) | `BPEE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Wireless Union Room, Berry Crusher minigame, multi-trainer wireless link battles. |
-| [Mega Man Battle Network 5: Team Protoman](Megaman-Battle-Network-5-Team-Protoman-BRBE-2) | `BRBE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless NetBattles, chip trader data exchange, and wireless tournament play. |
+| [Mega Man Battle Network 5: Team Protoman](Megaman-Battle-Network-5-Team-Protoman-BRBE) | `BRBE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless NetBattles, chip trader data exchange, and wireless tournament play. |
 | [Mega Man Battle Network 5: Team Colonel](Megaman-Battle-Network-5-Team-Colonel-BRKE-2) | `BRKE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Wireless cross-team battling and Navi chip distribution. |
 | [Shin Bokura no Taiyou: Gyakushuu no Sabata (Boktai 3)](Shin-Bokura-no-Taiyou-Gyakushuu-no-Sabata) | `U33J` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless sunlight energy transfer, Crossover Battles with Mega Man, multiplayer co-op. |
 | [Sennen Kazoku](Sennen-Kazoku-BKAJ-2) | `BKAJ` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Nintendo spiritual successor to Tamagotchi with wireless family visiting. |

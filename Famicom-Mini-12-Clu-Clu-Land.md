@@ -1,6 +1,6 @@
 # Famicom Mini 12 - Clu Clu Land
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FCLJ-r0-34851731cb778606.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FCLJ-r0-34851731cb778606.html)** · **[Save Format Map](Famicom-Mini-12-Clu-Clu-Land-Save-map)**
 
 - **Full Release Title:** Famicom Mini 12 - Clu Clu Land (Japan)
 - **Game Code / Family:** `FCLJ` / `FCL`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/FCLJ-r0-34851731cb778606-boot.png) ![Loaded](screenshots/FCLJ-r0-34851731cb778606-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Famicom Mini 12 - Clu Clu Land Save Map](Famicom-Mini-12-Clu-Clu-Land-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/famicom-mini-12-clu-clu-land/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Communication & Multiplayer Capabilities
 

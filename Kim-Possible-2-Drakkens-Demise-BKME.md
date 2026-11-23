@@ -1,12 +1,20 @@
 # Kim Possible 2 - Drakken's Demise
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BKME-r0-40c5d612a3e499b4.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BKME-r0-40c5d612a3e499b4.html)** · **[Save Format Map](Kim-Possible-2-Drakkens-Demise-BKME-Save-map)**
 
 - **Full Release Title:** Kim Possible 2 - Drakken's Demise (USA) (En,Fr)
 - **Game Code / Family:** `BKME` / `BKM`
 - **Release Key:** `BKME-r0-40c5d612a3e499b4`
 - **Engine / SDK Community:** `comm-015`
 - **Battery Save Media:** `EEPROM 4K`
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Kim Possible 2 - Drakken's Demise Save Map](Kim-Possible-2-Drakkens-Demise-BKME-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/kim-possible-2-drakkens-demise-bkme/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

@@ -1,5 +1,5 @@
 {
-  "schema": "gbakit-save-research/1",
+  "schema": "gbakit-save-research/2",
   "release_key": "BPRE-r1-729041b940afe031",
   "display_name": "Pokemon - FireRed Version (USA, Europe) (Rev 1)",
   "rom_sha256": "729041b940afe031302d630fdbe57c0c145f3f7b6d9b8eca5e98678d0ca4d059",
@@ -267,6 +267,85 @@
       ],
       "confidence": "CONFIRMED_VERIFIED",
       "evidence": "Save counter determining primary/backup bank priority"
+    },
+    {
+      "name": "trainer_badges",
+      "offset": 16,
+      "size": 1,
+      "type": "bitfield_array",
+      "bitfield_array": {
+        "bit_width": 1,
+        "count": 8,
+        "labels": [
+          "boulder_badge",
+          "cascade_badge",
+          "thunder_badge",
+          "rainbow_badge",
+          "soul_badge",
+          "marsh_badge",
+          "volcano_badge",
+          "earth_badge"
+        ]
+      },
+      "ram_addr": "0x02024029",
+      "observed_values": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "confidence": "CONFIRMED_VERIFIED",
+      "evidence": "Kanto gym badge bitmask in trainer section"
+    },
+    {
+      "name": "sevii_tickets",
+      "offset": 17,
+      "size": 1,
+      "type": "bitfield_array",
+      "bitfield_array": {
+        "bit_width": 1,
+        "count": 4,
+        "labels": [
+          "tri_pass",
+          "rainbow_pass",
+          "mysticticket",
+          "auroraticket"
+        ]
+      },
+      "ram_addr": "0x0202402A",
+      "observed_values": [
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "confidence": "CONFIRMED_VERIFIED",
+      "evidence": "Key item ferry tickets for Sevii Islands 1-7 and event islands"
+    },
+    {
+      "name": "cerulean_cave_unlocked",
+      "offset": 18,
+      "size": 1,
+      "type": "u8",
+      "condition": {
+        "field": "trainer_badges",
+        "op": "==",
+        "value": 255
+      },
+      "ram_addr": "0x0202402B",
+      "observed_values": [
+        1
+      ],
+      "confidence": "CONFIRMED_VERIFIED",
+      "evidence": "Cerulean Cave Mewtwo chamber entrance guard flag (requires all 8 badges)"
     }
   ],
   "fuzzing_targets": [

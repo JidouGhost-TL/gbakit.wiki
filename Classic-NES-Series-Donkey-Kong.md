@@ -1,12 +1,20 @@
 # Classic NES Series - Donkey Kong
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FDKE-r0-eb95e91780768410.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FDKE-r0-eb95e91780768410.html)** · **[Save Format Map](Classic-NES-Series-Donkey-Kong-Save-map)**
 
 - **Full Release Title:** Classic NES Series - Donkey Kong (USA, Europe)
 - **Game Code / Family:** `FDKE` / `FDK`
 - **Release Key:** `FDKE-r0-eb95e91780768410`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `EEPROM 64K`
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Classic NES Series - Donkey Kong Save Map](Classic-NES-Series-Donkey-Kong-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/classic-nes-series-donkey-kong/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Communication & Multiplayer Capabilities
 

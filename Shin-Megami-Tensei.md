@@ -1,0 +1,33 @@
+# Shin Megami Tensei
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AAUJ-r0-5603ef0d0318642d.html)** · **[Save Format Map](Shin-Megami-Tensei-Save-map)**
+
+- **Full Release Title:** Shin Megami Tensei (Japan)
+- **Game Code / Family:** `AAUJ` / `AAU`
+- **Release Key:** `AAUJ-r0-5603ef0d0318642d`
+- **Engine / SDK Community:** `comm-002`
+- **Battery Save Media:** `SRAM 256K`
+
+## Screenshots
+
+![Boot](screenshots/AAUJ-r0-5603ef0d0318642d-boot.png) ![Loaded](screenshots/AAUJ-r0-5603ef0d0318642d-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Shin Megami Tensei Save Map](Shin-Megami-Tensei-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/shin-megami-tensei/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `2727` · RLE (`0x30`): `0` · Compressed Pointer Tables: `156` · SDK Save Tags: `SRAM_V112`, `SRAM_V112`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0483e0`, `0x048460`, `0x04848c` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0487ec`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x01c51c`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x2f860a`, `0x31694e`, `0x323c28`, `0x391992`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

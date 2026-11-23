@@ -1,6 +1,6 @@
 # Monster Gate - Ooinaru Dungeon - Fuuin no Orb
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A6GJ-r0-94c4ff4eb0a63232.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A6GJ-r0-94c4ff4eb0a63232.html)** · **[Save Format Map](Monster-Gate-Ooinaru-Dungeon-Fuuin-no-Orb-Save-map)**
 
 - **Full Release Title:** Monster Gate - Ooinaru Dungeon - Fuuin no Orb (Japan)
 - **Game Code / Family:** `A6GJ` / `A6G`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/A6GJ-r0-94c4ff4eb0a63232-boot.png) ![Live VRAM Tiles](screenshots/A6GJ-r0-94c4ff4eb0a63232-vram.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Monster Gate - Ooinaru Dungeon - Fuuin no Orb Save Map](Monster-Gate-Ooinaru-Dungeon-Fuuin-no-Orb-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/monster-gate-ooinaru-dungeon-fuuin-no-orb/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

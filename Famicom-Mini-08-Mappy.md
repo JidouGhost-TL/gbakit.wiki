@@ -1,6 +1,6 @@
 # Famicom Mini 08 - Mappy
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FMPJ-r0-ec1bd6efabfb1689.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FMPJ-r0-ec1bd6efabfb1689.html)** · **[Save Format Map](Famicom-Mini-08-Mappy-Save-map)**
 
 - **Full Release Title:** Famicom Mini 08 - Mappy (Japan) (En)
 - **Game Code / Family:** `FMPJ` / `FMP`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/FMPJ-r0-ec1bd6efabfb1689-boot.png) ![Loaded](screenshots/FMPJ-r0-ec1bd6efabfb1689-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Famicom Mini 08 - Mappy Save Map](Famicom-Mini-08-Mappy-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/famicom-mini-08-mappy/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Communication & Multiplayer Capabilities
 

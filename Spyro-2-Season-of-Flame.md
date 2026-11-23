@@ -1,6 +1,6 @@
 # Spyro 2 - Season of Flame
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A2SE-r0-75c1c3846f0a7e76.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A2SE-r0-75c1c3846f0a7e76.html)** · **[Save Format Map](Spyro-2-Season-of-Flame-Save-map)**
 
 - **Full Release Title:** Spyro 2 - Season of Flame (USA)
 - **Game Code / Family:** `A2SE` / `A2S`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/A2SE-r0-75c1c3846f0a7e76-boot.png) ![Loaded](screenshots/A2SE-r0-75c1c3846f0a7e76-loaded.png) ![Live VRAM Tiles](screenshots/A2SE-r0-75c1c3846f0a7e76-vram.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Spyro 2 - Season of Flame Save Map](Spyro-2-Season-of-Flame-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/spyro-2-season-of-flame/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

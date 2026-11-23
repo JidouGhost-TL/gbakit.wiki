@@ -1,10 +1,10 @@
 # Pokemon - Ruby Version
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXVE-r1-0d80909998a901c7.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXVE-r2-0fdd36e92b75bed6.html)**
 
-- **Full Release Title:** Pokemon - Ruby Version (USA, Europe) (Rev 1)
+- **Full Release Title:** Pokemon - Ruby Version (USA, Europe) (Rev 2)
 - **Game Code / Family:** `AXVE` / `AXV`
-- **Release Key:** `AXVE-r1-0d80909998a901c7`
+- **Release Key:** `AXVE-r2-0fdd36e92b75bed6`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 

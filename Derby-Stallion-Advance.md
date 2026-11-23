@@ -1,6 +1,6 @@
 # Derby Stallion Advance
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A8PJ-r0-7c9d6f6db5b655b2.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A8PJ-r0-7c9d6f6db5b655b2.html)** · **[Save Format Map](Derby-Stallion-Advance-Save-map)**
 
 - **Full Release Title:** Derby Stallion Advance (Japan)
 - **Game Code / Family:** `A8PJ` / `A8P`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/A8PJ-r0-7c9d6f6db5b655b2-boot.png) ![Live VRAM Tiles](screenshots/A8PJ-r0-7c9d6f6db5b655b2-vram.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Derby Stallion Advance Save Map](Derby-Stallion-Advance-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/derby-stallion-advance/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

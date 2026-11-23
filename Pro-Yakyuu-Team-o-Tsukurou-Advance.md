@@ -1,6 +1,6 @@
 # Pro Yakyuu Team o Tsukurou! Advance
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/ALMJ-r0-333c7d9c7af58255.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/ALMJ-r0-333c7d9c7af58255.html)** · **[Save Format Map](Pro-Yakyuu-Team-o-Tsukurou-Advance-Save-map)**
 
 - **Full Release Title:** Pro Yakyuu Team o Tsukurou! Advance (Japan)
 - **Game Code / Family:** `ALMJ` / `ALM`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/ALMJ-r0-333c7d9c7af58255-boot.png) ![Loaded](screenshots/ALMJ-r0-333c7d9c7af58255-loaded.png) ![Live VRAM Tiles](screenshots/ALMJ-r0-333c7d9c7af58255-vram.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Pro Yakyuu Team o Tsukurou! Advance Save Map](Pro-Yakyuu-Team-o-Tsukurou-Advance-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pro-yakyuu-team-o-tsukurou-advance/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

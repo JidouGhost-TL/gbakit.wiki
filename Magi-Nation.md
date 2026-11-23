@@ -1,6 +1,6 @@
 # Magi Nation
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A2IJ-r0-9b165be04a96d311.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A2IJ-r0-9b165be04a96d311.html)** · **[Save Format Map](Magi-Nation-Save-map)**
 
 - **Full Release Title:** Magi Nation (Japan)
 - **Game Code / Family:** `A2IJ` / `A2I`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/A2IJ-r0-9b165be04a96d311-boot.png) ![Loaded](screenshots/A2IJ-r0-9b165be04a96d311-loaded.png) ![Live VRAM Tiles](screenshots/A2IJ-r0-9b165be04a96d311-vram.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Magi Nation Save Map](Magi-Nation-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/magi-nation/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

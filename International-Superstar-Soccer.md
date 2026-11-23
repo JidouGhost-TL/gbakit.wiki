@@ -1,0 +1,32 @@
+# International Superstar Soccer
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AISP-r0-388cecb5acc74c65.html)** · **[Save Format Map](International-Superstar-Soccer-Save-map)**
+
+- **Full Release Title:** International Superstar Soccer (Europe)
+- **Game Code / Family:** `AISP` / `AIS`
+- **Release Key:** `AISP-r0-388cecb5acc74c65`
+- **Engine / SDK Community:** `comm-002`
+- **Battery Save Media:** `EEPROM 64K`
+
+## Screenshots
+
+![Boot](screenshots/AISP-r0-388cecb5acc74c65-boot.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[International Superstar Soccer Save Map](International-Superstar-Soccer-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/international-superstar-soccer/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V120`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x00031c`, `0x000398`, `0x0003c0` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0006c4`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x487a94`, `0x49eb70`, `0x55c306`, `0x565cba`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

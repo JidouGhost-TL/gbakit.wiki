@@ -1,6 +1,6 @@
 # Driven
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/ADVE-r0-3b430b6ca1d5a949.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/ADVE-r0-3b430b6ca1d5a949.html)** · **[Save Format Map](Driven-Save-map)**
 
 - **Full Release Title:** Driven (USA) (En,Fr,De,Es,It)
 - **Game Code / Family:** `ADVE` / `ADV`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/ADVE-r0-3b430b6ca1d5a949-boot.png) ![Loaded](screenshots/ADVE-r0-3b430b6ca1d5a949-loaded.png) ![Live VRAM Tiles](screenshots/ADVE-r0-3b430b6ca1d5a949-vram.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Driven Save Map](Driven-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/driven/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

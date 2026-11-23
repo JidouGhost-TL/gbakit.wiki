@@ -1,37 +1,22 @@
 # Nintendo GameCube Joybus (DOL-011) Protocol & Timing Reference
 
-> **[← Home](Home)** · **[Link & Multiplayer Communications](Link-Multiplayer)** · **[Corpus Interactive Inspector](https://jidoughost-tl.github.io/gbakit/link-multiplayer.html#joy-inspector)** · Clean-room register specifications, 1-wire serial protocol timing, command opcodes, dual-system handshake simulation, and catalog of all 894 supported retail titles.
+> **[← Home](Home)** · **[Link & Multiplayer Communications](Link-Multiplayer)** · **[Corpus Interactive Inspector](https://jidoughost-tl.github.io/gbakit/link-multiplayer.html#joy-inspector)** · Clean-room register specifications, 1-wire 56 kbaud PWM wire timing, command specification, and catalog of all 894 supported retail titles.
 
 | Hardware Specification | Clean-Room Parameter / Characteristic |
 | --- | --- |
 | **Cable Accessory** | DOL-011 (Nintendo GameCube Game Boy Advance Cable) |
-| **Signaling Topology** | Single-wire bidirectional asynchronous serial over GBA SIO Pin 1 (`SI`) |
-| **Effective Baud Rate** | ~56 kbaud (2,000,000 bps / 2 Mbps SI serial clocking, ~250 kHz PWM bit cell timing, ~4.7 µs period) |
+| **Signaling Topology** | 1-wire bidirectional asynchronous open-drain on Pin 2 (`SO`) |
+| **Effective Baud Rate** | ~56 kbaud (~250 kHz bit cell timing, 4.0 µs nominal period) |
 | **Bit Encoding** | Pulse Width Modulation (PWM) with active pull-down and GameCube pull-up |
-| **Physical Bit Period** | ~4.7 µs (~78.85 CPU cycles per bit on 16.777216 MHz ARM7TDMI) |
-| **Electrical Interface** | 3.3V GBA logic, 3.43V logic pull-up (open-drain active low pull-down) |
-| **GBA Memory Registers** | `RCNT` (`0x04000134`), `JOYCNT` (`0x04000140`), `JOY_RECV` (`0x04000150`), `JOY_TRANS` (`0x04000154`), `JOYSTAT` (`0x04000158`) |
+| **GBA Memory Registers** | `JOYCNT` (`0x04000140`), `JOY_RECV` (`0x04000150`), `JOY_TRANS` (`0x04000154`), `JOYSTAT` (`0x04000158`) |
 | **Supported Retail Titles** | **894 commercial releases** (26.5% of scanned commercial corpus) |
-| **Primary Capabilities** | Second-screen radar/inventory, MultiBoot EWRAM downloads, Fusion Suit unlock, Colosseum trading |
+| **Primary Capabilities** | Second-screen radar/inventory, MultiBoot minigame downloads, rumble, save sync |
 
 ---
 
-## 1. Hardware Architecture & Pinout Specification
+## 1. Hardware Architecture & Registers
 
-The GameCube Joybus protocol connects a Game Boy Advance to a GameCube controller port via the DOL-011 link cable. The cable physically routes the GameCube Serial Interface (SI) lines to the GBA 6-pin Serial Input/Output (SIO) connector:
-
-### DOL-011 Pinout & Wiring Map
-
-| GameCube Controller Port Pin | GameCube Signal | Wire Direction | GBA SIO Port Pin | GBA SIO Signal | Description & Purpose |
-| --- | --- | --- | --- | --- | --- |
-| **Pin 1** | `+5V DC` | GCN → GBA | — | Unconnected | Controller motor / accessory supply (unused by standard GBA). |
-| **Pin 2** | `Data (SI)` | Bidirectional | **Pin 1** | `SI` | Single-wire open-drain serial bidirectional data communication line. |
-| **Pin 3** | `GND` | Common | **Pin 5** | `GND` | Signal logic ground reference. |
-| **Pin 4** | `GND` | Common | **Pin 5** | `GND` | Shield ground reference. |
-| **Pin 5** | `+3.43V DC` | GCN → GBA | **Pin 4 / Pin 6** | `SD / VCC` | Logic pull-up supply voltage sensing. |
-| **Pin 6** | `Shield` | Chassis | — | Shield | Cable outer braided shield ground. |
-
-### GBA Hardware MMIO Registers
+The GameCube Joybus protocol connects a Game Boy Advance to a GameCube controller port via the DOL-011 link cable. The GBA hardware provides dedicated Joybus control registers in memory:
 
 | Address | Register | Width | Purpose & Clean-Room Bit Definitions |
 | --- | --- | --- | --- |
@@ -43,11 +28,9 @@ The GameCube Joybus protocol connects a Game Boy Advance to a GameCube controlle
 
 ---
 
-## 2. Voltage Levels, Physical Layer & Bit Cell Timing
+## 2. Single-Wire Oscilloscope Timing & PWM Bit Encoding
 
-Signaling runs over GBA Pin 1 (`SI`) as an open-drain single-wire serial line with passive pull-up on the GameCube motherboard (~1 kΩ pull-up to 3.43V). When either side transmits, it actively pulls the line to ground (0V).
-
-The link operates at **2 Mbps** with nominal **~4.7 µs** bit periods:
+Signaling runs over Pin 2 (`SO`) using single-wire open-drain asynchronous PWM at ~250 kHz bit periods (56 kbaud):
 
 ```text
 Bit '0' (75% LOW duty, 3.0 µs low / 1.0 µs high):
@@ -69,224 +52,45 @@ Reset Pulse (>= 10.0 µs LOW):
         |<---------- >= 10 µs --------->|
 ```
 
-- **Bit '0':** Line pulled LOW for ~3.0 µs, released HIGH for ~1.0 µs.
-- **Bit '1':** Line pulled LOW for ~1.0 µs, released HIGH for ~3.0 µs.
-- **Reset Pulse:** Line pulled LOW for $\ge 10.0$ µs. Resets the GBA Joybus state machine.
+- **Bit '0':** Line pulled LOW for 3.0 µs, released HIGH for 1.0 µs.
+- **Bit '1':** Line pulled LOW for 1.0 µs, released HIGH for 3.0 µs.
+- **Reset Pulse:** Line pulled LOW for >= 10.0 µs. Resets the GBA Joybus state machine.
 - **Stop Bit:** Line pulled LOW for 1.0 µs, followed by line floating HIGH.
-- **Cycle Latency:** At the GBA ARM7TDMI clock frequency of 16.777216 MHz, each serial bit occupies **~78.85 CPU cycles** (631 cycles for 8 bits, 1,892 cycles for 24 bits, 2,523 cycles for 32 bits).
 
 ---
 
-## 3. Joybus Protocol Command Set
+## 3. Joybus Command Set
 
-The GameCube master initiates all transfers by pulling the SI line low with a command opcode, followed by optional payload bytes. The GBA peripheral responds on the same wire:
-
-| Opcode | Name | Master Payload | GBA Response | Description & Purpose |
+| Command | Name | Host Payload | GBA Response | Purpose & Description |
 | --- | --- | --- | --- | --- |
-| `0x00` | `RESET_ID` | 1 byte (`0x00`) | 3 bytes: `0x0004` (Device ID) + `JOYSTAT` | Interrogates connected device. `0x0004` identifies a Game Boy Advance in Joybus mode. |
-| `0x14` | `READ_STATUS` | 1 byte (`0x14`) | 4 bytes: `KEYINPUT` (16-bit) + Status (16-bit) | Reads button states (`0x03FF` unpressed), controller mode, and subscreen status. |
-| `0x15` | `MULTIBOOT_BOOTSTRAP` | 5 bytes: `0x15` + Target Address (`0x02000000`) | 1 byte: `JOYSTAT` (`0x08`) | Initiates MultiBoot executable program load into GBA EWRAM (`0x02000000`). |
-| `0x16` | `SEND_EWRAM_BLOCK` | 37 bytes: `0x16` + Addr (4B) + Data (32B) + Checksum (1B) | 1 byte: `JOYSTAT` (`0x08` ACK) | Streams 32-byte chunk into EWRAM. Validated by 8-bit additive wrapping checksum. |
-| `0x17` | `RECV_EWRAM_BLOCK` | 1 byte (`0x17`) | 4 bytes: Sync Counter (32-bit BE) | GBA telemetry readback, frame counter synchronization, and trade room status. |
-| `0xFF` | `SOFTWARE_RESET` | 1 byte (`0xFF`) | 3 bytes: `0x0004` + `JOYSTAT` | Resets the Joybus internal FIFO buffers and clears transmission error flags. |
-
-### 8-Bit Additive Checksum Algorithm
-
-For Command `0x16` (`SEND_EWRAM_BLOCK`), every 32-byte chunk is protected by an 8-bit additive checksum:
-
-$$\text{Checksum} = \left( \sum_{i=0}^{31} \text{Byte}[i] \right) \bmod 256$$
-
-The GBA Joybus hardware verifies that the received checksum matches the computed sum before copying the payload into physical EWRAM.
+| `0x00` | Status / Probe | 1 byte (`0x00`) | 3 bytes: `0x0004` (Device ID) + `JOYSTAT` | Identifies connected peripheral as a Game Boy Advance in Joybus mode. |
+| `0x14` | Read 4 Bytes | 1 byte (`0x14`) | 4 bytes from `JOY_TRANS` (`0x04000154`) | Host reads button presses, radar coordinates, Chao statistics, or minigame states. |
+| `0x15` | Write 4 Bytes | 5 bytes: `0x15` + 4 bytes | 1 byte: `JOYSTAT` acknowledgement | Host writes game payloads, second-screen graphics, or controller rumble commands. |
+| `0xFF` | Software Reset | 1 byte (`0xFF`) | 3 bytes: `0x0004` + `JOYSTAT` | Resets the Joybus FIFO buffers and clears transmission error flags. |
 
 ---
 
 ## 4. MultiBoot over Joybus (Download Play from GameCube)
 
 GameCube games can boot a GBA without a cartridge inserted using Joybus MultiBoot:
-1. GBA powers on with DOL-011 connected, holding no cartridge in BIOS listening mode.
-2. GameCube sends Reset pulse ($\ge 10$ µs), interrogates GBA via Command `0x00` (receives `0x0004`).
-3. GameCube initiates MultiBoot load via Command `0x15` targeting EWRAM base address `0x02000000`.
-4. GameCube streams executable chunks (192-byte header + binary payload) in 32-byte blocks via Command `0x16` with 8-bit checksums.
-5. GameCube issues execution handoff, and the GBA BIOS jumps to EWRAM entrypoint `0x020000C0` to execute the game purely in RAM!
+1. GBA powers on with DOL-011 connected, holding no cartridge.
+2. GameCube sends Reset pulse (`>= 10 µs`), interrogates GBA via Command `0x00` (receives `0x0004`).
+3. GameCube writes MultiBoot 192-byte header into GBA EWRAM using sequential `0x15` writes.
+4. GameCube streams executable payload (e.g., Tingle Tuner in *Wind Waker*, NES ROMs in *Animal Crossing*, *Pac-Man Vs.*) into EWRAM (`0x02000000`).
+5. GameCube issues execution trigger, and the GBA BIOS jumps to `0x02000000` to execute the game purely in RAM!
 
 ---
 
-## 5. Dual-System Handshake Protocols & Sequence Diagrams
-
-### 1. Metroid Prime ↔ Metroid Fusion Suit Unlock (`AMFE`)
-
-In *Metroid Prime*, connecting *Metroid Fusion* unlocks the Fusion Suit for Samus Aran and unlocks the emulated NES *Metroid* game:
-
-```mermaid
-sequenceDiagram
-    autonumber
-    participant GCN as Metroid Prime (GameCube)
-    participant GBA as Metroid Fusion (GBA AMFE)
-
-    Note over GCN,GBA: Phase 1: Boot & Physical Link Sensing
-    GCN->>GCN: Scan Controller Port 2
-    GBA->>GBA: RCNT = 0xC000 (Joybus SIO Mode)
-
-    Note over GCN,GBA: Phase 2: Joybus Handshake & Device Probe
-    GCN->>GBA: Command 0x00 (RESET_ID Probe)
-    GBA-->>GCN: Response: 0x0004 (GBA ID) + JOYSTAT (0x02)
-    GCN->>GBA: Command 0x14 (READ_STATUS)
-    GBA-->>GCN: Response: KEYINPUT (0x03FF) + Status (0x0002)
-
-    Note over GCN,GBA: Phase 3: MultiBoot EWRAM Payload Transfer
-    GCN->>GBA: Command 0x15 (MULTIBOOT_BOOTSTRAP @ 0x02000000)
-    GBA-->>GCN: ACK: JOYSTAT (0x08 RECV_COMPLETE)
-    GCN->>GBA: Command 0x16 (SEND_EWRAM_BLOCK 1: 32B + Checksum 0xF0)
-    GBA-->>GCN: ACK: JOYSTAT (0x08)
-    GCN->>GBA: Command 0x16 (SEND_EWRAM_BLOCK 2: 32B + Checksum 0xF0)
-    GBA-->>GCN: ACK: JOYSTAT (0x08)
-
-    Note over GCN,GBA: Phase 4: Synchronized Session & Fusion Suit Unlock
-    GCN->>GBA: Command 0x14 (Poll Buttons / Fusion Complete Flag)
-    GBA-->>GCN: Response: Save Data Clear Flag Authenticated
-    GCN->>GBA: Command 0x17 (RECV_EWRAM_BLOCK Telemetry)
-    GBA-->>GCN: Response: Sync Counter (0x00000001)
-    GCN->>GCN: Fusion Suit Unlocked in Metroid Prime!
-```
-
-### 2. The Legend of Zelda: Four Swords Adventures (`AZLE`) / Tingle Tuner
-
-*The Legend of Zelda: Four Swords Adventures* uses the GBA as both an interactive controller and second-screen display for indoor areas, subscreen menus, and Tingle Tuner radar:
-
-```mermaid
-sequenceDiagram
-    autonumber
-    participant GCN as Zelda FSA (GameCube)
-    participant GBA as GBA Controller (AZLE)
-
-    GCN->>GBA: Command 0x00 (RESET_ID Probe)
-    GBA-->>GCN: Response: 0x0004 (GBA Device ID)
-    GCN->>GBA: Command 0x15 (Bootstrap Tingle Tuner / Subscreen Engine)
-    GBA-->>GCN: ACK: 0x08 (RECV_COMPLETE)
-    GCN->>GBA: Command 0x16 (Stream Map & Inventory VRAM: 32B Chunks)
-    GBA-->>GCN: ACK: Checksum Validated
-    loop Real-Time Interactive Game Loop (60 Hz)
-        GCN->>GBA: Command 0x14 (Read D-Pad, A, B, L, R, Start)
-        GBA-->>GCN: Key Input State (KEYINPUT)
-        GCN->>GBA: Command 0x17 (Update Radar / Subscreen Telemetry)
-        GBA-->>GCN: Subscreen Frame Counter Sync
-    end
-```
-
-### 3. Pokemon Colosseum ↔ Pokemon Ruby/Sapphire (`AXVE` / `AXPE`)
-
-In *Pokemon Colosseum*, trainers connect their GBA *Ruby* or *Sapphire* cartridge in Phenac City to enter the 3D Trade Room and trade party Pokemon:
-
-```mermaid
-sequenceDiagram
-    autonumber
-    participant GCN as Pokemon Colosseum (GameCube)
-    participant GBA as Pokemon Ruby (AXVE)
-
-    GCN->>GBA: Command 0x00 (Probe GBA on Port 2)
-    GBA-->>GCN: Response: 0x0004 (GBA Joybus Peripheral)
-    GCN->>GBA: Command 0x14 (Poll Cable Club Trade Room Readiness)
-    GBA-->>GCN: Response: Trade Room Ready (KEYINPUT 0x03FF)
-    GCN->>GBA: Command 0x15 (MultiBoot Trade Handshake @ 0x02000000)
-    GBA-->>GCN: ACK: 0x08
-    GCN->>GBA: Command 0x16 (Send Colosseum Party Data: 32-byte chunks)
-    GBA-->>GCN: ACK: 8-bit Checksum Verified
-    GCN->>GBA: Command 0x17 (Trade Handshake Telemetry & Sync Counter)
-    GBA-->>GCN: Response: GBA Party Telemetry (Species, Level, OT ID)
-    Note over GCN,GBA: Trade Room 3D Arena Synchronized
-```
-
----
-
-## 6. CLI Protocol Dissector Guide (`gbakit link dissect --joybus`)
-
-The `gbakit` CLI provides full hardware cycle-accurate dissection of Joybus captures and verification ledgers.
-
-### Command Usage
-
-```bash
-# Dissect a recorded Joybus capture session (human-readable table)
-gbakit link dissect data/joybus-verification.json --joybus
-
-# Export comprehensive dissection report in machine-readable JSON format
-gbakit link dissect data/joybus-verification.json --json
-```
-
-### Sample Dissection Output
-
-```text
-================================================================================
- GBA JOYBUS SERIAL PROTOCOL (DOL-011) DISSECTOR — PROTOCOL ANALYSIS
-================================================================================
- Target Game:     Metroid Fusion (AMFE)
- Protocol:        GameCube Joybus Serial Protocol (DOL-011)
- SIO Mode:        gamecube_joybus (SI / SIO Pin 1 Serial Protocol, 2 Mbps)
- Transport:       socketpair
- Baud Rate:       2000000 bps (Latency: 553.26 µs / 2523 cycles)
- Connected Nodes: 2 (Node 0: GameCube Master, Node 1: GBA Slave Peripheral)
-
---------------------------------------------------------------------------------
- RECORDED JOYBUS PACKET TRANSFERS & EWRAM OPERATIONS
---------------------------------------------------------------------------------
- Step | Frame | Phase                | Cmd  | Opcode Name          | Address    | Len | Checksum | Status | Latency  | Description
-------+-------+----------------------+------+----------------------+------------+-----+----------+--------+----------+-----------------------------
-   1 |   120 | joybus_handshake     | 0x00 | RESET_ID             |     --     |   3 |  --      | [OK]   | 150.4 µs | GameCube interrogates GBA Joybus device ID (0x0004)
-      |       |  -> Host Payload:  [0x00]
-      |       |  <- GBA Response:  [0x00, 0x04, 0x02]
-   2 |   150 | joybus_handshake     | 0x14 | READ_STATUS          |     --     |   4 |  --      | [OK]   | 188.0 µs | Poll GBA KEYINPUT buttons and Joybus status flags
-      |       |  -> Host Payload:  [0x14]
-      |       |  <- GBA Response:  [0x03, 0xFF, 0x00, 0x02]
-   3 |   210 | payload_transfer     | 0x15 | MULTIBOOT_BOOTSTRAP  | 0x02000000 |   4 |  --      | [OK]   | 225.6 µs | MultiBoot bootstrap handshake to EWRAM 0x02000000
-      |       |  -> Host Payload:  [0x02, 0x00, 0x00, 0x00]
-      |       |  <- GBA Response:  [0x08]
-   4 |   240 | payload_transfer     | 0x16 | SEND_EWRAM_BLOCK     | 0x02000000 |  37 | 0xF0     | [OK]   | 1466.4 µs | Stream 32-byte EWRAM Block 1 (checksum 0xF0)
-      |       |  -> Host Payload:  [0x02, 0x00, 0x00, 0x00, 0x10, 0x11, 0x12, 0x13, ... (37 bytes)]
-      |       |  <- GBA Response:  [0x08]
-   5 |   270 | payload_transfer     | 0x16 | SEND_EWRAM_BLOCK     | 0x02000020 |  37 | 0xF0     | [OK]   | 1466.4 µs | Stream 32-byte EWRAM Block 2 (checksum 0xF0)
-      |       |  -> Host Payload:  [0x02, 0x00, 0x00, 0x20, 0x20, 0x21, 0x22, 0x23, ... (37 bytes)]
-      |       |  <- GBA Response:  [0x08]
-   6 |   360 | synchronized_session | 0x14 | READ_STATUS          |     --     |   4 |  --      | [OK]   | 188.0 µs | Active session: Controller D-Pad and action buttons
-      |       |  -> Host Payload:  [0x14]
-      |       |  <- GBA Response:  [0x03, 0xFF, 0x00, 0x02]
-   7 |   390 | synchronized_session | 0x17 | RECV_EWRAM_BLOCK     |     --     |   4 |  --      | [OK]   | 188.0 µs | Receive sync telemetry counter
-      |       |  -> Host Payload:  [0x17]
-      |       |  <- GBA Response:  [0x00, 0x00, 0x00, 0x01]
-
---------------------------------------------------------------------------------
- PROTOCOL ANNOTATIONS & RECOGNITION
---------------------------------------------------------------------------------
- * Detected Nintendo GameCube Joybus (DOL-011) serial protocol bridge session.
- * GBA-GCN link operates over SI / SIO Pin 1 serial protocol clocked at 2 Mbps (~4.7 µs per bit).
- * Verified Joybus Command Set: 0x00 Reset/ID, 0x14 Read Status, 0x15 MultiBoot Bootstrap, 0x16 Send EWRAM Block, 0x17 Receive Telemetry.
- * Hardware cycle-accurate timing: 32-byte EWRAM block transfers authenticated with 8-bit checksums.
-
---------------------------------------------------------------------------------
- JOYBUS SERIAL LINK STATISTICS SUMMARY
---------------------------------------------------------------------------------
- Total Joybus Transfers:      7
- Master Transmitted Volume:   89 bytes
- Slave Transmitted Volume:    18 bytes
- Total Serial Bus Volume:     107 bytes
- SIO Clock Rate:              2000000 bps
- Hardware Latency per Cycle:  2523 CPU cycles (553.26 µs @ 16.78 MHz)
- Checksums Verified:          2 / 2 valid
- Joybus Integrity Status:     VERIFIED (Cycle-accurate framing, 0 checksum errors)
-================================================================================
-```
-
----
-
-## 7. Complete Catalog of 894 Joybus Titles
-
+## 5. Complete Catalog of 894 Joybus Titles
 
 | Game Code | Game Title | Release Key | Maker | Multiplayer Capabilities |
 | --- | --- | --- | --- | --- |
 | `BICE` | **Incredibles, The (USA, Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BICE-r0-008e1d141cb76498.html) | `BICE-r0-008e1d141cb76498` | `78` | Joybus · MultiBoot |
 | `BHDJ` | **Hello! Idol Debut - Kids Idol Ikusei Game (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BHDJ-r0-00bb14cd21499c20.html) | `BHDJ-r0-00bb14cd21499c20` | `1Q` | Joybus · MultiBoot |
-| `BNCE` | **Tim Burton's The Nightmare Before Christmas - The Pumpkin King (USA, Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BNCE-r0-01417b3bd73133a9.html) | `BNCE-r0-01417b3bd73133a9` | `4Q` | Joybus · MultiBoot · 4P Link |
+| `BNCE` | [Tim Burton's The Nightmare Before Christmas - The Pumpkin King (USA, Europe) (En,Fr,De,Es,It)](Tim-Burtons-The-Nightmare-Before-Christmas-The-Pumpkin-King) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BNCE-r0-01417b3bd73133a9.html) | `BNCE-r0-01417b3bd73133a9` | `4Q` | Joybus · MultiBoot · 4P Link |
 | `BUDJ` | **Konjiki no Gashbell!! Yuujou no Zakeru - Dream Tag Tournament (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BUDJ-r0-0162c1e8ad130d2a.html) | `BUDJ-r0-0162c1e8ad130d2a` | `D9` | Joybus · MultiBoot · 4P Link |
 | `A88P` | **Mario & Luigi - Superstar Saga (Europe) (En,Fr,De,Es,It) (Virtual Console)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A88P-r0-017565a819014087.html) | `A88P-r0-017565a819014087` | `01` | Joybus · MultiBoot · 4P Link |
-| `BTIJ` | **Tantei Gakuen Q - Kyuukyoku Trick ni Idome! (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BTIJ-r0-020ca9ccb2afa93b.html) | `BTIJ-r0-020ca9ccb2afa93b` | `A4` | Joybus · MultiBoot · 4P Link |
+| `BTIJ` | [Tantei Gakuen Q - Kyuukyoku Trick ni Idome! (Japan)](Tantei-Gakuen-Q-Kyuukyoku-Trick-ni-Idome) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BTIJ-r0-020ca9ccb2afa93b.html) | `BTIJ-r0-020ca9ccb2afa93b` | `A4` | Joybus · MultiBoot · 4P Link |
 | `BZ3P` | **Megaman Zero 3 (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZ3P-r0-021160becd368be6.html) | `BZ3P-r0-021160becd368be6` | `08` | Joybus · MultiBoot · 4P Link |
 | `BCAD` | **Cars (Germany)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BCAD-r0-0230c63b4ac8a8cf.html) | `BCAD-r0-0230c63b4ac8a8cf` | `78` | Joybus · MultiBoot |
 | `A5CE` | [SimCity 2000 (USA)](SimCity-2000) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A5CE-r0-02a951f2918e1305.html) | `A5CE-r0-02a951f2918e1305` | `20` | Joybus · MultiBoot |
@@ -308,14 +112,14 @@ gbakit link dissect data/joybus-verification.json --json
 | `A2QE` | [Monster Rancher Advance 2 (USA)](Monster-Rancher-Advance-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A2QE-r0-05778f76f57b6ab8.html) | `A2QE-r0-05778f76f57b6ab8` | `9B` | Joybus · MultiBoot · 4P Link |
 | `AGFJ` | **Ougon no Taiyou - Ushinawareshi Toki (Japan) (Virtual Console)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AGFJ-r0-05f3dcbb46447458.html) | `AGFJ-r0-05f3dcbb46447458` | `01` | Joybus · MultiBoot · 4P Link |
 | `BZ3E` | [Megaman Zero 3 (USA)](Megaman-Zero-3-BZ3E) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZ3E-r0-067f420fbd4aabc1.html) | `BZ3E-r0-067f420fbd4aabc1` | `08` | Joybus · MultiBoot · 4P Link |
-| `AA7E` | **All-Star Baseball 2004 Featuring Derek Jeter (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AA7E-r0-06c9b7dd1dc90920.html) | `AA7E-r0-06c9b7dd1dc90920` | `51` | Joybus · MultiBoot · 4P Link |
+| `AA7E` | [All-Star Baseball 2004 Featuring Derek Jeter (USA)](All-Star-Baseball-2004-Featuring-Derek-Jeter) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AA7E-r0-06c9b7dd1dc90920.html) | `AA7E-r0-06c9b7dd1dc90920` | `51` | Joybus · MultiBoot · 4P Link |
 | `A2LE` | [Legends of Wrestling II (USA, Europe)](Legends-of-Wrestling-II) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A2LE-r0-07ebf45c939725cb.html) | `A2LE-r0-07ebf45c939725cb` | `51` | Joybus · MultiBoot |
 | `AGSJ` | **Ougon no Taiyou - Hirakareshi Fuuin (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AGSJ-r0-088bedae4bad8b67.html) | `AGSJ-r0-088bedae4bad8b67` | `01` | Joybus · MultiBoot · 4P Link |
 | `BQTF` | **Lea - Passion Veterinaire (France) (En,Fr)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BQTF-r0-08ca2939c052a50b.html) | `BQTF-r0-08ca2939c052a50b` | `41` | Joybus · MultiBoot |
 | `BSUE` | **Shark Tale (USA, Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSUE-r0-08e371f442d7ca15.html) | `BSUE-r0-08e371f442d7ca15` | `52` | Joybus · MultiBoot |
 | `BRRE` | [Bratz - Rock Angelz (USA, Europe)](Bratz-Rock-Angelz) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BRRE-r0-08f5dc54324dd7e9.html) | `BRRE-r0-08f5dc54324dd7e9` | `78` | Joybus · MultiBoot · 4P Link |
 | `BL4E` | **Disney's Game + TV Episode - Lizzie McGuire 2 - Lizzie Diaries (USA) (En,Fr)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BL4E-r0-09734de4cc247631.html) | `BL4E-r0-09734de4cc247631` | `4Q` | Joybus · MultiBoot · 4P Link |
-| `BH7E` | **Over the Hedge - Hammy Goes Nuts! (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BH7E-r0-097774a246b85fde.html) | `BH7E-r0-097774a246b85fde` | `52` | Joybus |
+| `BH7E` | [Over the Hedge - Hammy Goes Nuts! (USA)](Over-the-Hedge-Hammy-Goes-Nuts) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BH7E-r0-097774a246b85fde.html) | `BH7E-r0-097774a246b85fde` | `52` | Joybus |
 | `BJYF` | **Jimmy Neutron un Garcon Genial - L'Attaque des Twonkies (France)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BJYF-r0-09fe9d36e894d92d.html) | `BJYF-r0-09fe9d36e894d92d` | `78` | Joybus · MultiBoot |
 | `BSQE` | **SpongeBob SquarePants - Battle for Bikini Bottom (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSQE-r0-0a6f08f0725a2c34.html) | `BSQE-r0-0a6f08f0725a2c34` | `78` | Joybus · MultiBoot |
 | `BSTP` | **Spyro Fusion (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSTP-r0-0ac8a659449934e2.html) | `BSTP-r0-0ac8a659449934e2` | `7D` | Joybus · MultiBoot · 4P Link |
@@ -324,8 +128,8 @@ gbakit link dissect data/joybus-verification.json --json
 | `BJ2E` | **High School Musical - Livin' the Dream (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BJ2E-r0-0bb1918259edb2c3.html) | `BJ2E-r0-0bb1918259edb2c3` | `4Q` | Joybus · MultiBoot |
 | `A2AP` | **Disney Sports - Basketball (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A2AP-r0-0c07eb509ca5d5b6.html) | `A2AP-r0-0c07eb509ca5d5b6` | `A4` | Joybus · MultiBoot · 4P Link |
 | `ALPE` | [Lord of the Rings, The - The Two Towers (USA, Europe) (En,Fr,De,Es,It,Nl)](Lord-of-the-Rings-The-The-Two-Towers) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ALPE-r0-0c74d49252fce1e7.html) | `ALPE-r0-0c74d49252fce1e7` | `69` | Joybus · MultiBoot · 4P Link |
-| `BMXP` | [Metroid - Zero Mission (Europe) (En,Fr,De,Es,It)](Metroid-Zero-Mission-BMXP-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMXP-r0-0d061ff36c62ebbf.html) | `BMXP-r0-0d061ff36c62ebbf` | `01` | Joybus · MultiBoot · 4P Link |
-| `AKRP` | **Kurukuru Kururin (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AKRP-r0-0d06ca78f8fd9830.html) | `AKRP-r0-0d06ca78f8fd9830` | `01` | Joybus · MultiBoot · 4P Link |
+| `BMXP` | [Metroid - Zero Mission (Europe) (En,Fr,De,Es,It)](Metroid-Zero-Mission-BMXP-3) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMXP-r0-0d061ff36c62ebbf.html) | `BMXP-r0-0d061ff36c62ebbf` | `01` | Joybus · MultiBoot · 4P Link |
+| `AKRP` | [Kurukuru Kururin (Europe)](Kurukuru-Kururin) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AKRP-r0-0d06ca78f8fd9830.html) | `AKRP-r0-0d06ca78f8fd9830` | `01` | Joybus · MultiBoot · 4P Link |
 | `BX3E` | **2 in 1 Game Pack - Spider-Man + Spider-Man 2 (USA) (En,Fr,De+En,Fr,De,Es)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BX3E-r0-0d7c7f4b20d5def1.html) | `BX3E-r0-0d7c7f4b20d5def1` | `52` | Joybus · MultiBoot |
 | `AXVE` | [Pokemon - Ruby Version (USA, Europe) (Rev 1)](Pokemon-Ruby-Version-AXVE-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXVE-r1-0d80909998a901c7.html) | `AXVE-r1-0d80909998a901c7` | `01` | Joybus · MultiBoot · 4P Link |
 | `AXVS` | [Pokemon - Edicion Rubi (Spain) (Rev 1)](Pokemon-Edicion-Rubi-AXVS) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXVS-r1-0db39958c19abced.html) | `AXVS-r1-0db39958c19abced` | `01` | Joybus · MultiBoot · 4P Link |
@@ -374,7 +178,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `BJYE` | [Adventures of Jimmy Neutron Boy Genius, The - Attack of the Twonkies (USA, Europe)](Adventures-of-Jimmy-Neutron-Boy-Genius-The-Attack-of-the-Twonkies) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BJYE-r0-18d516cf91a90d18.html) | `BJYE-r0-18d516cf91a90d18` | `78` | Joybus · MultiBoot |
 | `B4PJ` | **Sims, The (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B4PJ-r0-1902a03ba93d5e1f.html) | `B4PJ-r0-1902a03ba93d5e1f` | `13` | Joybus · MultiBoot · 4P Link |
 | `B4WJ` | **Rockman EXE 4 - Tournament Red Sun (Japan) (Rev 1)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B4WJ-r1-1904692bc383fc2c.html) | `B4WJ-r1-1904692bc383fc2c` | `08` | Joybus · MultiBoot · 4P Link |
-| `BESE` | **Extreme Skate Adventure (USA, Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BESE-r0-192c2f02312e4371.html) | `BESE-r0-192c2f02312e4371` | `52` | Joybus · MultiBoot |
+| `BESE` | [Extreme Skate Adventure (USA, Europe)](Extreme-Skate-Adventure) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BESE-r0-192c2f02312e4371.html) | `BESE-r0-192c2f02312e4371` | `52` | Joybus · MultiBoot |
 | `AE7J` | **Fire Emblem - Seima no Kouseki (Japan) (Beta)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AE7J-r0-193602a881d004d6.html) | `AE7J-r0-193602a881d004d6` | `01` | Joybus · MultiBoot · 4P Link |
 | `A5DP` | **Disney Sports - Snowboarding (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A5DP-r0-196c814e27fd746a.html) | `A5DP-r0-196c814e27fd746a` | `A4` | Joybus · MultiBoot · 4P Link |
 | `AGFJ` | **Ougon no Taiyou - Ushinawareshi Toki (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AGFJ-r0-19dd48b74726f323.html) | `AGFJ-r0-19dd48b74726f323` | `01` | Joybus · MultiBoot · 4P Link |
@@ -383,7 +187,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `AJRE` | **Jet Grind Radio (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AJRE-r0-1bbcfdbf0cb23744.html) | `AJRE-r0-1bbcfdbf0cb23744` | `78` | Joybus · MultiBoot |
 | `AUSJ` | **From TV Animation One Piece - Mezase! King of Berry (Japan) (Beta)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AUSJ-r0-1c1ae516fe191107.html) | `AUSJ-r0-1c1ae516fe191107` | `D9` | Joybus · MultiBoot · 4P Link |
 | `BCHE` | [Chicken Little (USA, Europe) (En,Fr,De,Es,It,Nl)](Castlevania-Harmony-of-Dissonance) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BCHE-r0-1c38dba4b01694b4.html) | `BCHE-r0-1c38dba4b01694b4` | `4Q` | Joybus · MultiBoot · 4P Link |
-| `BJBJ` | **007 - Everything or Nothing (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BJBJ-r0-1c3ee2537a19fc88.html) | `BJBJ-r0-1c3ee2537a19fc88` | `13` | Joybus · MultiBoot · 4P Link |
+| `BJBJ` | [007 - Everything or Nothing (Japan)](007-Everything-or-Nothing) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BJBJ-r0-1c3ee2537a19fc88.html) | `BJBJ-r0-1c3ee2537a19fc88` | `13` | Joybus · MultiBoot · 4P Link |
 | `BDZS` | **2 Games in 1 - Monstruos, S.A. + Buscando a Nemo (Spain) (En,Es,Nl+Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BDZS-r0-1c70a64102b28ca0.html) | `BDZS-r0-1c70a64102b28ca0` | `78` | Joybus · MultiBoot |
 | `AN8P` | **Tales of Phantasia (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AN8P-r0-1c9bfa8adacd7340.html) | `AN8P-r0-1c9bfa8adacd7340` | `01` | Joybus · MultiBoot |
 | `AH9J` | **Hobbit no Bouken - Lord of the Rings - Hajimari no Monogatari (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AH9J-r0-1ca66d2f406212e5.html) | `AH9J-r0-1ca66d2f406212e5` | `A4` | Joybus · MultiBoot · 4P Link |
@@ -398,13 +202,13 @@ gbakit link dissect data/joybus-verification.json --json
 | `BMGS` | [Mario Golf - Advance Tour (Spain)](Mario-Golf-Advance-Tour-BMGS) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMGS-r0-1e681d97301e790a.html) | `BMGS-r0-1e681d97301e790a` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `B8DP` | **Around the World in 80 Days (Europe) (En,Fr,De,Es,It,Nl)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B8DP-r0-1f0786e3a323ef14.html) | `B8DP-r0-1f0786e3a323ef14` | `FL` | Joybus · MultiBoot |
 | `AKRJ` | **Kurukuru Kururin (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AKRJ-r0-1f71d26876aab766.html) | `AKRJ-r0-1f71d26876aab766` | `01` | Joybus · MultiBoot · 4P Link |
-| `BTWE` | **Tiger Woods PGA Tour 2004 (USA, Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BTWE-r0-1fd3e381d002f0c2.html) | `BTWE-r0-1fd3e381d002f0c2` | `69` | Joybus · MultiBoot · 4P Link |
+| `BTWE` | [Tiger Woods PGA Tour 2004 (USA, Europe)](Tiger-Woods-PGA-Tour-2004) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BTWE-r0-1fd3e381d002f0c2.html) | `BTWE-r0-1fd3e381d002f0c2` | `69` | Joybus · MultiBoot · 4P Link |
 | `AH8P` | **Hot Wheels - Velocity X (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AH8P-r0-201647f83b08c255.html) | `AH8P-r0-201647f83b08c255` | `78` | Joybus · MultiBoot |
 | `AYDJ` | **Yu-Gi-Oh! - Dungeon Dice Monsters (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AYDJ-r0-20ca57cd48243ee5.html) | `AYDJ-r0-20ca57cd48243ee5` | `A4` | Joybus · MultiBoot · 4P Link |
 | `AFEJ` | [Fire Emblem - Fuuin no Tsurugi (Japan) (Virtual Console)](Fire-Emblem-Rekka-no-Ken) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AFEJ-r0-20cece9e5656e607.html) | `AFEJ-r0-20cece9e5656e607` | `01` | Joybus · MultiBoot · 4P Link |
 | `BDFE` | **2 Games in 1 - SpongeBob SquarePants - Revenge of the Flying Dutchman + SpongeBob SquarePants - SuperSponge (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BDFE-r0-21282fb783d2e0bb.html) | `BDFE-r0-21282fb783d2e0bb` | `78` | Joybus · MultiBoot |
 | `BSUI` | **Shark Tale (Italy)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSUI-r0-212d29ca489489f0.html) | `BSUI-r0-212d29ca489489f0` | `52` | Joybus · MultiBoot |
-| `U3IP` | [Boktai - The Sun Is in Your Hand (Europe) (En,Fr,De,Es,It)](Boktai-The-Sun-Is-in-Your-Hand-U3IP) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/U3IP-r0-214285b09200848d.html) | `U3IP-r0-214285b09200848d` | `A4` | Joybus · MultiBoot · 4P Link |
+| `U3IP` | [Boktai - The Sun Is in Your Hand (Europe) (En,Fr,De,Es,It)](Boktai-The-Sun-Is-in-Your-Hand) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/U3IP-r0-214285b09200848d.html) | `U3IP-r0-214285b09200848d` | `A4` | Joybus · MultiBoot · 4P Link |
 | `AEAJ` | [Snap Kid's (Japan)](Snap-Kids) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AEAJ-r0-2147033af285ca33.html) | `AEAJ-r0-2147033af285ca33` | `B4` | Joybus · MultiBoot · 4P Link |
 | `A2AE` | [Disney Sports - Basketball (USA)](Disney-Sports-Basketball) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A2AE-r0-2257e2afd309b29a.html) | `A2AE-r0-2257e2afd309b29a` | `A4` | Joybus · MultiBoot · 4P Link |
 | `AWQP` | **Wings (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AWQP-r0-226326800295d4c5.html) | `AWQP-r0-226326800295d4c5` | `7J` | Joybus · MultiBoot · 4P Link |
@@ -412,7 +216,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `AXVD` | [Pokemon - Rubin-Edition (Germany)](Pokemon-Rubin-Edition-AXVD-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXVD-r0-22b28a91be484178.html) | `AXVD-r0-22b28a91be484178` | `01` | Joybus · MultiBoot · 4P Link |
 | `AVMJ` | **V-Master Cross (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AVMJ-r0-22b795f72e06389a.html) | `AVMJ-r0-22b795f72e06389a` | `8N` | Joybus · MultiBoot · 4P Link |
 | `BWBI` | **2 Games in 1 - Disney Principesse + Koda, Fratello Orso (Italy) (It+En,Fr,De,Es,It,Nl,Sv,Da)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BWBI-r0-231b477541af62ad.html) | `BWBI-r0-231b477541af62ad` | `78` | Joybus · MultiBoot |
-| `BSHJ` | **Minna no Soft Series - Shanghai (Japan) (Rev 1)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSHJ-r1-2358f8833424a1ee.html) | `BSHJ-r1-2358f8833424a1ee` | `8N` | Joybus · MultiBoot |
+| `BSHJ` | [Minna no Soft Series - Shanghai (Japan) (Rev 1)](Minna-no-Soft-Series-Shanghai) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSHJ-r1-2358f8833424a1ee.html) | `BSHJ-r1-2358f8833424a1ee` | `8N` | Joybus · MultiBoot |
 | `AXPS` | [Pokemon - Edicion Zafiro (Spain)](Pokemon-Edicion-Zafiro-AXPS) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXPS-r0-23f26d9858944b86.html) | `AXPS-r0-23f26d9858944b86` | `01` | Joybus · MultiBoot · 4P Link |
 | `ALNJ` | **Lunar Legend (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ALNJ-r0-24112f503b4ef033.html) | `ALNJ-r0-24112f503b4ef033` | `AG` | Joybus · MultiBoot · 4P Link |
 | `BPRF` | [Pokemon - Version Rouge Feu (France)](Pokemon-Version-Rouge-Feu) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BPRF-r0-245866842349cedb.html) | `BPRF-r0-245866842349cedb` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
@@ -427,14 +231,14 @@ gbakit link dissect data/joybus-verification.json --json
 | `AYNE` | **Planet of the Apes (USA) (En,Fr,De,Es,It,Nl)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AYNE-r0-276aa09dcef2db45.html) | `AYNE-r0-276aa09dcef2db45` | `41` | Joybus · MultiBoot |
 | `A55D` | [Wer Wird Millionaer (Germany)](Wer-Wird-Millionaer) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A55D-r0-27ef82982b323664.html) | `A55D-r0-27ef82982b323664` | `7J` | Joybus · MultiBoot |
 | `AT7P` | **Tootuff - The Gag Machine (Europe) (En,Fr,De,Es,It) (Proto)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AT7P-r0-28249c2d1f7da4f8.html) | `AT7P-r0-28249c2d1f7da4f8` | `70` | Joybus · MultiBoot |
-| `B35P` | **Strawberry Shortcake - Ice Cream Island - Riding Camp (Europe) (En,Fr,De,Es,It,Nl,Pt,Da)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B35P-r0-2838e25bb43b95f3.html) | `B35P-r0-2838e25bb43b95f3` | `FK` | Joybus · MultiBoot · 4P Link |
-| `AAGJ` | **Angelique (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AAGJ-r0-2848bd6bb017d2a8.html) | `AAGJ-r0-2848bd6bb017d2a8` | `C8` | Joybus · MultiBoot |
+| `B35P` | [Strawberry Shortcake - Ice Cream Island - Riding Camp (Europe) (En,Fr,De,Es,It,Nl,Pt,Da)](Strawberry-Shortcake-Ice-Cream-Island-Riding-Camp) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B35P-r0-2838e25bb43b95f3.html) | `B35P-r0-2838e25bb43b95f3` | `FK` | Joybus · MultiBoot · 4P Link |
+| `AAGJ` | [Angelique (Japan)](Angelique) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AAGJ-r0-2848bd6bb017d2a8.html) | `AAGJ-r0-2848bd6bb017d2a8` | `C8` | Joybus · MultiBoot |
 | `A5CE` | [SimCity 2000 (USA) (Rev 1)](SimCity-2000) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A5CE-r1-28c675ee8995416f.html) | `A5CE-r1-28c675ee8995416f` | `20` | Joybus · MultiBoot |
 | `BMQE` | [Magical Quest 3 Starring Mickey & Donald (USA) (En,Fr,De)](Magical-Quest-3-Starring-Mickey-and-Donald) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMQE-r0-28ce9d2e800b54c0.html) | `BMQE-r0-28ce9d2e800b54c0` | `08` | Joybus · MultiBoot · 4P Link |
 | `BSIX` | **Shrek 2 - Beg for Mercy (Europe) (Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSIX-r0-28e8ec59330ee50b.html) | `BSIX-r0-28e8ec59330ee50b` | `52` | Joybus · MultiBoot |
 | `BPGJ` | [Pocket Monsters - LeafGreen (Japan)](Pocket-Monsters-LeafGreen-BPGJ) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BPGJ-r0-2957b392dc09fc8d.html) | `BPGJ-r0-2957b392dc09fc8d` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `AZWJ` | **Made in Wario (Japan) (Demo) (Kiosk, GameCube)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AZWJ-r0-296ea782c610c56b.html) | `AZWJ-r0-296ea782c610c56b` | `01` | Joybus · MultiBoot |
-| `AS4E` | **Shrek - Swamp Kart Speedway (USA, Europe) (En,Fr,De,Es,It,Nl)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AS4E-r0-29807b45c7faf85b.html) | `AS4E-r0-29807b45c7faf85b` | `6S` | Joybus · MultiBoot · 4P Link |
+| `AS4E` | [Shrek - Swamp Kart Speedway (USA, Europe) (En,Fr,De,Es,It,Nl)](Shrek-Swamp-Kart-Speedway) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AS4E-r0-29807b45c7faf85b.html) | `AS4E-r0-29807b45c7faf85b` | `6S` | Joybus · MultiBoot · 4P Link |
 | `AYDE` | **Yu-Gi-Oh! - Dungeon Dice Monsters (USA) (En,Es)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AYDE-r0-298bb77f816272c4.html) | `AYDE-r0-298bb77f816272c4` | `A4` | Joybus · MultiBoot · 4P Link |
 | `BDZH` | **2 Games in 1 - Monsters en Co. + Finding Nemo (Netherlands) (En,Es,Nl+Fr,Nl)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BDZH-r0-29ccb240c64de753.html) | `BDZH-r0-29ccb240c64de753` | `78` | Joybus · MultiBoot |
 | `AT6E` | **Tony Hawk's Pro Skater 4 (USA, Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AT6E-r0-29d60b5b066d0196.html) | `AT6E-r0-29d60b5b066d0196` | `52` | Joybus · MultiBoot |
@@ -470,7 +274,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `A2QJ` | **Monster Farm Advance 2 (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A2QJ-r0-34eb7628fa53333c.html) | `A2QJ-r0-34eb7628fa53333c` | `9B` | Joybus · MultiBoot · 4P Link |
 | `BSXE` | **SSX 3 (USA, Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSXE-r0-354086476b278956.html) | `BSXE-r0-354086476b278956` | `69` | Joybus · MultiBoot · 4P Link |
 | `BD3J` | **Dragon Quest Characters - Torneko no Daibouken 3 Advance - Fushigi no Dungeon (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BD3J-r0-35bfff00dccd8de1.html) | `BD3J-r0-35bfff00dccd8de1` | `GD` | Joybus · MultiBoot |
-| `BPYE` | **Prince of Persia - The Sands of Time (USA) (En,Fr,Es) (Rev 1)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BPYE-r1-36d0d7abff2b6cfa.html) | `BPYE-r1-36d0d7abff2b6cfa` | `41` | Joybus · MultiBoot |
+| `BPYE` | [Prince of Persia - The Sands of Time (USA) (En,Fr,Es) (Rev 1)](Prince-of-Persia-The-Sands-of-Time) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BPYE-r1-36d0d7abff2b6cfa.html) | `BPYE-r1-36d0d7abff2b6cfa` | `41` | Joybus · MultiBoot |
 | `BKZE` | **Banjo-Kazooie - Grunty's Revenge (USA, Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BKZE-r0-36fe9ed931dea1f1.html) | `BKZE-r0-36fe9ed931dea1f1` | `78` | Joybus · MultiBoot |
 | `AZIX` | **Finding Nemo (Europe) (Fr,Nl)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AZIX-r0-37417d14cde26d63.html) | `AZIX-r0-37417d14cde26d63` | `78` | Joybus · MultiBoot |
 | `AWNE` | **Spirits & Spells (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AWNE-r0-379d2511b6cace8f.html) | `AWNE-r0-379d2511b6cace8f` | `6U` | Joybus · MultiBoot · 4P Link |
@@ -481,19 +285,19 @@ gbakit link dissect data/joybus-verification.json --json
 | `AW4E` | [Mortal Kombat - Tournament Edition (USA) (En,Fr,De,Es,It)](Mortal-Kombat-Tournament-Edition) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AW4E-r0-3a30e249c70c540d.html) | `AW4E-r0-3a30e249c70c540d` | `5D` | Joybus · MultiBoot · 4P Link |
 | `BSOP` | [Shaman King - Master of Spirits (Europe) (En,Fr,De)](Shaman-King-Master-of-Spirits) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSOP-r0-3a54c26a185ed113.html) | `BSOP-r0-3a54c26a185ed113` | `A4` | Joybus · 4P Link |
 | `AIAJ` | **Ice Age (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AIAJ-r0-3a5679715c873637.html) | `AIAJ-r0-3a5679715c873637` | `2H` | Joybus · MultiBoot |
-| `AYZE` | **Rayman 3 (USA) (En,Fr,Es)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AYZE-r0-3a9e63aef6ec813f.html) | `AYZE-r0-3a9e63aef6ec813f` | `41` | Joybus · MultiBoot · 4P Link |
-| `BFJE` | **Frogger's Journey - The Forgotten Relic (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BFJE-r0-3ab7f261854c3506.html) | `BFJE-r0-3ab7f261854c3506` | `A4` | Joybus · MultiBoot |
+| `AYZE` | [Rayman 3 (USA) (En,Fr,Es)](Rayman-3) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AYZE-r0-3a9e63aef6ec813f.html) | `AYZE-r0-3a9e63aef6ec813f` | `41` | Joybus · MultiBoot · 4P Link |
+| `BFJE` | [Frogger's Journey - The Forgotten Relic (USA)](Froggers-Journey-The-Forgotten-Relic) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BFJE-r0-3ab7f261854c3506.html) | `BFJE-r0-3ab7f261854c3506` | `A4` | Joybus · MultiBoot |
 | `BKDJ` | **Crash Bandicoot Advance - Wakuwaku Tomodachi Daisakusen! (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BKDJ-r0-3ac5303fdacd19fc.html) | `BKDJ-r0-3ac5303fdacd19fc` | `7D` | Joybus · MultiBoot · 4P Link |
 | `B8MP` | **Mario Party Advance (Europe) (En,Fr,De,Es,It) (Virtual Console)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B8MP-r0-3ad9bd530ff8d549.html) | `B8MP-r0-3ad9bd530ff8d549` | `01` | Joybus · MultiBoot · 4P Link |
 | `BCNJ` | **Crash Bandicoot Bakusou! Nitro Cart (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BCNJ-r0-3aeb0d69ef3a7f1c.html) | `BCNJ-r0-3aeb0d69ef3a7f1c` | `A4` | Joybus · MultiBoot · 4P Link |
-| `ANFJ` | **Monster Gate (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ANFJ-r0-3b48a60acb92f0ca.html) | `ANFJ-r0-3b48a60acb92f0ca` | `A4` | Joybus · MultiBoot · 4P Link |
+| `ANFJ` | [Monster Gate (Japan)](Monster-Gate) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ANFJ-r0-3b48a60acb92f0ca.html) | `ANFJ-r0-3b48a60acb92f0ca` | `A4` | Joybus · MultiBoot · 4P Link |
 | `BKZX` | **Banjo-Kazooie - Grunty's Revenge (Europe) (En,Fr,De)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BKZX-r0-3be0d3cd18628b21.html) | `BKZX-r0-3be0d3cd18628b21` | `78` | Joybus · MultiBoot |
-| `BHPJ` | **Harry Potter - Quidditch World Cup (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BHPJ-r0-3cc8a9c75fe56c00.html) | `BHPJ-r0-3cc8a9c75fe56c00` | `13` | Joybus · MultiBoot |
-| `AFBJ` | **Frogger - Mahou no Kuni no Daibouken (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AFBJ-r0-3ce3cf6c51e1af54.html) | `AFBJ-r0-3ce3cf6c51e1af54` | `A4` | Joybus · MultiBoot · 4P Link |
+| `BHPJ` | [Harry Potter - Quidditch World Cup (Japan)](Harry-Potter-Quidditch-World-Cup) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BHPJ-r0-3cc8a9c75fe56c00.html) | `BHPJ-r0-3cc8a9c75fe56c00` | `13` | Joybus · MultiBoot |
+| `AFBJ` | [Frogger - Mahou no Kuni no Daibouken (Japan)](Frogger-Mahou-no-Kuni-no-Daibouken) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AFBJ-r0-3ce3cf6c51e1af54.html) | `AFBJ-r0-3ce3cf6c51e1af54` | `A4` | Joybus · MultiBoot · 4P Link |
 | `BNCJ` | **Tim Burton's The Nightmare Before Christmas - The Pumpkin King (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BNCJ-r0-3cfed1599c8be48b.html) | `BNCJ-r0-3cfed1599c8be48b` | `G9` | Joybus · MultiBoot · 4P Link |
 | `BPRE` | [Pokemon - FireRed Version (USA, Europe)](Pokemon-FireRed-Version-BPRE) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BPRE-r0-3d0c79f1627022e1.html) | `BPRE-r0-3d0c79f1627022e1` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `A55H` | **Weekend Miljonairs (Netherlands)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A55H-r0-3e6ddef3b7301e98.html) | `A55H-r0-3e6ddef3b7301e98` | `7J` | Joybus · MultiBoot |
-| `AM9P` | **Mike Tyson Boxing (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AM9P-r0-3eb6ab522d41891c.html) | `AM9P-r0-3eb6ab522d41891c` | `41` | Joybus · MultiBoot |
+| `AM9P` | [Mike Tyson Boxing (Europe) (En,Fr,De,Es,It)](Mike-Tyson-Boxing) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AM9P-r0-3eb6ab522d41891c.html) | `AM9P-r0-3eb6ab522d41891c` | `41` | Joybus · MultiBoot |
 | `BZFJ` | **Zoids Saga - Fuzors (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZFJ-r0-3fcb73780b7a75d8.html) | `BZFJ-r0-3fcb73780b7a75d8` | `DA` | Joybus · MultiBoot · 4P Link |
 | `AMYP` | [Bomberman Max 2 - Red Advance (Europe) (En,Fr,De)](Bomberman-Max-2-Red-Advance) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AMYP-r0-3fff7d76166a9cc8.html) | `AMYP-r0-3fff7d76166a9cc8` | `7D` | Joybus · MultiBoot · 4P Link |
 | `BBJP` | **2 Games in 1 - SpongeBob SquarePants - Battle for Bikini Bottom + Jimmy Neutron Boy Genius (Europe) (En,Fr,De+En,Fr,De,Es)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BBJP-r0-404e2d29b4369216.html) | `BBJP-r0-404e2d29b4369216` | `78` | Joybus · MultiBoot · 4P Link |
@@ -502,7 +306,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `BH3E` | **Happy Feet (USA) (En,Fr)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BH3E-r0-4185b6791dc36ae7.html) | `BH3E-r0-4185b6791dc36ae7` | `5D` | Joybus · MultiBoot · 4P Link |
 | `AGFE` | [Golden Sun - The Lost Age (USA, Europe)](Golden-Sun-The-Lost-Age-AGFE) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AGFE-r0-4199d82f845edf3e.html) | `AGFE-r0-4199d82f845edf3e` | `01` | Joybus · MultiBoot · 4P Link |
 | `A9GP` | **Stadium Games (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A9GP-r0-41ad45201b42ac1c.html) | `A9GP-r0-41ad45201b42ac1c` | `7U` | Joybus · MultiBoot |
-| `B53E` | **Crash & Spyro Superpack - Spyro Orange - The Cortex Conspiracy + Crash Bandicoot Purple - Ripto's Rampage (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B53E-r0-424246a0522d14b4.html) | `B53E-r0-424246a0522d14b4` | `7D` | Joybus · MultiBoot · 4P Link |
+| `B53E` | [Crash & Spyro Superpack - Spyro Orange - The Cortex Conspiracy + Crash Bandicoot Purple - Ripto's Rampage (USA)](Crash-and-Spyro-Superpack-Spyro-Orange-The-Cortex-Conspiracy-Crash-Bandicoot-Purple-Riptos-Rampage) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B53E-r0-424246a0522d14b4.html) | `B53E-r0-424246a0522d14b4` | `7D` | Joybus · MultiBoot · 4P Link |
 | `BLKE` | **Lion King 1 1-2, The (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BLKE-r0-42fda2c2ee0048ab.html) | `BLKE-r0-42fda2c2ee0048ab` | `4Q` | Joybus · MultiBoot |
 | `BPWE` | **Power Rangers - Ninja Storm (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BPWE-r0-430cf63ae776e2cf.html) | `BPWE-r0-430cf63ae776e2cf` | `78` | Joybus · MultiBoot |
 | `A7HJ` | **Harry Potter to Himitsu no Heya (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A7HJ-r0-4402cda973089a4a.html) | `A7HJ-r0-4402cda973089a4a` | `13` | Joybus · MultiBoot |
@@ -536,7 +340,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `B2ME` | **Shaman King - Master of Spirits 2 (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B2ME-r0-4c19fffd355d3a71.html) | `B2ME-r0-4c19fffd355d3a71` | `A4` | Joybus · MultiBoot · 4P Link |
 | `BRNJ` | **Licca-chan no Oshare Nikki (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BRNJ-r0-4c6e8dd251882fc0.html) | `BRNJ-r0-4c6e8dd251882fc0` | `99` | Joybus · MultiBoot · 4P Link |
 | `AZTJ` | **Zero-Tours (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AZTJ-r0-4cb55fff4e7daecb.html) | `AZTJ-r0-4cb55fff4e7daecb` | `AG` | Joybus · MultiBoot · 4P Link |
-| `ADZE` | **Dragon Ball Z - Collectible Card Game (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ADZE-r0-4cd9ad352ead5b83.html) | `ADZE-r0-4cd9ad352ead5b83` | `70` | Joybus · MultiBoot |
+| `ADZE` | [Dragon Ball Z - Collectible Card Game (USA)](Dragon-Ball-Z-Collectible-Card-Game) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ADZE-r0-4cd9ad352ead5b83.html) | `ADZE-r0-4cd9ad352ead5b83` | `70` | Joybus · MultiBoot |
 | `????` | **4d2b8f32ac00452b** | `` | `01` | Joybus · 4P Link |
 | `A7KJ` | [Hoshi no Kirby - Yume no Izumi Deluxe (Japan)](Hoshi-no-Kirby-Yume-no-Izumi-Deluxe) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A7KJ-r0-4d306911d2d7bad5.html) | `A7KJ-r0-4d306911d2d7bad5` | `01` | Joybus · MultiBoot · 4P Link |
 | `AGRJ` | **JGTO Kounin Golf Master - Japan Golf Tour Game (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AGRJ-r0-4d5ac437c3f79687.html) | `AGRJ-r0-4d5ac437c3f79687` | `A4` | Joybus · MultiBoot · 4P Link |
@@ -547,7 +351,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `BRTP` | [Robots (Europe) (En,Fr,De,Es,It)](Robots) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BRTP-r0-4ecd011cf0d9174c.html) | `BRTP-r0-4ecd011cf0d9174c` | `7D` | Joybus · MultiBoot · 4P Link |
 | `AWLF` | **Famille Delajungle, La - Le Film (France)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AWLF-r0-4ed1e1eaaa9ea06f.html) | `AWLF-r0-4ed1e1eaaa9ea06f` | `78` | Joybus · MultiBoot · 4P Link |
 | `AGFE` | [Golden Sun - The Lost Age (USA, Europe) (Virtual Console)](Golden-Sun-The-Lost-Age-AGFE) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AGFE-r0-4ef0222f084a929b.html) | `AGFE-r0-4ef0222f084a929b` | `01` | Joybus · MultiBoot · 4P Link |
-| `BUYE` | **Ant Bully, The (USA) (En,Fr)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BUYE-r0-4f52192abda8957a.html) | `BUYE-r0-4f52192abda8957a` | `5D` | Joybus · MultiBoot · 4P Link |
+| `BUYE` | [Ant Bully, The (USA) (En,Fr)](Ant-Bully-The) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BUYE-r0-4f52192abda8957a.html) | `BUYE-r0-4f52192abda8957a` | `5D` | Joybus · MultiBoot · 4P Link |
 | `BF2P` | **Fairly OddParents!, The - Shadow Showdown (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BF2P-r0-4f933c2004483918.html) | `BF2P-r0-4f933c2004483918` | `78` | Joybus |
 | `AN8J` | **Tales of Phantasia (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AN8J-r0-4fb64dca75162618.html) | `AN8J-r0-4fb64dca75162618` | `AF` | Joybus · MultiBoot |
 | `BLPP` | **2 Games in 1 - The Lion King + Disney Princess (Europe) (En,Fr,De,Es,It,Nl,Sv,Da+En)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BLPP-r0-4fcd8f319cc10179.html) | `BLPP-r0-4fcd8f319cc10179` | `78` | Joybus · MultiBoot |
@@ -567,21 +371,21 @@ gbakit link dissect data/joybus-verification.json --json
 | `BRTE` | **Robots (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BRTE-r0-547fd647fc2a7954.html) | `BRTE-r0-547fd647fc2a7954` | `7D` | Joybus · MultiBoot · 4P Link |
 | `AXVD` | [Pokemon - Rubin-Edition (Germany) (Debug Version)](Pokemon-Rubin-Edition-AXVD-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXVD-r0-548e9db988d387f8.html) | `AXVD-r0-548e9db988d387f8` | `01` | Joybus · MultiBoot · 4P Link |
 | `BH5I` | **Gang del Bosco, La (Italy)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BH5I-r0-54def94ac6db7b47.html) | `BH5I-r0-54def94ac6db7b47` | `52` | Joybus · MultiBoot |
-| `BP7J` | **Power Pro Kun Pocket 7 (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BP7J-r0-54fe895a178b51c6.html) | `BP7J-r0-54fe895a178b51c6` | `CM` | Joybus · MultiBoot · 4P Link |
+| `BP7J` | [Power Pro Kun Pocket 7 (Japan)](Power-Pro-Kun-Pocket-7) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BP7J-r0-54fe895a178b51c6.html) | `BP7J-r0-54fe895a178b51c6` | `CM` | Joybus · MultiBoot · 4P Link |
 | `BLJJ` | [Legendz - Yomigaeru Shiren no Shima (Japan)](Legendz-Yomigaeru-Shiren-no-Shima) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BLJJ-r0-553f3849b096a05d.html) | `BLJJ-r0-553f3849b096a05d` | `B2` | Joybus · MultiBoot · 4P Link |
 | `A7KE` | [Kirby - Nightmare in Dream Land (USA) (Virtual Console)](Kirby-Nightmare-in-Dream-Land) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A7KE-r0-55551460e06cb340.html) | `A7KE-r0-55551460e06cb340` | `01` | Joybus · MultiBoot · 4P Link |
 | `BCWE` | **Catwoman (USA, Europe) (En,Fr,De,Es,It,Nl)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BCWE-r0-55860b55712b7fd3.html) | `BCWE-r0-55860b55712b7fd3` | `69` | Joybus · MultiBoot · 4P Link |
 | `ACFE` | **Cruis'n Velocity (USA, Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ACFE-r0-558ea6cf3f5aa073.html) | `ACFE-r0-558ea6cf3f5aa073` | `5D` | Joybus |
 | `BZ5E` | [Final Fantasy V Advance (USA)](Final-Fantasy-V-Advance) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZ5E-r0-55c5f8222759b556.html) | `BZ5E-r0-55c5f8222759b556` | `01` | Joybus · MultiBoot |
 | `BRTJ` | **Robots (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BRTJ-r0-55cad229e3be9782.html) | `BRTJ-r0-55cad229e3be9782` | `7D` | Joybus · MultiBoot · 4P Link |
-| `AAUJ` | **Shin Megami Tensei (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AAUJ-r0-5603ef0d0318642d.html) | `AAUJ-r0-5603ef0d0318642d` | `EB` | Joybus · MultiBoot · 4P Link |
+| `AAUJ` | [Shin Megami Tensei (Japan)](Shin-Megami-Tensei) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AAUJ-r0-5603ef0d0318642d.html) | `AAUJ-r0-5603ef0d0318642d` | `EB` | Joybus · MultiBoot · 4P Link |
 | `AP5E` | **Powerpuff Girls, The - Him and Seek (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AP5E-r0-56178d2c872f9904.html) | `AP5E-r0-56178d2c872f9904` | `6L` | Joybus · MultiBoot |
 | `A5DJ` | **Disney Sports - Snowboarding (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A5DJ-r0-563cbde88f29af3d.html) | `A5DJ-r0-563cbde88f29af3d` | `A4` | Joybus · MultiBoot · 4P Link |
-| `AZUP` | **Street Fighter Alpha 3 (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AZUP-r0-5696d5cf33c73b5d.html) | `AZUP-r0-5696d5cf33c73b5d` | `41` | Joybus · MultiBoot · 4P Link |
+| `AZUP` | [Street Fighter Alpha 3 (Europe)](Street-Fighter-Alpha-3) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AZUP-r0-5696d5cf33c73b5d.html) | `AZUP-r0-5696d5cf33c73b5d` | `41` | Joybus · MultiBoot · 4P Link |
 | `BH8E` | **Harry Potter and the Goblet of Fire (USA, Europe) (En,Fr,De,Es,It,Nl,Da)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BH8E-r0-56e3fad021ec4fc7.html) | `BH8E-r0-56e3fad021ec4fc7` | `69` | Joybus · MultiBoot |
 | `BMOJ` | **Minna no Ouji-sama (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMOJ-r0-57381312afaad22b.html) | `BMOJ-r0-57381312afaad22b` | `A4` | Joybus · MultiBoot · 4P Link |
 | `BT9E` | **Tak 2 - The Staff of Dreams (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BT9E-r0-573bc027e97fe95b.html) | `BT9E-r0-573bc027e97fe95b` | `78` | Joybus · MultiBoot |
-| `BMXP` | [Metroid - Zero Mission (Europe) (En,Fr,De,Es,It) (Beta)](Metroid-Zero-Mission-BMXP-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMXP-r0-5796183c3fba5860.html) | `BMXP-r0-5796183c3fba5860` | `01` | Joybus · MultiBoot · 4P Link |
+| `BMXP` | [Metroid - Zero Mission (Europe) (En,Fr,De,Es,It) (Beta)](Metroid-Zero-Mission-BMXP-3) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMXP-r0-5796183c3fba5860.html) | `BMXP-r0-5796183c3fba5860` | `01` | Joybus · MultiBoot · 4P Link |
 | `BCBE` | [Crushed Baseball (USA)](Crushed-Baseball) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BCBE-r0-57f111358648bfda.html) | `BCBE-r0-57f111358648bfda` | `7V` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `BMGJ` | [Mario Golf - GBA Tour (Japan)](Mario-Golf-GBA-Tour-BMGJ) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMGJ-r0-58e6fb2fcee1f539.html) | `BMGJ-r0-58e6fb2fcee1f539` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `BEVE` | **everGirl (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BEVE-r0-58f1d286d5d3fd53.html) | `BEVE-r0-58f1d286d5d3fd53` | `78` | Joybus · MultiBoot · 4P Link |
@@ -592,16 +396,16 @@ gbakit link dissect data/joybus-verification.json --json
 | `AWVF` | **X-Men 2 - La Vengeance de Wolverine (France)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AWVF-r0-5a61f7b1626dce0c.html) | `AWVF-r0-5a61f7b1626dce0c` | `52` | Joybus · MultiBoot |
 | `AC5E` | **DemiKids - Dark Version (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AC5E-r0-5a6c050a34db8fe0.html) | `AC5E-r0-5a6c050a34db8fe0` | `EB` | Joybus · MultiBoot · 4P Link |
 | `AVSP` | **Sword of Mana (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AVSP-r0-5a9706a219996399.html) | `AVSP-r0-5a9706a219996399` | `01` | Joybus · MultiBoot · 4P Link |
-| `AKDJ` | **Kaeru B Back (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AKDJ-r0-5aa40cdae3661d9c.html) | `AKDJ-r0-5aa40cdae3661d9c` | `8J` | Joybus · MultiBoot |
-| `AYZE` | **Rayman 3 (USA) (Beta)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AYZE-r0-5aab6c1e4e0e8d25.html) | `AYZE-r0-5aab6c1e4e0e8d25` | `41` | Joybus · MultiBoot · 4P Link |
+| `AKDJ` | [Kaeru B Back (Japan)](Kaeru-B-Back) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AKDJ-r0-5aa40cdae3661d9c.html) | `AKDJ-r0-5aa40cdae3661d9c` | `8J` | Joybus · MultiBoot |
+| `AYZE` | [Rayman 3 (USA) (Beta)](Rayman-3) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AYZE-r0-5aab6c1e4e0e8d25.html) | `AYZE-r0-5aab6c1e4e0e8d25` | `41` | Joybus · MultiBoot · 4P Link |
 | `BH9E` | **Tony Hawk's American Sk8land (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BH9E-r0-5aba14ffb5b7784d.html) | `BH9E-r0-5aba14ffb5b7784d` | `52` | Joybus · MultiBoot |
 | `A9RP` | **Road Rash - Jailbreak (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A9RP-r0-5af56d4621e31046.html) | `A9RP-r0-5af56d4621e31046` | `20` | Joybus · MultiBoot |
-| `BEDP` | **Ed, Edd n Eddy - The Mis-Edventures (Europe) (En,Fr)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BEDP-r0-5bad7265b089a07d.html) | `BEDP-r0-5bad7265b089a07d` | `5D` | Joybus · MultiBoot · 4P Link |
+| `BEDP` | [Ed, Edd n Eddy - The Mis-Edventures (Europe) (En,Fr)](Ed-Edd-n-Eddy-The-Mis-Edventures) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BEDP-r0-5bad7265b089a07d.html) | `BEDP-r0-5bad7265b089a07d` | `5D` | Joybus · MultiBoot · 4P Link |
 | `BC9E` | [Spider-Man - Battle for New York (USA)](Spider-Man-Battle-for-New-York) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BC9E-r0-5bf4b4a9e2d89410.html) | `BC9E-r0-5bf4b4a9e2d89410` | `52` | Joybus · MultiBoot |
 | `BIDE` | **American Idol (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BIDE-r0-5c037227289a4c4c.html) | `BIDE-r0-5c037227289a4c4c` | `36` | Joybus · MultiBoot |
 | `BOSJ` | **Boboboubo Boubobo - Bakutou Hajike Taisen (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BOSJ-r0-5ca196c5265ae19f.html) | `BOSJ-r0-5ca196c5265ae19f` | `18` | Joybus · MultiBoot · 4P Link |
 | `BULP` | **Ultimate Spider-Man (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BULP-r0-5d5d45d05d9ebfa8.html) | `BULP-r0-5d5d45d05d9ebfa8` | `52` | Joybus · MultiBoot |
-| `AQ2J` | **Choro Q Advance 2 (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AQ2J-r0-5dab9589288849dc.html) | `AQ2J-r0-5dab9589288849dc` | `A7` | Joybus · MultiBoot · 4P Link |
+| `AQ2J` | [Choro Q Advance 2 (Japan)](Choro-Q-Advance-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AQ2J-r0-5dab9589288849dc.html) | `AQ2J-r0-5dab9589288849dc` | `A7` | Joybus · MultiBoot · 4P Link |
 | `AC5J` | **Shin Megami Tensei Devil Children - Yami no Sho (Japan) (Beta)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AC5J-r0-5dc484ef9de26012.html) | `AC5J-r0-5dc484ef9de26012` | `EB` | Joybus · MultiBoot · 4P Link |
 | `AVSX` | **Sword of Mana (Europe) (Fr,De)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AVSX-r0-5e347a833484a1a5.html) | `AVSX-r0-5e347a833484a1a5` | `01` | Joybus · MultiBoot · 4P Link |
 | `AE7X` | **Fire Emblem (Europe) (En,Fr,De) (Virtual Console)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AE7X-r0-5e5fb0faefbe4716.html) | `AE7X-r0-5e5fb0faefbe4716` | `01` | Joybus · MultiBoot · 4P Link |
@@ -618,7 +422,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `BN2J` | **Naruto - Saikyou Ninja Daikesshuu 2 (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BN2J-r0-61ea3676cf75c7c8.html) | `BN2J-r0-61ea3676cf75c7c8` | `DA` | Joybus · MultiBoot · 4P Link |
 | `TCHK` | [AGB Aging Cartridge (World) (v1.0) (Test Program)](AGB-Aging-Cartridge) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/TCHK-r0-61f4222cb17fc0ac.html) | `TCHK-r0-61f4222cb17fc0ac` | `01` | Joybus · 4P Link |
 | `AZWJ` | **Made in Wario (Japan) (Virtual Console)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AZWJ-r0-62146bb4aa919d5a.html) | `AZWJ-r0-62146bb4aa919d5a` | `01` | Joybus · MultiBoot |
-| `BWKJ` | **Wanko de Kururin! Wancle (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BWKJ-r0-6291b1a21f840892.html) | `BWKJ-r0-6291b1a21f840892` | `BL` | Joybus · MultiBoot · 4P Link |
+| `BWKJ` | [Wanko de Kururin! Wancle (Japan)](Wanko-de-Kururin-Wancle) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BWKJ-r0-6291b1a21f840892.html) | `BWKJ-r0-6291b1a21f840892` | `BL` | Joybus · MultiBoot · 4P Link |
 | `BDJJ` | [Digimon Racing (Japan)](Digimon-Racing-BDJJ) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BDJJ-r0-634a839098212d85.html) | `BDJJ-r0-634a839098212d85` | `B2` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `AHWJ` | **Hot Wheels Advance (Japan) (En)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AHWJ-r0-6360977f16b552c5.html) | `AHWJ-r0-6360977f16b552c5` | `DF` | Joybus · MultiBoot · 4P Link |
 | `BE8E` | [Fire Emblem - The Sacred Stones (USA, Australia)](Fire-Emblem-The-Sacred-Stones) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BE8E-r0-638cda9d9b726572.html) | `BE8E-r0-638cda9d9b726572` | `01` | Joybus · MultiBoot · 4P Link |
@@ -639,7 +443,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `BM5E` | [Mario vs. Donkey Kong (USA, Australia)](Mario-vs-Donkey-Kong) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BM5E-r0-688fa9c01be4cbfe.html) | `BM5E-r0-688fa9c01be4cbfe` | `01` | Joybus · MultiBoot · 4P Link |
 | `BS7E` | **2 in 1 Game Pack - Shrek 2 + Shark Tale (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BS7E-r0-6898b2b87b3a555a.html) | `BS7E-r0-6898b2b87b3a555a` | `52` | Joybus · MultiBoot |
 | `BW3P` | **2 Games in 1 - Sonic Advance + ChuChu Rocket! (Europe) (En,Ja,Fr,De,Es)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BW3P-r0-68b4c1d09904107f.html) | `BW3P-r0-68b4c1d09904107f` | `8P` | Joybus · MultiBoot · 4P Link |
-| `BWYP` | **Winter Sports (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BWYP-r0-690214e05e7e5b77.html) | `BWYP-r0-690214e05e7e5b77` | `LH` | Joybus |
+| `BWYP` | [Winter Sports (Europe) (En,Fr,De,Es,It)](Winter-Sports) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BWYP-r0-690214e05e7e5b77.html) | `BWYP-r0-690214e05e7e5b77` | `LH` | Joybus |
 | `TCHK` | [AGS Aging Cartridge (World) (v7.1) (Test Program)](AGB-Aging-Cartridge) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/TCHK-r17-6968bd01df531b4c.html) | `TCHK-r17-6968bd01df531b4c` | `01` | Joybus · 4P Link |
 | `BX6E` | **2 Games in 1 - SpongeBob SquarePants - Battle for Bikini Bottom + The Fairly OddParents! - Breakin' da Rules (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BX6E-r0-696f39fc0a886bb9.html) | `BX6E-r0-696f39fc0a886bb9` | `78` | Joybus · MultiBoot |
 | `BW5P` | **2 Games in 1 - Sonic Advance + Sonic Pinball Party (Europe) (En,Ja,Fr,De,Es+En,Ja,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BW5P-r0-699614b3fddd28b4.html) | `BW5P-r0-699614b3fddd28b4` | `8P` | Joybus · MultiBoot · 4P Link |
@@ -660,7 +464,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `BFWZ` | **2 Games in 1 - Finding Nemo + Finding Nemo - The Continuing Adventures (Europe) (Es,It+En,Es,It,Sv,Da)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BFWZ-r0-6d490728f51b181c.html) | `BFWZ-r0-6d490728f51b181c` | `78` | Joybus · MultiBoot · 4P Link |
 | `B8CJ` | **Kingdom Hearts - Chain of Memories (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B8CJ-r0-6d659a3fe3c653ba.html) | `B8CJ-r0-6d659a3fe3c653ba` | `GD` | Joybus · MultiBoot · 4P Link |
 | `BICD` | **Unglaublichen, Die (Germany)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BICD-r0-6e3443b2169005fa.html) | `BICD-r0-6e3443b2169005fa` | `78` | Joybus · MultiBoot |
-| `B8PJ` | **Power Pro Kun Pocket 1, 2 (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B8PJ-r0-6e5830a7c3855462.html) | `B8PJ-r0-6e5830a7c3855462` | `CM` | Joybus · MultiBoot · 4P Link |
+| `B8PJ` | [Power Pro Kun Pocket 1, 2 (Japan)](Power-Pro-Kun-Pocket-1-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B8PJ-r0-6e5830a7c3855462.html) | `B8PJ-r0-6e5830a7c3855462` | `CM` | Joybus · MultiBoot · 4P Link |
 | `ALFE` | [Dragon Ball Z - The Legacy of Goku II (USA)](Dragon-Ball-Z-The-Legacy-of-Goku-II) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ALFE-r0-6e6c370c339ec917.html) | `ALFE-r0-6e6c370c339ec917` | `70` | Joybus · MultiBoot |
 | `????` | **6e9f623a069b4cb8** | `` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `ADDJ` | [Diadroids World - Evil Teikoku no Yabou (Japan)](Diadroids-World-Evil-Teikoku-no-Yabou) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ADDJ-r0-6f11248fe4946628.html) | `ADDJ-r0-6f11248fe4946628` | `E5` | Joybus |
@@ -675,8 +479,8 @@ gbakit link dissect data/joybus-verification.json --json
 | `AZWJ` | **Made in Wario (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AZWJ-r0-70af07c2518ca0d9.html) | `AZWJ-r0-70af07c2518ca0d9` | `01` | Joybus · MultiBoot |
 | `BFNJ` | **Finding Nemo (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BFNJ-r0-70b4c544bbf35823.html) | `BFNJ-r0-70b4c544bbf35823` | `G2` | Joybus · MultiBoot |
 | `B2MP` | [Shaman King - Master of Spirits 2 (Europe) (En,Fr,De)](Shaman-King-Master-of-Spirits-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B2MP-r0-71a634ec37b85bcc.html) | `B2MP-r0-71a634ec37b85bcc` | `A4` | Joybus · MultiBoot · 4P Link |
-| `B2QP` | **Prince of Persia - The Sands of Time & Lara Croft Tomb Raider - The Prophecy (Europe) (En,Fr,De,Es,It,Nl+En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B2QP-r0-71c873f542a90c48.html) | `B2QP-r0-71c873f542a90c48` | `41` | Joybus · MultiBoot |
-| `BMGF` | [Mario Golf - Advance Tour (France)](Mario-Golf-Advance-Tour-BMGF) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMGF-r0-71f355faf7c9fb64.html) | `BMGF-r0-71f355faf7c9fb64` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
+| `B2QP` | [Prince of Persia - The Sands of Time & Lara Croft Tomb Raider - The Prophecy (Europe) (En,Fr,De,Es,It,Nl+En,Fr,De,Es,It)](Prince-of-Persia-The-Sands-of-Time-and-Lara-Croft-Tomb-Raider-The-Prophecy) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B2QP-r0-71c873f542a90c48.html) | `B2QP-r0-71c873f542a90c48` | `41` | Joybus · MultiBoot |
+| `BMGF` | [Mario Golf - Advance Tour (France)](Mario-Golf-Advance-Tour) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMGF-r0-71f355faf7c9fb64.html) | `BMGF-r0-71f355faf7c9fb64` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `BW4P` | **2 Games in 1 - Sonic Advance + Sonic Battle (Europe) (En,Ja,Fr,De,Es+En,Ja,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BW4P-r0-722668237af632f8.html) | `BW4P-r0-722668237af632f8` | `8P` | Joybus · MultiBoot · 4P Link |
 | `BPRE` | [Pokemon - FireRed Version (USA, Europe) (Rev 1)](Pokemon-FireRed-Version-BPRE) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BPRE-r1-729041b940afe031.html) | `BPRE-r1-729041b940afe031` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `AAWP` | **Contra Advance - The Alien Wars EX (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AAWP-r0-7292c8ad88c14163.html) | `AAWP-r0-7292c8ad88c14163` | `A4` | Joybus · MultiBoot · 4P Link |
@@ -686,10 +490,10 @@ gbakit link dissect data/joybus-verification.json --json
 | `TCHK` | [AGS Aging Cartridge (World) (v10.0) (Test Program)](AGB-Aging-Cartridge) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/TCHK-r49-736b5ef7e17633aa.html) | `TCHK-r49-736b5ef7e17633aa` | `01` | Joybus · 4P Link |
 | `AHEJ` | **Bakuten Shoot Beyblade - Gekitou! Saikyou Blader (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AHEJ-r0-740dcfdaaa4f39f0.html) | `AHEJ-r0-740dcfdaaa4f39f0` | `18` | Joybus · MultiBoot · 4P Link |
 | `AXPI` | [Pokemon - Versione Zaffiro (Italy)](Pokemon-Versione-Zaffiro-AXPI) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXPI-r0-74795c4301e02121.html) | `AXPI-r0-74795c4301e02121` | `01` | Joybus · MultiBoot · 4P Link |
-| `BTOE` | **Tony Hawk's Underground (USA, Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BTOE-r0-74c7ac7cfdb488c1.html) | `BTOE-r0-74c7ac7cfdb488c1` | `52` | Joybus · MultiBoot |
+| `BTOE` | [Tony Hawk's Underground (USA, Europe)](Tony-Hawks-Underground) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BTOE-r0-74c7ac7cfdb488c1.html) | `BTOE-r0-74c7ac7cfdb488c1` | `52` | Joybus · MultiBoot |
 | `B4WP` | **Megaman - Battle Network 4 - Red Sun (Europe) (Virtual Console)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B4WP-r0-74d14b187f5cdab5.html) | `B4WP-r0-74d14b187f5cdab5` | `08` | Joybus · MultiBoot · 4P Link |
 | `A8DJ` | **Doubutsu-jima no Chobigurumi (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A8DJ-r0-756a546899a1fdf4.html) | `A8DJ-r0-756a546899a1fdf4` | `2N` | Joybus · MultiBoot · 4P Link |
-| `AM6E` | **Mike Tyson Boxing (USA) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AM6E-r0-758f03f068830972.html) | `AM6E-r0-758f03f068830972` | `41` | Joybus · MultiBoot |
+| `AM6E` | [Mike Tyson Boxing (USA) (En,Fr,De,Es,It)](Mike-Tyson-Boxing-AM6E) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AM6E-r0-758f03f068830972.html) | `AM6E-r0-758f03f068830972` | `41` | Joybus · MultiBoot |
 | `BGAJ` | **SD Gundam G Generation Advance (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BGAJ-r0-75f362524e1278a7.html) | `BGAJ-r0-75f362524e1278a7` | `B2` | Joybus · MultiBoot |
 | `BCNP` | **Crash Nitro Kart (Europe) (En,Fr,De,Es,It,Nl)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BCNP-r0-7634554efcef8bb5.html) | `BCNP-r0-7634554efcef8bb5` | `7D` | Joybus · MultiBoot · 4P Link |
 | `AVSE` | [Sword of Mana (USA, Australia)](Sword-of-Mana) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AVSE-r0-767d6139a8d5a9c7.html) | `AVSE-r0-767d6139a8d5a9c7` | `01` | Joybus · MultiBoot · 4P Link |
@@ -726,11 +530,11 @@ gbakit link dissect data/joybus-verification.json --json
 | `????` | **7fe61b1db212c99f** | `` | `01` | Joybus · 4P Link |
 | `BJ2E` | **High School Musical - Livin' the Dream (USA) (Beta)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BJ2E-r0-8000a7c8d1437fa3.html) | `BJ2E-r0-8000a7c8d1437fa3` | `ES` | Joybus · MultiBoot |
 | `BE8P` | **Fire Emblem - The Sacred Stones (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BE8P-r0-80f94bf10da412e6.html) | `BE8P-r0-80f94bf10da412e6` | `01` | Joybus · MultiBoot · 4P Link |
-| `BQ7P` | **Monster House (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BQ7P-r0-8110f704ea9727f4.html) | `BQ7P-r0-8110f704ea9727f4` | `78` | Joybus · MultiBoot · 4P Link |
+| `BQ7P` | [Monster House (Europe)](Monster-House) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BQ7P-r0-8110f704ea9727f4.html) | `BQ7P-r0-8110f704ea9727f4` | `78` | Joybus · MultiBoot · 4P Link |
 | `B25X` | **Scooby-Doo! - Unmasked (Europe) (En,Fr)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B25X-r0-81128f94386db3da.html) | `B25X-r0-81128f94386db3da` | `78` | Joybus · MultiBoot · 4P Link |
 | `AXPJ` | [Pocket Monsters - Sapphire (Japan) (Pokemon Box)](Pocket-Monsters-Sapphire-AXPJ-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXPJ-r0-812a0edaa5065fe1.html) | `AXPJ-r0-812a0edaa5065fe1` | `01` | Joybus · MultiBoot · 4P Link |
 | `BSUX` | **Shark Tale (Europe) (Fr,De,Es)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSUX-r0-815d75160b6dabc4.html) | `BSUX-r0-815d75160b6dabc4` | `52` | Joybus · MultiBoot |
-| `A5TJ` | **Shin Megami Tensei II (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A5TJ-r0-819a6a19a40bfbe7.html) | `A5TJ-r0-819a6a19a40bfbe7` | `EB` | Joybus · MultiBoot · 4P Link |
+| `A5TJ` | [Shin Megami Tensei II (Japan)](Shin-Megami-Tensei-II) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A5TJ-r0-819a6a19a40bfbe7.html) | `A5TJ-r0-819a6a19a40bfbe7` | `EB` | Joybus · MultiBoot · 4P Link |
 | `BREJ` | **Riviera - Yakusoku no Chi Riviera (Japan) (Rev 1)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BREJ-r1-824af6ff84fd5cef.html) | `BREJ-r1-824af6ff84fd5cef` | `EP` | Joybus · MultiBoot · 4P Link |
 | `BBRP` | **Brother Bear (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BBRP-r0-8253f5c877319b45.html) | `BBRP-r0-8253f5c877319b45` | `4Q` | Joybus · MultiBoot |
 | `BVBJ` | [bit Generations - Dialhex (Japan) (En)](bit-Generations-Dialhex) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BVBJ-r0-82b75fe95d951e9e.html) | `BVBJ-r0-82b75fe95d951e9e` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
@@ -741,23 +545,23 @@ gbakit link dissect data/joybus-verification.json --json
 | `B25E` | **Scooby-Doo! - Unmasked (USA) (En,Fr)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B25E-r0-841cfc2e5bd6ba40.html) | `B25E-r0-841cfc2e5bd6ba40` | `78` | Joybus · MultiBoot · 4P Link |
 | `ASKJ` | **Sutakomi - Star Communicator (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ASKJ-r0-8431715720d40839.html) | `ASKJ-r0-8431715720d40839` | `EM` | Joybus · 4P Link |
 | `B4BE` | **Megaman - Battle Network 4 - Blue Moon (USA) (Virtual Console)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B4BE-r0-8433737f03bd4420.html) | `B4BE-r0-8433737f03bd4420` | `08` | Joybus · MultiBoot · 4P Link |
-| `BSHJ` | **Minna no Soft Series - Shanghai (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSHJ-r0-847856193b87d520.html) | `BSHJ-r0-847856193b87d520` | `8N` | Joybus · MultiBoot |
+| `BSHJ` | [Minna no Soft Series - Shanghai (Japan)](Minna-no-Soft-Series-Shanghai) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSHJ-r0-847856193b87d520.html) | `BSHJ-r0-847856193b87d520` | `8N` | Joybus · MultiBoot |
 | `BDZP` | **2 Games in 1 - Monsters, Inc. + Finding Nemo (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BDZP-r0-84af0879e26c5e15.html) | `BDZP-r0-84af0879e26c5e15` | `78` | Joybus · MultiBoot |
 | `AMHP` | [Bomberman Max 2 - Blue Advance (Europe) (En,Fr,De)](Bomberman-Max-2-Blue-Advance) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AMHP-r0-84c73c0d0f0c68fe.html) | `AMHP-r0-84c73c0d0f0c68fe` | `7D` | Joybus · MultiBoot · 4P Link |
-| `BUXD` | **Bibi und Tina - Ferien auf dem Martinshof (Germany) (Rev 1)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BUXD-r1-84def3d5152667cc.html) | `BUXD-r1-84def3d5152667cc` | `7K` | Joybus · 4P Link |
-| `BMXE` | [Metroid - Zero Mission (USA) (Beta)](Metroid-Zero-Mission-BMXE-3) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMXE-r0-852b842ff6268285.html) | `BMXE-r0-852b842ff6268285` | `01` | Joybus · MultiBoot · 4P Link |
+| `BUXD` | [Bibi und Tina - Ferien auf dem Martinshof (Germany) (Rev 1)](Bibi-und-Tina-Ferien-auf-dem-Martinshof) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BUXD-r1-84def3d5152667cc.html) | `BUXD-r1-84def3d5152667cc` | `7K` | Joybus · 4P Link |
+| `BMXE` | [Metroid - Zero Mission (USA) (Beta)](Metroid-Zero-Mission-BMXE-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMXE-r0-852b842ff6268285.html) | `BMXE-r0-852b842ff6268285` | `01` | Joybus · MultiBoot · 4P Link |
 | `` | **85d79c92bb4a1da9** | `` | `` | Joybus · MultiBoot · 4P Link · UART |
-| `BSPE` | [Spider-Man 2 (USA, Europe)](Spider-Man-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSPE-r0-8643634f8923cb30.html) | `BSPE-r0-8643634f8923cb30` | `52` | Joybus · MultiBoot |
+| `BSPE` | [Spider-Man 2 (USA, Europe)](Spider-Man-2-BSPE) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSPE-r0-8643634f8923cb30.html) | `BSPE-r0-8643634f8923cb30` | `52` | Joybus · MultiBoot |
 | `BJUX` | **Tak and the Power of Juju (Europe) (Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BJUX-r0-8657ddf732f6261a.html) | `BJUX-r0-8657ddf732f6261a` | `78` | Joybus · MultiBoot |
 | `B25Y` | **Scooby-Doo! - Unmasked (Europe) (Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B25Y-r0-86ce5bb453af3c1b.html) | `B25Y-r0-86ce5bb453af3c1b` | `78` | Joybus · MultiBoot · 4P Link |
 | `BMGI` | [Mario Golf - Advance Tour (Italy)](Mario-Golf-Advance-Tour-BMGI) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMGI-r0-86e8f9a3bdf8a55f.html) | `BMGI-r0-86e8f9a3bdf8a55f` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
-| `AO4E` | **Tom Clancy's Splinter Cell (USA) (En,Fr,Es)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AO4E-r0-86f373f3790d116f.html) | `AO4E-r0-86f373f3790d116f` | `41` | Joybus · MultiBoot |
+| `AO4E` | [Tom Clancy's Splinter Cell (USA) (En,Fr,Es)](Tom-Clancys-Splinter-Cell) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AO4E-r0-86f373f3790d116f.html) | `AO4E-r0-86f373f3790d116f` | `41` | Joybus · MultiBoot |
 | `BWRE` | **World Reborn (USA) (Proto)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BWRE-r0-870a399fecdd3065.html) | `BWRE-r0-870a399fecdd3065` | `20` | Joybus · MultiBoot |
 | `AY3E` | **Army Men - Turf Wars (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AY3E-r0-876b52a1a73e3a8e.html) | `AY3E-r0-876b52a1a73e3a8e` | `5H` | Joybus · MultiBoot · 4P Link |
-| `BMXP` | [Metroid - Zero Mission (Europe) (En,Fr,De,Es,It) (Virtual Console)](Metroid-Zero-Mission-BMXP-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMXP-r0-87e37f07695b5593.html) | `BMXP-r0-87e37f07695b5593` | `01` | Joybus · MultiBoot · 4P Link |
-| `AXDP` | **Mortal Kombat - Deadly Alliance (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXDP-r0-8822be14a830ca26.html) | `AXDP-r0-8822be14a830ca26` | `5D` | Joybus · MultiBoot · 4P Link |
+| `BMXP` | [Metroid - Zero Mission (Europe) (En,Fr,De,Es,It) (Virtual Console)](Metroid-Zero-Mission-BMXP-3) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMXP-r0-87e37f07695b5593.html) | `BMXP-r0-87e37f07695b5593` | `01` | Joybus · MultiBoot · 4P Link |
+| `AXDP` | [Mortal Kombat - Deadly Alliance (Europe) (En,Fr,De,Es,It)](Mortal-Kombat-Deadly-Alliance) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXDP-r0-8822be14a830ca26.html) | `AXDP-r0-8822be14a830ca26` | `5D` | Joybus · MultiBoot · 4P Link |
 | `BFWX` | **2 Games in 1 - Finding Nemo + Finding Nemo - The Continuing Adventures (Europe) (Fr,Nl+Fr,De,Nl)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BFWX-r0-88b8a6e1858e5144.html) | `BFWX-r0-88b8a6e1858e5144` | `78` | Joybus · MultiBoot · 4P Link |
-| `AMVJ` | **Magical Vacation (Japan) (Virtual Console)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AMVJ-r0-88d427c44a20b19d.html) | `AMVJ-r0-88d427c44a20b19d` | `01` | Joybus · MultiBoot · 4P Link |
+| `AMVJ` | [Magical Vacation (Japan) (Virtual Console)](Magical-Vacation) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AMVJ-r0-88d427c44a20b19d.html) | `AMVJ-r0-88d427c44a20b19d` | `01` | Joybus · MultiBoot · 4P Link |
 | `BFEE` | **Dogz - Fashion (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BFEE-r0-895d57f345bc28b4.html) | `BFEE-r0-895d57f345bc28b4` | `41` | Joybus · MultiBoot · 4P Link |
 | `BKKJ` | **Minna no Shiiku Series - Boku no Kabuto, Kuwagata (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BKKJ-r0-899af1f3cdc306e7.html) | `BKKJ-r0-899af1f3cdc306e7` | `BL` | Joybus · MultiBoot · 4P Link |
 | `U32P` | [Boktai 2 - Solar Boy Django (Europe) (En,Fr,De,Es,It)](Boktai-2-Solar-Boy-Django) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/U32P-r0-8a8cc80b597fa30f.html) | `U32P-r0-8a8cc80b597fa30f` | `A4` | Joybus · MultiBoot · 4P Link · Wireless RFU |
@@ -765,7 +569,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `BSZX` | **2 Games in 1 - SpongeBob SquarePants - SuperSponge + SpongeBob SquarePants - Battle for Bikini Bottom (Europe) (En+En,Fr,De)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSZX-r0-8c1fe6710809b1ad.html) | `BSZX-r0-8c1fe6710809b1ad` | `78` | Joybus · MultiBoot |
 | `AWUE` | **Sabre Wulf (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AWUE-r0-8cbe1baf21ac9463.html) | `AWUE-r0-8cbe1baf21ac9463` | `78` | Joybus · MultiBoot |
 | `AAWJ` | **Contra Hard Spirits (Japan) (En) (Virtual Console)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AAWJ-r0-8d9ec2c56107e7d7.html) | `AAWJ-r0-8d9ec2c56107e7d7` | `EM` | Joybus · MultiBoot · 4P Link |
-| `BMGD` | [Mario Golf - Advance Tour (Germany)](Mario-Golf-Advance-Tour) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMGD-r0-8e15ea4a1134c291.html) | `BMGD-r0-8e15ea4a1134c291` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
+| `BMGD` | [Mario Golf - Advance Tour (Germany)](Mario-Golf-Advance-Tour-BMGD) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMGD-r0-8e15ea4a1134c291.html) | `BMGD-r0-8e15ea4a1134c291` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `AHNP` | **Spy Hunter (Europe) (En,Ja,Fr,De,Es)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AHNP-r0-8ec24e1fe74fac50.html) | `AHNP-r0-8ec24e1fe74fac50` | `5D` | Joybus · MultiBoot · 4P Link |
 | `AH8E` | **Hot Wheels - Velocity X (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AH8E-r0-8ed33b088d3c1df5.html) | `AH8E-r0-8ed33b088d3c1df5` | `78` | Joybus · MultiBoot |
 | `BWBS` | **2 Games in 1 - Disney Princesas + Hermano Oso (Spain) (Es+En,Fr,De,Es,It,Nl,Sv,Da)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BWBS-r0-8f8cdce43e7ad347.html) | `BWBS-r0-8f8cdce43e7ad347` | `78` | Joybus · MultiBoot |
@@ -782,7 +586,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `AXPD` | [Pokemon - Saphir-Edition (Germany)](Pokemon-Saphir-Edition-AXPD) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXPD-r0-93273046f4a89990.html) | `AXPD-r0-93273046f4a89990` | `01` | Joybus · MultiBoot · 4P Link |
 | `????` | **9333d687cb16e4fc** | `` | `01` | Joybus · MultiBoot |
 | `BD5J` | **Duel Masters 2 - Kirifuda Shoubu Ver. (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BD5J-r0-938d3c96df6d8493.html) | `BD5J-r0-938d3c96df6d8493` | `A7` | Joybus · MultiBoot |
-| `AMMJ` | **Momotarou Matsuri (Japan) (Rev 1)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AMMJ-r1-938fa27a934ac3f4.html) | `AMMJ-r1-938fa27a934ac3f4` | `18` | Joybus · MultiBoot |
+| `AMMJ` | [Momotarou Matsuri (Japan) (Rev 1)](Momotarou-Matsuri) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AMMJ-r1-938fa27a934ac3f4.html) | `AMMJ-r1-938fa27a934ac3f4` | `18` | Joybus · MultiBoot |
 | `AS3E` | **Kelly Slater's Pro Surfer (USA, Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AS3E-r0-93be76156f5c3cde.html) | `AS3E-r0-93be76156f5c3cde` | `52` | Joybus · MultiBoot · 4P Link |
 | `B44P` | **3 Games in 1 - Rugrats - I Gotta Go Party + SpongeBob SquarePants - SuperSponge + Tak and the Power of Juju (Europe) (En+En+En,Fr,De)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B44P-r0-94138b8747e2495b.html) | `B44P-r0-94138b8747e2495b` | `78` | Joybus · MultiBoot · 4P Link |
 | `BNDE` | **Codename - Kids Next Door - Operation S.O.D.A. (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BNDE-r0-9462aa17c8e9c5e4.html) | `BNDE-r0-9462aa17c8e9c5e4` | `54` | Joybus · MultiBoot |
@@ -792,7 +596,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `BMGU` | [Mario Golf - Advance Tour (Australia)](Mario-Golf-Advance-Tour-BMGU) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMGU-r0-95549077594083a8.html) | `BMGU-r0-95549077594083a8` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `BI3I` | **Spider-Man 3 (Italy)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BI3I-r0-9566f981321c0a5c.html) | `BI3I-r0-9566f981321c0a5c` | `52` | Joybus · MultiBoot |
 | `ASWX` | **Star Wars - Jedi Power Battles (Europe) (En,Fr,De,Es)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ASWX-r0-957a93d321302b29.html) | `ASWX-r0-957a93d321302b29` | `78` | Joybus · MultiBoot |
-| `V49E` | [Drill Dozer (USA)](Drill-Dozer) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/V49E-r0-95b8a2b69103dcbc.html) | `V49E-r0-95b8a2b69103dcbc` | `01` | Joybus · MultiBoot · 4P Link |
+| `V49E` | [Drill Dozer (USA)](Drill-Dozer-V49E) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/V49E-r0-95b8a2b69103dcbc.html) | `V49E-r0-95b8a2b69103dcbc` | `01` | Joybus · MultiBoot · 4P Link |
 | `AIAP` | **Ice Age (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AIAP-r0-95eda9f84b3aeace.html) | `AIAP-r0-95eda9f84b3aeace` | `41` | Joybus · MultiBoot |
 | `BD4E` | [Crash Bandicoot Purple - Ripto's Rampage (USA) (Rev 1)](Crash-Bandicoot-Purple-Riptos-Rampage) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BD4E-r1-9600098f85758fe3.html) | `BD4E-r1-9600098f85758fe3` | `7D` | Joybus · MultiBoot · 4P Link |
 | `BMMP` | **Scooby-Doo! - Mystery Mayhem (Europe) (En,Fr,De)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMMP-r0-967193006c196f1d.html) | `BMMP-r0-967193006c196f1d` | `78` | Joybus · MultiBoot |
@@ -811,7 +615,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `BI3F` | **Spider-Man 3 (France)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BI3F-r0-9a6d145e92b69974.html) | `BI3F-r0-9a6d145e92b69974` | `52` | Joybus · MultiBoot |
 | `AFBP` | **Frogger's Adventures 2 - The Lost Wand (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AFBP-r0-9a800c31772b0887.html) | `AFBP-r0-9a800c31772b0887` | `A4` | Joybus · MultiBoot · 4P Link |
 | `AZUE` | **Street Fighter Alpha 3 (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AZUE-r0-9b2170fc6b440a7c.html) | `AZUE-r0-9b2170fc6b440a7c` | `08` | Joybus · MultiBoot · 4P Link |
-| `AEXE` | **King of Fighters EX 2, The - Howling Blood (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AEXE-r0-9b5c8a6d949dfc00.html) | `AEXE-r0-9b5c8a6d949dfc00` | `51` | Joybus · MultiBoot |
+| `AEXE` | [King of Fighters EX 2, The - Howling Blood (Europe)](King-of-Fighters-EX-2-The-Howling-Blood) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AEXE-r0-9b5c8a6d949dfc00.html) | `AEXE-r0-9b5c8a6d949dfc00` | `51` | Joybus · MultiBoot |
 | `BZTE` | **VeggieTales - LarryBoy and the Bad Apple (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZTE-r0-9bb14a7ea8e89bf8.html) | `BZTE-r0-9bb14a7ea8e89bf8` | `4Z` | Joybus |
 | `AVSY` | **Sword of Mana (Europe) (Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AVSY-r0-9bc8fc44116b8a5a.html) | `AVSY-r0-9bc8fc44116b8a5a` | `01` | Joybus · MultiBoot · 4P Link |
 | `BREE` | **Riviera - The Promised Land (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BREE-r0-9c11c7c147eed526.html) | `BREE-r0-9c11c7c147eed526` | `EB` | Joybus · MultiBoot · 4P Link |
@@ -827,26 +631,26 @@ gbakit link dissect data/joybus-verification.json --json
 | `BN2E` | **Naruto - Ninja Council 2 (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BN2E-r0-9faf9865da9f5d98.html) | `BN2E-r0-9faf9865da9f5d98` | `DA` | Joybus · MultiBoot · 4P Link |
 | `AMTP` | [Metroid Fusion (Europe) (En,Fr,De,Es,It)](Metroid-Fusion-AMTP) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AMTP-r0-a024ef6fa8ff1944.html) | `AMTP-r0-a024ef6fa8ff1944` | `01` | Joybus · MultiBoot |
 | `BE8E` | [Fire Emblem - The Sacred Stones (USA) (Virtual Console)](Fire-Emblem-The-Sacred-Stones) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BE8E-r0-a106b01154fd72e9.html) | `BE8E-r0-a106b01154fd72e9` | `01` | Joybus · MultiBoot · 4P Link |
-| `B35P` | **Strawberry Shortcake - Ice Cream Island - Riding Camp (Europe) (En,Fr,De,Es,It,Nl,Pt,Da) (Rev 1)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B35P-r1-a11f69724f36981c.html) | `B35P-r1-a11f69724f36981c` | `FK` | Joybus · MultiBoot · 4P Link |
+| `B35P` | [Strawberry Shortcake - Ice Cream Island - Riding Camp (Europe) (En,Fr,De,Es,It,Nl,Pt,Da) (Rev 1)](Strawberry-Shortcake-Ice-Cream-Island-Riding-Camp) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B35P-r1-a11f69724f36981c.html) | `B35P-r1-a11f69724f36981c` | `FK` | Joybus · MultiBoot · 4P Link |
 | `AMOJ` | **EX Monopoly (Japan) (Rev 1)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AMOJ-r1-a12637951daa55b6.html) | `AMOJ-r1-a12637951daa55b6` | `A7` | Joybus · MultiBoot · 4P Link |
 | `B2DJ` | **Super Donkey Kong 2 (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B2DJ-r0-a12dd5a0933e051a.html) | `B2DJ-r0-a12dd5a0933e051a` | `01` | Joybus · MultiBoot · 4P Link |
 | `BY6J` | **Yu-Gi-Oh! Duel Monsters Expert 2006 (Japan) (En,Ja,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BY6J-r0-a14ff3d2f0cd14ca.html) | `BY6J-r0-a14ff3d2f0cd14ca` | `A4` | Joybus · MultiBoot · 4P Link |
 | `BXGE` | **2-in-1 Fun Pack - Shrek 2 + Madagascar (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BXGE-r0-a175113ea14290f2.html) | `BXGE-r0-a175113ea14290f2` | `52` | Joybus · MultiBoot |
 | `????` | **a2361ec17eda1d09** | `` | `01` | Joybus · MultiBoot · 4P Link |
 | `AUSJ` | **From TV Animation One Piece - Mezase! King of Berry (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AUSJ-r0-a26fb2c5622fb567.html) | `AUSJ-r0-a26fb2c5622fb567` | `D9` | Joybus · MultiBoot · 4P Link |
-| `BCNE` | **Crash Nitro Kart (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BCNE-r0-a280a04d6796030c.html) | `BCNE-r0-a280a04d6796030c` | `7D` | Joybus · MultiBoot · 4P Link |
+| `BCNE` | [Crash Nitro Kart (USA)](Crash-Nitro-Kart) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BCNE-r0-a280a04d6796030c.html) | `BCNE-r0-a280a04d6796030c` | `7D` | Joybus · MultiBoot · 4P Link |
 | `ATWY` | **Tetris Worlds (Europe) (En,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ATWY-r0-a285b318071118b1.html) | `ATWY-r0-a285b318071118b1` | `78` | Joybus · MultiBoot · 4P Link |
 | `B8CP` | **Kingdom Hearts - Chain of Memories (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B8CP-r0-a28761aff292e7f7.html) | `B8CP-r0-a28761aff292e7f7` | `GD` | Joybus · MultiBoot · 4P Link |
 | `    ` | **a2ef04e82bc0ae12** | `` | `70` | Joybus · MultiBoot · 4P Link |
-| `AMVJ` | **Magical Vacation (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AMVJ-r0-a3209cc16050f458.html) | `AMVJ-r0-a3209cc16050f458` | `01` | Joybus · MultiBoot · 4P Link |
+| `AMVJ` | [Magical Vacation (Japan)](Magical-Vacation) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AMVJ-r0-a3209cc16050f458.html) | `AMVJ-r0-a3209cc16050f458` | `01` | Joybus · MultiBoot · 4P Link |
 | `BT5F` | **2 Jeux en 1 - Titeuf - Ze Gag Machine + Titeuf - Mega Compet (France)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BT5F-r0-a3c35b4b690aeeb8.html) | `BT5F-r0-a3c35b4b690aeeb8` | `70` | Joybus · MultiBoot |
 | `AKMJ` | **Kiwame Mahjong Deluxe - Mirai Senshi 21 (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AKMJ-r0-a41265f2a5c779fb.html) | `AKMJ-r0-a41265f2a5c779fb` | `E7` | Joybus · MultiBoot · 4P Link |
 | `BMGP` | [Mario Golf - Advance Tour (Europe)](Mario-Golf-Advance-Tour-BMGP-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMGP-r0-a419aba177fb5497.html) | `BMGP-r0-a419aba177fb5497` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
-| `ASNB` | [All-Star Baseball 2004 (USA) (Beta 1)](All-Star-Baseball-2004) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ASNB-r0-a4a8ab7e5d7f0bd9.html) | `ASNB-r0-a4a8ab7e5d7f0bd9` | `51` | Joybus · MultiBoot · 4P Link |
+| `ASNB` | [All-Star Baseball 2004 (USA) (Beta 1)](All-Star-Baseball-2004-ASNB) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ASNB-r0-a4a8ab7e5d7f0bd9.html) | `ASNB-r0-a4a8ab7e5d7f0bd9` | `51` | Joybus · MultiBoot · 4P Link |
 | `BINP` | **2 Games in 1 - Finding Nemo + The Incredibles (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BINP-r0-a50c8a3715fd59e4.html) | `BINP-r0-a50c8a3715fd59e4` | `78` | Joybus · MultiBoot |
 | `ALFP` | [Dragon Ball Z - The Legacy of Goku II (Europe) (En,Fr,De,Es,It)](Dragon-Ball-Z-The-Legacy-of-Goku-II-ALFP) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ALFP-r0-a51382a23fbfba42.html) | `ALFP-r0-a51382a23fbfba42` | `70` | Joybus · MultiBoot |
 | `AMTE` | [Metroid Fusion (USA)](Metroid-Fusion) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AMTE-r0-a56ce3d7f8f3f4f4.html) | `AMTE-r0-a56ce3d7f8f3f4f4` | `01` | Joybus · MultiBoot |
-| `BMDE` | **Madden NFL 2004 (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMDE-r0-a5a607535a377b55.html) | `BMDE-r0-a5a607535a377b55` | `69` | Joybus · MultiBoot · 4P Link |
+| `BMDE` | [Madden NFL 2004 (USA)](Madden-NFL-2004) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMDE-r0-a5a607535a377b55.html) | `BMDE-r0-a5a607535a377b55` | `69` | Joybus · MultiBoot · 4P Link |
 | `BSOE` | **Shaman King - Master of Spirits (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSOE-r0-a5b7419577ac8ad3.html) | `BSOE-r0-a5b7419577ac8ad3` | `A4` | Joybus · 4P Link |
 | `TCHK` | [AGS Aging Cartridge (World) (Rev 3) (v9.0) (Test Program)](AGB-Aging-Cartridge) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/TCHK-r48-a5dac843f942d397.html) | `TCHK-r48-a5dac843f942d397` | `01` | Joybus · 4P Link |
 | `BPYP` | **Prince of Persia - The Sands of Time (Europe) (En,Fr,De,Es,It,Nl)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BPYP-r0-a6295f3a42565c72.html) | `BPYP-r0-a6295f3a42565c72` | `41` | Joybus · MultiBoot |
@@ -858,8 +662,8 @@ gbakit link dissect data/joybus-verification.json --json
 | `AZWE` | **WarioWare, Inc. - Mega Microgame$! (USA) (Virtual Console)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AZWE-r0-a836d34a1661474a.html) | `AZWE-r0-a836d34a1661474a` | `01` | Joybus · MultiBoot |
 | `BFQE` | **Mazes of Fate (USA) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BFQE-r0-a8d60b646efc1ac3.html) | `BFQE-r0-a8d60b646efc1ac3` | `GG` | Joybus |
 | `AN9J` | **Tales of the World - Narikiri Dungeon 2 (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AN9J-r0-a92c0f6dbb5c013b.html) | `AN9J-r0-a92c0f6dbb5c013b` | `AF` | Joybus · MultiBoot · 4P Link |
-| `A8RJ` | **Tennis no Ouji-sama 2003 - Passion Red (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A8RJ-r0-a963094427ad0c2c.html) | `A8RJ-r0-a963094427ad0c2c` | `A4` | Joybus · MultiBoot · 4P Link |
-| `BTDJ` | **Poke Inu (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BTDJ-r0-a9d4e9a0ac5c9d00.html) | `BTDJ-r0-a9d4e9a0ac5c9d00` | `2L` | Joybus · MultiBoot · 4P Link |
+| `A8RJ` | [Tennis no Ouji-sama 2003 - Passion Red (Japan)](Tennis-no-Ouji-sama-2003-Passion-Red) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A8RJ-r0-a963094427ad0c2c.html) | `A8RJ-r0-a963094427ad0c2c` | `A4` | Joybus · MultiBoot · 4P Link |
+| `BTDJ` | [Poke Inu (Japan)](Poke-Inu) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BTDJ-r0-a9d4e9a0ac5c9d00.html) | `BTDJ-r0-a9d4e9a0ac5c9d00` | `2L` | Joybus · MultiBoot · 4P Link |
 | `BPEE` | [Pokemon - Emerald Version (USA, Europe)](Pokemon-Emerald-Version) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BPEE-r0-a9dec84dfe7f62ab.html) | `BPEE-r0-a9dec84dfe7f62ab` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `BLPS` | **2 Games in 1 - Disney Princesas + El Rey Leon (Spain) (Es+En,Fr,De,Es,It,Nl,Sv,Da)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BLPS-r0-a9f47f6eb0368c8b.html) | `BLPS-r0-a9f47f6eb0368c8b` | `78` | Joybus · MultiBoot |
 | `BI3P` | **Spider-Man 3 (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BI3P-r0-a9fdeec6cf8a9ba6.html) | `BI3P-r0-a9fdeec6cf8a9ba6` | `52` | Joybus · MultiBoot |
@@ -867,7 +671,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `AO4P` | **Tom Clancy's Splinter Cell (Europe) (En,Fr,De,Es,It,Nl)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AO4P-r0-aa8d89a89e5c827e.html) | `AO4P-r0-aa8d89a89e5c827e` | `41` | Joybus · MultiBoot |
 | `U3IE` | [Boktai - The Sun Is in Your Hand (USA)](Boktai-The-Sun-Is-in-Your-Hand-U3IE) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/U3IE-r0-aad4eaf0b3ab9f80.html) | `U3IE-r0-aad4eaf0b3ab9f80` | `A4` | Joybus · MultiBoot · 4P Link |
 | `BPRS` | [Pokemon - Edicion Rojo Fuego (Spain)](Pokemon-Edicion-Rojo-Fuego) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BPRS-r0-ab696c065639e4d7.html) | `BPRS-r0-ab696c065639e4d7` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
-| `BMXE` | [Metroid - Zero Mission (USA) (Virtual Console)](Metroid-Zero-Mission-BMXE-3) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMXE-r0-ac4dd992dbad8823.html) | `BMXE-r0-ac4dd992dbad8823` | `01` | Joybus · MultiBoot · 4P Link |
+| `BMXE` | [Metroid - Zero Mission (USA) (Virtual Console)](Metroid-Zero-Mission-BMXE-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMXE-r0-ac4dd992dbad8823.html) | `BMXE-r0-ac4dd992dbad8823` | `01` | Joybus · MultiBoot · 4P Link |
 | `AAJJ` | **Shin Kisekae Monogatari (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AAJJ-r0-ac88a68928f54923.html) | `AAJJ-r0-ac88a68928f54923` | `99` | Joybus · MultiBoot · 4P Link |
 | `BZ3J` | **Rockman Zero 3 (Japan) (Virtual Console)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZ3J-r0-ad100d0f73dce570.html) | `BZ3J-r0-ad100d0f73dce570` | `08` | Joybus · MultiBoot · 4P Link |
 | `B24E` | [Pokemon Mystery Dungeon - Red Rescue Team (USA, Australia)](Pokemon-Mystery-Dungeon-Red-Rescue-Team) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B24E-r0-ad316814c77ed083.html) | `B24E-r0-ad316814c77ed083` | `01` | Joybus · MultiBoot |
@@ -875,7 +679,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `A4DE` | **Disney Sports - Skateboarding (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A4DE-r0-ad64cff510dd8592.html) | `A4DE-r0-ad64cff510dd8592` | `A4` | Joybus · MultiBoot · 4P Link |
 | `BMXC` | [Miteluode - Lingdian Renwu (China)](Miteluode-Lingdian-Renwu) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMXC-r0-ad8e6ead0494162b.html) | `BMXC-r0-ad8e6ead0494162b` | `01` | Joybus · MultiBoot · 4P Link |
 | `A4WJ` | **Gachasute! Dino Device 2 - Phoenix (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A4WJ-r0-ada4eb8d385673d4.html) | `A4WJ-r0-ada4eb8d385673d4` | `2N` | Joybus · MultiBoot · 4P Link |
-| `BUXD` | **Bibi und Tina - Ferien auf dem Martinshof (Germany)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BUXD-r0-ae1ee0d8a25dd523.html) | `BUXD-r0-ae1ee0d8a25dd523` | `7K` | Joybus · 4P Link |
+| `BUXD` | [Bibi und Tina - Ferien auf dem Martinshof (Germany)](Bibi-und-Tina-Ferien-auf-dem-Martinshof) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BUXD-r0-ae1ee0d8a25dd523.html) | `BUXD-r0-ae1ee0d8a25dd523` | `7K` | Joybus · 4P Link |
 | `BGNJ` | **Kidou Senshi Gundam Seed - Tomo to Kimi to Koko de. (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BGNJ-r0-ae8226e3f7578022.html) | `BGNJ-r0-ae8226e3f7578022` | `B2` | Joybus · MultiBoot |
 | `BBRE` | [Brother Bear (USA)](Brother-Bear) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BBRE-r0-aebaac20a98b6ba8.html) | `BBRE-r0-aebaac20a98b6ba8` | `4Q` | Joybus · MultiBoot |
 | `BDZI` | **2 Games in 1 - Monsters & Co. + Alla Ricerca di Nemo (Italy) (En,Fr,It+Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BDZI-r0-aecac5b276f2d42c.html) | `BDZI-r0-aecac5b276f2d42c` | `78` | Joybus · MultiBoot |
@@ -889,7 +693,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `AXVS` | [Pokemon - Edicion Rubi (Spain)](Pokemon-Edicion-Rubi-AXVS) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXVS-r0-b03c3d0230889a40.html) | `AXVS-r0-b03c3d0230889a40` | `01` | Joybus · MultiBoot · 4P Link |
 | `B4WE` | [Megaman - Battle Network 4 - Red Sun (USA)](Megaman-Battle-Network-4-Red-Sun-B4WE) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B4WE-r0-b04adfca9cae47fc.html) | `B4WE-r0-b04adfca9cae47fc` | `08` | Joybus · MultiBoot · 4P Link |
 | `BM7E` | **Madagascar - Operation Penguin (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BM7E-r0-b0cece80fc4620bf.html) | `BM7E-r0-b0cece80fc4620bf` | `52` | Joybus · MultiBoot |
-| `BJUE` | **Tak and the Power of Juju (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BJUE-r0-b1dea3c30fd2d2d3.html) | `BJUE-r0-b1dea3c30fd2d2d3` | `78` | Joybus · MultiBoot |
+| `BJUE` | [Tak and the Power of Juju (USA)](Tak-and-the-Power-of-Juju) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BJUE-r0-b1dea3c30fd2d2d3.html) | `BJUE-r0-b1dea3c30fd2d2d3` | `78` | Joybus · MultiBoot |
 | `AU3P` | **Moorhen 3 - The Chicken Chase! (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AU3P-r0-b1e7bb69c49fa798.html) | `AU3P-r0-b1e7bb69c49fa798` | `41` | Joybus · MultiBoot |
 | `BXHE` | **2-in-1 Fun Pack - Shrek 2 + Madagascar - Operation Penguin (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BXHE-r0-b294107e0256048a.html) | `BXHE-r0-b294107e0256048a` | `52` | Joybus · MultiBoot |
 | `BEIE` | [Little Einsteins (USA)](Little-Einsteins) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BEIE-r0-b2d41d3f6d9adbe5.html) | `BEIE-r0-b2d41d3f6d9adbe5` | `4Q` | Joybus · MultiBoot · 4P Link |
@@ -918,7 +722,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `AVSJ` | **Shinyaku Seiken Densetsu (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AVSJ-r0-ba0a396e1757b92f.html) | `AVSJ-r0-ba0a396e1757b92f` | `GD` | Joybus · MultiBoot · 4P Link |
 | `BODD` | **Oddworld - Munch's Oddysee (Germany)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BODD-r0-ba35d3b46321a7a9.html) | `BODD-r0-ba35d3b46321a7a9` | `78` | Joybus · MultiBoot |
 | `A3BP` | **Sabrina the Teenage Witch - Potion Commotion (Europe) (En,Fr,De,Es,It,Nl)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A3BP-r0-bb1f9261f5100d2a.html) | `A3BP-r0-bb1f9261f5100d2a` | `41` | Joybus · MultiBoot |
-| `BFEP` | **Dogz - Fashion (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BFEP-r0-bb5f803c69ec7f31.html) | `BFEP-r0-bb5f803c69ec7f31` | `41` | Joybus · MultiBoot · 4P Link |
+| `BFEP` | [Dogz - Fashion (Europe)](Dogz-Fashion) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BFEP-r0-bb5f803c69ec7f31.html) | `BFEP-r0-bb5f803c69ec7f31` | `41` | Joybus · MultiBoot · 4P Link |
 | `BFFE` | [Final Fantasy I & II - Dawn of Souls (USA)](Final-Fantasy-I-and-II-Dawn-of-Souls-BFFE) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BFFE-r0-bbafb77d2be577ca.html) | `BFFE-r0-bbafb77d2be577ca` | `01` | Joybus · MultiBoot |
 | `AE7Y` | **Fire Emblem (Europe) (En,Es,It) (Virtual Console)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AE7Y-r0-bc5de6c7a4c261de.html) | `AE7Y-r0-bc5de6c7a4c261de` | `01` | Joybus · MultiBoot · 4P Link |
 | `BATE` | **Batman - Rise of Sin Tzu (USA) (En,Fr,Es)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BATE-r0-bc8a19170703fb34.html) | `BATE-r0-bc8a19170703fb34` | `41` | Joybus · MultiBoot |
@@ -926,10 +730,10 @@ gbakit link dissect data/joybus-verification.json --json
 | `B4BJ` | **Rockman EXE 4 - Tournament Blue Moon (Japan) (Rev 1) (Virtual Console)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B4BJ-r1-bce9cc462e376fa2.html) | `B4BJ-r1-bce9cc462e376fa2` | `08` | Joybus · MultiBoot · 4P Link |
 | `A3QE` | **Sound of Thunder, A (USA) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A3QE-r0-bcfcf623a1addb0f.html) | `A3QE-r0-bcfcf623a1addb0f` | `6L` | Joybus · MultiBoot · 4P Link |
 | `AMTC` | [Miteluode Ronghe (China)](Miteluode-Ronghe) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AMTC-r0-bcfd956f5d257916.html) | `AMTC-r0-bcfd956f5d257916` | `01` | Joybus · MultiBoot |
-| `BPYE` | **Prince of Persia - The Sands of Time (USA) (En,Fr,Es)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BPYE-r0-bd6f9244bfad17b5.html) | `BPYE-r0-bd6f9244bfad17b5` | `41` | Joybus · MultiBoot |
+| `BPYE` | [Prince of Persia - The Sands of Time (USA) (En,Fr,Es)](Prince-of-Persia-The-Sands-of-Time) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BPYE-r0-bd6f9244bfad17b5.html) | `BPYE-r0-bd6f9244bfad17b5` | `41` | Joybus · MultiBoot |
 | `AAWP` | **Contra Advance - The Alien Wars EX (Europe) (Virtual Console)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AAWP-r0-bd78733a7239f9f0.html) | `AAWP-r0-bd78733a7239f9f0` | `A4` | Joybus · MultiBoot · 4P Link |
 | `AXVI` | [Pokemon - Versione Rubino (Italy) (Rev 1)](Pokemon-Versione-Rubino-AXVI) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXVI-r1-be116b6fa8d8c12d.html) | `AXVI-r1-be116b6fa8d8c12d` | `01` | Joybus · MultiBoot · 4P Link |
-| `BZME` | **Legend of Zelda, The - The Minish Cap (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZME-r0-bedc74df62755f70.html) | `BZME-r0-bedc74df62755f70` | `01` | Joybus · MultiBoot · 4P Link |
+| `BZME` | [Legend of Zelda, The - The Minish Cap (USA)](Legend-of-Zelda-The-The-Minish-Cap) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZME-r0-bedc74df62755f70.html) | `BZME-r0-bedc74df62755f70` | `01` | Joybus · MultiBoot · 4P Link |
 | `BL5P` | **2 Games in 1 - Bionicle + Knights' Kingdom (Europe) (En,Fr,De,Da+En,De)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BL5P-r0-bf1faf0f00e5705b.html) | `BL5P-r0-bf1faf0f00e5705b` | `78` | Joybus · MultiBoot · 4P Link |
 | `AHWP` | **Hot Wheels - Burnin' Rubber (Europe) (En,Fr)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AHWP-r0-bfb3512b7bff2b1c.html) | `AHWP-r0-bfb3512b7bff2b1c` | `78` | Joybus · MultiBoot · 4P Link |
 | `BZ4P` | **Final Fantasy IV Advance (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZ4P-r0-bfee8d0e3b4637ef.html) | `BZ4P-r0-bfee8d0e3b4637ef` | `01` | Joybus · MultiBoot |
@@ -938,15 +742,15 @@ gbakit link dissect data/joybus-verification.json --json
 | `AGSS` | **Golden Sun (Spain)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AGSS-r0-c067f04d05a65677.html) | `AGSS-r0-c067f04d05a65677` | `01` | Joybus · MultiBoot · 4P Link |
 | `AZWE` | **WarioWare, Inc. - Mega Microgame$! (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AZWE-r0-c09be39a09b37f6a.html) | `AZWE-r0-c09be39a09b37f6a` | `01` | Joybus · MultiBoot |
 | `AMEE` | **Army Men - Operation Green (USA) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AMEE-r0-c0e1f5f998728d02.html) | `AMEE-r0-c0e1f5f998728d02` | `5H` | Joybus · MultiBoot · 4P Link |
-| `B27P` | **Top Spin 2 (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B27P-r0-c13c3c2c67024b0b.html) | `B27P-r0-c13c3c2c67024b0b` | `54` | Joybus · MultiBoot |
+| `B27P` | [Top Spin 2 (Europe) (En,Fr,De,Es,It)](Top-Spin-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B27P-r0-c13c3c2c67024b0b.html) | `B27P-r0-c13c3c2c67024b0b` | `54` | Joybus · MultiBoot |
 | `AGSE` | [Golden Sun (USA, Europe)](Golden-Sun) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AGSE-r0-c14f1151897e8d73.html) | `AGSE-r0-c14f1151897e8d73` | `01` | Joybus · MultiBoot · 4P Link |
 | `BVAJ` | [bit Generations - Coloris (Japan) (En)](bit-Generations-Coloris) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BVAJ-r0-c19ad6c97f3a43c2.html) | `BVAJ-r0-c19ad6c97f3a43c2` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `AJYE` | [Drake & Josh (USA) (En,Fr)](Drake-and-Josh) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AJYE-r0-c19e54dace0b4619.html) | `AJYE-r0-c19e54dace0b4619` | `78` | Joybus · MultiBoot · 4P Link |
-| `BCVE` | **2 Games in 1 - Scooby-Doo! - Mystery Mayhem + Scooby-Doo and the Cyber Chase (USA) (En,Fr,De+En)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BCVE-r0-c1b8c1ba5ab37656.html) | `BCVE-r0-c1b8c1ba5ab37656` | `78` | Joybus · MultiBoot |
+| `BCVE` | [2 Games in 1 - Scooby-Doo! - Mystery Mayhem + Scooby-Doo and the Cyber Chase (USA) (En,Fr,De+En)](2-Games-in-1-Scooby-Doo-Mystery-Mayhem-Scooby-Doo-and-the-Cyber-Chase) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BCVE-r0-c1b8c1ba5ab37656.html) | `BCVE-r0-c1b8c1ba5ab37656` | `78` | Joybus · MultiBoot |
 | `BHZP` | **2 Games in 1 - Hot Wheels - Velocity X + Hot Wheels - World Race (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BHZP-r0-c1e19a7174c000b3.html) | `BHZP-r0-c1e19a7174c000b3` | `78` | Joybus · MultiBoot · 4P Link |
 | `ASIE` | [Sims, The - Bustin' Out (USA) (En,Fr,De,Es,It,Nl) (Rev 1)](Sims-The-Bustin-Out) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ASIE-r1-c1fc9976b968336f.html) | `ASIE-r1-c1fc9976b968336f` | `69` | Joybus · MultiBoot · 4P Link |
 | `BZ5J` | **Final Fantasy V Advance (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZ5J-r0-c200a630c8b3d894.html) | `BZ5J-r0-c200a630c8b3d894` | `GD` | Joybus · MultiBoot |
-| `A9LJ` | **Tennis no Ouji-sama 2003 - Cool Blue (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A9LJ-r0-c23eaba28241fc2d.html) | `A9LJ-r0-c23eaba28241fc2d` | `A4` | Joybus · MultiBoot · 4P Link |
+| `A9LJ` | [Tennis no Ouji-sama 2003 - Cool Blue (Japan)](Tennis-no-Ouji-sama-2003-Cool-Blue) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A9LJ-r0-c23eaba28241fc2d.html) | `A9LJ-r0-c23eaba28241fc2d` | `A4` | Joybus · MultiBoot · 4P Link |
 | `AGMJ` | **JGTO Kounin Golf Master Mobile - Japan Golf Tour Game (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AGMJ-r0-c2453e16a0e610f0.html) | `AGMJ-r0-c2453e16a0e610f0` | `A4` | Joybus · MultiBoot · 4P Link |
 | `AXPD` | [Pokemon - Saphir-Edition (Germany) (Rev 1)](Pokemon-Saphir-Edition-AXPD) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXPD-r1-c27271a60fdeadc6.html) | `AXPD-r1-c27271a60fdeadc6` | `01` | Joybus · MultiBoot · 4P Link |
 | `BULE` | **Ultimate Spider-Man (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BULE-r0-c2bf1dfc21cc6b7c.html) | `BULE-r0-c2bf1dfc21cc6b7c` | `52` | Joybus · MultiBoot |
@@ -974,12 +778,12 @@ gbakit link dissect data/joybus-verification.json --json
 | `BFWY` | **2 Games in 1 - Findet Nemo + Findet Nemo - Das Abenteuer Geht Weiter (Germany) (De+Fr,De,Nl)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BFWY-r0-c98da43dd648af6a.html) | `BFWY-r0-c98da43dd648af6a` | `78` | Joybus · MultiBoot · 4P Link |
 | `AH9P` | **Hobbit, The - The Prelude to the Lord of the Rings (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AH9P-r0-c9bdcb76b4a7300f.html) | `AH9P-r0-c9bdcb76b4a7300f` | `7D` | Joybus · MultiBoot · 4P Link |
 | `A7KP` | **Kirby - Nightmare in Dream Land (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A7KP-r0-c9e7ede4f74b291c.html) | `A7KP-r0-c9e7ede4f74b291c` | `01` | Joybus · MultiBoot · 4P Link |
-| `A4NE` | [Harvest Moon - Friends of Mineral Town (USA)](Harvest-Moon-Friends-of-Mineral-Town-A4NE) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A4NE-r0-ca6cebe7211b6f26.html) | `A4NE-r0-ca6cebe7211b6f26` | `E9` | Joybus · MultiBoot |
+| `A4NE` | [Harvest Moon - Friends of Mineral Town (USA)](Harvest-Moon-Friends-of-Mineral-Town) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A4NE-r0-ca6cebe7211b6f26.html) | `A4NE-r0-ca6cebe7211b6f26` | `E9` | Joybus · MultiBoot |
 | `A7KE` | [Kirby - Nightmare in Dream Land (USA)](Kirby-Nightmare-in-Dream-Land) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A7KE-r0-caa4e11b61022579.html) | `A7KE-r0-caa4e11b61022579` | `01` | Joybus · MultiBoot · 4P Link |
 | `BI3S` | **Spider-Man 3 (Spain)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BI3S-r0-cad36659ff6bd3fa.html) | `BI3S-r0-cad36659ff6bd3fa` | `52` | Joybus · MultiBoot |
 | `????` | **cb2aaaf09048e865** | `` | `01` | Joybus · MultiBoot |
 | `BMHE` | **Medal of Honor - Infiltrator (USA, Europe) (En,Fr,De)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMHE-r0-cb2afd12e286890f.html) | `BMHE-r0-cb2afd12e286890f` | `69` | Joybus · MultiBoot · 4P Link |
-| `AEXE` | **King of Fighters EX 2, The - Howling Blood (USA) (Beta) (2003-04-03)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AEXE-r0-cb5c697614c92572.html) | `AEXE-r0-cb5c697614c92572` | `51` | Joybus · MultiBoot |
+| `AEXE` | [King of Fighters EX 2, The - Howling Blood (USA) (Beta) (2003-04-03)](King-of-Fighters-EX-2-The-Howling-Blood) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AEXE-r0-cb5c697614c92572.html) | `AEXE-r0-cb5c697614c92572` | `51` | Joybus · MultiBoot |
 | `A6DE` | **Disney Sports - Soccer (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A6DE-r0-cb7ee4c90be3dd79.html) | `A6DE-r0-cb7ee4c90be3dd79` | `A4` | Joybus · MultiBoot · 4P Link |
 | `????` | **cbbef2d4de850321** | `` | `01` | Joybus · MultiBoot |
 | `BICS` | **Increibles, Los (Spain)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BICS-r0-cbc2148623093eb9.html) | `BICS-r0-cbc2148623093eb9` | `78` | Joybus · MultiBoot |
@@ -991,8 +795,8 @@ gbakit link dissect data/joybus-verification.json --json
 | `A4LJ` | **Sylvanian Families 4 - Meguru Kisetsu no Tapestry (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A4LJ-r0-cd67965b69e032e7.html) | `A4LJ-r0-cd67965b69e032e7` | `E5` | Joybus |
 | `AMFJ` | **Monster Farm Advance (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AMFJ-r0-cd7604d8bd38dce5.html) | `AMFJ-r0-cd7604d8bd38dce5` | `9B` | Joybus · MultiBoot · 4P Link |
 | `BPRJ` | [Pocket Monsters - FireRed (Japan) (Rev 1)](Pocket-Monsters-FireRed-BPRJ) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BPRJ-r1-cec5fc4dbe38cd80.html) | `BPRJ-r1-cec5fc4dbe38cd80` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
-| `AHNE` | **Spy Hunter (USA) (En,Ja,Fr,De,Es)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AHNE-r0-cf32ee296ac04fd6.html) | `AHNE-r0-cf32ee296ac04fd6` | `5D` | Joybus · MultiBoot · 4P Link |
-| `BR9J` | **Relaxuma na Mainichi (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BR9J-r0-cf5237d713c60b9f.html) | `BR9J-r0-cf5237d713c60b9f` | `9C` | Joybus · MultiBoot |
+| `AHNE` | [Spy Hunter (USA) (En,Ja,Fr,De,Es)](Spy-Hunter) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AHNE-r0-cf32ee296ac04fd6.html) | `AHNE-r0-cf32ee296ac04fd6` | `5D` | Joybus · MultiBoot · 4P Link |
+| `BR9J` | [Relaxuma na Mainichi (Japan)](Relaxuma-na-Mainichi) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BR9J-r0-cf5237d713c60b9f.html) | `BR9J-r0-cf5237d713c60b9f` | `9C` | Joybus · MultiBoot |
 | `AE7X` | **Fire Emblem (Europe) (En,Fr,De)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AE7X-r0-cfa5c1c3303c5d6e.html) | `AE7X-r0-cfa5c1c3303c5d6e` | `01` | Joybus · MultiBoot · 4P Link |
 | `B8KE` | [Kirby & The Amazing Mirror (USA)](Kirby-and-The-Amazing-Mirror-B8KE) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B8KE-r0-cfb194cd0cb37378.html) | `B8KE-r0-cfb194cd0cb37378` | `01` | Joybus · MultiBoot · 4P Link |
 | `A4NP` | **Harvest Moon - Friends of Mineral Town (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A4NP-r0-cfe6ec353fce12d8.html) | `A4NP-r0-cfe6ec353fce12d8` | `E9` | Joybus · MultiBoot |
@@ -1016,9 +820,9 @@ gbakit link dissect data/joybus-verification.json --json
 | `BWFJ` | **Wagamama Fairy Mirumo de Pon! - Yume no Kakera (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BWFJ-r0-d28a15e12b4a6676.html) | `BWFJ-r0-d28a15e12b4a6676` | `A4` | Joybus |
 | `ALRP` | **LEGO Racers 2 (Europe) (En,Fr,De,Es,It,Nl,Sv,Da)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ALRP-r0-d31c33508e52f16e.html) | `ALRP-r0-d31c33508e52f16e` | `5Q` | Joybus · MultiBoot · 4P Link |
 | `AAWE` | **Contra Advance - The Alien Wars EX (USA) (Virtual Console)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AAWE-r0-d32e048d31201359.html) | `AAWE-r0-d32e048d31201359` | `A4` | Joybus · MultiBoot · 4P Link |
-| `AEXE` | **King of Fighters EX 2, The - Howling Blood (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AEXE-r0-d374ada18c16e78c.html) | `AEXE-r0-d374ada18c16e78c` | `EB` | Joybus · MultiBoot |
+| `AEXE` | [King of Fighters EX 2, The - Howling Blood (USA)](King-of-Fighters-EX-2-The-Howling-Blood) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AEXE-r0-d374ada18c16e78c.html) | `AEXE-r0-d374ada18c16e78c` | `EB` | Joybus · MultiBoot |
 | `AKZJ` | **Kamaitachi no Yoru Advance (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AKZJ-r0-d3dcb52173c1105a.html) | `AKZJ-r0-d3dcb52173c1105a` | `91` | Joybus · MultiBoot |
-| `AG6J` | **Mugenborg (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AG6J-r0-d42a0dab0d2590b0.html) | `AG6J-r0-d42a0dab0d2590b0` | `A4` | Joybus · MultiBoot |
+| `AG6J` | [Mugenborg (Japan)](Mugenborg) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AG6J-r0-d42a0dab0d2590b0.html) | `AG6J-r0-d42a0dab0d2590b0` | `A4` | Joybus · MultiBoot |
 | `BZ4J` | **Final Fantasy IV Advance (Japan) (Rev 1) (Virtual Console)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZ4J-r1-d431e83e03ff0093.html) | `BZ4J-r1-d431e83e03ff0093` | `GD` | Joybus · MultiBoot |
 | `BZ3J` | **Rockman Zero 3 (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZ3J-r0-d4385d42557b1114.html) | `BZ3J-r0-d4385d42557b1114` | `08` | Joybus · MultiBoot · 4P Link |
 | `BZPP` | **2 Games in 1 - Dr. Mario + Puzzle League (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZPP-r0-d4f2161b051b3740.html) | `BZPP-r0-d4f2161b051b3740` | `01` | Joybus · MultiBoot · 4P Link |
@@ -1038,18 +842,18 @@ gbakit link dissect data/joybus-verification.json --json
 | `BQ4P` | **SpongeBob SquarePants - Creature from the Krusty Krab (Europe) (En,Fr,De,Es,It,Nl,Sv,Da)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BQ4P-r0-d92623d92fee75f6.html) | `BQ4P-r0-d92623d92fee75f6` | `78` | Joybus · MultiBoot |
 | `BLPF` | **2 Games in 1 - Disney Princesse + Le Roi Lion (France) (Fr+En,Fr,De,Es,It,Nl,Sv,Da)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BLPF-r0-d98a22b074237cea.html) | `BLPF-r0-d98a22b074237cea` | `78` | Joybus · MultiBoot |
 | `BM5J` | **Mario vs. Donkey Kong (Japan) (Demo) (Kiosk, GameCube)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BM5J-r0-d9c5181e54685cee.html) | `BM5J-r0-d9c5181e54685cee` | `01` | Joybus · MultiBoot · 4P Link |
-| `BESE` | **Extreme Skate Adventure (USA) (Rev 1)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BESE-r1-da101d63777c3fcd.html) | `BESE-r1-da101d63777c3fcd` | `52` | Joybus · MultiBoot |
+| `BESE` | [Extreme Skate Adventure (USA) (Rev 1)](Extreme-Skate-Adventure) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BESE-r1-da101d63777c3fcd.html) | `BESE-r1-da101d63777c3fcd` | `52` | Joybus · MultiBoot |
 | `AXVJ` | [Pocket Monsters - Ruby (Japan) (Pokemon Box)](Pocket-Monsters-Ruby-AXVJ-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXVJ-r0-da5b5bfe2fe98de6.html) | `AXVJ-r0-da5b5bfe2fe98de6` | `01` | Joybus · MultiBoot · 4P Link |
 | `BM5J` | **Mario vs. Donkey Kong (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BM5J-r0-da676715ec0b9c6c.html) | `BM5J-r0-da676715ec0b9c6c` | `01` | Joybus · MultiBoot · 4P Link |
 | `BWPJ` | [Wagamama Fairy Mirumo de Pon! - Nazo no Kagi to Shinjitsu no Tobira (Japan)](Wagamama-Fairy-Mirumo-de-Pon-Nazo-no-Kagi-to-Shinjitsu-no-Tobira) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BWPJ-r0-dabc403c52e5ff35.html) | `BWPJ-r0-dabc403c52e5ff35` | `A4` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `B27E` | **Top Spin 2 (USA) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B27E-r0-daf1cf05aa37abf7.html) | `B27E-r0-daf1cf05aa37abf7` | `9G` | Joybus · MultiBoot |
 | `PSAJ` | **Card e-Reader+ (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/PSAJ-r0-db0a82027ac17da6.html) | `PSAJ-r0-db0a82027ac17da6` | `01` | Joybus · MultiBoot · 4P Link |
 | `MRDK` | **Mario vs. Donkey Kong (USA) (Demo) (Kiosk, GameCube)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/MRDK-r0-db4fff90b9f4f87c.html) | `MRDK-r0-db4fff90b9f4f87c` | `01` | Joybus · MultiBoot · 4P Link |
-| `ANFJ` | **Monster Gate (Japan) (Rev 1)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ANFJ-r1-dbb092d781c69da1.html) | `ANFJ-r1-dbb092d781c69da1` | `A4` | Joybus · MultiBoot · 4P Link |
+| `ANFJ` | [Monster Gate (Japan) (Rev 1)](Monster-Gate) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ANFJ-r1-dbb092d781c69da1.html) | `ANFJ-r1-dbb092d781c69da1` | `A4` | Joybus · MultiBoot · 4P Link |
 | `BUZE` | **Ultimate Arcade Games (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BUZE-r0-dbb2059433f630a3.html) | `BUZE-r0-dbb2059433f630a3` | `5M` | Joybus · MultiBoot · 4P Link |
 | `U32J` | [Zoku Bokura no Taiyou - Taiyou Shounen Django (Japan)](Zoku-Bokura-no-Taiyou-Taiyou-Shounen-Django-U32J) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/U32J-r0-dbdd96dc07d23f12.html) | `U32J-r0-dbdd96dc07d23f12` | `GB` | Joybus · MultiBoot · 4P Link · Wireless RFU |
-| `BSPI` | [Spider-Man 2 (Italy)](Spider-Man-2-BSPI) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSPI-r0-dc407969d773ada3.html) | `BSPI-r0-dc407969d773ada3` | `52` | Joybus · MultiBoot |
-| `B4SJ` | **Tennis no Ouji-sama 2004 - Stylish Silver (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B4SJ-r0-dc8b8d42d2822073.html) | `B4SJ-r0-dc8b8d42d2822073` | `A4` | Joybus · MultiBoot · 4P Link |
+| `BSPI` | [Spider-Man 2 (Italy)](Spider-Man-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSPI-r0-dc407969d773ada3.html) | `BSPI-r0-dc407969d773ada3` | `52` | Joybus · MultiBoot |
+| `B4SJ` | [Tennis no Ouji-sama 2004 - Stylish Silver (Japan)](Tennis-no-Ouji-sama-2004-Stylish-Silver) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B4SJ-r0-dc8b8d42d2822073.html) | `B4SJ-r0-dc8b8d42d2822073` | `A4` | Joybus · MultiBoot · 4P Link |
 | `BGZX` | **Madagascar (Europe) (Fr,De,Pt)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BGZX-r0-dc9fbf6d91bce59e.html) | `BGZX-r0-dc9fbf6d91bce59e` | `52` | Joybus · MultiBoot |
 | `AYPE` | **SEGA Arcade Gallery (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AYPE-r0-de0e0152d55666b2.html) | `AYPE-r0-de0e0152d55666b2` | `78` | Joybus · MultiBoot |
 | `BHTJ` | **Harry Potter to Azkaban no Shuujin (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BHTJ-r0-dea4a2254cfefd31.html) | `BHTJ-r0-dea4a2254cfefd31` | `13` | Joybus · MultiBoot · 4P Link |
@@ -1058,13 +862,13 @@ gbakit link dissect data/joybus-verification.json --json
 | `BHZE` | **2 Games in 1 - Hot Wheels - Velocity X + Hot Wheels - World Race (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BHZE-r0-df640e574ee25d92.html) | `BHZE-r0-df640e574ee25d92` | `78` | Joybus · MultiBoot · 4P Link |
 | `BLBX` | **2 Games in 1 - Brother Bear + The Lion King (Europe) (En,Fr,De,Es,It,Nl,Sv,Da)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BLBX-r0-df66803cabd01ddc.html) | `BLBX-r0-df66803cabd01ddc` | `4Q` | Joybus · MultiBoot |
 | `AVAJ` | **Tennis no Ouji-sama - Aim at the Victory! (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AVAJ-r0-dfaf7ba9610d9516.html) | `AVAJ-r0-dfaf7ba9610d9516` | `A4` | Joybus · MultiBoot · 4P Link |
-| `BH9P` | **Tony Hawk's American Sk8land (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BH9P-r0-dfb8d1c8d7f03c8d.html) | `BH9P-r0-dfb8d1c8d7f03c8d` | `52` | Joybus · MultiBoot |
+| `BH9P` | [Tony Hawk's American Sk8land (Europe)](Tony-Hawks-American-Sk8land) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BH9P-r0-dfb8d1c8d7f03c8d.html) | `BH9P-r0-dfb8d1c8d7f03c8d` | `52` | Joybus · MultiBoot |
 | `ABSE` | **Bomberman Tournament (USA, Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ABSE-r0-e02e6cc3e91f4f4c.html) | `ABSE-r0-e02e6cc3e91f4f4c` | `52` | Joybus · MultiBoot · 4P Link |
 | `B9TJ` | **Shark Tale (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B9TJ-r0-e0b43987b543b076.html) | `B9TJ-r0-e0b43987b543b076` | `C0` | Joybus · MultiBoot |
 | `AXVD` | [Pokemon - Rubin-Edition (Germany) (Rev 1)](Pokemon-Rubin-Edition-AXVD-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXVD-r1-e0b620d576bc503e.html) | `AXVD-r1-e0b620d576bc503e` | `01` | Joybus · MultiBoot · 4P Link |
 | `AR9E` | **Reign of Fire (USA) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AR9E-r0-e0deda4906e0b9da.html) | `AR9E-r0-e0deda4906e0b9da` | `6L` | Joybus · MultiBoot · 4P Link |
 | `BZPJ` | **Dr. Mario & Panel de Pon (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZPJ-r0-e19037166ae8e1e8.html) | `BZPJ-r0-e19037166ae8e1e8` | `01` | Joybus · MultiBoot · 4P Link |
-| `BT9X` | **Tak 2 - The Staff of Dreams (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BT9X-r0-e19b85875b4a07bb.html) | `BT9X-r0-e19b85875b4a07bb` | `78` | Joybus · MultiBoot |
+| `BT9X` | [Tak 2 - The Staff of Dreams (Europe) (En,Fr,De,Es,It)](Tak-2-The-Staff-of-Dreams) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BT9X-r0-e19b85875b4a07bb.html) | `BT9X-r0-e19b85875b4a07bb` | `78` | Joybus · MultiBoot |
 | `BZ5P` | **Final Fantasy V Advance (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZ5P-r0-e23fad60069bca42.html) | `BZ5P-r0-e23fad60069bca42` | `01` | Joybus · MultiBoot |
 | `B24J` | **Pokemon Fushigi no Dungeon - Aka no Kyuujotai (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B24J-r0-e2a2d8ada2383948.html) | `B24J-r0-e2a2d8ada2383948` | `01` | Joybus · MultiBoot |
 | `AXPI` | [Pokemon - Versione Zaffiro (Italy) (Rev 1)](Pokemon-Versione-Zaffiro-AXPI) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXPI-r1-e2f75b0ce7c55d5c.html) | `AXPI-r1-e2f75b0ce7c55d5c` | `01` | Joybus · MultiBoot · 4P Link |
@@ -1076,7 +880,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `ATIJ` | **Tennis no Ouji-sama - Genius Boys Academy (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ATIJ-r0-e5bc9daaa8e74f1a.html) | `ATIJ-r0-e5bc9daaa8e74f1a` | `A4` | Joybus · MultiBoot · 4P Link |
 | `AFEJ` | [Fire Emblem - Fuuin no Tsurugi (Japan)](Fire-Emblem-Rekka-no-Ken) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AFEJ-r0-e62288883544705b.html) | `AFEJ-r0-e62288883544705b` | `01` | Joybus · MultiBoot · 4P Link |
 | `BTDE` | **Pocket Dogs (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BTDE-r0-e69c1fa888129f01.html) | `BTDE-r0-e69c1fa888129f01` | `GG` | Joybus · MultiBoot · 4P Link |
-| `V49P` | [Drill Dozer (Europe) (En,Fr,De,Es,It) (Virtual Console)](Drill-Dozer-V49P) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/V49P-r0-e6cc0b5212ab52d5.html) | `V49P-r0-e6cc0b5212ab52d5` | `01` | Joybus · MultiBoot · 4P Link |
+| `V49P` | [Drill Dozer (Europe) (En,Fr,De,Es,It) (Virtual Console)](Drill-Dozer) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/V49P-r0-e6cc0b5212ab52d5.html) | `V49P-r0-e6cc0b5212ab52d5` | `01` | Joybus · MultiBoot · 4P Link |
 | `BHVP` | **Scurge - Hive (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BHVP-r0-e72807975f98e5ca.html) | `BHVP-r0-e72807975f98e5ca` | `S5` | Joybus · MultiBoot · 4P Link |
 | `A4XJ` | **Gachasute! Dino Device 2 - Dragon (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A4XJ-r0-e745c6b3dd7b5365.html) | `A4XJ-r0-e745c6b3dd7b5365` | `2N` | Joybus · MultiBoot · 4P Link |
 | `BFGE` | [Harvest Moon - More Friends of Mineral Town (USA)](Harvest-Moon-More-Friends-of-Mineral-Town-BFGE) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BFGE-r0-e754155f92b4809d.html) | `BFGE-r0-e754155f92b4809d` | `E9` | Joybus · MultiBoot |
@@ -1091,24 +895,24 @@ gbakit link dissect data/joybus-verification.json --json
 | `BHGP` | **Gunstar Future Heroes (Europe) (En,Ja,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BHGP-r0-e9a500841b5a56f2.html) | `BHGP-r0-e9a500841b5a56f2` | `8P` | Joybus · MultiBoot |
 | `AW7J` | **Minna no Shiiku Series 2 - Boku no Kuwagata (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AW7J-r0-e9b3653841d6bc1d.html) | `AW7J-r0-e9b3653841d6bc1d` | `BL` | Joybus · MultiBoot · 4P Link |
 | `ACBE` | **Car Battler Joe (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ACBE-r0-e9d2ea6862408043.html) | `ACBE-r0-e9d2ea6862408043` | `E9` | Joybus · MultiBoot · 4P Link |
-| `ALRE` | **LEGO Racers 2 (USA) (En,Fr)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ALRE-r0-ea2cf5aaa5df5841.html) | `ALRE-r0-ea2cf5aaa5df5841` | `5Q` | Joybus · MultiBoot · 4P Link |
+| `ALRE` | [LEGO Racers 2 (USA) (En,Fr)](LEGO-Racers-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ALRE-r0-ea2cf5aaa5df5841.html) | `ALRE-r0-ea2cf5aaa5df5841` | `5Q` | Joybus · MultiBoot · 4P Link |
 | `A5SJ` | [Oshare Wanko (Japan)](Oshare-Wanko) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A5SJ-r0-eb084aeb2974ee37.html) | `A5SJ-r0-eb084aeb2974ee37` | `BL` | Joybus · MultiBoot · 4P Link |
 | `BLYE` | **Lemony Snicket's A Series of Unfortunate Events (USA, Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BLYE-r0-eb0e2af0dffe04e1.html) | `BLYE-r0-eb0e2af0dffe04e1` | `52` | Joybus · MultiBoot · 4P Link |
 | `ACBJ` | **Gekitou! Car Battler Go!! (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ACBJ-r0-eb3a10e90dda5395.html) | `ACBJ-r0-eb3a10e90dda5395` | `99` | Joybus · MultiBoot · 4P Link |
-| `B4GJ` | **Tennis no Ouji-sama 2004 - Glorious Gold (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B4GJ-r0-ebe027f621b219cf.html) | `B4GJ-r0-ebe027f621b219cf` | `A4` | Joybus · MultiBoot · 4P Link |
+| `B4GJ` | [Tennis no Ouji-sama 2004 - Glorious Gold (Japan)](Tennis-no-Ouji-sama-2004-Glorious-Gold) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B4GJ-r0-ebe027f621b219cf.html) | `B4GJ-r0-ebe027f621b219cf` | `A4` | Joybus · MultiBoot · 4P Link |
 | `BGZH` | **Madagascar (Netherlands)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BGZH-r0-ec2b35208291538a.html) | `BGZH-r0-ec2b35208291538a` | `52` | Joybus · MultiBoot |
 | `BW5E` | **Combo Pack - Sonic Advance + Sonic Pinball Party (USA) (En,Ja,Fr,De,Es+En,Ja,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BW5E-r0-ec51663053a8b8df.html) | `BW5E-r0-ec51663053a8b8df` | `8P` | Joybus · MultiBoot · 4P Link |
 | `BCAZ` | **Cars (Europe) (Sv,No,Da,Fi)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BCAZ-r0-ece3c5e15d8ceafa.html) | `BCAZ-r0-ece3c5e15d8ceafa` | `78` | Joybus · MultiBoot |
-| `A3IJ` | [Boktai - The Sun Is in Your Hand (USA) (Sample)](Boktai-The-Sun-Is-in-Your-Hand) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A3IJ-r224-ecfc68885942fab1.html) | `A3IJ-r224-ecfc68885942fab1` | `GB` | Joybus · MultiBoot · 4P Link |
+| `A3IJ` | [Boktai - The Sun Is in Your Hand (USA) (Sample)](Boktai-The-Sun-Is-in-Your-Hand-A3IJ) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A3IJ-r224-ecfc68885942fab1.html) | `A3IJ-r224-ecfc68885942fab1` | `GB` | Joybus · MultiBoot · 4P Link |
 | `ALEE` | **Bruce Lee - Return of the Legend (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ALEE-r0-ecfd25e7b6f9d5c5.html) | `ALEE-r0-ecfd25e7b6f9d5c5` | `7D` | Joybus · MultiBoot |
-| `A9QJ` | **Kururin Paradise (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A9QJ-r0-ed9bac12fe065d11.html) | `A9QJ-r0-ed9bac12fe065d11` | `01` | Joybus · MultiBoot · 4P Link |
+| `A9QJ` | [Kururin Paradise (Japan)](Kururin-Paradise) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A9QJ-r0-ed9bac12fe065d11.html) | `A9QJ-r0-ed9bac12fe065d11` | `01` | Joybus · MultiBoot · 4P Link |
 | `AWUP` | **Sabre Wulf (Europe) (En,Fr,De)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AWUP-r0-edcb010dd8ad83bb.html) | `AWUP-r0-edcb010dd8ad83bb` | `78` | Joybus · MultiBoot |
 | `RZWE` | [WarioWare - Twisted! (USA, Australia)](WarioWare-Twisted) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/RZWE-r0-ee1f05e0dde1ca1c.html) | `RZWE-r0-ee1f05e0dde1ca1c` | `01` | Joybus · MultiBoot |
 | `????` | **ee716c7032fa75b0** | `` | `01` | Joybus |
 | `BGZJ` | **Madagascar (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BGZJ-r0-ee89d36e50be4099.html) | `BGZJ-r0-ee89d36e50be4099` | `B2` | Joybus · MultiBoot |
 | `BPRD` | [Pokemon - Feuerrote Edition (Germany)](Pokemon-Feuerrote-Edition) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BPRD-r0-eed4fb0242bcbb6e.html) | `BPRD-r0-eed4fb0242bcbb6e` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
-| `AVEE` | **Ultimate Beach Soccer (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AVEE-r0-eed58607e7c099dc.html) | `AVEE-r0-eed58607e7c099dc` | `6U` | Joybus · MultiBoot |
-| `AL4E` | **DemiKids - Light Version (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AL4E-r0-ef4c3e3d2147505a.html) | `AL4E-r0-ef4c3e3d2147505a` | `EB` | Joybus · MultiBoot · 4P Link |
+| `AVEE` | [Ultimate Beach Soccer (USA)](Ultimate-Beach-Soccer) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AVEE-r0-eed58607e7c099dc.html) | `AVEE-r0-eed58607e7c099dc` | `6U` | Joybus · MultiBoot |
+| `AL4E` | [DemiKids - Light Version (USA)](DemiKids-Light-Version) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AL4E-r0-ef4c3e3d2147505a.html) | `AL4E-r0-ef4c3e3d2147505a` | `EB` | Joybus · MultiBoot · 4P Link |
 | `BD4E` | [Crash Bandicoot Purple - Ripto's Rampage (USA)](Crash-Bandicoot-Purple-Riptos-Rampage) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BD4E-r0-ef59bc4de5806ba1.html) | `BD4E-r0-ef59bc4de5806ba1` | `7D` | Joybus · MultiBoot · 4P Link |
 | `BZCE` | **Suite Life of Zack & Cody, The - Tipton Caper (USA) (En,Fr)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZCE-r0-ef9a36641e738c4a.html) | `BZCE-r0-ef9a36641e738c4a` | `4Q` | Joybus · 4P Link |
 | `BMXJ` | [Metroid - Zero Mission (Japan) (Virtual Console)](Metroid-Zero-Mission-BMXJ-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMXJ-r0-f082be55a3e233d4.html) | `BMXJ-r0-f082be55a3e233d4` | `01` | Joybus · MultiBoot · 4P Link |
@@ -1117,7 +921,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `AE7E` | [Fire Emblem (USA, Australia)](Fire-Emblem) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AE7E-r0-f1200d19771b366b.html) | `AE7E-r0-f1200d19771b366b` | `01` | Joybus · MultiBoot · 4P Link |
 | `BODE` | **Oddworld - Munch's Oddysee (USA, Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BODE-r0-f172f3cadf5e084f.html) | `BODE-r0-f172f3cadf5e084f` | `78` | Joybus · MultiBoot |
 | `BZ3P` | **Megaman Zero 3 (Europe) (Virtual Console)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZ3P-r0-f1a47e675e91a0c3.html) | `BZ3P-r0-f1a47e675e91a0c3` | `08` | Joybus · MultiBoot · 4P Link |
-| `BLRJ` | **Lord of the Rings, The - Ou no Kikan (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BLRJ-r0-f250158fe77e6a26.html) | `BLRJ-r0-f250158fe77e6a26` | `13` | Joybus · MultiBoot · 4P Link |
+| `BLRJ` | [Lord of the Rings, The - Ou no Kikan (Japan)](Lord-of-the-Rings-The-Ou-no-Kikan) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BLRJ-r0-f250158fe77e6a26.html) | `BLRJ-r0-f250158fe77e6a26` | `13` | Joybus · MultiBoot · 4P Link |
 | `BZMJ` | **Zelda no Densetsu - Fushigi no Boushi (Japan) (Demo) (Kiosk, GameCube)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZMJ-r0-f2e91f7f9950ae84.html) | `BZMJ-r0-f2e91f7f9950ae84` | `01` | Joybus · MultiBoot · 4P Link |
 | `B8ME` | [Mario Party Advance (USA) (Virtual Console)](Mario-Party-Advance) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B8ME-r0-f306036d138eee83.html) | `B8ME-r0-f306036d138eee83` | `01` | Joybus · MultiBoot · 4P Link |
 | `BUYP` | **Ant Bully, The (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BUYP-r0-f3092e3e2da1f3e2.html) | `BUYP-r0-f3092e3e2da1f3e2` | `5D` | Joybus · MultiBoot · 4P Link |
@@ -1128,7 +932,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `BURE` | **Paws & Claws - Pet Resort (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BURE-r0-f40310c87c739f33.html) | `BURE-r0-f40310c87c739f33` | `78` | Joybus · MultiBoot |
 | `BY6E` | **Yu-Gi-Oh! - Ultimate Masters - World Championship Tournament 2006 (USA) (En,Ja,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BY6E-r0-f405c620da05a817.html) | `BY6E-r0-f405c620da05a817` | `A4` | Joybus · MultiBoot · 4P Link |
 | `BM7X` | **Madagascar - Operation Penguin (Europe) (Fr,De)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BM7X-r0-f410c3b3273220f7.html) | `BM7X-r0-f410c3b3273220f7` | `52` | Joybus · MultiBoot |
-| `AS4E` | **Shrek - Swamp Kart Speedway (USA) (En,Fr,De,Es,It,Nl) (Rev 1)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AS4E-r1-f429b77fbbac75ca.html) | `AS4E-r1-f429b77fbbac75ca` | `6S` | Joybus · MultiBoot · 4P Link |
+| `AS4E` | [Shrek - Swamp Kart Speedway (USA) (En,Fr,De,Es,It,Nl) (Rev 1)](Shrek-Swamp-Kart-Speedway) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AS4E-r1-f429b77fbbac75ca.html) | `AS4E-r1-f429b77fbbac75ca` | `6S` | Joybus · MultiBoot · 4P Link |
 | `AEEE` | **Ballistic - Ecks vs. Sever (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AEEE-r0-f4ce2962ef8e9a87.html) | `AEEE-r0-f4ce2962ef8e9a87` | `6L` | Joybus · MultiBoot · 4P Link |
 | `BMGE` | [Mario Golf - Advance Tour (USA) (Virtual Console)](Mario-Golf-Advance-Tour-BMGE-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMGE-r0-f505c6409f36e1c4.html) | `BMGE-r0-f505c6409f36e1c4` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `BM2J` | [Momotarou Dentetsu G - Gold Deck o Tsukure! (Japan)](Momotarou-Dentetsu-G-Gold-Deck-o-Tsukure) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BM2J-r0-f5853a1d314d9f53.html) | `BM2J-r0-f5853a1d314d9f53` | `18` | Joybus · MultiBoot · 4P Link · Wireless RFU |
@@ -1145,7 +949,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `AYDP` | **Yu-Gi-Oh! - Dungeon Dice Monsters (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AYDP-r0-f7809568ca8d8648.html) | `AYDP-r0-f7809568ca8d8648` | `A4` | Joybus · MultiBoot · 4P Link |
 | `BPGS` | [Pokemon - Edicion Verde Hoja (Spain)](Pokemon-Edicion-Verde-Hoja) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BPGS-r0-f8908e0bd32cf270.html) | `BPGS-r0-f8908e0bd32cf270` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `BJKE` | **Juka and the Monophonic Menace (USA) (En,Fr,Es)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BJKE-r0-f8b190797f13f811.html) | `BJKE-r0-f8b190797f13f811` | `S5` | Joybus · 4P Link |
-| `AIEJ` | **Isseki Hatchou - Kore 1ppon de 8shurui! (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AIEJ-r0-f8d2857075b2de7b.html) | `AIEJ-r0-f8d2857075b2de7b` | `A4` | Joybus · MultiBoot · 4P Link |
+| `AIEJ` | [Isseki Hatchou - Kore 1ppon de 8shurui! (Japan)](Isseki-Hatchou-Kore-1ppon-de-8shurui) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AIEJ-r0-f8d2857075b2de7b.html) | `AIEJ-r0-f8d2857075b2de7b` | `A4` | Joybus · MultiBoot · 4P Link |
 | `A3EJ` | **Bakuten Shoot Beyblade 2002 - Gekisen! Team Battle!! Kouryuu no Shou - Daichi Hen (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A3EJ-r0-f8f50e0e49438f4b.html) | `A3EJ-r0-f8f50e0e49438f4b` | `18` | Joybus · MultiBoot · 4P Link |
 | `BDGE` | [Digimon Racing (USA) (En,Fr,De,Es,It)](Digimon-Racing) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BDGE-r0-f955ffeb7bed54f7.html) | `BDGE-r0-f955ffeb7bed54f7` | `B2` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `B4BJ` | **Rockman EXE 4 - Tournament Blue Moon (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B4BJ-r0-f976a84ef226e47d.html) | `B4BJ-r0-f976a84ef226e47d` | `08` | Joybus · MultiBoot · 4P Link |
@@ -1160,7 +964,7 @@ gbakit link dissect data/joybus-verification.json --json
 | `BF2D` | **Cosmo & Wanda - Wenn Elfen Helfen! - Das Schattenduell (Germany)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BF2D-r0-fb967e22feda4c81.html) | `BF2D-r0-fb967e22feda4c81` | `78` | Joybus |
 | `BCAX` | **Cars (Europe) (Fr,Nl)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BCAX-r0-fbda2214c8a94361.html) | `BCAX-r0-fbda2214c8a94361` | `78` | Joybus · MultiBoot |
 | `AGSI` | **Golden Sun (Italy)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AGSI-r0-fc6ef60c1c271de7.html) | `AGSI-r0-fc6ef60c1c271de7` | `01` | Joybus · MultiBoot · 4P Link |
-| `BMXE` | [Metroid - Zero Mission (USA)](Metroid-Zero-Mission-BMXE-3) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMXE-r0-fc94f65380b65b87.html) | `BMXE-r0-fc94f65380b65b87` | `01` | Joybus · MultiBoot · 4P Link |
+| `BMXE` | [Metroid - Zero Mission (USA)](Metroid-Zero-Mission-BMXE-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMXE-r0-fc94f65380b65b87.html) | `BMXE-r0-fc94f65380b65b87` | `01` | Joybus · MultiBoot · 4P Link |
 | `BQPE` | **Kim Possible 3 - Team Possible (USA) (En,Fr)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BQPE-r0-fcfd38827038c5d4.html) | `BQPE-r0-fcfd38827038c5d4` | `4Q` | Joybus · MultiBoot · 4P Link |
 | `BU2E` | **2 Games in 1 - SpongeBob SquarePants - Battle for Bikini Bottom + Nicktoons - Freeze Frame Frenzy (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BU2E-r0-fd3a8e2d1222b9f8.html) | `BU2E-r0-fd3a8e2d1222b9f8` | `78` | Joybus · MultiBoot |
 | `A2UJ` | [Mother 1+2 (Japan)](Mother-1-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A2UJ-r0-fd444702f465698e.html) | `A2UJ-r0-fd444702f465698e` | `01` | Joybus · MultiBoot |
@@ -1168,9 +972,9 @@ gbakit link dissect data/joybus-verification.json --json
 | `BF6E` | **FIFA Soccer 06 (USA, Europe) (En,Fr,De,Es,It,Nl)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BF6E-r0-fd822d9b835158da.html) | `BF6E-r0-fd822d9b835158da` | `69` | Joybus · MultiBoot · 4P Link |
 | `BZ4E` | [Final Fantasy IV Advance (USA)](Final-Fantasy-IV-Advance) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BZ4E-r0-fdc7a48c4cf22746.html) | `BZ4E-r0-fdc7a48c4cf22746` | `01` | Joybus · MultiBoot |
 | `BCAI` | **Cars - Motori Ruggenti (Italy)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BCAI-r0-fdda6791920c9ab2.html) | `BCAI-r0-fdda6791920c9ab2` | `78` | Joybus · MultiBoot |
-| `A6RE` | **Shifting Gears - Road Trip (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A6RE-r0-fe8256ea951832bf.html) | `A6RE-r0-fe8256ea951832bf` | `5Z` | Joybus · MultiBoot · 4P Link |
+| `A6RE` | [Shifting Gears - Road Trip (USA)](Shifting-Gears-Road-Trip) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A6RE-r0-fe8256ea951832bf.html) | `A6RE-r0-fe8256ea951832bf` | `5Z` | Joybus · MultiBoot · 4P Link |
 | `BMHJ` | **Medal of Honor Advance (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMHJ-r0-fe9cc7ce1702b1a0.html) | `BMHJ-r0-fe9cc7ce1702b1a0` | `13` | Joybus · MultiBoot · 4P Link |
-| `BMME` | **Scooby-Doo! - Mystery Mayhem (USA) (En,Fr)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMME-r0-feb46a26569f4fbb.html) | `BMME-r0-feb46a26569f4fbb` | `78` | Joybus · MultiBoot |
+| `BMME` | [Scooby-Doo! - Mystery Mayhem (USA) (En,Fr)](Scooby-Doo-Mystery-Mayhem) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMME-r0-feb46a26569f4fbb.html) | `BMME-r0-feb46a26569f4fbb` | `78` | Joybus · MultiBoot |
 | `BQ7X` | **Monster House (Europe) (En,Fr,De,Es)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BQ7X-r0-ff1a8f57761b12c1.html) | `BQ7X-r0-ff1a8f57761b12c1` | `78` | Joybus · MultiBoot · 4P Link |
 | `AQCJ` | **Combat Choro Q - Advance Daisakusen (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AQCJ-r0-ff2a0408d0c01364.html) | `AQCJ-r0-ff2a0408d0c01364` | `A7` | Joybus · MultiBoot |
 | `B4OX` | [Sims 2, The - Pets (Europe) (En,Fr,De,Es,It,Nl)](Sims-2-The-Pets) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B4OX-r0-ff7ba5c9a372373c.html) | `B4OX-r0-ff7ba5c9a372373c` | `69` | Joybus · MultiBoot · 4P Link |

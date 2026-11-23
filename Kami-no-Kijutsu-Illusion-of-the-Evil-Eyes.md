@@ -1,6 +1,6 @@
 # Kami no Kijutsu - Illusion of the Evil Eyes
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AG2J-r0-c86a3caf38fdf871.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AG2J-r0-c86a3caf38fdf871.html)** · **[Save Format Map](Kami-no-Kijutsu-Illusion-of-the-Evil-Eyes-Save-map)**
 
 - **Full Release Title:** Kami no Kijutsu - Illusion of the Evil Eyes (Japan)
 - **Game Code / Family:** `AG2J` / `AG2`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/AG2J-r0-c86a3caf38fdf871-boot.png) ![Loaded](screenshots/AG2J-r0-c86a3caf38fdf871-loaded.png) ![Live VRAM Tiles](screenshots/AG2J-r0-c86a3caf38fdf871-vram.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Kami no Kijutsu - Illusion of the Evil Eyes Save Map](Kami-no-Kijutsu-Illusion-of-the-Evil-Eyes-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/kami-no-kijutsu-illusion-of-the-evil-eyes/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

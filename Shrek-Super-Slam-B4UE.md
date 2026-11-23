@@ -1,6 +1,6 @@
 # Shrek - Super Slam
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/B4UE-r0-429d12571575453a.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/B4UE-r0-429d12571575453a.html)** · **[Save Format Map](Shrek-Super-Slam-B4UE-Save-map)**
 
 - **Full Release Title:** Shrek - Super Slam (USA)
 - **Game Code / Family:** `B4UE` / `B4U`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/B4UE-r0-429d12571575453a-boot.png) ![Loaded](screenshots/B4UE-r0-429d12571575453a-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Shrek - Super Slam Save Map](Shrek-Super-Slam-B4UE-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/shrek-super-slam-b4ue/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

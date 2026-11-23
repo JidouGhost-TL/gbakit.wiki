@@ -1,0 +1,40 @@
+# Shifting Gears - Road Trip
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A6RE-r0-fe8256ea951832bf.html)** · **[Save Format Map](Shifting-Gears-Road-Trip-Save-map)**
+
+- **Full Release Title:** Shifting Gears - Road Trip (USA)
+- **Game Code / Family:** `A6RE` / `A6R`
+- **Release Key:** `A6RE-r0-fe8256ea951832bf`
+- **Engine / SDK Community:** `comm-011`
+- **Battery Save Media:** `SRAM 256K`
+
+## Screenshots
+
+![Boot](screenshots/A6RE-r0-fe8256ea951832bf-boot.png) ![Loaded](screenshots/A6RE-r0-fe8256ea951832bf-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Shifting Gears - Road Trip Save Map](Shifting-Gears-Road-Trip-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/shifting-gears-road-trip/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `1904` · RLE (`0x30`): `1384` · Compressed Pointer Tables: `19` · SDK Save Tags: `SRAM_F_V102`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0365ec`, `0x03669c`, `0x036710` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x036610`, `0x0371cc`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x037778`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x0377b0`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x03771c`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x03777c`
+- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0x037464`
+- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0x037480`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x03743c`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x037780`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x049b30`, `0x05880e`, `0x06ba04`, `0x08a22a`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

@@ -1,6 +1,6 @@
 # Famicom Mini 16 - Dig Dug
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FDDJ-r0-9a7acb4a1d48fc34.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FDDJ-r0-9a7acb4a1d48fc34.html)** · **[Save Format Map](Famicom-Mini-16-Dig-Dug-Save-map)**
 
 - **Full Release Title:** Famicom Mini 16 - Dig Dug (Japan)
 - **Game Code / Family:** `FDDJ` / `FDD`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/FDDJ-r0-9a7acb4a1d48fc34-boot.png) ![Loaded](screenshots/FDDJ-r0-9a7acb4a1d48fc34-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Famicom Mini 16 - Dig Dug Save Map](Famicom-Mini-16-Dig-Dug-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/famicom-mini-16-dig-dug/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Communication & Multiplayer Capabilities
 

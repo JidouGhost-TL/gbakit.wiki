@@ -1,0 +1,32 @@
+# Space Hexcite - Maetel Legend EX
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AJSJ-r0-f32aedfb0669ac9e.html)** · **[Save Format Map](Space-Hexcite-Maetel-Legend-EX-Save-map)**
+
+- **Full Release Title:** Space Hexcite - Maetel Legend EX (Japan)
+- **Game Code / Family:** `AJSJ` / `AJS`
+- **Release Key:** `AJSJ-r0-f32aedfb0669ac9e`
+- **Engine / SDK Community:** `comm-004`
+- **Battery Save Media:** `SRAM 256K`
+
+## Screenshots
+
+![Boot](screenshots/AJSJ-r0-f32aedfb0669ac9e-boot.png) ![Loaded](screenshots/AJSJ-r0-f32aedfb0669ac9e-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Space Hexcite - Maetel Legend EX Save Map](Space-Hexcite-Maetel-Legend-EX-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/space-hexcite-maetel-legend-ex/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `90` · RLE (`0x30`): `0` · Compressed Pointer Tables: `6` · SDK Save Tags: `SRAM_V111`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0009a8`, `0x0009e4`, `0x000ad0` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x000ae0`, `0x001380`, `0x0013e4`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x01705e`, `0x0d32e0`, `0x15e2e4`, `0x168718`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

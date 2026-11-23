@@ -1,6 +1,6 @@
 # Fantastic 4 - Flame On
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BH4E-r0-76617921c67e554e.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BH4E-r0-76617921c67e554e.html)** · **[Save Format Map](Fantastic-4-Flame-On-BH4E-Save-map)**
 
 - **Full Release Title:** Fantastic 4 - Flame On (USA)
 - **Game Code / Family:** `BH4E` / `BH4`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/BH4E-r0-76617921c67e554e-boot.png) ![Loaded](screenshots/BH4E-r0-76617921c67e554e-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Fantastic 4 - Flame On Save Map](Fantastic-4-Flame-On-BH4E-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/fantastic-4-flame-on-bh4e/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

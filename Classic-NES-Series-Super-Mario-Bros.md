@@ -1,6 +1,6 @@
 # Classic NES Series - Super Mario Bros.
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FSME-r0-5e8ee5d663a77676.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FSME-r0-5e8ee5d663a77676.html)** · **[Save Format Map](Classic-NES-Series-Super-Mario-Bros-Save-map)**
 
 - **Full Release Title:** Classic NES Series - Super Mario Bros. (USA, Europe)
 - **Game Code / Family:** `FSME` / `FSM`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/FSME-r0-5e8ee5d663a77676-boot.png) ![Loaded](screenshots/FSME-r0-5e8ee5d663a77676-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Classic NES Series - Super Mario Bros. Save Map](Classic-NES-Series-Super-Mario-Bros-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/classic-nes-series-super-mario-bros/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Communication & Multiplayer Capabilities
 

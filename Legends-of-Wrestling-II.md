@@ -1,6 +1,6 @@
 # Legends of Wrestling II
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A2LE-r0-07ebf45c939725cb.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A2LE-r0-07ebf45c939725cb.html)** · **[Save Format Map](Legends-of-Wrestling-II-Save-map)**
 
 - **Full Release Title:** Legends of Wrestling II (USA, Europe)
 - **Game Code / Family:** `A2LE` / `A2L`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/A2LE-r0-07ebf45c939725cb-boot.png) ![Loaded](screenshots/A2LE-r0-07ebf45c939725cb-loaded.png) ![Live VRAM Tiles](screenshots/A2LE-r0-07ebf45c939725cb-vram.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Legends of Wrestling II Save Map](Legends-of-Wrestling-II-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/legends-of-wrestling-ii/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

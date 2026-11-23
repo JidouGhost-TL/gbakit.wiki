@@ -1,6 +1,6 @@
 # Classic NES Series - Pac-Man
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FP7E-r0-e5dd09eb171d1081.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FP7E-r0-e5dd09eb171d1081.html)** · **[Save Format Map](Classic-NES-Series-Pac-Man-Save-map)**
 
 - **Full Release Title:** Classic NES Series - Pac-Man (USA, Europe)
 - **Game Code / Family:** `FP7E` / `FP7`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/FP7E-r0-e5dd09eb171d1081-boot.png) ![Loaded](screenshots/FP7E-r0-e5dd09eb171d1081-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Classic NES Series - Pac-Man Save Map](Classic-NES-Series-Pac-Man-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/classic-nes-series-pac-man/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Communication & Multiplayer Capabilities
 

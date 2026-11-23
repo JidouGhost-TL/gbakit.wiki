@@ -1,6 +1,6 @@
 # Digimon Racing
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BDGE-r0-f955ffeb7bed54f7.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BDGE-r0-f955ffeb7bed54f7.html)** · **[Save Format Map](Digimon-Racing-Save-map)**
 
 - **Full Release Title:** Digimon Racing (USA) (En,Fr,De,Es,It)
 - **Game Code / Family:** `BDGE` / `BDG`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/BDGE-r0-f955ffeb7bed54f7-boot.png) ![Loaded](screenshots/BDGE-r0-f955ffeb7bed54f7-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Digimon Racing Save Map](Digimon-Racing-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/digimon-racing/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

@@ -1,20 +1,12 @@
 # Metroid - Zero Mission
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMXE-r0-fc94f65380b65b87.html)** · **[Save Format Map](Metroid-Zero-Mission-BMXE-2-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMXE-r0-ac4dd992dbad8823.html)**
 
-- **Full Release Title:** Metroid - Zero Mission (USA)
+- **Full Release Title:** Metroid - Zero Mission (USA) (Virtual Console)
 - **Game Code / Family:** `BMXE` / `BMX`
-- **Release Key:** `BMXE-r0-fc94f65380b65b87`
+- **Release Key:** `BMXE-r0-ac4dd992dbad8823`
 - **Engine / SDK Community:** `comm-047`
 - **Battery Save Media:** `SRAM 256K`
-
-## Battery Save Format
-
-Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Metroid - Zero Mission Save Map](Metroid-Zero-Mission-BMXE-2-Save-map)**.
-
-- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/metroid-zero-mission-bmxe-2/save-format.json)
-- **Confidence:** `HIGH`
-- **Mapped Fields:** `5` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
 ## Assets, Graphics & Audio
 

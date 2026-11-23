@@ -1,6 +1,6 @@
 # Famicom Mini 06 - Pac-Man
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FPMJ-r0-526150cadcb7a5a9.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FPMJ-r0-526150cadcb7a5a9.html)** · **[Save Format Map](Famicom-Mini-06-Pac-Man-Save-map)**
 
 - **Full Release Title:** Famicom Mini 06 - Pac-Man (Japan) (En)
 - **Game Code / Family:** `FPMJ` / `FPM`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/FPMJ-r0-526150cadcb7a5a9-boot.png) ![Loaded](screenshots/FPMJ-r0-526150cadcb7a5a9-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Famicom Mini 06 - Pac-Man Save Map](Famicom-Mini-06-Pac-Man-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/famicom-mini-06-pac-man/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Communication & Multiplayer Capabilities
 

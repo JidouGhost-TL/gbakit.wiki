@@ -1,6 +1,6 @@
 # Hajime no Ippo - The Fighting!
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A2HJ-r0-5cbc2753a76523a7.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A2HJ-r0-5cbc2753a76523a7.html)** · **[Save Format Map](Hajime-no-Ippo-The-Fighting-Save-map)**
 
 - **Full Release Title:** Hajime no Ippo - The Fighting! (Japan)
 - **Game Code / Family:** `A2HJ` / `A2H`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/A2HJ-r0-5cbc2753a76523a7-boot.png) ![Loaded](screenshots/A2HJ-r0-5cbc2753a76523a7-loaded.png) ![Live VRAM Tiles](screenshots/A2HJ-r0-5cbc2753a76523a7-vram.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Hajime no Ippo - The Fighting! Save Map](Hajime-no-Ippo-The-Fighting-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/hajime-no-ippo-the-fighting/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

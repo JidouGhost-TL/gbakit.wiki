@@ -1,6 +1,6 @@
 # Classic NES Series - Dr. Mario
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FDME-r0-0c8e7923a5fbb99f.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FDME-r0-0c8e7923a5fbb99f.html)** · **[Save Format Map](Classic-NES-Series-Dr-Mario-Save-map)**
 
 - **Full Release Title:** Classic NES Series - Dr. Mario (USA, Europe)
 - **Game Code / Family:** `FDME` / `FDM`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/FDME-r0-0c8e7923a5fbb99f-boot.png) ![Loaded](screenshots/FDME-r0-0c8e7923a5fbb99f-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Classic NES Series - Dr. Mario Save Map](Classic-NES-Series-Dr-Mario-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/classic-nes-series-dr-mario/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Communication & Multiplayer Capabilities
 

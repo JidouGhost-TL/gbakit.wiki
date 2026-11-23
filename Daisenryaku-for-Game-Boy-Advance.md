@@ -1,0 +1,31 @@
+# Daisenryaku for Game Boy Advance
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/ADSJ-r0-41fbc76313475068.html)** · **[Save Format Map](Daisenryaku-for-Game-Boy-Advance-Save-map)**
+
+- **Full Release Title:** Daisenryaku for Game Boy Advance (Japan)
+- **Game Code / Family:** `ADSJ` / `ADS`
+- **Release Key:** `ADSJ-r0-41fbc76313475068`
+- **Engine / SDK Community:** `comm-009`
+- **Battery Save Media:** `Flash 512K`
+
+## Screenshots
+
+![Boot](screenshots/ADSJ-r0-41fbc76313475068-boot.png) ![Loaded](screenshots/ADSJ-r0-41fbc76313475068-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Daisenryaku for Game Boy Advance Save Map](Daisenryaku-for-Game-Boy-Advance-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/daisenryaku-for-game-boy-advance/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `51` · RLE (`0x30`): `3` · Compressed Pointer Tables: `3` · SDK Save Tags: `FLASH_V126`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x02aa98`, `0x02ab78`, `0x02abc0` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x02ad44`, `0x0352bc`, `0x0373e8`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

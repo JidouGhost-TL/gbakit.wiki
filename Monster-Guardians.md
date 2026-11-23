@@ -1,0 +1,32 @@
+# Monster Guardians
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AMNJ-r0-5e9225a73f1f753f.html)** · **[Save Format Map](Monster-Guardians-Save-map)**
+
+- **Full Release Title:** Monster Guardians (Japan)
+- **Game Code / Family:** `AMNJ` / `AMN`
+- **Release Key:** `AMNJ-r0-5e9225a73f1f753f`
+- **Engine / SDK Community:** `comm-004`
+- **Battery Save Media:** `SRAM 256K`
+
+## Screenshots
+
+![Boot](screenshots/AMNJ-r0-5e9225a73f1f753f-boot.png) ![Loaded](screenshots/AMNJ-r0-5e9225a73f1f753f-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Monster Guardians Save Map](Monster-Guardians-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/monster-guardians/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_V110`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x00fff0`, `0x010190`, `0x0101fc` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0101f4`, `0x089584`, `0x08b41c`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0ea28c`, `0x1248ce`, `0x13848c`, `0x1497ca`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

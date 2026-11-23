@@ -1,0 +1,32 @@
+# BB Ball
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A8LJ-r0-a0f2ec393d391ab7.html)** · **[Save Format Map](BB-Ball-Save-map)**
+
+- **Full Release Title:** BB Ball (Japan)
+- **Game Code / Family:** `A8LJ` / `A8L`
+- **Release Key:** `A8LJ-r0-a0f2ec393d391ab7`
+- **Engine / SDK Community:** `comm-001`
+- **Battery Save Media:** `SRAM 256K`
+
+## Screenshots
+
+![Boot](screenshots/A8LJ-r0-a0f2ec393d391ab7-boot.png) ![Loaded](screenshots/A8LJ-r0-a0f2ec393d391ab7-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[BB Ball Save Map](BB-Ball-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/bb-ball/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `174` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_F_V103`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x03afe8`, `0x03b17c`, `0x03b1d8` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x03b1d0`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0d4e7c`, `0x0d7504`, `0x0eb4c2`, `0x12b21e`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

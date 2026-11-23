@@ -1,6 +1,6 @@
 # Famicom Mini 14 - Wrecking Crew
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FWCJ-r0-156b442e17cfa1c5.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FWCJ-r0-156b442e17cfa1c5.html)** · **[Save Format Map](Famicom-Mini-14-Wrecking-Crew-Save-map)**
 
 - **Full Release Title:** Famicom Mini 14 - Wrecking Crew (Japan)
 - **Game Code / Family:** `FWCJ` / `FWC`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/FWCJ-r0-156b442e17cfa1c5-boot.png) ![Loaded](screenshots/FWCJ-r0-156b442e17cfa1c5-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Famicom Mini 14 - Wrecking Crew Save Map](Famicom-Mini-14-Wrecking-Crew-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/famicom-mini-14-wrecking-crew/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Communication & Multiplayer Capabilities
 

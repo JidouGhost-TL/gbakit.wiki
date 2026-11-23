@@ -1,6 +1,6 @@
 # Famicom Mini 30 - SD Gundam World - Gachapon Senshi Scramble Wars
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FSDJ-r0-d378703b348fe5bc.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/FSDJ-r0-d378703b348fe5bc.html)** · **[Save Format Map](Famicom-Mini-30-SD-Gundam-World-Gachapon-Senshi-Scramble-Wars-Save-map)**
 
 - **Full Release Title:** Famicom Mini 30 - SD Gundam World - Gachapon Senshi Scramble Wars (Japan)
 - **Game Code / Family:** `FSDJ` / `FSD`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/FSDJ-r0-d378703b348fe5bc-boot.png) ![Loaded](screenshots/FSDJ-r0-d378703b348fe5bc-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Famicom Mini 30 - SD Gundam World - Gachapon Senshi Scramble Wars Save Map](Famicom-Mini-30-SD-Gundam-World-Gachapon-Senshi-Scramble-Wars-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/famicom-mini-30-sd-gundam-world-gachapon-senshi-scramble-wars/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Communication & Multiplayer Capabilities
 

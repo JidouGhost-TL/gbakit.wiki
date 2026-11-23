@@ -1,10 +1,10 @@
 # Mario Golf - Advance Tour
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMGP-r0-60c67a6b5026e140.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMGP-r0-a419aba177fb5497.html)**
 
-- **Full Release Title:** Mario Golf - Advance Tour (Europe) (Virtual Console)
+- **Full Release Title:** Mario Golf - Advance Tour (Europe)
 - **Game Code / Family:** `BMGP` / `BMG`
-- **Release Key:** `BMGP-r0-60c67a6b5026e140`
+- **Release Key:** `BMGP-r0-a419aba177fb5497`
 - **Engine / SDK Community:** `comm-046`
 - **Battery Save Media:** `SRAM 256K`
 

@@ -1,6 +1,6 @@
 # Oshare Wanko
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A5SJ-r0-eb084aeb2974ee37.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A5SJ-r0-eb084aeb2974ee37.html)** · **[Save Format Map](Oshare-Wanko-Save-map)**
 
 - **Full Release Title:** Oshare Wanko (Japan)
 - **Game Code / Family:** `A5SJ` / `A5S`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/A5SJ-r0-eb084aeb2974ee37-boot.png) ![Loaded](screenshots/A5SJ-r0-eb084aeb2974ee37-loaded.png) ![Live VRAM Tiles](screenshots/A5SJ-r0-eb084aeb2974ee37-vram.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Oshare Wanko Save Map](Oshare-Wanko-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/oshare-wanko/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

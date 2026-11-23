@@ -1,0 +1,30 @@
+# Legend of Zelda, The - The Minish Cap
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BZME-r0-bedc74df62755f70.html)** · **[Save Format Map](Legend-of-Zelda-The-The-Minish-Cap-Save-map)**
+
+- **Full Release Title:** Legend of Zelda, The - The Minish Cap (USA)
+- **Game Code / Family:** `BZME` / `BZM`
+- **Release Key:** `BZME-r0-bedc74df62755f70`
+- **Engine / SDK Community:** `comm-001`
+- **Battery Save Media:** `EEPROM 64K`
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Legend of Zelda, The - The Minish Cap Save Map](Legend-of-Zelda-The-The-Minish-Cap-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/legend-of-zelda-the-the-minish-cap/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `1394` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V124`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x139c0c` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x138a00`, `0x138a14`, `0x138fac`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x307128`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x307224`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x1a7bd0`, `0x34d656`, `0x45f3c8`, `0x484b4e`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

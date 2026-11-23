@@ -1,6 +1,6 @@
 # Shimura Ken no Baka Tonosama - Bakushou Tenka Touitsu Game
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A64J-r0-fa0f36f5b4418aff.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A64J-r0-fa0f36f5b4418aff.html)** · **[Save Format Map](Shimura-Ken-no-Baka-Tonosama-Bakushou-Tenka-Touitsu-Game-Save-map)**
 
 - **Full Release Title:** Shimura Ken no Baka Tonosama - Bakushou Tenka Touitsu Game (Japan)
 - **Game Code / Family:** `A64J` / `A64`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Live VRAM Tiles](screenshots/A64J-r0-fa0f36f5b4418aff-vram.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Shimura Ken no Baka Tonosama - Bakushou Tenka Touitsu Game Save Map](Shimura-Ken-no-Baka-Tonosama-Bakushou-Tenka-Touitsu-Game-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/shimura-ken-no-baka-tonosama-bakushou-tenka-touitsu-game/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 
