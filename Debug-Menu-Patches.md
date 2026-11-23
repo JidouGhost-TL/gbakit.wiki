@@ -1,6 +1,6 @@
-# Clean-Room Verified GBA Debug Menus (40 Titles)
+# Clean-Room Verified GBA Debug Menus (45 Titles)
 
-The `gbakit` project maintains an embedded registry of **40 clean-room verified debug menu micro-patches** across retail Game Boy Advance software.
+The `gbakit` project maintains an embedded registry of **45 clean-room verified debug menu micro-patches** across retail Game Boy Advance software.
 
 Every patch in this registry is reverse-engineered strictly from local retail ROM binaries and static Ghidra control-flow analysis—never external decompile repositories or proprietary SDKs. Each patch is verified live in headless mGBA emulation with exact frame stepping, RGB palette distribution analysis, and gamepad input responsiveness tests.
 
@@ -40,7 +40,16 @@ GBA developers employed distinct architecture patterns for hiding or disabling d
 
 ---
 
-## Complete Verified Debug Menu Registry (40 Titles)
+## Complete Verified Debug Menu Registry (45 Titles)
+
+### Wave 9 (Milestone 25)
+| Code | Title | Hook Type | Target Handler | Description |
+|---|---|---|---|---|
+| `BMXE` | Metroid: Zero Mission | `thumb_imm_mode_override` | `0x08000358` | Mode 3 Map Screen debug dispatcher (`0x00000260`: `40 5e` -> `03 20`) |
+| `U3IE` | Boktai: The Sun Is in Your Hand | `thumb_branch_override` | `0x081D1C3A` | Solar sensor check bypass into RTC setup / test menu (`0x001D1C34`: `01 d0` -> `01 e0`) |
+| `BZ3E` | Mega Man Zero 3 | `thumb_imm_scene_override` | `0x080EBA1D` | Scene 4 In-Game Action / Stage Runner dispatcher (`0x000EB3E2`: `20 79` -> `04 20`) |
+| `BPEE` | Pokemon: Emerald Version | `thumb_imm_scene_override` | `0x0816CE2D` | Scene state 0x8D title transition fast-track (`0x0016CCD4`: `2c 78` -> `8d 24`) |
+| `AGSE` | Golden Sun | `thumb_branch_override` | `0x0808A902` | Mode 1 Event / Map Dispatcher bypass (`0x0008A8FC`: `19 d0` -> `01 e0`) |
 
 ### Wave 8 (Milestone 21)
 | Code | Title | Hook Type | Target Handler | Description |
