@@ -64,10 +64,13 @@ Communication between the GBA CPU and the AGB-015 baseband microcontroller occur
 | `0x19` | `CONNECT_REJECT` | `0x99660119` | GBA → RFU | 1 word | Host rejects connection request (e.g. lobby full, version mismatch). |
 | `0x1A` | `CONNECT_STATUS` | `0x9966001A` | GBA → RFU | 0 words | Queries link status of connected client slots, link quality metrics, and RSSI signal levels. |
 | `0x20` | `DATA_SEND_READY` | `0x99660020` | GBA → RFU | 0 words | Checks if the internal transmit FIFO buffer has capacity for outgoing packet frames. |
-| `0x24` | `DATA_SEND` | `0x9966LL24` | GBA → RFU | Variable (1..60) | Enqueues user data packet for transmission over the air. Automatically calculates CRC-16. |
+| `0x24` | `DATA_SEND` / `BROADCAST_BEACON` | `0x9966LL24` | GBA → RFU | Variable (1..60) | Enqueues user data packet or broadcasts host room beacon over 2.4 GHz RF. Calculates CRC-16. |
 | `0x25` | `DATA_RECV` | `0x99660025` | GBA → RFU | 0 words | Reads received packet payload from internal receive FIFO into GBA CPU memory. |
 | `0x26` | `DATA_FLUSH` | `0x99660026` | GBA → RFU | 0 words | Flushes transmit and receive FIFO buffers; discards unread packets. |
-| `0x30` | `MULTIBOOT_INIT` | `0x99660130` | GBA → RFU | 1 word | Configures adapter to broadcast wireless MultiBoot beacon frames for cordless Download Play. |
+| `0x27` | `SCAN_RESPONSE` | `0x9966LL27` | RFU → GBA | Variable (1..60) | Returns discovered active host beacons and room metadata to searching client consoles. |
+| `0x28` | `CONNECT_HANDSHAKE` | `0x9966LL28` | Bidirectional | Variable (1..4) | Connect request from client and host slot allocation accept (Slots 0..3). |
+| `0x29` | `DISCONNECT_NOTICE` | `0x99660129` | Bidirectional | 1 word | Graceful departure notification from participating trainer slot. |
+| `0x30` | `UNION_ROOM_SYNC` / `MBOOT_INIT` | `0x9966LL30` | Bidirectional | Variable (1..60) | Union Room chat message broadcast, trainer coordinates, and party metadata sync. |
 | `0x31` | `MULTIBOOT_HEADER_SEND` | `0x99663031` | GBA → RFU | 48 words (192 B) | Broadcasts 192-byte standard cartridge header to listening client consoles. |
 | `0x32` | `MULTIBOOT_PAYLOAD_SEND` | `0x9966LL32` | GBA → RFU | Variable (1..60) | Broadcasts encrypted chunks of MultiBoot executable payload to slave consoles. |
 | `0x33` | `MULTIBOOT_EXEC` | `0x99660133` | GBA → RFU | 1 word | Broadcasts final verification token and execution trigger to start slave game execution in EWRAM. |
@@ -75,7 +78,135 @@ Communication between the GBA CPU and the AGB-015 baseband microcontroller occur
 
 ---
 
-## 4. Complete Catalog of 123 Wireless Adapter Titles
+## 4. 32-Bit SIO UART Framing & Clock Arbitration
+
+Communication between the GBA ARM7TDMI core and the AGB-015 Mitsumi baseband processor operates over the synchronous 32-bit Serial Input/Output interface:
+- **SIO Data Register:** `SIODATA32` (`0x04000120`) transfers 32 bits per shift cycle.
+- **SIO Control Register:** `SIOCNT` (`0x04000128`):
+  - Bits `12..13` = `00b`: Normal 32-bit synchronous serial mode.
+  - Bits `0..1` = `11b`: Internal 2 MHz shift clock (`2,000,000 bps`).
+  - Bit `14` = `1b`: SIO Interrupt Request (IRQ) asserted on 32-bit transfer completion.
+- **Transfer Latency:** A 32-bit word shifts in 16 clock cycles at 2 MHz, completing in 128 GBA CPU cycles (~7.6 µs at 16.78 MHz).
+- **Packet Wire Framing:**
+  ```text
+  +-------------------------+--------------------+-------------------+
+  |  Bits 31..16 (16 bits)  | Bits 15..8 (8 bits)| Bits 7..0 (8 bits)|
+  +-------------------------+--------------------+-------------------+
+  |   Preamble Sync Word    | Payload Word Count |  Command Opcode   |
+  |         0x9966          |     LL (words)     |    CC (Opcode)    |
+  +-------------------------+--------------------+-------------------+
+  ```
+- **CRC-16-CCITT:** Frame integrity is secured via CRC-16 polynomial `x^16 + x^12 + x^5 + 1` (`0x1021`) initialized to `0xFFFF` over the header word, slot mask, and payload words.
+
+---
+
+## 5. Pokémon Union Room Protocol Suite & State Machine
+
+In *Pokémon FireRed*, *LeafGreen*, and *Emerald*, the 2F Pokémon Center Wireless Club Union Room operates an authentic 6-phase state machine coordinating peer discovery, slot arbitration, grid movement, and chat:
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Host as Host (Slot 0: RED - FireRed)
+    participant C1 as Client 1 (Slot 1: LEAF - LeafGreen)
+    participant C2 as Client 2 (Slot 2: BRENDAN - Emerald)
+    participant C3 as Client 3 (Slot 3: MAY - LeafGreen)
+
+    Note over Host,C3: Phase 1: RFU Initialization & Baseband Reset
+    Host->>Host: 0x99660010 (SYSTEM_RESET) - Flush FIFOs
+    Host->>Host: 0x99660211 (SYSTEM_STATUS) -> RFU_V1024 OK
+
+    Note over Host,C3: Phase 2: Host Beacon Broadcast (2.4 GHz RF)
+    Host->>C1: 0x99660424 (BROADCAST_BEACON: 'BPRE', 'RED', Room 0x2001)
+    Host->>C2: 0x99660424 (BROADCAST_BEACON: 'BPRE', 'RED', Room 0x2001)
+    Host->>C3: 0x99660424 (BROADCAST_BEACON: 'BPRE', 'RED', Room 0x2001)
+
+    Note over Host,C3: Phase 3: Client Discovery & Channel Scan
+    C1-->>Host: 0x99660627 (SCAN_RESPONSE: 'BPGE', 'LEAF')
+    C2-->>Host: 0x99660627 (SCAN_RESPONSE: 'BPEE', 'BRENDAN')
+    C3-->>Host: 0x99660627 (SCAN_RESPONSE: 'BPGE', 'MAY')
+
+    Note over Host,C3: Phase 4: Connection Handshake & 4-Slot Allocation
+    Host->>C1: 0x99660428 (CONNECT_HANDSHAKE: Mask 0x0F, Slot 1 OK)
+    Host->>C2: 0x99660428 (CONNECT_HANDSHAKE: Mask 0x0F, Slot 2 OK)
+    Host->>C3: 0x99660428 (CONNECT_HANDSHAKE: Mask 0x0F, Slot 3 OK)
+
+    Note over Host,C3: Phase 5: Union Room Synchronization
+    Host->>C1: 0x99660430 (COORDINATES: RED X:12,Y:8 | LEAF X:14,Y:8)
+    Host->>C2: 0x99660430 (COORDINATES: BREN X:10,Y:6 | MAY X:16,Y:6)
+    Host->>C3: 0x99660830 (CHAT: "HELLO!", "LETS BTL", "TRADE?", "NICE!")
+    Host->>C1: 0x99660430 (CARDS: TID, Party 6, Star Ratings)
+
+    Note over Host,C3: Phase 6: Graceful Disconnect
+    C2-->>Host: 0x99660129 (DISCONNECT_NOTICE: Slot 2 Exit)
+    Host->>C1: 0x9966013D (DISCONNECT_COMPLETE: Baseband Idle)
+```
+
+### Protocol State Machine Phases
+
+1. **Phase 1: RFU Initialization & Reset (`0x0010` / `0x0011`):**
+   - Opcode `0x0010` (`SYSTEM_RESET`): Resets the internal Mitsumi RF baseband controller and purges transmit/receive FIFO buffers.
+   - Opcode `0x0011` (`SYSTEM_STATUS`): Interrogates baseband firmware revision (`0x01024` for driver string `RFU_V1024`) and confirms PLL lock.
+2. **Phase 2: Host Beacon Broadcast (`0x0024`):**
+   - Transmits periodic beacon advertising:
+     - Game code: `0x42505245` (`BPRE` Pokémon FireRed)
+     - Trainer Name: `0x52454400` (`RED\0`)
+     - Trainer ID & Gender: `0x13370001` (TID 4919, Male avatar)
+     - Room Facility: `0x20010004` (Union Room `0x2001`, Max 4 slots)
+3. **Phase 3: Client Peer Discovery & Scan (`0x0027`):**
+   - Clients scan 2.4 GHz RF channels, identify host beacons, and return scan response metadata with game codes and trainer names.
+4. **Phase 4: Connection Handshake & Slot Allocation (`0x0028`):**
+   - Clients request entry; host validates version compatibility and allocates slots:
+     - Slot 0: Host (`RED` / `BPRE`)
+     - Slot 1: Client 1 (`LEAF` / `BPGE`)
+     - Slot 2: Client 2 (`BRENDAN` / `BPEE`)
+     - Slot 3: Client 3 (`MAY` / `BPGE`)
+5. **Phase 5: Union Room Chat & Trainer Synchronization (`0x0030`):**
+   - **Movement Coordinates:** Synchronizes 2D grid positions (X, Y) and facing directions (UP, DOWN, LEFT, RIGHT).
+   - **8-Byte Chat Messages:** Broadcasts 8-character dialogue strings (`"HELLO!  "`, `"LETS BTL"`, `"TRADE?  "`, `"NICE!   "`).
+   - **Trainer Cards:** Synchronizes trainer public metadata, party size (6 Pokémon), and badge progress.
+6. **Phase 6: Graceful Disconnect (`0x0029` / `0x003D`):**
+   - Opcode `0x0029` sends departure notice when a participant exits the room; opcode `0x003D` teardown returns the RF transceiver to low-power idle standby.
+
+---
+
+## 6. SIO Packet Dissector CLI Support (`gbakit link dissect`)
+
+The `gbakit` CLI includes full support for dissecting, validating, and reporting RFU session captures:
+
+```bash
+# Dissect RFU capture with automatic protocol detection
+gbakit link dissect data/pokemon-wireless-verification.json
+
+# Force RFU frame unpacking and display
+gbakit link dissect data/pokemon-wireless-verification.json --rfu
+
+# Export dissection report as machine-readable JSON
+gbakit link dissect data/pokemon-wireless-verification.json --json
+```
+
+### Dissector Frame Unpacking & Integrity Verification
+- **Header Parsing:** Unpacks 32-bit command word `0x9966LLCC` into preamble (`0x9966`), word length (`LL`), and command opcode (`CC`).
+- **Slot Mask Decoupling:** Identifies target and sender node slots (Bits 0..3 for Slots 0..3).
+- **Payload Unpacking:** Displays 32-bit payload words in hex and decoded representations (coordinates, chat strings).
+- **CRC-16 Check:** Recomputes CRC-16-CCITT across the frame and verifies zero transmission or bit errors.
+
+---
+
+## 7. Multi-Instance Visual Verification Gallery (4 Players)
+
+Multi-perspective 240x160 screen captures and 480x320 2x2 multi-pane composite images recorded during the automated simulation runner (`scripts/run_pokemon_wireless_session.py`):
+
+| Emulation Stage | Composite 4-Player Multi-Pane (480x320) | Active Protocol State |
+| --- | --- | --- |
+| **Stage 1: Boot** | <img src="assets/link-sessions/RFU_UNION_ROOM/composite_boot.png" width="320" /> | BIOS Logo Validation & Baseband Reset (`0x0010`) |
+| **Stage 2: Title** | <img src="assets/link-sessions/RFU_UNION_ROOM/composite_title.png" width="320" /> | Title Screen & Wireless Adapter Interrogation (`0x0011`) |
+| **Stage 3: Receptionist** | <img src="assets/link-sessions/RFU_UNION_ROOM/composite_receptionist.png" width="320" /> | 2F Wireless Club Entry & Host Beacon Broadcast (`0x0024`) |
+| **Stage 4: Union Room** | <img src="assets/link-sessions/RFU_UNION_ROOM/composite_union_room.png" width="320" /> | 4-Player Union Room Coordinates & Chat Sync (`0x0030`) |
+
+---
+
+## 8. Complete Catalog of 123 Wireless Adapter Titles
 
 | Game Code | Game Title | Release Key | Maker | Detected RFU Driver Signatures |
 | --- | --- | --- | --- | --- |

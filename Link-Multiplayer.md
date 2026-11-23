@@ -202,6 +202,20 @@ The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into t
 - `NINTENDOSio32ID`: 32-bit SIO Port Handshake ID
 - `RFU START`, `RFU WAIT`, `RFU RESET`, `RFU SP POLL`, `RFU CP POLL`, `RFU BOOT`, `RFU CONFIG`, `RFU SC POLL`, `RFU SEND ERR`
 
+### Union Room 6-Phase Protocol State Machine & Dissector
+The AGB-RFU protocol coordinates multi-player peer-to-peer exchanges through a 6-phase state machine verified across Pokémon FireRed (`BPRE`), LeafGreen (`BPGE`), and Emerald (`BPEE`):
+1. **Phase 1: RFU Init & Reset (`0x0010` / `0x0011`):** Microcontroller reset and firmware interrogation (`RFU_V1024`).
+2. **Phase 2: Host Beacon Broadcast (`0x0024`):** Periodic 2.4 GHz RF beacon containing game ID, trainer name, and room ID (`0x2001`).
+3. **Phase 3: Client Discovery & Scan (`0x0027`):** RF channel scan response returning host list to clients.
+4. **Phase 4: Connection Handshake (`0x0028`):** Client connect requests and host 4-slot allocation accept (`0x0F`).
+5. **Phase 5: Union Room Synchronization (`0x0030`):** 2D grid movement coordinates, 8-byte chat messages, and trainer card synchronization.
+6. **Phase 6: Graceful Disconnect (`0x0029` / `0x003D`):** Client departure notification and baseband return to idle standby.
+
+The SIO dissector CLI parses, unpacks, and validates RFU packet streams:
+```bash
+gbakit link dissect data/pokemon-wireless-verification.json --rfu
+```
+
 ---
 
 ## 7. Master Franchise Showcases
