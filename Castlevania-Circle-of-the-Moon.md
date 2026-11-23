@@ -1,0 +1,18 @@
+# Castlevania - Circle of the Moon
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AAME-r0-ad9fabaf4398e0f4.html)** · **[Save Format Map](Castlevania-Circle-of-the-Moon-Save-map)**
+
+- **Full Release Title:** Castlevania - Circle of the Moon (USA)
+- **Game Code / Family:** `AAME` / `AAM`
+- **Release Key:** `AAME-r0-ad9fabaf4398e0f4`
+- **Engine / SDK Community:** `comm-009`
+- **Battery Save Media:** `SRAM 256K`
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Castlevania - Circle of the Moon Save Map](Castlevania-Circle-of-the-Moon-Save-map)**.
+
+- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/castlevania-circle-of-the-moon/castlevania-circle-of-the-moon.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/castlevania-circle-of-the-moon/save-format.json)
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `5` · **Caller Chains:** `3` · **Python-Verified Checksums:** `1`

@@ -1,0 +1,22 @@
+# Legend of Zelda, The - A Link to the Past & Four Swords
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AZLP-r0-12fbb8aaafe63b08.html)** · **[Save Format Map](Legend-of-Zelda-The-A-Link-to-the-Past-and-Four-Swords-Save-map)**
+
+- **Full Release Title:** Legend of Zelda, The - A Link to the Past & Four Swords (Europe) (En,Fr,De,Es,It)
+- **Game Code / Family:** `AZLP` / `AZL`
+- **Release Key:** `AZLP-r0-12fbb8aaafe63b08`
+- **Engine / SDK Community:** `comm-001`
+- **Battery Save Media:** `EEPROM 64K`
+
+## Screenshots
+
+![Boot](screenshots/AZLP-r0-12fbb8aaafe63b08-boot.png) ![Loaded](screenshots/AZLP-r0-12fbb8aaafe63b08-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Legend of Zelda, The - A Link to the Past & Four Swords Save Map](Legend-of-Zelda-The-A-Link-to-the-Past-and-Four-Swords-Save-map)**.
+
+- **Sample Save File:** [Download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/legend-of-zelda-the-a-link-to-the-past-and-four-swords/legend-of-zelda-the-a-link-to-the-past-and-four-swords.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/legend-of-zelda-the-a-link-to-the-past-and-four-swords/save-format.json)
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `16` · **Caller Chains:** `4` · **Python-Verified Checksums:** `0`

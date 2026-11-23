@@ -1,0 +1,23 @@
+# Field of Nine - Digital Edition 2001
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AF9J-r0-e1173825f63ace56.html)** · **[Save Format Map](Field-of-Nine-Digital-Edition-2001-Save-map)**
+
+- **Full Release Title:** Field of Nine - Digital Edition 2001 (Japan)
+- **Game Code / Family:** `AF9J` / `AF9`
+- **Release Key:** `AF9J-r0-e1173825f63ace56`
+- **Engine / SDK Community:** `unclustered`
+- **Battery Save Media:** `SRAM 256K`
+
+## Screenshots
+
+![Boot](screenshots/AF9J-r0-e1173825f63ace56-boot.png) ![Loaded](screenshots/AF9J-r0-e1173825f63ace56-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Field of Nine - Digital Edition 2001 Save Map](Field-of-Nine-Digital-Edition-2001-Save-map)**.
+
+- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/field-of-nine-digital-edition-2001/field-of-nine-digital-edition-2001.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/field-of-nine-digital-edition-2001/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `29` · **Caller Chains:** `5` · **Python-Verified Checksums:** `1`
+- **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`

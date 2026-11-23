@@ -1,6 +1,6 @@
 # EZ-Talk - Shokyuu Hen 1
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A22J-r0-4b00b0e92b6fab65.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A22J-r0-4b00b0e92b6fab65.html)** · **[Save Format Map](EZ-Talk-Shokyuu-Hen-1-Save-map)**
 
 - **Full Release Title:** EZ-Talk - Shokyuu Hen 1 (Japan)
 - **Game Code / Family:** `A22J` / `A22`
@@ -11,6 +11,15 @@
 ## Screenshots
 
 ![Boot](screenshots/A22J-r0-4b00b0e92b6fab65-boot.png) ![Loaded](screenshots/A22J-r0-4b00b0e92b6fab65-loaded.png) ![Live VRAM Tiles](screenshots/A22J-r0-4b00b0e92b6fab65-vram.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[EZ-Talk - Shokyuu Hen 1 Save Map](EZ-Talk-Shokyuu-Hen-1-Save-map)**.
+
+- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/ez-talk-shokyuu-hen-1/ez-talk-shokyuu-hen-1.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/ez-talk-shokyuu-hen-1/save-format.json)
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `7` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

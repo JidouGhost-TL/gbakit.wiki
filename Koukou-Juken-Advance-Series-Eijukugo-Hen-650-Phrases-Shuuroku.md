@@ -1,0 +1,26 @@
+# Koukou Juken Advance Series Eijukugo Hen - 650 Phrases Shuuroku
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A53J-r0-dc4910c1b755827b.html)** · **[Save Format Map](Koukou-Juken-Advance-Series-Eijukugo-Hen-650-Phrases-Shuuroku-Save-map)**
+
+- **Full Release Title:** Koukou Juken Advance Series Eijukugo Hen - 650 Phrases Shuuroku (Japan)
+- **Game Code / Family:** `A53J` / `A53`
+- **Release Key:** `A53J-r0-dc4910c1b755827b`
+- **Engine / SDK Community:** `comm-011`
+- **Battery Save Media:** `SRAM 256K`
+
+## Screenshots
+
+![Boot](screenshots/A53J-r0-dc4910c1b755827b-boot.png) ![Loaded](screenshots/A53J-r0-dc4910c1b755827b-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Koukou Juken Advance Series Eijukugo Hen - 650 Phrases Shuuroku Save Map](Koukou-Juken-Advance-Series-Eijukugo-Hen-650-Phrases-Shuuroku-Save-map)**.
+
+- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/koukou-juken-advance-series-eijukugo-hen-650-phrases-shuuroku/koukou-juken-advance-series-eijukugo-hen-650-phrases-shuuroku.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/koukou-juken-advance-series-eijukugo-hen-650-phrases-shuuroku/save-format.json)
+- **Confidence:** `LOW`
+- **Mapped Fields:** `5` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_V112`

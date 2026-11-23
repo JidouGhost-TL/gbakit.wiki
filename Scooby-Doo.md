@@ -1,0 +1,22 @@
+# Scooby-Doo
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AP8P-r0-041d521127619163.html)** · **[Save Format Map](Scooby-Doo-Save-map)**
+
+- **Full Release Title:** Scooby-Doo (Europe)
+- **Game Code / Family:** `AP8P` / `AP8`
+- **Release Key:** `AP8P-r0-041d521127619163`
+- **Engine / SDK Community:** `comm-004`
+- **Battery Save Media:** `EEPROM 4K`
+
+## Screenshots
+
+![Boot](screenshots/AP8P-r0-041d521127619163-boot.png) ![Loaded](screenshots/AP8P-r0-041d521127619163-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Scooby-Doo Save Map](Scooby-Doo-Save-map)**.
+
+- **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/scooby-doo/scooby-doo.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/scooby-doo/save-format.json)
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `9` · **Caller Chains:** `4` · **Python-Verified Checksums:** `0`

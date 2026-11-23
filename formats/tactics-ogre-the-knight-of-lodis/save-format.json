@@ -1,0 +1,59 @@
+{
+  "schema": "gbakit-save-research/1",
+  "release_key": "ATOE-r0-c5b439c2530331f3",
+  "display_name": "Tactics Ogre - The Knight of Lodis (USA)",
+  "rom_sha256": "c5b439c2530331f38e7a6e16857f58c554f270019641f825ac060f4e7866bae4",
+  "game_code": "ATOE",
+  "header_family": "ATO",
+  "community_id": "comm-002",
+  "overall_confidence": "LOW",
+  "media": {
+    "kind": "unknown",
+    "size_bytes": 65536,
+    "sdk_tags": ["FLASH_V126@2415824"],
+    "fill_byte": "0xff"
+  },
+  "slots_and_copies": [],
+  "magic_signatures": [],
+  "checksums": [],
+  "io_driver_functions": [
+    {
+      "addr": "0x08159c34",
+      "role": "read",
+      "callers": [],
+      "notes": "False-positive MMIO seed. Re-derived as a signed 32-bit integer division routine (restoring shift/subtract algorithm) with a divide-by-zero trap call to func_0x08159bb0. No access to 0x0E000000/0x0D000000/0x040000D4 or any save-hardware address. Zero callers and zero callees in ghidra/callgraph.json."
+    },
+    {
+      "addr": "0x08159d7c",
+      "role": "read",
+      "callers": [],
+      "notes": "False-positive MMIO seed. Re-derived as the unsigned-variant counterpart of 0x08159c34 (same restoring-division algorithm, no sign correction). No access to any save-hardware address. Zero callers and zero callees in ghidra/callgraph.json."
+    }
+  ],
+  "caller_chains": [],
+  "fields": [
+    {
+      "name": "unwritten_capture_region",
+      "offset": 0,
+      "size": 65536,
+      "type": "bytes",
+      "ram_addr": null,
+      "writers": [],
+      "readers": [],
+      "observed_values": {
+        "cap-00-future-0.sav": "entire file is 0xFF (verified via Python: all(b==0xFF for b in data) == True)"
+      },
+      "update_mechanism": "none observed; capture predates any in-game save action",
+      "confidence": "UNKNOWN",
+      "evidence": "saves/cap-00-future-0.sav is 65536 bytes, 100% 0xFF; saves/hexdump_and_diffs.txt independently reports 0 active byte ranges. No field boundaries, magic bytes, or structure are observable in an entirely blank buffer."
+    }
+  ],
+  "fuzzing_targets": [],
+  "open_questions": [
+    "No non-blank .sav sample exists in this packet; a capture that actually performs and completes an in-game save is required before any field, slot, or checksum can be identified.",
+    "The declared SDK tag FLASH_V126 (ROM file offset 0x24DCD0 / ROM address 0x0824DCD0) lies outside the trace-covered decompiled range (0x08000768-0x0815d448) in ghidra/decompiled.c; the actual Flash/EEPROM/SRAM driver code was never traced in this packet and its location, command sequence, and behavior remain unknown.",
+    "ghidra/save_related_functions.c's two pre-extracted 'MMIO-seed' candidates (0x08159c34, 0x08159d7c) are integer division routines, not save I/O; the true save writer/reader functions have not yet been located by the trace-seeding process.",
+    "states/ contains 0 paired save states for this release, so no reload-based counterfactual (checksum repair, field mutation) can be designed or verified yet.",
+    "Save media kind (sram/flash512/flash1m/eeprom512/eeprom8k) cannot be confirmed; the 64KB capture size is only weakly suggestive of a Flash part and is not corroborated by any driver code in this packet."
+  ]
+}

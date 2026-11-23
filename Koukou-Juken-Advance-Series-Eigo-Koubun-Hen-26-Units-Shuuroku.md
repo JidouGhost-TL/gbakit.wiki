@@ -1,0 +1,26 @@
+# Koukou Juken Advance Series Eigo Koubun Hen - 26 Units Shuuroku
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A54J-r0-1748dfd31d20fd1b.html)** · **[Save Format Map](Koukou-Juken-Advance-Series-Eigo-Koubun-Hen-26-Units-Shuuroku-Save-map)**
+
+- **Full Release Title:** Koukou Juken Advance Series Eigo Koubun Hen - 26 Units Shuuroku (Japan)
+- **Game Code / Family:** `A54J` / `A54`
+- **Release Key:** `A54J-r0-1748dfd31d20fd1b`
+- **Engine / SDK Community:** `comm-011`
+- **Battery Save Media:** `SRAM 256K`
+
+## Screenshots
+
+![Boot](screenshots/A54J-r0-1748dfd31d20fd1b-boot.png) ![Loaded](screenshots/A54J-r0-1748dfd31d20fd1b-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Koukou Juken Advance Series Eigo Koubun Hen - 26 Units Shuuroku Save Map](Koukou-Juken-Advance-Series-Eigo-Koubun-Hen-26-Units-Shuuroku-Save-map)**.
+
+- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/koukou-juken-advance-series-eigo-koubun-hen-26-units-shuuroku/koukou-juken-advance-series-eigo-koubun-hen-26-units-shuuroku.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/koukou-juken-advance-series-eigo-koubun-hen-26-units-shuuroku/save-format.json)
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `6` · **Caller Chains:** `4` · **Python-Verified Checksums:** `0`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_V112`

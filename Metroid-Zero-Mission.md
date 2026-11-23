@@ -1,10 +1,10 @@
 # Metroid - Zero Mission
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMXE-r0-ac4dd992dbad8823.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMXJ-r0-f082be55a3e233d4.html)**
 
-- **Full Release Title:** Metroid - Zero Mission (USA) (Virtual Console)
-- **Game Code / Family:** `BMXE` / `BMX`
-- **Release Key:** `BMXE-r0-ac4dd992dbad8823`
+- **Full Release Title:** Metroid - Zero Mission (Japan) (Virtual Console)
+- **Game Code / Family:** `BMXJ` / `BMX`
+- **Release Key:** `BMXJ-r0-f082be55a3e233d4`
 - **Engine / SDK Community:** `comm-047`
 - **Battery Save Media:** `SRAM 256K`
 
