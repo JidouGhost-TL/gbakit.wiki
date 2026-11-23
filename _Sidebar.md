@@ -5,7 +5,9 @@
 - **[Architecture (`gbakit` + `formatkit`)](Architecture)**
 - **[Cartridge Hardware &amp; Physical Sensors (78)](Cartridge-Hardware)**
 - **[Link Cable &amp; Multiplayer (3082)](Link-Multiplayer)**
-- **[Save Data (153 Mapped)](Save-Data)**
+  - [Nintendo Wireless Adapter RFU (123)](Wireless-Adapter-RFU)
+  - [GameCube Joybus Protocol (894)](GameCube-Joybus)
+- **[Save Data (173 Mapped)](Save-Data)**
 - **[Common Data Formats](Common-Data-Formats)**
 - **[Engine &amp; SDK Communities (91)](Engine-SDK-Communities)**
 - **[Hardware MMIO](Ghidra-Hardware-MMIO)**
@@ -13,4 +15,4 @@
 ---
 - **[Full 3,377-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 
-*Updated 2026-11-23 02:11 UTC*
+*Updated 2026-11-23 03:08 UTC*

@@ -1,6 +1,6 @@
 # Pokemon - Emerald Version
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BPEE-r0-a9dec84dfe7f62ab.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BPEE-r0-a9dec84dfe7f62ab.html)** · **[Save Format Map](Pokemon-Emerald-Version-Save-map)**
 
 - **Full Release Title:** Pokemon - Emerald Version (USA, Europe)
 - **Game Code / Family:** `BPEE` / `BPE`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/BPEE-r0-a9dec84dfe7f62ab-boot.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Pokemon - Emerald Version Save Map](Pokemon-Emerald-Version-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pokemon-emerald-version/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `2` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
 ## Cartridge Hardware & Physical Peripherals
 

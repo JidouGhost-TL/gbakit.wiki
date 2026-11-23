@@ -1,10 +1,10 @@
 # Rockman EXE 5 - Team of Colonel
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRKJ-r0-c066880ffd7c668a.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRKJ-r0-f87917db65c9ef35.html)**
 
-- **Full Release Title:** Rockman EXE 5 - Team of Colonel (Japan)
+- **Full Release Title:** Rockman EXE 5 - Team of Colonel (Japan) (Virtual Console)
 - **Game Code / Family:** `BRKJ` / `BRK`
-- **Release Key:** `BRKJ-r0-c066880ffd7c668a`
+- **Release Key:** `BRKJ-r0-f87917db65c9ef35`
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `SRAM 256K`
 

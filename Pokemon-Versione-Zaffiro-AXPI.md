@@ -1,16 +1,16 @@
 # Pokemon - Versione Zaffiro
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXPI-r1-e2f75b0ce7c55d5c.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXPI-r0-74795c4301e02121.html)**
 
-- **Full Release Title:** Pokemon - Versione Zaffiro (Italy) (Rev 1)
+- **Full Release Title:** Pokemon - Versione Zaffiro (Italy)
 - **Game Code / Family:** `AXPI` / `AXP`
-- **Release Key:** `AXPI-r1-e2f75b0ce7c55d5c`
+- **Release Key:** `AXPI-r0-74795c4301e02121`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 
 ## Screenshots
 
-![Boot](screenshots/AXPI-r1-e2f75b0ce7c55d5c-boot.png)
+![Boot](screenshots/AXPI-r0-74795c4301e02121-boot.png)
 
 ## Cartridge Hardware & Physical Peripherals
 

@@ -84,3 +84,5 @@ if let Some(def) = saves::find("AHRE") {
 For hardware register specifications, communication protocols, and physical sensor interfaces:
 - **[Cartridge Hardware & Physical Sensors](Cartridge-Hardware):** RTC chips, photodiode solar sensors, 2-axis accelerometers, piezoelectric gyros, and cartridge/Joybus rumble motors.
 - **[Link Cable & Multiplayer Communications](Link-Multiplayer):** 4-player 16-bit ring network SIO, Single-Cartridge MultiBoot (SWI `0x25`), GameCube Joybus (DOL-011), and Nintendo Wireless Adapter (AGB-015 RFU).
+  - **[Nintendo Wireless Adapter (AGB-015 RFU)](Wireless-Adapter-RFU):** RF frame breakdown, 20-command SIO protocol, and catalog of 123 titles.
+  - **[GameCube Joybus Protocol (DOL-011)](GameCube-Joybus):** 1-wire 56 kbaud PWM wire timing, command specification, and catalog of 894 titles.

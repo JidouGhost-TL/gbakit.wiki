@@ -118,9 +118,51 @@ MultiBoot allows a single cartridge in a master GBA to stream a complete standal
 | Phase 5: Checksum Validation | `0x0065` / `0x0075` | Sends CRC verification command `0x0065`. | Slaves compute 16-bit CRC over EWRAM payload and reply with `0x0075` handshake token. | Master verifies slave payload integrity; aborts if CRC mismatch occurs. |
 | Phase 6: Bootstrap Jump | `0x0066` / `0x0076` | Sends execution start command `0x0066`. | Slaves reply `0x0076`, BIOS switches CPU to ARM user mode, and jumps to EWRAM entry point (`0x02000000`). | Client console is now running the downloaded game entirely out of 256 KiB EWRAM! |
 
+### MultiBoot Standalone Payload Gallery
+
+Pre-extracted and standalone MultiBoot `.mb` binaries streamable via SWI `0x25` into client EWRAM (`0x02000000`). Each payload operates fully out of RAM with no cartridge required in client consoles:
+
+| Screenshot | Binary Payload | Size | Target Entry Point | Extraction Source Offset | Description |
+| --- | --- | --- | --- | --- | --- |
+| <img src="screenshots/mario-kart-amke.png" width="120" /> | [mario-kart-amke.mb](https://jidoughost-tl.github.io/gbakit/assets/multiboot/mario-kart-amke.mb) | 224 KiB | `0x02000000` | AMKE `0x308000` | Mario Kart Super Circuit single-cartridge 4-player VS and Battle Mode client. |
+| <img src="screenshots/advance-wars-single-pak.png" width="120" /> | [advance-wars-single-pak.mb](https://jidoughost-tl.github.io/gbakit/assets/multiboot/advance-wars-single-pak.mb) | 128 KiB | `0x02000000` | AWRE `0x3bd0e0` | Advance Wars Single-Pak multiplayer tactical skirmish engine. |
+| <img src="screenshots/f-zero-single-cart.png" width="120" /> | [f-zero-single-cart.mb](https://jidoughost-tl.github.io/gbakit/assets/multiboot/f-zero-single-cart.mb) | 128 KiB | `0x02000000` | AFZE `0x3149f4` | F-Zero Maximum Velocity single-cartridge Grand Prix. |
+| <img src="screenshots/sonic-tiny-chao-garden.png" width="120" /> | [sonic-tiny-chao-garden.mb](https://jidoughost-tl.github.io/gbakit/assets/multiboot/sonic-tiny-chao-garden.mb) | 128 KiB | `0x02000000` | ASOE `0x7ba324` | Sonic Advance Tiny Chao Garden standalone mini-game with mini-games and Chao petting. |
+| <img src="screenshots/kirby-amazing-mirror-subgame.png" width="120" /> | [kirby-amazing-mirror-subgame.mb](https://jidoughost-tl.github.io/gbakit/assets/multiboot/kirby-amazing-mirror-subgame.mb) | 128 KiB | `0x02000000` | B8KE `0xd6dd04` | Kirby & The Amazing Mirror 4-player multiplayer subgame collection. |
+| <img src="screenshots/dr-mario-standalone.png" width="120" /> | [multiboot-thumb-fixture.mb](https://jidoughost-tl.github.io/gbakit/assets/multiboot/multiboot-thumb-fixture.mb) | 32 KiB | `0x02000000` | Clean-Room Fixture | Standard Thumb SWI 0x25 MultiBoot test fixture with visual color bars. |
+| <img src="screenshots/pokemon-firered-wireless.png" width="120" /> | [multiboot-arm-fixture.mb](https://jidoughost-tl.github.io/gbakit/assets/multiboot/multiboot-arm-fixture.mb) | 32 KiB | `0x02000000` | Clean-Room Fixture | Standard ARM SWI 0x25 MultiBoot test fixture with visual color bars. |
+
 ---
 
 ## 5. Nintendo GameCube Joybus Protocol (DOL-011)
+
+> [!TIP]
+> For the complete Joybus register guide, 56 kbaud / PWM wire timing oscilloscope analysis, command set, and catalog of all 894 supported retail titles, see the dedicated reference page:
+> **[GameCube Joybus Protocol Reference (DOL-011)](GameCube-Joybus)**.
+
+### DOL-011 Single-Wire Oscilloscope Timing & PWM Bit Encoding
+
+Signaling operates over Pin 2 (`SO`) using single-wire open-drain asynchronous PWM at ~250 kHz bit periods (56 kbaud):
+
+```text
+Bit '0' (75% LOW duty, 3.0 µs low / 1.0 µs high):
+    +---+           +---+
+    |   |           |   |
+----+   +-----------+   +-----------+
+        |<-- 3 µs ->|1µs|
+
+Bit '1' (25% LOW duty, 1.0 µs low / 3.0 µs high):
+    +---------------+   +---------------+
+    |               |   |               |
+----+   +-----------+   +-----------+---+
+        |1µs|<-- 3 µs ->|
+
+Reset Pulse (>= 10.0 µs LOW):
+    +---+                               +---+
+    |   |                               |   |
+----+   +-------------------------------+   +---
+        |<---------- >= 10 µs --------->|
+```
 
 The GameCube Joybus interfaces with the GBA link port via the DOL-011 GBA-to-GameCube cable. Signaling is bidirectional open-drain at ~250 kHz with pull-up resistors. Bits are pulse-width modulated:
 - `'0'` bit: LOW for 3 us and HIGH for 1 us.
@@ -137,6 +179,10 @@ The GameCube Joybus interfaces with the GBA link port via the DOL-011 GBA-to-Gam
 ---
 
 ## 6. Nintendo Wireless Adapter Architecture (AGB-015 RFU)
+
+> [!TIP]
+> For the complete AGB-015 hardware architecture, 32-bit SIO shift register command reference (all 20 opcodes `0x10..0x3D`), packet frame decoding, and catalog of all 123 supported retail titles, see the dedicated reference page:
+> **[Nintendo Wireless Adapter (AGB-015 RFU) Protocol & Architecture](Wireless-Adapter-RFU)**.
 
 The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into the `EXT.` port. It contains an internal Mitsumi baseband microcontroller, 2.4 GHz RF transceiver, antenna, and packet buffer powered via Pin 1 (VCC 3.3V). It connects to the GBA CPU via a high-speed synchronous 32-bit SIO command protocol.
 
@@ -174,21 +220,21 @@ The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into t
 | [Golden Sun](Golden-Sun) | `AGSE` | **🎮 4P Link** · **💾 MultiBoot** | Link battle arena duel mode using saved party data. |
 | **Golden Sun: The Lost Age** | `AGFE` | **🎮 4P Link** · **💾 MultiBoot** | Serial link cable character transfer and arena battling. |
 | **Sonic Advance** | `ASOE` | **🎮 4P Link** · **💾 MultiBoot** | 4-player competitive race mode and single-cartridge Chao hunt. |
-| **Kirby & The Amazing Mirror** | `B8KE` | **🎮 4P Link** · **💾 MultiBoot** | 4-player cooperative labyrinth exploration and Cell Phone warp summons. |
+| [Kirby & The Amazing Mirror](Kirby-and-The-Amazing-Mirror) | `B8KE` | **🎮 4P Link** · **💾 MultiBoot** | 4-player cooperative labyrinth exploration and Cell Phone warp summons. |
 | **F-Zero: Maximum Velocity** | `AFZE` | **🎮 4P Link** · **💾 MultiBoot** | High-speed 4-player futuristic hovercar Grand Prix. |
 
 ### Top Featured GameCube Joybus Titles (DOL-011 Link Cable)
 
 | Game Title | Code | Connected GameCube Game | Joybus Connectivity Features |
 | --- | --- | --- | --- |
-| **Metroid Fusion** | `AMTE` | *Metroid Prime* | Unlocks the Metroid Fusion Suit skin and the complete original NES Metroid game in Metroid Prime. |
-| [Metroid: Zero Mission](Metroid-Zero-Mission-BMXE-3) | `BMXE` | *Metroid Prime 2: Echoes* | Transfers sound test soundtrack and exclusive Metroid gallery artwork to GameCube. |
-| [Pokemon Pinball: Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire) | `BPPE` | *Game Boy Player* | Sends Joybus rumble commands on `0x04000134` to vibrate GameCube controller motors. |
+| [Metroid Fusion](Metroid-Fusion) | `AMTE` | *Metroid Prime* | Unlocks the Metroid Fusion Suit skin and the complete original NES Metroid game in Metroid Prime. |
+| [Metroid: Zero Mission](Metroid-Zero-Mission-BMXE-2) | `BMXE` | *Metroid Prime 2: Echoes* | Transfers sound test soundtrack and exclusive Metroid gallery artwork to GameCube. |
+| [Pokemon Pinball: Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire-BPPE) | `BPPE` | *Game Boy Player* | Sends Joybus rumble commands on `0x04000134` to vibrate GameCube controller motors. |
 | [Pokemon Ruby & Sapphire](Pokemon-Ruby-Version-AXVE-2) | `AXVE` | *Pokemon Colosseum / XD* | Uploads 3D party pokemon for colosseum battles and trade transfers. |
 | [Mario Golf: Advance Tour](Mario-Golf-Advance-Tour-BMGE-2) | `BMGE` | *Mario Golf: Toadstool Tour* | Transfers custom GBA golfers with gained experience levels into 3D GameCube tournaments. |
 | [Mario Tennis: Power Tour](Mario-Tennis-Power-Tour-BTME) | `BTME` | *Mario Power Tennis* | Transfers customized RPG tennis characters into GameCube tournaments. |
 | **Sonic Advance 3** | `B3SE` | *Sonic Adventure 2: Battle* | Transfers virtual pet Chao into the GBA Tiny Chao Garden for handheld nurturing. |
-| **Mega Man Zero 3** | `BZ3E` | *Mega Man Network Transmission* | Unlocks hidden cyber-elf cards, chip customizers, and battle modifications. |
+| [Mega Man Zero 3](Megaman-Zero-3) | `BZ3E` | *Mega Man Network Transmission* | Unlocks hidden cyber-elf cards, chip customizers, and battle modifications. |
 
 ### Top Featured Nintendo Wireless Adapter Titles (AGB-015 RFU)
 
@@ -197,9 +243,9 @@ The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into t
 | [Pokemon - FireRed Version](Pokemon-FireRed-Version-BPRE) | `BPRE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless Union Room (up to 5 players), Direct Corner trades, battles, Berry Crusher. |
 | [Pokemon - LeafGreen Version](Pokemon-LeafGreen-Version-BPGE) | `BPGE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Seamless RF wireless connectivity with FireRed and Emerald versions. |
 | [Pokemon - Emerald Version](Pokemon-Emerald-Version) | `BPEE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Wireless Union Room, Berry Crusher minigame, multi-trainer wireless link battles. |
-| [Mega Man Battle Network 5: Team Protoman](Megaman-Battle-Network-5-Team-Protoman-BRBE) | `BRBE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless NetBattles, chip trader data exchange, and wireless tournament play. |
+| [Mega Man Battle Network 5: Team Protoman](Megaman-Battle-Network-5-Team-Protoman-BRBE-2) | `BRBE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless NetBattles, chip trader data exchange, and wireless tournament play. |
 | [Mega Man Battle Network 5: Team Colonel](Megaman-Battle-Network-5-Team-Colonel-BRKE) | `BRKE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Wireless cross-team battling and Navi chip distribution. |
 | [Shin Bokura no Taiyou: Gyakushuu no Sabata (Boktai 3)](Shin-Bokura-no-Taiyou-Gyakushuu-no-Sabata) | `U33J` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless sunlight energy transfer, Crossover Battles with Mega Man, multiplayer co-op. |
 | [Sennen Kazoku](Sennen-Kazoku-BKAJ-2) | `BKAJ` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Nintendo spiritual successor to Tamagotchi with wireless family visiting. |
-| [Digimon Racing](Digimon-Racing) | `BDGP` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless 4-player kart racing and item combat across radio channels. |
+| [Digimon Racing](Digimon-Racing-BDGP) | `BDGP` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless 4-player kart racing and item combat across radio channels. |
 | [Classic NES Series: Dr. Mario](Classic-NES-Series-Dr-Mario) | `FDME` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Wireless 2-player competitive pill matching and virus clearing. |
