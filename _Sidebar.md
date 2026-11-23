@@ -7,6 +7,7 @@
 - **[Link Cable &amp; Multiplayer (3082)](Link-Multiplayer)**
   - [Nintendo Wireless Adapter RFU (123)](Wireless-Adapter-RFU)
   - [GameCube Joybus Protocol (894)](GameCube-Joybus)
+  - [MultiBoot Museum (Corpus Standalone Payloads)](MultiBoot-Museum)
 - **[Save Data (173 Mapped)](Save-Data)**
 - **[Common Data Formats](Common-Data-Formats)**
 - **[Engine &amp; SDK Communities (91)](Engine-SDK-Communities)**
