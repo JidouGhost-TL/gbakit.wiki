@@ -19,4 +19,4 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/metroid-fusion-amtp/metroid-fusion-amtp.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/metroid-fusion-amtp/save-format.json)
 - **Confidence:** `LOW`
-- **Mapped Fields:** `8` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
+- **Mapped Fields:** `8` · **Caller Chains:** `2` · **Python-Verified Checksums:** `1`

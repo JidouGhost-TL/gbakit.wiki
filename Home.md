@@ -12,9 +12,9 @@ Browse the complete searchable corpus of **3,377 GBA ROMs** (**1,708 header fami
 
 - **Launch Full Corpus Browser:** **[https://jidoughost-tl.github.io/gbakit/](https://jidoughost-tl.github.io/gbakit/)**
 
-**Browse by topic:** [Getting Started](Getting-Started) · [Save data](Save-Data) (139 games) · [Common data formats](Common-Data-Formats) · [Engine & SDK communities](Engine-SDK-Communities) (91) · [Hardware MMIO](Ghidra-Hardware-MMIO) · [Architecture](Architecture)
+**Browse by topic:** [Getting Started](Getting-Started) · [Cartridge Hardware](Cartridge-Hardware) (78 titles) · [Save data](Save-Data) (139 games) · [Common data formats](Common-Data-Formats) · [Engine & SDK communities](Engine-SDK-Communities) (91) · [Hardware MMIO](Ghidra-Hardware-MMIO) · [Architecture](Architecture)
 
-## Featured Researched Games (250 Titles)
+## Featured Researched Games (327 Titles)
 
 Each game page includes screenshots, header/community metadata, BIOS asset counts, live VRAM/PRAM or DirectSound audio data, and links to detailed save-format maps where reverse-engineered.
 
@@ -49,8 +49,14 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [bit Generations - Boundish](bit-Generations-Boundish) | `BVDJ` | `comm-091` | **VRAM/PRAM probe** |
 | [bit Generations - Dialhex](bit-Generations-Dialhex) | `BVBJ` | `comm-090` | **VRAM/PRAM probe** |
 | [Blender Bros.](Blender-Bros) | `ABRE` | `comm-010` | **Save file + format** · **Verified checksum** · BIOS assets |
-| [Bomberman Max 2 - Blue Advance](Bomberman-Max-2-Blue-Advance) | `AMHE` | `comm-079` | **VRAM/PRAM probe** · BIOS assets |
-| [Bomberman Max 2 - Blue Advance](Bomberman-Max-2-Blue-Advance-AMHP) | `AMHP` | `comm-079` | **Save file + format** · **Verified checksum** |
+| [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand) | `A3IJ` | `comm-010` | BIOS assets · **⏰ Real-Time Clock (RTC)** · **☀️ Solar Sensor** |
+| [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand-U3IP) | `U3IP` | `—` | **⏰ Real-Time Clock (RTC)** · **☀️ Solar Sensor** |
+| [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand-U3IE) | `U3IE` | `—` | **⏰ Real-Time Clock (RTC)** · **☀️ Solar Sensor** |
+| [Boktai 2 - Solar Boy Django](Boktai-2-Solar-Boy-Django) | `U32P` | `—` | **⏰ Real-Time Clock (RTC)** · **☀️ Solar Sensor** |
+| [Boktai 2 - Solar Boy Django](Boktai-2-Solar-Boy-Django-U32E) | `U32E` | `—` | **⏰ Real-Time Clock (RTC)** · **☀️ Solar Sensor** |
+| [Bokura no Taiyou - Taiyou Action RPG](Bokura-no-Taiyou-Taiyou-Action-RPG) | `U3IJ` | `—` | **⏰ Real-Time Clock (RTC)** · **☀️ Solar Sensor** |
+| [Bomberman Max 2 - Blue Advance](Bomberman-Max-2-Blue-Advance) | `AMHP` | `comm-079` | **Save file + format** · **Verified checksum** |
+| [Bomberman Max 2 - Blue Advance](Bomberman-Max-2-Blue-Advance-AMHE) | `AMHE` | `comm-079` | **VRAM/PRAM probe** · BIOS assets |
 | [Bomberman Max 2 - Red Advance](Bomberman-Max-2-Red-Advance) | `AMYP` | `comm-079` | **Save file + format** · **Verified checksum** |
 | [Bookworm](Bookworm) | `BKWE` | `comm-003` | **DirectSound (6 samples)** |
 | [Bouken Yuuki Pluster World - Pluston GP](Bouken-Yuuki-Pluster-World-Pluston-GP) | `A2PJ` | `comm-010` | **VRAM/PRAM probe** · BIOS assets |
@@ -100,10 +106,12 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Doom II](Doom-II) | `A9DE` | `comm-008` | **VRAM/PRAM probe** |
 | [Doraemon - Dokodemo Walker](Doraemon-Dokodemo-Walker) | `ADPJ` | `comm-054` | **VRAM/PRAM probe** |
 | [Dragon Ball Z - Bukuu Tougeki](Dragon-Ball-Z-Bukuu-Tougeki) | `AZJJ` | `—` | **Save file + format** · **Verified checksum** |
-| [Dragon Ball Z - The Legacy of Goku II](Dragon-Ball-Z-The-Legacy-of-Goku-II) | `ALFP` | `comm-024` | **Save file + format** · **Verified checksum** |
-| [Dragon Ball Z - The Legacy of Goku II](Dragon-Ball-Z-The-Legacy-of-Goku-II-ALFE) | `ALFE` | `comm-024` | **VRAM/PRAM probe** |
+| [Dragon Ball Z - The Legacy of Goku II](Dragon-Ball-Z-The-Legacy-of-Goku-II) | `ALFE` | `comm-024` | **VRAM/PRAM probe** |
+| [Dragon Ball Z - The Legacy of Goku II](Dragon-Ball-Z-The-Legacy-of-Goku-II-ALFP) | `ALFP` | `comm-024` | **Save file + format** · **Verified checksum** |
 | [Dragon Quest Monsters - Caravan Heart](Dragon-Quest-Monsters-Caravan-Heart) | `A9HJ` | `comm-065` | **VRAM/PRAM probe** · BIOS assets |
 | [Drake & Josh](Drake-and-Josh) | `AJYE` | `comm-015` | **VRAM/PRAM probe** |
+| [Drill Dozer](Drill-Dozer) | `V49E` | `—` | **📳 Rumble Motor** |
+| [Drill Dozer](Drill-Dozer-V49P) | `V49P` | `—` | **📳 Rumble Motor** |
 | [Driv3r](Driv3r) | `B3RE` | `comm-003` | **Save file + format** · **Verified checksum** · BIOS assets |
 | [Driven](Driven) | `ADVE` | `comm-071` | **VRAM/PRAM probe** · BIOS assets |
 | [Driver 2 Advance](Driver-2-Advance) | `ADUE` | `comm-036` | **VRAM/PRAM probe** · BIOS assets |
@@ -123,9 +131,9 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
 | [F-Zero - Falcon Densetsu](F-Zero-Falcon-Densetsu) | `BFZJ` | `comm-011` | **Save file + format** · **Verified checksum** |
-| [Fantastic 4](Fantastic-4) | `BF4X` | `comm-008` | **DirectSound (9 samples)** |
+| [Fantastic 4](Fantastic-4) | `BF4P` | `comm-008` | **DirectSound (9 samples)** |
+| [Fantastic 4](Fantastic-4-BF4X) | `BF4X` | `comm-008` | **DirectSound (9 samples)** |
 | [Fantastic 4](Fantastic-4-BF4E) | `BF4E` | `comm-008` | **DirectSound (9 samples)** · BIOS assets |
-| [Fantastic 4](Fantastic-4-BF4P) | `BF4P` | `comm-008` | **DirectSound (9 samples)** |
 | [Fantastic 4 - Flame On](Fantastic-4-Flame-On) | `BH4P` | `comm-008` | **DirectSound (5 samples)** |
 | [Fantastic 4 - Flame On](Fantastic-4-Flame-On-BH4E) | `BH4E` | `comm-008` | **DirectSound (5 samples)** |
 | [Fantastici 4, I](Fantastici-4-I) | `BF4I` | `comm-008` | **DirectSound (9 samples)** |
@@ -191,9 +199,10 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | --- | --- | --- | --- |
 | [Kami no Kijutsu - Illusion of the Evil Eyes](Kami-no-Kijutsu-Illusion-of-the-Evil-Eyes) | `AG2J` | `comm-045` | **VRAM/PRAM probe** · BIOS assets |
 | [Karnaaj Rally](Karnaaj-Rally) | `AYKE` | `—` | **Save file + format** |
-| [Kim Possible 2 - Drakken's Demise](Kim-Possible-2-Drakkens-Demise) | `BKMP` | `comm-015` | **DirectSound (5 samples)** |
-| [Kim Possible 2 - Drakken's Demise](Kim-Possible-2-Drakkens-Demise-BKME) | `BKME` | `comm-015` | **DirectSound (5 samples)** |
+| [Kim Possible 2 - Drakken's Demise](Kim-Possible-2-Drakkens-Demise) | `BKME` | `comm-015` | **DirectSound (5 samples)** |
+| [Kim Possible 2 - Drakken's Demise](Kim-Possible-2-Drakkens-Demise-BKMP) | `BKMP` | `comm-015` | **DirectSound (5 samples)** |
 | [Kingdom Hearts - Chain of Memories](Kingdom-Hearts-Chain-of-Memories) | `B8CE` | `comm-001` | **Save file + format** · BIOS assets |
+| [Korokoro Puzzle - Happy Panecchu!](Korokoro-Puzzle-Happy-Panecchu) | `KHPJ` | `—` | **🎯 Tilt / Gyro Sensor** |
 | [Kouchuu Ouja Mushiking - Greatest Champion e no Michi](Kouchuu-Ouja-Mushiking-Greatest-Champion-e-no-Michi) | `BK6J` | `comm-001` | **Save file + format** · BIOS assets |
 | [Koukou Juken Advance Series Eigo Koubun Hen - 26 Units Shuuroku](Koukou-Juken-Advance-Series-Eigo-Koubun-Hen-26-Units-Shuuroku) | `A54J` | `comm-011` | **Save file + format** · **Verified checksum** |
 | [Koukou Juken Advance Series Eijukugo Hen - 650 Phrases Shuuroku](Koukou-Juken-Advance-Series-Eijukugo-Hen-650-Phrases-Shuuroku) | `A53J` | `comm-011` | **Save file + format** · **Verified checksum** |
@@ -207,6 +216,9 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Legend of Spyro, The - The Eternal Night](Legend-of-Spyro-The-The-Eternal-Night) | `BU7P` | `comm-006` | **Save file + format** · **Verified checksum** |
 | [Legend of Zelda, The - A Link to the Past & Four Swords](Legend-of-Zelda-The-A-Link-to-the-Past-and-Four-Swords) | `AZLP` | `comm-001` | **Save file + format** · **Verified checksum** |
 | [Legends of Wrestling II](Legends-of-Wrestling-II) | `A2LE` | `comm-004` | **VRAM/PRAM probe** · BIOS assets |
+| [Legendz - Buhwarhaneun Siryeonyi Seom](Legendz-Buhwarhaneun-Siryeonyi-Seom) | `BLJK` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Legendz - Sign of Nekuromu](Legendz-Sign-of-Nekuromu) | `BLVJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Legendz - Yomigaeru Shiren no Shima](Legendz-Yomigaeru-Shiren-no-Shima) | `BLJJ` | `—` | **⏰ Real-Time Clock (RTC)** |
 | [LEGO Star Wars - The Video Game](LEGO-Star-Wars-The-Video-Game) | `BLWE` | `comm-006` | **Save file + format** · **Verified checksum** · BIOS assets |
 | [Lemony Snicket's A Series of Unfortunate Events](Lemony-Snickets-A-Series-of-Unfortunate-Events) | `BLYX` | `comm-006` | **Save file + format** · **Verified checksum** |
 | [Little Buster Q](Little-Buster-Q) | `ALQJ` | `comm-078` | **VRAM/PRAM probe** · BIOS assets |
@@ -226,22 +238,23 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Mario Golf - Advance Tour](Mario-Golf-Advance-Tour) | `BMGU` | `comm-046` | **Save file + format** · **Verified checksum** |
 | [Mario Pinball Land](Mario-Pinball-Land) | `BMVE` | `—` | **Save file + format** · **Verified checksum** |
 | [Matantei Loki Ragnarok - Gensou no Labyrinth](Matantei-Loki-Ragnarok-Gensou-no-Labyrinth) | `BMRJ` | `comm-002` | **Save file + format** · **Verified checksum** |
+| [Mawaru - Made in Wario](Mawaru-Made-in-Wario) | `RZWJ` | `—` | **📳 Rumble Motor** · **🎯 Tilt / Gyro Sensor** |
 | [Medarot Ni Core - Kabuto](Medarot-Ni-Core-Kabuto) | `A5KJ` | `comm-013` | **VRAM/PRAM probe** · BIOS assets |
 | [Meet the Robinsons](Meet-the-Robinsons) | `BRHP` | `comm-001` | **Save file + format** · **Verified checksum** |
 | [Megaman & Bass](Megaman-and-Bass) | `A6ME` | `comm-062` | **VRAM/PRAM probe** |
 | [Megaman Zero 2](Megaman-Zero-2) | `A62E` | `comm-021` | **VRAM/PRAM probe** · BIOS assets |
 | [Metal Max 2 Kai](Metal-Max-2-Kai) | `A9TJ` | `comm-022` | **VRAM/PRAM probe** |
 | [Metroid - Zero Mission](Metroid-Zero-Mission) | `BMXJ` | `comm-047` | **DirectSound (77 samples)** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE) | `BMXE` | `comm-047` | **DirectSound (77 samples)** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE) | `BMXE` | `comm-047` | **DirectSound (77 samples)** · BIOS assets |
 | [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP) | `BMXP` | `comm-047` | **Save file + format** · **Verified checksum** · **DirectSound (77 samples)** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP-2) | `BMXP` | `comm-047` | **Save file + format** · **Verified checksum** · **DirectSound (77 samples)** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP-3) | `BMXP` | `comm-047` | **DirectSound (77 samples)** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP-2) | `BMXP` | `comm-047` | **DirectSound (77 samples)** |
 | [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE-2) | `BMXE` | `comm-047` | **DirectSound (77 samples)** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE-3) | `BMXE` | `comm-047` | **DirectSound (77 samples)** · BIOS assets |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE-3) | `BMXE` | `comm-047` | **DirectSound (77 samples)** |
 | [Metroid - Zero Mission](Metroid-Zero-Mission-BMXJ) | `BMXJ` | `comm-047` | **DirectSound (77 samples)** |
-| [Metroid Fusion](Metroid-Fusion) | `AMTP` | `comm-047` | **Save file + format** · **Verified checksum** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP-3) | `BMXP` | `comm-047` | **Save file + format** · **Verified checksum** · **DirectSound (77 samples)** |
+| [Metroid Fusion](Metroid-Fusion) | `METJ` | `comm-047` | **Save file + format** · **Verified checksum** · **DirectSound (111 samples)** |
+| [Metroid Fusion](Metroid-Fusion-AMTP) | `AMTP` | `comm-047` | **Save file + format** · **Verified checksum** |
 | [Metroid Fusion](Metroid-Fusion-METJ) | `METJ` | `comm-047` | **DirectSound (111 samples)** · BIOS assets |
-| [Metroid Fusion](Metroid-Fusion-METJ-2) | `METJ` | `comm-047` | **Save file + format** · **Verified checksum** · **DirectSound (111 samples)** |
 | [Mickey to Minnie no Magical Quest 2](Mickey-to-Minnie-no-Magical-Quest-2) | `A29J` | `comm-040` | **VRAM/PRAM probe** |
 | [Mini Moni. - Mika no Happy Morning Chatty](Mini-Moni-Mika-no-Happy-Morning-Chatty) | `AHCJ` | `comm-011` | **Save file + format** |
 | [Mini Moni. - Onegai Ohoshi-sama!](Mini-Moni-Onegai-Ohoshi-sama) | `AOHJ` | `comm-080` | **VRAM/PRAM probe** |
@@ -285,6 +298,57 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Pitfall - L'Expedition Perdue](Pitfall-LExpedition-Perdue) | `BPHF` | `comm-008` | **DirectSound (7 samples)** |
 | [Pitfall - The Lost Expedition](Pitfall-The-Lost-Expedition) | `BPHP` | `comm-008` | **DirectSound (7 samples)** |
 | [Pitfall - The Lost Expedition](Pitfall-The-Lost-Expedition-BPHE) | `BPHE` | `comm-008` | **DirectSound (7 samples)** |
+| [Pocket Monsters - Emerald](Pocket-Monsters-Emerald) | `BPEJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pocket Monsters - Ruby](Pocket-Monsters-Ruby) | `AXVJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pocket Monsters - Ruby](Pocket-Monsters-Ruby-AXVJ) | `AXVJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pocket Monsters - Ruby](Pocket-Monsters-Ruby-AXVJ-2) | `AXVJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pocket Monsters - Sapphire](Pocket-Monsters-Sapphire) | `AXPJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pocket Monsters - Sapphire](Pocket-Monsters-Sapphire-AXPJ) | `AXPJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pocket Monsters - Sapphire](Pocket-Monsters-Sapphire-AXPJ-2) | `AXPJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - 10th Anniversary Distribution](Pokemon-10th-Anniversary-Distribution) | `BUUJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - 10th Anniversary Distribution](Pokemon-10th-Anniversary-Distribution-BUUJ) | `BUUJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - 10th Anniversary Distribution](Pokemon-10th-Anniversary-Distribution-BUUJ-2) | `BUUJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - 10th Anniversary Distribution](Pokemon-10th-Anniversary-Distribution-BUUJ-3) | `BUUJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - 10th Anniversary Distribution](Pokemon-10th-Anniversary-Distribution-BUUJ-4) | `BUUJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Aura Mew Distribution](Pokemon-Aura-Mew-Distribution) | `BUUJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Aura Mew Distribution](Pokemon-Aura-Mew-Distribution-BUUJ) | `BUUJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Aura Mew Distribution](Pokemon-Aura-Mew-Distribution-BUUJ-2) | `BUUJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Aura Mew Distribution](Pokemon-Aura-Mew-Distribution-BUUJ-3) | `BUUJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Aura Mew Distribution](Pokemon-Aura-Mew-Distribution-BUUJ-4) | `BUUJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Aurora Ticket Distribution](Pokemon-Aurora-Ticket-Distribution) | `JPAJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Doel Deoxys Distribution](Pokemon-Doel-Deoxys-Distribution) | `BUUJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Edicion Esmeralda](Pokemon-Edicion-Esmeralda) | `BPES` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Edicion Rubi](Pokemon-Edicion-Rubi) | `AXVS` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Edicion Rubi](Pokemon-Edicion-Rubi-AXVS) | `AXVS` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Edicion Zafiro](Pokemon-Edicion-Zafiro) | `AXPS` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Edicion Zafiro](Pokemon-Edicion-Zafiro-AXPS) | `AXPS` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Emerald Version](Pokemon-Emerald-Version) | `BPEE` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Rubin-Edition](Pokemon-Rubin-Edition) | `AXVD` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Rubin-Edition](Pokemon-Rubin-Edition-AXVD) | `AXVD` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Rubin-Edition](Pokemon-Rubin-Edition-AXVD-2) | `AXVD` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Ruby Version](Pokemon-Ruby-Version) | `AXVE` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Ruby Version](Pokemon-Ruby-Version-AXVE) | `AXVE` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Ruby Version](Pokemon-Ruby-Version-AXVE-2) | `AXVE` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Saphir-Edition](Pokemon-Saphir-Edition) | `AXPD` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Saphir-Edition](Pokemon-Saphir-Edition-AXPD) | `AXPD` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Sapphire Version](Pokemon-Sapphire-Version) | `AXPE` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Sapphire Version](Pokemon-Sapphire-Version-AXPE) | `AXPE` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Sapphire Version](Pokemon-Sapphire-Version-AXPE-2) | `AXPE` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Smaragd-Edition](Pokemon-Smaragd-Edition) | `BPED` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Version Emeraude](Pokemon-Version-Emeraude) | `BPEF` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Version Rubis](Pokemon-Version-Rubis) | `AXVF` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Version Rubis](Pokemon-Version-Rubis-AXVF) | `AXVF` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Version Saphir](Pokemon-Version-Saphir) | `AXPF` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Version Saphir](Pokemon-Version-Saphir-AXPF) | `AXPF` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Versione Rubino](Pokemon-Versione-Rubino) | `AXVI` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Versione Rubino](Pokemon-Versione-Rubino-AXVI) | `AXVI` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Versione Smeraldo](Pokemon-Versione-Smeraldo) | `BPEI` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Versione Zaffiro](Pokemon-Versione-Zaffiro) | `AXPI` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon - Versione Zaffiro](Pokemon-Versione-Zaffiro-AXPI) | `AXPI` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire) | `BPPJ` | `comm-011` | **📳 Rumble Motor** |
+| [Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire-BPPP) | `BPPP` | `comm-011` | **📳 Rumble Motor** |
+| [Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire-BPPJ) | `BPPJ` | `comm-011` | **📳 Rumble Motor** |
+| [Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire-BPPE) | `BPPE` | `comm-011` | BIOS assets · **📳 Rumble Motor** |
 | [Polarium Advance](Polarium-Advance) | `BIIE` | `comm-002` | **Save file + format** |
 | [Polly Pocket! - Super Splash Island](Polly-Pocket-Super-Splash-Island) | `AOTE` | `comm-081` | **VRAM/PRAM probe** · BIOS assets |
 | [Power Pro Kun Pocket 5](Power-Pro-Kun-Pocket-5) | `A5PJ` | `comm-030` | **VRAM/PRAM probe** |
@@ -300,6 +364,8 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Rayman - Hoodlums' Revenge](Rayman-Hoodlums-Revenge) | `BRYP` | `comm-004` | **Save file + format** · **Verified checksum** |
 | [Revenge of Shinobi, The](Revenge-of-Shinobi-The) | `A3RE` | `comm-029` | **VRAM/PRAM probe** · BIOS assets |
 | [Robots](Robots) | `BRTP` | `comm-006` | **Save file + format** · **Verified checksum** |
+| [Rockman EXE 4.5 - Real Operation](Rockman-EXE-4-5-Real-Operation) | `BR4J` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Rockman EXE 4.5 - Real Operation](Rockman-EXE-4-5-Real-Operation-BR4J) | `BR4J` | `—` | **⏰ Real-Time Clock (RTC)** |
 | [Rocky](Rocky) | `AR8E` | `comm-082` | **VRAM/PRAM probe** · BIOS assets |
 
 ### S
@@ -309,11 +375,16 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Sabrina the Teenage Witch - Potion Commotion](Sabrina-the-Teenage-Witch-Potion-Commotion) | `A3BE` | `comm-019` | **VRAM/PRAM probe** · BIOS assets |
 | [Salt Lake 2002](Salt-Lake-2002) | `AS5E` | `comm-083` | **VRAM/PRAM probe** · BIOS assets |
 | [Scooby-Doo](Scooby-Doo) | `AP8P` | `comm-004` | **Save file + format** |
+| [Screw Breaker - Goushin DoriRureRo](Screw-Breaker-Goushin-DoriRureRo) | `V49J` | `—` | **📳 Rumble Motor** |
+| [Sennen Kazoku](Sennen-Kazoku) | `BKAJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Sennen Kazoku](Sennen-Kazoku-BKAJ) | `BKAJ` | `—` | **⏰ Real-Time Clock (RTC)** |
+| [Sennen Kazoku](Sennen-Kazoku-BKAJ-2) | `BKAJ` | `—` | **⏰ Real-Time Clock (RTC)** |
 | [Serious Sam Advance](Serious-Sam-Advance) | `AENE` | `comm-044` | **VRAM/PRAM probe** · BIOS assets |
 | [Shaman King - Master of Spirits](Shaman-King-Master-of-Spirits) | `BSOP` | `comm-014` | **Save file + format** · **Verified checksum** |
 | [Shaman King - Master of Spirits 2](Shaman-King-Master-of-Spirits-2) | `B2MP` | `comm-014` | **Save file + format** · **Verified checksum** |
 | [Shaman King Card Game - Chou Senjiryakketsu 2](Shaman-King-Card-Game-Chou-Senjiryakketsu-2) | `AKAJ` | `comm-002` | **Save file + format** · **Verified checksum** · BIOS assets |
 | [Shimura Ken no Baka Tonosama - Bakushou Tenka Touitsu Game](Shimura-Ken-no-Baka-Tonosama-Bakushou-Tenka-Touitsu-Game) | `A64J` | `comm-034` | **VRAM/PRAM probe** |
+| [Shin Bokura no Taiyou - Gyakushuu no Sabata](Shin-Bokura-no-Taiyou-Gyakushuu-no-Sabata) | `U33J` | `—` | **⏰ Real-Time Clock (RTC)** · **☀️ Solar Sensor** |
 | [Shin Megami Tensei - Devil Children - Puzzle de Call!](Shin-Megami-Tensei-Devil-Children-Puzzle-de-Call) | `A8ZJ` | `comm-064` | **VRAM/PRAM probe** · BIOS assets |
 | [Shiren Monsters - Netsal](Shiren-Monsters-Netsal) | `ANVJ` | `—` | **Save file + format** · **Verified checksum** |
 | [Shrek - Hassle at the Castle](Shrek-Hassle-at-the-Castle) | `AH4E` | `comm-037` | **VRAM/PRAM probe** · BIOS assets |
@@ -323,16 +394,16 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Sims 2, The - Pets](Sims-2-The-Pets) | `B4OX` | `comm-015` | **Save file + format** · **Verified checksum** |
 | [Sims, The - Bustin' Out](Sims-The-Bustin-Out) | `ASIE` | `comm-006` | **Save file + format** · **Verified checksum** |
 | [Snap Kid's](Snap-Kids) | `AEAJ` | `—` | **Save file + format** · **Verified checksum** |
-| [Sonic Advance](Sonic-Advance) | `ASOJ` | `comm-016` | **Save file + format** · **Verified checksum** |
-| [Sonic Advance](Sonic-Advance-ASOP) | `ASOP` | `comm-016` | **Save file + format** · **Verified checksum** |
+| [Sonic Advance](Sonic-Advance) | `ASOP` | `comm-016` | **Save file + format** · **Verified checksum** |
+| [Sonic Advance](Sonic-Advance-ASOJ) | `ASOJ` | `comm-016` | **Save file + format** · **Verified checksum** |
 | [Sonic Advance 2](Sonic-Advance-2) | `A2NE` | `comm-016` | **VRAM/PRAM probe** · BIOS assets |
 | [Sonic Pinball Party](Sonic-Pinball-Party) | `A86J` | `comm-016` | **Save file + format** · **Verified checksum** · BIOS assets |
 | [Sonic Pinball Party](Sonic-Pinball-Party-A3VE) | `A3VE` | `comm-016` | **Save file + format** · **Verified checksum** · BIOS assets |
 | [Sonic Pinball Party](Sonic-Pinball-Party-A3VP) | `A3VP` | `comm-016` | **Save file + format** · **Verified checksum** |
 | [Space Channel 5 - Ulala's Cosmic Attack](Space-Channel-5-Ulalas-Cosmic-Attack) | `A5UE` | `comm-061` | **VRAM/PRAM probe** · BIOS assets |
 | [Spider-Man - Battle for New York](Spider-Man-Battle-for-New-York) | `BC9E` | `unclustered` | **DirectSound (6 samples)** |
-| [Spider-Man 2](Spider-Man-2) | `BSPI` | `comm-004` | **DirectSound (12 samples)** |
-| [Spider-Man 2](Spider-Man-2-BSPE) | `BSPE` | `comm-004` | **DirectSound (12 samples)** · BIOS assets |
+| [Spider-Man 2](Spider-Man-2) | `BSPE` | `comm-004` | **DirectSound (12 samples)** · BIOS assets |
+| [Spider-Man 2](Spider-Man-2-BSPI) | `BSPI` | `comm-004` | **DirectSound (12 samples)** |
 | [SpongeBob SquarePants and Friends - Battle for Volcano Island](SpongeBob-SquarePants-and-Friends-Battle-for-Volcano-Island) | `BNVP` | `comm-003` | **Save file + format** · **Verified checksum** |
 | [Spyro 2 - Season of Flame](Spyro-2-Season-of-Flame) | `A2SE` | `comm-003` | **VRAM/PRAM probe** · BIOS assets |
 | [Spyro Orange - The Cortex Conspiracy](Spyro-Orange-The-Cortex-Conspiracy) | `BSTE` | `comm-005` | **Save file + format** · **Verified checksum** |
@@ -364,6 +435,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
+| [WarioWare - Twisted!](WarioWare-Twisted) | `RZWE` | `—` | **📳 Rumble Motor** · **🎯 Tilt / Gyro Sensor** |
 | [WarioWare, Inc. - Minigame Mania](WarioWare-Inc-Minigame-Mania) | `AZWP` | `—` | **Save file + format** · **Verified checksum** |
 | [Wer Wird Millionaer](Wer-Wird-Millionaer) | `A55D` | `comm-051` | **VRAM/PRAM probe** |
 | [World Poker Tour](World-Poker-Tour) | `B26E` | `comm-086` | **VRAM/PRAM probe** |
@@ -373,6 +445,9 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
+| [Yoshi no Banyuuinryoku](Yoshi-no-Banyuuinryoku) | `KYGJ` | `—` | **🎯 Tilt / Gyro Sensor** |
+| [Yoshi Topsy-Turvy](Yoshi-Topsy-Turvy) | `KYGE` | `—` | **🎯 Tilt / Gyro Sensor** |
+| [Yoshi's Universal Gravitation](Yoshis-Universal-Gravitation) | `KYGP` | `—` | **🎯 Tilt / Gyro Sensor** |
 | [Yu-Gi-Oh! - Destiny Board Traveler](Yu-Gi-Oh-Destiny-Board-Traveler) | `BYDP` | `comm-001` | **Save file + format** · **Verified checksum** |
 | [Yu-Gi-Oh! - Reshef of Destruction](Yu-Gi-Oh-Reshef-of-Destruction) | `AY8E` | `comm-002` | **Save file + format** · **Verified checksum** · BIOS assets |
 | [Yu-Gi-Oh! Duel Monsters 7 - Kettou Toshi Densetsu](Yu-Gi-Oh-Duel-Monsters-7-Kettou-Toshi-Densetsu) | `AY7J` | `comm-002` | **Save file + format** · **Verified checksum** |
@@ -384,3 +459,5 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | --- | --- | --- | --- |
 | [Zen-Nihon Shounen Soccer Taikai 2 - Mezase Nihon-ichi!](Zen-Nihon-Shounen-Soccer-Taikai-2-Mezase-Nihon-ichi) | `A2ZJ` | `comm-059` | **VRAM/PRAM probe** |
 | [Zero One](Zero-One) | `AF3J` | `comm-055` | **VRAM/PRAM probe** · BIOS assets |
+| [Zoku Bokura no Taiyou - Taiyou Shounen Django](Zoku-Bokura-no-Taiyou-Taiyou-Shounen-Django) | `U32J` | `—` | **⏰ Real-Time Clock (RTC)** · **☀️ Solar Sensor** |
+| [Zoku Bokura no Taiyou - Taiyou Shounen Django](Zoku-Bokura-no-Taiyou-Taiyou-Shounen-Django-U32J) | `U32J` | `—` | **⏰ Real-Time Clock (RTC)** · **☀️ Solar Sensor** |

@@ -1,6 +1,6 @@
 # GBA Save Data (139 Mapped Formats)
 
-Clean-room battery save (`.sav`) reverse-engineering index derived from real `.sav` binaries, paired emulator save states (`.ss`), and trace-guided Ghidra decompilation. Updated 2026-11-23 00:52 UTC.
+Clean-room battery save (`.sav`) reverse-engineering index derived from real `.sav` binaries, paired emulator save states (`.ss`), and trace-guided Ghidra decompilation. Updated 2026-11-23 01:38 UTC.
 
 > **Dynamic mGBA Counterfactual Fuzzing:** **0** independently verified checksum titles fuzzed (360f cold-boot 3-way counterfactual) — **0** enforced checksum rejection on unrepaired 1-bit corruption, **0** accepted & preserved the repaired 1-bit edit, **0** passed the strict 3-way counterfactual, and **0** produced an observable boot-screen visual delta.
 
@@ -18,7 +18,7 @@ Clean-room battery save (`.sav`) reverse-engineering index derived from real `.s
 | [Bionicle - Matoran Adventures](Bionicle-Matoran-Adventures) | `A5AE` | `—` | `MEDIUM` | 22 | 2 | `sum16_le@0x116` (OK) | [Save map](Bionicle-Matoran-Adventures-Save-map) |
 | [Bionicle Heroes](Bionicle-Heroes) | `BIHP` | `comm-006` | `MEDIUM` | 20 | 5 | `sum16_le@0x10` (OK), `sum16_le@0x9e` (unver) | [Save map](Bionicle-Heroes-Save-map) |
 | [Blender Bros.](Blender-Bros) | `ABRE` | `comm-010` | `MEDIUM` | 12 | 3 | `custom@0x8` (OK) | [Save map](Blender-Bros-Save-map) |
-| [Bomberman Max 2 - Blue Advance](Bomberman-Max-2-Blue-Advance-AMHP) | `AMHP` | `comm-079` | `MEDIUM` | 6 | 2 | `unknown@None` (unver) | [Save map](Bomberman-Max-2-Blue-Advance-AMHP-Save-map) |
+| [Bomberman Max 2 - Blue Advance](Bomberman-Max-2-Blue-Advance) | `AMHP` | `comm-079` | `MEDIUM` | 6 | 2 | `unknown@None` (unver) | [Save map](Bomberman-Max-2-Blue-Advance-Save-map) |
 | [Bomberman Max 2 - Red Advance](Bomberman-Max-2-Red-Advance) | `AMYP` | `comm-079` | `MEDIUM` | 10 | 4 | `sum8@0xf` (OK) | [Save map](Bomberman-Max-2-Red-Advance-Save-map) |
 | [Boulder Dash EX](Boulder-Dash-EX) | `ABDP` | `—` | `MEDIUM` | 11 | 2 | `sum32_le@0x14` (OK) | [Save map](Boulder-Dash-EX-Save-map) |
 | [Bratz](Bratz) | `A2RE` | `comm-020` | `MEDIUM` | 18 | 3 | `sum8@0x1c` (unver), `sum8@0x194` (unver) | [Save map](Bratz-Save-map) |
@@ -43,7 +43,7 @@ Clean-room battery save (`.sav`) reverse-engineering index derived from real `.s
 | [Disney Sports - Snowboarding](Disney-Sports-Snowboarding) | `A5DE` | `comm-009` | `MEDIUM` | 13 | 1 | `unknown@0x0` (unver), `unknown@0x146` (unver) | [Save map](Disney-Sports-Snowboarding-Save-map) |
 | [DK - King of Swing](DK-King-of-Swing) | `BBKP` | `comm-001` | `MEDIUM` | 11 | 3 | `sum32_le@0x341c` (OK) | [Save map](DK-King-of-Swing-Save-map) |
 | [Dragon Ball Z - Bukuu Tougeki](Dragon-Ball-Z-Bukuu-Tougeki) | `AZJJ` | `—` | `LOW` | 16 | 2 | `unknown@0xc` (unver) | [Save map](Dragon-Ball-Z-Bukuu-Tougeki-Save-map) |
-| [Dragon Ball Z - The Legacy of Goku II](Dragon-Ball-Z-The-Legacy-of-Goku-II) | `ALFP` | `comm-024` | `LOW` | 3 | 2 | `custom@0x0` (unver) | [Save map](Dragon-Ball-Z-The-Legacy-of-Goku-II-Save-map) |
+| [Dragon Ball Z - The Legacy of Goku II](Dragon-Ball-Z-The-Legacy-of-Goku-II-ALFP) | `ALFP` | `comm-024` | `LOW` | 3 | 2 | `custom@0x0` (unver) | [Save map](Dragon-Ball-Z-The-Legacy-of-Goku-II-ALFP-Save-map) |
 | [Driv3r](Driv3r) | `B3RE` | `comm-003` | `MEDIUM` | 8 | 2 | `sum8@0x0` (OK) | [Save map](Driv3r-Save-map) |
 | [Duel Masters - Sempai Legends](Duel-Masters-Sempai-Legends) | `AA9E` | `comm-003` | `MEDIUM` | 25 | 3 | `custom@0x0` (OK) | [Save map](Duel-Masters-Sempai-Legends-Save-map) |
 | [Eragon](Eragon) | `BENP` | `comm-006` | `MEDIUM` | 13 | 3 | `custom@0xe` (OK), `custom@-0x1` (unver) | [Save map](Eragon-Save-map) |
@@ -94,9 +94,9 @@ Clean-room battery save (`.sav`) reverse-engineering index derived from real `.s
 | [Matantei Loki Ragnarok - Gensou no Labyrinth](Matantei-Loki-Ragnarok-Gensou-no-Labyrinth) | `BMRJ` | `comm-002` | `MEDIUM` | 10 | 5 | `custom@0x8e` (unver) | [Save map](Matantei-Loki-Ragnarok-Gensou-no-Labyrinth-Save-map) |
 | [Meet the Robinsons](Meet-the-Robinsons) | `BRHP` | `comm-001` | `MEDIUM` | 14 | 5 | `custom@0x54` (OK) | [Save map](Meet-the-Robinsons-Save-map) |
 | [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP) | `BMXP` | `comm-047` | `MEDIUM` | 18 | 3 | `custom@0x0` (OK), `custom@0x6d40` (OK) | [Save map](Metroid-Zero-Mission-BMXP-Save-map) |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP-2) | `BMXP` | `comm-047` | `MEDIUM` | 15 | 3 | `sum32_le@0x0` (OK), `xor8@0x4` (OK) | [Save map](Metroid-Zero-Mission-BMXP-2-Save-map) |
-| [Metroid Fusion](Metroid-Fusion) | `AMTP` | `comm-047` | `LOW` | 8 | 2 | `sum32_le@0x7040` (unver) | [Save map](Metroid-Fusion-Save-map) |
-| [Metroid Fusion](Metroid-Fusion-METJ-2) | `METJ` | `comm-047` | `MEDIUM` | 14 | 2 | `sum32_le@0x0` (OK) | [Save map](Metroid-Fusion-METJ-2-Save-map) |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP-3) | `BMXP` | `comm-047` | `MEDIUM` | 15 | 3 | `sum32_le@0x0` (OK), `xor8@0x4` (OK) | [Save map](Metroid-Zero-Mission-BMXP-3-Save-map) |
+| [Metroid Fusion](Metroid-Fusion) | `METJ` | `comm-047` | `MEDIUM` | 14 | 2 | `sum32_le@0x0` (OK) | [Save map](Metroid-Fusion-Save-map) |
+| [Metroid Fusion](Metroid-Fusion-AMTP) | `AMTP` | `comm-047` | `LOW` | 8 | 2 | `sum32_le@0x7040` (unver) | [Save map](Metroid-Fusion-AMTP-Save-map) |
 | [Mini Moni. - Mika no Happy Morning Chatty](Mini-Moni-Mika-no-Happy-Morning-Chatty) | `AHCJ` | `comm-011` | `MEDIUM` | 8 | 2 | — | [Save map](Mini-Moni-Mika-no-Happy-Morning-Chatty-Save-map) |
 | [Minna de Puyo Puyo](Minna-de-Puyo-Puyo) | `APYJ` | `comm-002` | `MEDIUM` | 15 | 1 | `unknown@0xc` (unver), `unknown@0xe` (unver) | [Save map](Minna-de-Puyo-Puyo-Save-map) |
 | [Minna no Shiiku Series 1 - Boku no Kabutomushi](Minna-no-Shiiku-Series-1-Boku-no-Kabutomushi) | `AB7J` | `comm-009` | `MEDIUM` | 5 | 2 | `sum8@0x3033` (OK) | [Save map](Minna-no-Shiiku-Series-1-Boku-no-Kabutomushi-Save-map) |
@@ -123,8 +123,8 @@ Clean-room battery save (`.sav`) reverse-engineering index derived from real `.s
 | [Sims 2, The - Pets](Sims-2-The-Pets) | `B4OX` | `comm-015` | `MEDIUM` | 20 | 6 | `sum16_le@0x0` (OK), `sum16_le@0x2` (OK) | [Save map](Sims-2-The-Pets-Save-map) |
 | [Sims, The - Bustin' Out](Sims-The-Bustin-Out) | `ASIE` | `comm-006` | `MEDIUM` | 13 | 5 | `custom@0xe` (OK), `custom@0x806` (unver) | [Save map](Sims-The-Bustin-Out-Save-map) |
 | [Snap Kid's](Snap-Kids) | `AEAJ` | `—` | `MEDIUM` | 17 | 4 | `sum8@0x7d58` (OK) | [Save map](Snap-Kids-Save-map) |
-| [Sonic Advance](Sonic-Advance) | `ASOJ` | `comm-016` | `MEDIUM` | 14 | 3 | `unknown@0x0` (unver) | [Save map](Sonic-Advance-Save-map) |
-| [Sonic Advance](Sonic-Advance-ASOP) | `ASOP` | `comm-016` | `MEDIUM` | 14 | 4 | `sum32_le@0x42c` (OK) | [Save map](Sonic-Advance-ASOP-Save-map) |
+| [Sonic Advance](Sonic-Advance) | `ASOP` | `comm-016` | `MEDIUM` | 14 | 4 | `sum32_le@0x42c` (OK) | [Save map](Sonic-Advance-Save-map) |
+| [Sonic Advance](Sonic-Advance-ASOJ) | `ASOJ` | `comm-016` | `MEDIUM` | 14 | 3 | `unknown@0x0` (unver) | [Save map](Sonic-Advance-ASOJ-Save-map) |
 | [Sonic Pinball Party](Sonic-Pinball-Party) | `A86J` | `comm-016` | `MEDIUM` | 31 | 5 | `sum16_le@0xffe` (OK) | [Save map](Sonic-Pinball-Party-Save-map) |
 | [Sonic Pinball Party](Sonic-Pinball-Party-A3VE) | `A3VE` | `comm-016` | `MEDIUM` | 14 | 2 | `unknown@0xffe` (unver) | [Save map](Sonic-Pinball-Party-A3VE-Save-map) |
 | [Sonic Pinball Party](Sonic-Pinball-Party-A3VP) | `A3VP` | `comm-016` | `MEDIUM` | 20 | 5 | `custom@0xffe` (OK) | [Save map](Sonic-Pinball-Party-A3VP-Save-map) |

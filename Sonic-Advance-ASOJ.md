@@ -19,4 +19,4 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (65,536 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/sonic-advance-asoj/sonic-advance-asoj.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/sonic-advance-asoj/save-format.json)
 - **Confidence:** `MEDIUM`
-- **Mapped Fields:** `14` · **Caller Chains:** `3` · **Python-Verified Checksums:** `0`
+- **Mapped Fields:** `14` · **Caller Chains:** `3` · **Python-Verified Checksums:** `1`

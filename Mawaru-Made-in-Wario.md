@@ -1,0 +1,20 @@
+# Mawaru - Made in Wario
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/RZWJ-r0-1470eb997cb6db23.html)**
+
+- **Full Release Title:** Mawaru - Made in Wario (Japan)
+- **Game Code / Family:** `RZWJ` / `RZW`
+- **Release Key:** `RZWJ-r0-1470eb997cb6db23`
+- **Engine / SDK Community:** `unclustered`
+- **Battery Save Media:** `None / unknown`
+
+## Screenshots
+
+![Boot](screenshots/RZWJ-r0-1470eb997cb6db23-boot.png)
+
+## Cartridge Hardware & Physical Peripherals
+
+- **Physical Peripherals:** 📳 Rumble Motor, 🎯 Tilt / Gyro Sensor
+- **Cartridge Rumble Motor:** `built_in_vibration_motor` actuated by `bit_3 (0x08 on GPIO_PORT_DATA)`
+- **Gyro Sensor:** `piezoelectric_angular_rate_gyro_nec_tokin` via `cartridge_gpio_ad7466`
+- **Hardware Reference Guide:** [Cartridge Hardware & Physical Sensors](Cartridge-Hardware)

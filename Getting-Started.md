@@ -28,8 +28,21 @@ Prints the 192-byte AGB header (title, game code, maker code, complement checksu
 gbakit decompress path/to/game.gba --offset 0x12340 -o asset.bin
 ```
 
+### Inspect, Probe & Trim Battery Saves (`gbakit save`)
+Inspect physical cartridge save geometry and strip flat emulator padding:
+```sh
+# Probe loose save geometry and identify matching games:
+gbakit save probe mystery.sav [--json]
+
+# Inspect detected geometry, trailing padding fill byte, and slot validity:
+gbakit save info path/to/save.sav [--json]
+
+# Strip flat emulator padding (e.g. 64KB/128KB dumps of 512B/8KB EEPROMs or 32KB SRAMs):
+gbakit save trim padded.sav -o canonical.sav [--force] [--size <bytes>] [--game <code>]
+```
+
 ### Verify, Decode & Repair Battery Saves (`.sav`)
-[`gba-saves`](Architecture) embeds **31 clean-room verified GBA save definitions** (lookup by 4-letter game code or custom JSON file):
+[`gba-saves`](Architecture) embeds verified GBA save definitions (lookup by 4-letter game code or custom JSON file):
 ```sh
 gbakit save verify AHRE path/to/save.sav
 gbakit save decode AHRE path/to/save.sav

@@ -3,12 +3,13 @@
 - **[Home (A–Z Game Directory)](Home)**
 - **[Getting Started with `gbakit`](Getting-Started)**
 - **[Architecture (`gbakit` + `formatkit`)](Architecture)**
+- **[Cartridge Hardware &amp; Physical Sensors (78)](Cartridge-Hardware)**
 - **[Save Data (139 Mapped)](Save-Data)**
 - **[Common Data Formats](Common-Data-Formats)**
-- **[Engine & SDK Communities (91)](Engine-SDK-Communities)**
+- **[Engine &amp; SDK Communities (91)](Engine-SDK-Communities)**
 - **[Hardware MMIO](Ghidra-Hardware-MMIO)**
 
 ---
 - **[Full 3,377-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 
-*Updated 2026-11-23 00:52 UTC*
+*Updated 2026-11-23 01:38 UTC*

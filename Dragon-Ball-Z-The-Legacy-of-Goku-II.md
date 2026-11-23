@@ -1,22 +1,18 @@
 # Dragon Ball Z - The Legacy of Goku II
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/ALFP-r0-a51382a23fbfba42.html)** · **[Save Format Map](Dragon-Ball-Z-The-Legacy-of-Goku-II-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/ALFE-r0-6e6c370c339ec917.html)**
 
-- **Full Release Title:** Dragon Ball Z - The Legacy of Goku II (Europe) (En,Fr,De,Es,It)
-- **Game Code / Family:** `ALFP` / `ALF`
-- **Release Key:** `ALFP-r0-a51382a23fbfba42`
+- **Full Release Title:** Dragon Ball Z - The Legacy of Goku II (USA)
+- **Game Code / Family:** `ALFE` / `ALF`
+- **Release Key:** `ALFE-r0-6e6c370c339ec917`
 - **Engine / SDK Community:** `comm-024`
-- **Battery Save Media:** `EEPROM 64K`
+- **Battery Save Media:** `None / unknown`
 
 ## Screenshots
 
-![Boot](screenshots/ALFP-r0-a51382a23fbfba42-boot.png) ![Loaded](screenshots/ALFP-r0-a51382a23fbfba42-loaded.png)
+![Live VRAM Tiles](screenshots/ALFE-r0-6e6c370c339ec917-vram.png)
 
-## Battery Save Format
+## Assets, Graphics & Audio
 
-Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Dragon Ball Z - The Legacy of Goku II Save Map](Dragon-Ball-Z-The-Legacy-of-Goku-II-Save-map)**.
-
-- **Sample Save File:** [Download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/dragon-ball-z-the-legacy-of-goku-ii/dragon-ball-z-the-legacy-of-goku-ii.sav)
-- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/dragon-ball-z-the-legacy-of-goku-ii/save-format.json)
-- **Confidence:** `LOW`
-- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `1`
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V122`
+- **Live mGBA VRAM/PRAM Probe (600f):** `1388` non-zero tiles · `16` active palettes · VRAM ROM matches: `0/77` · PRAM ROM matches: `2/2`
