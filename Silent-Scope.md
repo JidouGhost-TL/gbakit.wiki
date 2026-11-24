@@ -8,6 +8,25 @@
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `EEPROM 4K`
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x08659450)
+- **Button Sequence:** `LEFT, START, START, DOWN, RIGHT, RIGHT, L, LEFT, LEFT`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x030050D8` · **ROM Table Address:** `0x08659450`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique 240x160 framebuffer and RAM/VRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify AIPE
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/AIPE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/AIPE_reaction.png) |
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Silent Scope Save Map](Silent-Scope-Save-map)**.

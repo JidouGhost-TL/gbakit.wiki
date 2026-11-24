@@ -1,0 +1,38 @@
+# Planet Monsters
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/APME-r0-2637b182f8db3bfd.html)**
+
+- **Full Release Title:** Planet Monsters (USA) (En,Fr,De,Es,It,Nl)
+- **Game Code / Family:** `APME` / `APM`
+- **Release Key:** `APME-r0-2637b182f8db3bfd`
+- **Engine / SDK Community:** `comm-020`
+- **Battery Save Media:** `None / unknown`
+
+## Screenshots
+
+![Boot](screenshots/APME-r0-2637b182f8db3bfd-boot.png)
+
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x08064a70)
+- **Button Sequence:** `START, A, B, SELECT, RIGHT, LEFT, UP, DOWN, R, L`
+- **Verdict:** RAM Unique Reaction (`CHEAT_UNIQUE_RAM_REACTION`)
+- **Target RAM Address:** `0x02004708` · **ROM Table Address:** `0x08064a70`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique IWRAM/EWRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify APME
+```
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: none
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x012de8` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x009964`, `0x00dfb4`, `0x012db4`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

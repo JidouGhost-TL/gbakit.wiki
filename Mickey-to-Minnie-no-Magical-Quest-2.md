@@ -12,6 +12,21 @@
 
 ![Boot](screenshots/A29J-r0-b96b203aecf90146-boot.png) ![Live VRAM Tiles](screenshots/A29J-r0-b96b203aecf90146-vram.png)
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x0806eb1c)
+- **Button Sequence:** `DOWN, A, B, SELECT, START, RIGHT, LEFT, UP, R, L`
+- **Verdict:** RAM Unique Reaction (`CHEAT_UNIQUE_RAM_REACTION`)
+- **Target RAM Address:** `0x03000012` · **ROM Table Address:** `0x0806eb1c`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique IWRAM/EWRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify A29J
+```
+
 ## Assets, Graphics & Audio
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V122`

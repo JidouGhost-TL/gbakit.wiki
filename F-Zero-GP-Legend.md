@@ -1,0 +1,35 @@
+# F-Zero - GP Legend
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BFZE-r0-f499a88fae072452.html)**
+
+- **Full Release Title:** F-Zero - GP Legend (USA)
+- **Game Code / Family:** `BFZE` / `BFZ`
+- **Release Key:** `BFZE-r0-f499a88fae072452`
+- **Engine / SDK Community:** `comm-011`
+- **Battery Save Media:** `SRAM 256K`
+
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x08542c9e)
+- **Button Sequence:** `B, A, B, A, UP, RIGHT, DOWN, LEFT`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x0300000D` · **ROM Table Address:** `0x08542c9e`
+- **Frame-Accurate Timing:** `boot=540f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique 240x160 framebuffer and RAM/VRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify BFZE
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/BFZE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/BFZE_reaction.png) |
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x035808`, `0x0358f0`, `0x03594c` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x035a0c`, `0x035a70`, `0x035adc`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x05a7d6`, `0x101c60`, `0x1054ae`, `0x2ce2f2`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

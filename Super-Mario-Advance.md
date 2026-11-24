@@ -8,6 +8,25 @@
 - **Engine / SDK Community:** `comm-009`
 - **Battery Save Media:** `EEPROM 4K`
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x080da850)
+- **Button Sequence:** `START, RIGHT, LEFT, UP, SELECT, START, RIGHT, LEFT`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x030007E8` · **ROM Table Address:** `0x080da850`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique 240x160 framebuffer and RAM/VRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify AMAE
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/AMAE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/AMAE_reaction.png) |
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Super Mario Advance Save Map](Super-Mario-Advance-Save-map)**.

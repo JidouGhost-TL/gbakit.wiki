@@ -12,6 +12,21 @@
 
 ![Boot](screenshots/BRXJ-r0-236d9d15f038de29-boot.png)
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x08073bec)
+- **Button Sequence:** `SELECT, DOWN, A, B, LEFT, UP, R`
+- **Verdict:** RAM Unique Reaction (`CHEAT_UNIQUE_RAM_REACTION`)
+- **Target RAM Address:** `0x03001A5C` · **ROM Table Address:** `0x08073bec`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique IWRAM/EWRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify BRXJ
+```
+
 ## Assets, Graphics & Audio
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_F_V103`

@@ -12,6 +12,25 @@
 
 ![Boot](screenshots/BL8E-r0-6b7bececb3a290ff-boot.png) ![Loaded](screenshots/BL8E-r0-6b7bececb3a290ff-loaded.png)
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x0827ecfc)
+- **Button Sequence:** `B, R, B, A, DOWN, DOWN, A, B, DOWN, R, UP, LEFT`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x03000140` · **ROM Table Address:** `0x0827ecfc`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique 240x160 framebuffer and RAM/VRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify BL8E
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/BL8E_control.png) | ![After (Cheat Reaction)](screenshots/cheats/BL8E_reaction.png) |
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Lara Croft Tomb Raider - Legend Save Map](Lara-Croft-Tomb-Raider-Legend-Save-map)**.

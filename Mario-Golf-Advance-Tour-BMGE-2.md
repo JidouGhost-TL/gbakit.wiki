@@ -1,16 +1,36 @@
 # Mario Golf - Advance Tour
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMGE-r0-f505c6409f36e1c4.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMGE-r0-f58b827e5b1d2ccb.html)** · **[Save Format Map](Mario-Golf-Advance-Tour-BMGE-2-Save-map)**
 
-- **Full Release Title:** Mario Golf - Advance Tour (USA) (Virtual Console)
+- **Full Release Title:** Mario Golf - Advance Tour (USA)
 - **Game Code / Family:** `BMGE` / `BMG`
-- **Release Key:** `BMGE-r0-f505c6409f36e1c4`
+- **Release Key:** `BMGE-r0-f58b827e5b1d2ccb`
 - **Engine / SDK Community:** `comm-046`
 - **Battery Save Media:** `SRAM 256K`
 
-## Assets, Graphics & Audio
+## Verified Button-Combo Cheat
 
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `1` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_V113`
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x08169a4e)
+- **Button Sequence:** `SELECT, L, UP, DOWN, START, R, RIGHT`
+- **Verdict:** RAM Unique Reaction (`CHEAT_UNIQUE_RAM_REACTION`)
+- **Target RAM Address:** `0x03000EE4` · **ROM Table Address:** `0x08169a4e`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique IWRAM/EWRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify BMGE
+```
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Mario Golf - Advance Tour Save Map](Mario-Golf-Advance-Tour-BMGE-2-Save-map)**.
+
+- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/mario-golf-advance-tour-bmge-2/mario-golf-advance-tour-bmge-2.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/mario-golf-advance-tour-bmge-2/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
 ## Communication & Multiplayer Capabilities
 

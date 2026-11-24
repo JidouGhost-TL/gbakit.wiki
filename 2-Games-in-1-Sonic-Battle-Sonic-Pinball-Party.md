@@ -12,6 +12,25 @@
 
 ![Boot](screenshots/BW6P-r0-d55f76fd79b790b4-boot.png)
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x080c6ddc)
+- **Button Sequence:** `UP, DOWN, LEFT, RIGHT, A, B, L, R, START, SELECT`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x03006788` · **ROM Table Address:** `0x080c6ddc`
+- **Frame-Accurate Timing:** `boot=540f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique 240x160 framebuffer and RAM/VRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify BW6P
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/BW6P_control.png) | ![After (Cheat Reaction)](screenshots/cheats/BW6P_reaction.png) |
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[2 Games in 1 - Sonic Battle + Sonic Pinball Party Save Map](2-Games-in-1-Sonic-Battle-Sonic-Pinball-Party-Save-map)**.

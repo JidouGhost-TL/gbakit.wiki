@@ -1,28 +1,29 @@
 # Legend of Zelda, The - A Link to the Past & Four Swords
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AZLE-r0-f328f8f07d736288.html)** · **[Save Format Map](Legend-of-Zelda-The-A-Link-to-the-Past-and-Four-Swords-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AZLP-r0-12fbb8aaafe63b08.html)** · **[Save Format Map](Legend-of-Zelda-The-A-Link-to-the-Past-and-Four-Swords-Save-map)**
 
-- **Full Release Title:** Legend of Zelda, The - A Link to the Past & Four Swords (USA)
-- **Game Code / Family:** `AZLE` / `AZL`
-- **Release Key:** `AZLE-r0-f328f8f07d736288`
+- **Full Release Title:** Legend of Zelda, The - A Link to the Past & Four Swords (Europe) (En,Fr,De,Es,It)
+- **Game Code / Family:** `AZLP` / `AZL`
+- **Release Key:** `AZLP-r0-12fbb8aaafe63b08`
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `EEPROM 64K`
+
+## Screenshots
+
+![Boot](screenshots/AZLP-r0-12fbb8aaafe63b08-boot.png) ![Loaded](screenshots/AZLP-r0-12fbb8aaafe63b08-loaded.png)
 
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Legend of Zelda, The - A Link to the Past & Four Swords Save Map](Legend-of-Zelda-The-A-Link-to-the-Past-and-Four-Swords-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/legend-of-zelda-the-a-link-to-the-past-and-four-swords/legend-of-zelda-the-a-link-to-the-past-and-four-swords.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/legend-of-zelda-the-a-link-to-the-past-and-four-swords/save-format.json)
-- **Confidence:** `HIGH`
-- **Mapped Fields:** `8` · **Caller Chains:** `1` · **Python-Verified Checksums:** `0`
-
-## Assets, Graphics & Audio
-
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `1923` · RLE (`0x30`): `0` · Compressed Pointer Tables: `5` · SDK Save Tags: `EEPROM_V122`
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `16` · **Caller Chains:** `4` · **Python-Verified Checksums:** `1`
 
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
-- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x00c4c0`, `0x00c53c`, `0x00c568` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x00c8c8`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x202dde`, `0x25d414`, `0x278f46`, `0x27c496` · ARM SWI 0x25 (`0xEF000025`): `0x63b188`
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x00c7a0`, `0x00c81c`, `0x00c848` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x00cba8`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x1a3ea8`, `0x1c41d4`, `0x27daba`, `0x2d8a8c`
 - **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

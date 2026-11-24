@@ -1,21 +1,31 @@
 # Castlevania - Aria of Sorrow
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A2CE-r0-07f1acaf195aefe9.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A2CE-r0-910f88d3701e6c9f.html)**
 
-- **Full Release Title:** Castlevania - Aria of Sorrow (USA) (Virtual Console)
+- **Full Release Title:** Castlevania - Aria of Sorrow (USA)
 - **Game Code / Family:** `A2CE` / `A2C`
-- **Release Key:** `A2CE-r0-07f1acaf195aefe9`
+- **Release Key:** `A2CE-r0-910f88d3701e6c9f`
 - **Engine / SDK Community:** `comm-048`
 - **Battery Save Media:** `SRAM 256K`
 
-## Screenshots
+## Verified Button-Combo Cheat
 
-![Live VRAM Tiles](screenshots/A2CE-r0-07f1acaf195aefe9-vram.png)
+Zero-patch retail controller cheat (Wave 1), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
 
-## Assets, Graphics & Audio
+- **Effect:** Boss Rush Mode & Sound Test Unlock
+- **Button Sequence:** `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, B, A`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x02000020`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Sound chime and Boss Rush / sound test unlocked in VRAM & RAM
 
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `462` · RLE (`0x30`): `0` · Compressed Pointer Tables: `2` · SDK Save Tags: `SRAM_F_V102`
-- **Live mGBA VRAM/PRAM Probe (600f):** `1012` non-zero tiles · `22` active palettes · VRAM ROM matches: `20/100` · PRAM ROM matches: `1/4`
+```sh
+gbakit cheat verify A2CE
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/A2CE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/A2CE_reaction.png) |
 
 ## Communication & Multiplayer Capabilities
 

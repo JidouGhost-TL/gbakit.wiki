@@ -12,6 +12,21 @@
 
 ![Boot](screenshots/BLWE-r0-15f383f118a142fa-boot.png) ![Loaded](screenshots/BLWE-r0-15f383f118a142fa-loaded.png)
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Konami-Style Button-Combo Unlock (ROM table 0x080521b6)
+- **Button Sequence:** `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, L, R, START`
+- **Verdict:** RAM Unique Reaction (`CHEAT_UNIQUE_RAM_REACTION`)
+- **Target RAM Address:** `0x03001528` · **ROM Table Address:** `0x080521b6`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique IWRAM/EWRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify BLWE
+```
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[LEGO Star Wars - The Video Game Save Map](LEGO-Star-Wars-The-Video-Game-Save-map)**.

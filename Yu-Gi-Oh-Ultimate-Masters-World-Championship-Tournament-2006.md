@@ -1,0 +1,46 @@
+# Yu-Gi-Oh! - Ultimate Masters - World Championship Tournament 2006
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BY6E-r0-f405c620da05a817.html)**
+
+- **Full Release Title:** Yu-Gi-Oh! - Ultimate Masters - World Championship Tournament 2006 (USA) (En,Ja,Fr,De,Es,It)
+- **Game Code / Family:** `BY6E` / `BY6`
+- **Release Key:** `BY6E-r0-f405c620da05a817`
+- **Engine / SDK Community:** `comm-014`
+- **Battery Save Media:** `None / unknown`
+
+## Screenshots
+
+![Boot](screenshots/BY6E-r0-f405c620da05a817-boot.png)
+
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Konami-Style Button-Combo Unlock (ROM table 0x09e5f8d4)
+- **Button Sequence:** `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, B, A`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x03000040` · **ROM Table Address:** `0x09e5f8d4`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique 240x160 framebuffer and RAM/VRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify BY6E
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/BY6E_control.png) | ![After (Cheat Reaction)](screenshots/cheats/BY6E_reaction.png) |
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `93` · RLE (`0x30`): `0` · Compressed Pointer Tables: `1` · SDK Save Tags: `SRAM_F_V103`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x01f3ac`, `0x0293c0`, `0x0ed510` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0ef564`, `0x622314`, `0xa7e500`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x587d78`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x96e7b4`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0xf16b58`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x114d9c`, `0x1151fa`, `0x130ff8`, `0x1c176e`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

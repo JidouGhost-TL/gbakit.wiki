@@ -8,6 +8,25 @@
 - **Engine / SDK Community:** `comm-076`
 - **Battery Save Media:** `None / unknown`
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 2), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Stage Skip Combo / Unlimited Apples
+- **Button Sequence:** `A, LEFT, UP, DOWN, B, START, LEFT, DOWN`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x02000000`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Genie chime sound and stage skips immediately to next area
+
+```sh
+gbakit cheat verify BADE
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/BADE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/BADE_reaction.png) |
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Aladdin Save Map](Aladdin-BADE-Save-map)**.

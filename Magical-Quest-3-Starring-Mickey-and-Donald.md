@@ -12,6 +12,25 @@
 
 ![Boot](screenshots/BMQE-r0-28ce9d2e800b54c0-boot.png) ![Loaded](screenshots/BMQE-r0-28ce9d2e800b54c0-loaded.png)
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x081194bc)
+- **Button Sequence:** `DOWN, A, B, SELECT, START, RIGHT, LEFT, UP, R, L`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x030009B8` · **ROM Table Address:** `0x081194bc`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique 240x160 framebuffer and RAM/VRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify BMQE
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/BMQE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/BMQE_reaction.png) |
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Magical Quest 3 Starring Mickey & Donald Save Map](Magical-Quest-3-Starring-Mickey-and-Donald-Save-map)**.

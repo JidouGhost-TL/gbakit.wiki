@@ -12,6 +12,25 @@
 
 ![Boot](screenshots/AF9J-r0-e1173825f63ace56-boot.png) ![Loaded](screenshots/AF9J-r0-e1173825f63ace56-loaded.png)
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x0805585c)
+- **Button Sequence:** `RIGHT, UP, START, UP, DOWN, UP`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x030001DE` · **ROM Table Address:** `0x0805585c`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique 240x160 framebuffer and RAM/VRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify AF9J
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/AF9J_control.png) | ![After (Cheat Reaction)](screenshots/cheats/AF9J_reaction.png) |
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Field of Nine - Digital Edition 2001 Save Map](Field-of-Nine-Digital-Edition-2001-Save-map)**.

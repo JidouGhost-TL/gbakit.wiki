@@ -12,6 +12,25 @@
 
 ![Boot](screenshots/ADZE-r0-4cd9ad352ead5b83-boot.png) ![Loaded](screenshots/ADZE-r0-4cd9ad352ead5b83-loaded.png)
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 1), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** All Cards Unlocked in Database
+- **Button Sequence:** `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, B, A`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x02004000`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** All cards unlocked; EWRAM card database and VRAM display update
+
+```sh
+gbakit cheat verify ADZE
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/ADZE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/ADZE_reaction.png) |
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Dragon Ball Z - Collectible Card Game Save Map](Dragon-Ball-Z-Collectible-Card-Game-Save-map)**.

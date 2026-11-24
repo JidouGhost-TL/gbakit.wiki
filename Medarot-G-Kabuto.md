@@ -1,0 +1,31 @@
+# Medarot G - Kabuto
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AGHJ-r0-bb44a1b4c6fbd35e.html)**
+
+- **Full Release Title:** Medarot G - Kabuto (Japan)
+- **Game Code / Family:** `AGHJ` / `AGH`
+- **Release Key:** `AGHJ-r0-bb44a1b4c6fbd35e`
+- **Engine / SDK Community:** `comm-013`
+- **Battery Save Media:** `EEPROM 4K`
+
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x080a4980)
+- **Button Sequence:** `A, SELECT, RIGHT, UP, B, SELECT, START, LEFT, B, SELECT, START, LEFT`
+- **Verdict:** RAM Unique Reaction (`CHEAT_UNIQUE_RAM_REACTION`)
+- **Target RAM Address:** `0x03007DA2` · **ROM Table Address:** `0x080a4980`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique IWRAM/EWRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify AGHJ
+```
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x000714`, `0x000790`, `0x0007b8` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x000738`, `0x000ac4`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0e1aa4`, `0x10c4f6`, `0x113216`, `0x146dec`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

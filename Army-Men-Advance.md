@@ -1,0 +1,38 @@
+# Army Men Advance
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/ASAE-r0-d49331d145b3a191.html)**
+
+- **Full Release Title:** Army Men Advance (USA, Europe) (En,Fr,De,Es,It)
+- **Game Code / Family:** `ASAE` / `ASA`
+- **Release Key:** `ASAE-r0-d49331d145b3a191`
+- **Engine / SDK Community:** `comm-002`
+- **Battery Save Media:** `None / unknown`
+
+## Screenshots
+
+![Boot](screenshots/ASAE-r0-d49331d145b3a191-boot.png)
+
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x081f4d54)
+- **Button Sequence:** `A, LEFT, RIGHT, START, A, B`
+- **Verdict:** RAM Unique Reaction (`CHEAT_UNIQUE_RAM_REACTION`)
+- **Target RAM Address:** `0x03001075` · **ROM Table Address:** `0x081f4d54`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique IWRAM/EWRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify ASAE
+```
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `2` · RLE (`0x30`): `78` · Compressed Pointer Tables: `1` · SDK Save Tags: none
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x34651c`, `0x3888e4`, `0x3950d8`, `0x3a86de`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

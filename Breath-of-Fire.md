@@ -12,6 +12,25 @@
 
 ![Boot](screenshots/ABFE-r0-3289aec193497c86-boot.png)
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 1), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Bonus Sound Test & Music Player Unlock
+- **Button Sequence:** `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, SELECT, START`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x02000100`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Sound chime and bonus sound test unlocked in VRAM & RAM
+
+```sh
+gbakit cheat verify ABFE
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/ABFE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/ABFE_reaction.png) |
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Breath of Fire Save Map](Breath-of-Fire-Save-map)**.

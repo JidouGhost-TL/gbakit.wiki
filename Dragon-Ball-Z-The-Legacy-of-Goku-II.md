@@ -1,29 +1,17 @@
 # Dragon Ball Z - The Legacy of Goku II
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/ALFP-r0-a51382a23fbfba42.html)** · **[Save Format Map](Dragon-Ball-Z-The-Legacy-of-Goku-II-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/B2LE-r0-6e6c370c339ec917.html)** · **[Save Format Map](Dragon-Ball-Z-The-Legacy-of-Goku-II-Save-map)**
 
-- **Full Release Title:** Dragon Ball Z - The Legacy of Goku II (Europe) (En,Fr,De,Es,It)
-- **Game Code / Family:** `ALFP` / `ALF`
-- **Release Key:** `ALFP-r0-a51382a23fbfba42`
-- **Engine / SDK Community:** `comm-024`
-- **Battery Save Media:** `EEPROM 64K`
-
-## Screenshots
-
-![Boot](screenshots/ALFP-r0-a51382a23fbfba42-boot.png) ![Loaded](screenshots/ALFP-r0-a51382a23fbfba42-loaded.png)
+- **Full Release Title:** Dragon Ball Z - The Legacy of Goku II (USA)
+- **Game Code / Family:** `B2LE` / `B2L`
+- **Release Key:** `B2LE-r0-6e6c370c339ec917`
+- **Engine / SDK Community:** `comm-003`
+- **Battery Save Media:** `None / unknown`
 
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Dragon Ball Z - The Legacy of Goku II Save Map](Dragon-Ball-Z-The-Legacy-of-Goku-II-Save-map)**.
 
-- **Sample Save File:** [Download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/dragon-ball-z-the-legacy-of-goku-ii/dragon-ball-z-the-legacy-of-goku-ii.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/dragon-ball-z-the-legacy-of-goku-ii/save-format.json)
-- **Confidence:** `LOW`
-- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `1`
-
-## Communication & Multiplayer Capabilities
-
-- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot
-- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x039490`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0d661a`, `0x132eaa`, `0x160b80`, `0x27f4a2`
-- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `5` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`

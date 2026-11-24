@@ -12,6 +12,25 @@
 
 ![Boot](screenshots/AFCJ-r0-1065d6e3945cfb37-boot.png) ![Loaded](screenshots/AFCJ-r0-1065d6e3945cfb37-loaded.png)
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x084ef198)
+- **Button Sequence:** `B, START, DOWN, A, SELECT, START, DOWN, B`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x03007E9D` · **ROM Table Address:** `0x084ef198`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique 240x160 framebuffer and RAM/VRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify AFCJ
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/AFCJ_control.png) | ![After (Cheat Reaction)](screenshots/cheats/AFCJ_reaction.png) |
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Rockman & Forte Save Map](Rockman-and-Forte-Save-map)**.

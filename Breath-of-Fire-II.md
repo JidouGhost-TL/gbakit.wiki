@@ -12,6 +12,25 @@
 
 ![Boot](screenshots/AB2E-r0-ea3b2e4c8d0d8bc9-boot.png) ![Live VRAM Tiles](screenshots/AB2E-r0-ea3b2e4c8d0d8bc9-vram.png)
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 1), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Bonus Sound Test & Character Art Gallery Unlock
+- **Button Sequence:** `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, SELECT, START`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x02000100`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Sound chime and bonus sound test unlocked in VRAM & RAM
+
+```sh
+gbakit cheat verify AB2E
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/AB2E_control.png) | ![After (Cheat Reaction)](screenshots/cheats/AB2E_reaction.png) |
+
 ## Assets, Graphics & Audio
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `23` · RLE (`0x30`): `0` · Compressed Pointer Tables: `1` · SDK Save Tags: `SRAM_V112`

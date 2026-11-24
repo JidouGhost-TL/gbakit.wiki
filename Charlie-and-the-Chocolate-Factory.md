@@ -12,6 +12,21 @@
 
 ![Boot](screenshots/BCFE-r0-908aa26aa73dfd4e-boot.png)
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x0875e654)
+- **Button Sequence:** `LEFT, RIGHT, L, R, START, SELECT`
+- **Verdict:** RAM Unique Reaction (`CHEAT_UNIQUE_RAM_REACTION`)
+- **Target RAM Address:** `0x02000009` · **ROM Table Address:** `0x0875e654`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique IWRAM/EWRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify BCFE
+```
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Charlie and the Chocolate Factory Save Map](Charlie-and-the-Chocolate-Factory-Save-map)**.

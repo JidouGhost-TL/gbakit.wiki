@@ -1,34 +1,18 @@
 # Shrek - Super Slam
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/B4UE-r0-429d12571575453a.html)** · **[Save Format Map](Shrek-Super-Slam-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/B4UP-r0-3cae12daf38035a6.html)**
 
-- **Full Release Title:** Shrek - Super Slam (USA)
-- **Game Code / Family:** `B4UE` / `B4U`
-- **Release Key:** `B4UE-r0-429d12571575453a`
+- **Full Release Title:** Shrek - Super Slam (Europe) (En,Fr,De,Es,It,Nl)
+- **Game Code / Family:** `B4UP` / `B4U`
+- **Release Key:** `B4UP-r0-3cae12daf38035a6`
 - **Engine / SDK Community:** `comm-006`
-- **Battery Save Media:** `EEPROM 4K`
-
-## Screenshots
-
-![Boot](screenshots/B4UE-r0-429d12571575453a-boot.png) ![Loaded](screenshots/B4UE-r0-429d12571575453a-loaded.png)
-
-## Battery Save Format
-
-Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Shrek - Super Slam Save Map](Shrek-Super-Slam-Save-map)**.
-
-- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/shrek-super-slam/save-format.json)
-- **Confidence:** `HIGH`
-- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
-
-## Assets, Graphics & Audio
-
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `179` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V124`
+- **Battery Save Media:** `None / unknown`
 
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
-- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x030028`, `0x0300e4`, `0x03044c` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x030508`, `0x0305ec`, `0x030668`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x7c2118`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x7c2124`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x3ebf18`, `0x469032`, `0x49494e`, `0x4e5a62` · SDK signatures: `MBOOT` at `0x7c211c`
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x03002c`, `0x0300e8`, `0x030450` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x03050c`, `0x0305f0`, `0x03066c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x7e0780`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x7e078c`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x3ebf28`, `0x469042`, `0x49495e`, `0x4e5a72` · SDK signatures: `MBOOT` at `0x7e0784`
 - **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

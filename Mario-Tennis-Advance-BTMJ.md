@@ -1,10 +1,10 @@
 # Mario Tennis Advance
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BTMJ-r0-17e5e2c7f5e683fb.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BTMJ-r0-3c98ffabbdf9dbc8.html)**
 
-- **Full Release Title:** Mario Tennis Advance (Japan) (Virtual Console)
+- **Full Release Title:** Mario Tennis Advance (Japan)
 - **Game Code / Family:** `BTMJ` / `BTM`
-- **Release Key:** `BTMJ-r0-17e5e2c7f5e683fb`
+- **Release Key:** `BTMJ-r0-3c98ffabbdf9dbc8`
 - **Engine / SDK Community:** `comm-046`
 - **Battery Save Media:** `SRAM 256K`
 

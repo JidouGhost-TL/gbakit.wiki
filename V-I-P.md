@@ -1,0 +1,42 @@
+# V.I.P.
+
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AVPP-r0-d71817446f40cf52.html)**
+
+- **Full Release Title:** V.I.P. (Europe) (En,Fr,De,Es,It,Nl)
+- **Game Code / Family:** `AVPP` / `AVP`
+- **Release Key:** `AVPP-r0-d71817446f40cf52`
+- **Engine / SDK Community:** `comm-020`
+- **Battery Save Media:** `None / unknown`
+
+## Screenshots
+
+![Boot](screenshots/AVPP-r0-d71817446f40cf52-boot.png)
+
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x08190768)
+- **Button Sequence:** `START, A, B, SELECT, RIGHT, LEFT, UP, DOWN, R, L`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x0300261E` · **ROM Table Address:** `0x08190768`
+- **Frame-Accurate Timing:** `boot=540f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique 240x160 framebuffer and RAM/VRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify AVPP
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/AVPP_control.png) | ![After (Cheat Reaction)](screenshots/cheats/AVPP_reaction.png) |
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `1` · RLE (`0x30`): `1500` · Compressed Pointer Tables: `0` · SDK Save Tags: none
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 💾 Single-Cart MultiBoot
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x07d976`, `0x339a58`, `0x33aa12`, `0x3729f8`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

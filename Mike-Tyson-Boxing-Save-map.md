@@ -1,18 +1,18 @@
-> **[← Back to Mike Tyson Boxing](Mike-Tyson-Boxing)** · **[Save Data Index](Save-Data)** · Release Key: `AM9P-r0-3eb6ab522d41891c` · Confidence: `HIGH`
+> **[← Back to Mike Tyson Boxing](Mike-Tyson-Boxing)** · **[Save Data Index](Save-Data)** · Release Key: `AM6E-r0-758f03f068830972` · Confidence: `HIGH`
 
 **Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/mike-tyson-boxing/save-format.json) (`gbakit-save-research/1`).
 
-# Clean-Room GBA Save Format Reverse-Engineering Report: Mike Tyson Boxing (Europe) (En,Fr,De,Es,It)
+# Clean-Room GBA Save Format Reverse-Engineering Report: Mike Tyson Boxing (USA) (En,Fr,De,Es,It)
 
 ## 1. Executive Summary & Overall Confidence
-- **Game Title:** Mike Tyson Boxing (Europe) (En,Fr,De,Es,It)
-- **Release Key:** `AM9P-r0-3eb6ab522d41891c`
-- **Game Code / Header Family:** `AM9P` / `AM9`
-- **ROM SHA-256:** `3eb6ab522d41891cdb845ac9cdb8d18572edb4f30d2a44f93c0fad45e861c072`
+- **Game Title:** Mike Tyson Boxing (USA) (En,Fr,De,Es,It)
+- **Release Key:** `AM6E-r0-758f03f068830972`
+- **Game Code / Header Family:** `AM6E` / `AM6`
+- **ROM SHA-256:** `758f03f068830972c7f7f256c149f458678b9c148851709ab279cd081dd19c0b`
 - **Overall Confidence:** `HIGH`
 - **Schema Version:** `gbakit-save-research/2`
 
-This report presents clean-room reverse-engineering analysis of the battery save system for `Mike Tyson Boxing (Europe) (En,Fr,De,Es,It)`. The physical media, memory layout, serialization routines, hardware I/O drivers, field offsets, packed bitfield arrays, and conditional branches were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
+This report presents clean-room reverse-engineering analysis of the battery save system for `Mike Tyson Boxing (USA) (En,Fr,De,Es,It)`. The physical media, memory layout, serialization routines, hardware I/O drivers, field offsets, packed bitfield arrays, and conditional branches were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
 
 ## 2. Physical Media, Slot Geometry & Redundancy
 - **Media Kind:** `eeprom512`

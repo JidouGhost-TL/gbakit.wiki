@@ -12,6 +12,25 @@
 
 ![Boot](screenshots/A4GE-r0-64f09e7100c57340-boot.png) ![Loaded](screenshots/A4GE-r0-64f09e7100c57340-loaded.png)
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x0845ae62)
+- **Button Sequence:** `UP, L, R, DOWN, L, R, L, LEFT, RIGHT, R`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x0200093C` · **ROM Table Address:** `0x0845ae62`
+- **Frame-Accurate Timing:** `boot=540f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique 240x160 framebuffer and RAM/VRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify A4GE
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/A4GE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/A4GE_reaction.png) |
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Zatchbell! - Electric Arena Save Map](Zatchbell-Electric-Arena-Save-map)**.

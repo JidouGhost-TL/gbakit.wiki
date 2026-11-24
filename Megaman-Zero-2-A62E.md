@@ -1,25 +1,21 @@
 # Megaman Zero 2
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A62E-r0-43ab6753ac99d00b.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A62E-r0-43ab6753ac99d00b.html)** · **[Save Format Map](Megaman-Zero-2-A62E-Save-map)**
 
-- **Full Release Title:** Megaman Zero 2 (USA) (Virtual Console)
+- **Full Release Title:** Megaman Zero 2 (USA)
 - **Game Code / Family:** `A62E` / `A62`
 - **Release Key:** `A62E-r0-43ab6753ac99d00b`
 - **Engine / SDK Community:** `comm-021`
-- **Battery Save Media:** `SRAM 256K`
+- **Battery Save Media:** `None / unknown`
 
 ## Screenshots
 
 ![Boot](screenshots/A62E-r0-43ab6753ac99d00b-boot.png) ![Live VRAM Tiles](screenshots/A62E-r0-43ab6753ac99d00b-vram.png)
 
-## Assets, Graphics & Audio
+## Battery Save Format
 
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `1190` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_V113`
-- **Live mGBA VRAM/PRAM Probe (600f):** `1837` non-zero tiles · `26` active palettes · VRAM ROM matches: `17/46` · PRAM ROM matches: `1/4`
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Megaman Zero 2 Save Map](Megaman-Zero-2-A62E-Save-map)**.
 
-## Communication & Multiplayer Capabilities
-
-- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
-- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0016fc`, `0x001808`, `0x0018cc` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x001324`, `0x001c40`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x159aba`, `0x1911f2`, `0x1b8db6`, `0x2c2408`
-- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/megaman-zero-2-a62e/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`

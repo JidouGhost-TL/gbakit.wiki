@@ -8,6 +8,25 @@
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `EEPROM 64K`
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 1), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Extra Mini-Game & Sound Player Unlock
+- **Button Sequence:** `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, B, A`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x02001400`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Sound chime and extra mini-game / sound player unlocked in RAM & VRAM
+
+```sh
+gbakit cheat verify A88E
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/A88E_control.png) | ![After (Cheat Reaction)](screenshots/cheats/A88E_reaction.png) |
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Mario & Luigi - Superstar Saga Save Map](Mario-and-Luigi-Superstar-Saga-Save-map)**.

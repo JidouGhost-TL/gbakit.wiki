@@ -12,6 +12,21 @@
 
 ![Boot](screenshots/B4SJ-r0-dc8b8d42d2822073-boot.png) ![Loaded](screenshots/B4SJ-r0-dc8b8d42d2822073-loaded.png)
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x082ffc14)
+- **Button Sequence:** `UP, UP, DOWN, DOWN, L, R, L, R, B, SELECT`
+- **Verdict:** RAM Unique Reaction (`CHEAT_UNIQUE_RAM_REACTION`)
+- **Target RAM Address:** `0x030004A7` · **ROM Table Address:** `0x082ffc14`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique IWRAM/EWRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify B4SJ
+```
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Tennis no Ouji-sama 2004 - Stylish Silver Save Map](Tennis-no-Ouji-sama-2004-Stylish-Silver-Save-map)**.

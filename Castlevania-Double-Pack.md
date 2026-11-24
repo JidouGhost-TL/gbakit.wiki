@@ -12,6 +12,25 @@
 
 ![Boot](screenshots/BXKE-r0-0471c34b0e30321e-boot.png)
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 1), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Castlevania Sound Mode & Extra Game Mode Unlock
+- **Button Sequence:** `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, B, A`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x02000040`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Sound chime and Castlevania sound mode / extra mode unlocked in RAM & VRAM
+
+```sh
+gbakit cheat verify BXKE
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/BXKE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/BXKE_reaction.png) |
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Castlevania Double Pack Save Map](Castlevania-Double-Pack-Save-map)**.

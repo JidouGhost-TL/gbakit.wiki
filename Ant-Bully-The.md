@@ -12,6 +12,25 @@
 
 ![Boot](screenshots/BUYE-r0-4f52192abda8957a-boot.png) ![Loaded](screenshots/BUYE-r0-4f52192abda8957a-loaded.png)
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x08157374)
+- **Button Sequence:** `RIGHT, SELECT, A, A, A, B, SELECT, START, START`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x0300022F` · **ROM Table Address:** `0x08157374`
+- **Frame-Accurate Timing:** `boot=540f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique 240x160 framebuffer and RAM/VRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify BUYE
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/BUYE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/BUYE_reaction.png) |
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Ant Bully, The Save Map](Ant-Bully-The-Save-map)**.

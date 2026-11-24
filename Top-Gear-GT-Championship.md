@@ -8,6 +8,21 @@
 - **Engine / SDK Community:** `comm-009`
 - **Battery Save Media:** `EEPROM 4K`
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x08369474)
+- **Button Sequence:** `A, DOWN, RIGHT, B, SELECT, START, LEFT, UP, R, L`
+- **Verdict:** RAM Unique Reaction (`CHEAT_UNIQUE_RAM_REACTION`)
+- **Target RAM Address:** `0x030024C8` · **ROM Table Address:** `0x08369474`
+- **Frame-Accurate Timing:** `boot=540f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique IWRAM/EWRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify ATCE
+```
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Top Gear GT Championship Save Map](Top-Gear-GT-Championship-Save-map)**.
