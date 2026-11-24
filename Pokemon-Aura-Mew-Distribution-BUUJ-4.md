@@ -1,10 +1,10 @@
 # Pokemon - Aura Mew Distribution
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BUUJ-r0-bef4d1eb555db502.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BUUJ-r0-7fa1dab3d89a22a4.html)**
 
-- **Full Release Title:** Pokemon - Aura Mew Distribution (Europe) (Kiosk)
+- **Full Release Title:** Pokemon - Aura Mew Distribution (France) (Kiosk)
 - **Game Code / Family:** `BUUJ` / `BUU`
-- **Release Key:** `BUUJ-r0-bef4d1eb555db502`
+- **Release Key:** `BUUJ-r0-7fa1dab3d89a22a4`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `Flash 512K`
 

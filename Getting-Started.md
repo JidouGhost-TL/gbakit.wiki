@@ -1,6 +1,6 @@
 # Getting Started with `gbakit`
 
-[`gbakit`](https://github.com/JidouGhost-TL/gbakit) is an open-source, clean-room Rust toolkit and CLI for inspecting Game Boy Advance (AGB) ROMs, decompressing/recompressing GBA BIOS assets, ripping PPU graphics, scanning & exporting audio across **10 GBA sound engines**, applying **82 verified debug-menu micro-patches**, verifying **193 button-combo cheats**, and verifying/repairing GBA battery saves (`.sav`), built on top of [`formatkit`](https://github.com/JidouGhost-TL/formatkit) (`0.1.9`).
+[`gbakit`](https://github.com/JidouGhost-TL/gbakit) is an open-source, clean-room Rust toolkit and CLI for inspecting Game Boy Advance (AGB) ROMs, decompressing/recompressing GBA BIOS assets, ripping PPU graphics, scanning & exporting audio across **13 GBA sound engines**, decoding/encoding/rendering **Nintendo e-Reader DotCode & `vpk0`**, scanning & exporting **Mobiclip & GBA Video streams**, applying **82 verified debug-menu micro-patches**, verifying **193 button-combo cheats**, and verifying/repairing GBA battery saves (`.sav`) across **814 / 814 saving families**, built on top of [`formatkit`](https://github.com/JidouGhost-TL/formatkit) (`0.1.10`).
 
 ## Building from Source
 
@@ -30,7 +30,7 @@ gbakit compress decode-rle  path/to/game.gba 0x24000 map.bin
 ```
 
 ### Multi-Engine Audio Scanning, Export & SoundFont Compilation (`gbakit audio`)
-`gbakit` auto-detects and extracts audio across **10 GBA sound engines** (see **[Audio Engines](Audio-Engines)** for full details):
+`gbakit` auto-detects and extracts audio across **13 GBA sound engines** (see **[Audio Engines](Audio-Engines)** for full details):
 ```sh
 # Auto-detect the GBA sound engine and list songs, samples, or soundbanks:
 gbakit audio scan path/to/game.gba [--json]
@@ -95,8 +95,35 @@ gbakit save info path/to/save.sav [--json]
 gbakit save trim padded.sav -o canonical.sav [--force] [--size <bytes>] [--game <code>]
 ```
 
+### Nintendo e-Reader DotCode & `vpk0` (`gbakit ereader`)
+Backed by [`gba-ereader`](https://github.com/JidouGhost-TL/gba-ereader-rs) (`0.1.0`) — ROM-verified Olympus/Nintendo DotCode + `vpk0` + GF(256) `0x187` RS(64,48) + printable renderer (17,546 B ARM goldens + live retail `PSAE` optical scan boot proof):
+```sh
+# Decode a raw e-Reader DotCode strip (optionally decompressing vpk0 payload):
+gbakit ereader decode strip.raw -o payload.bin [--decompress]
+
+# Encode a payload into a short or long e-Reader DotCode strip:
+gbakit ereader encode payload.bin -o strip.raw [--short|--long]
+
+# Render a DotCode strip to a printable BMP/PBM/PGM image at 300/600/1200 DPI:
+gbakit ereader render strip.raw -o card.bmp [--dpi 300|600|1200]
+
+# Decode or encode standalone vpk0 streams:
+gbakit ereader vpk-decode data.vpk -o data.bin
+gbakit ereader vpk-encode data.bin -o data.vpk [--method 0|1]
+```
+
+### Mobiclip & GBA Video (`gbakit video`)
+Backed by [`mobiclip`](https://github.com/JidouGhost-TL/mobiclip-rs) (`0.1.0`) — ActImagine Mobiclip GBA v1 (35 retail games / 188 streams, audio + BGR555 video) + GBA v2 (64 MiB GBA Matrix mapper + `VXGB`/`SFCD` + byte-exact FastAudio, 32/32 GBA Video carts, 52 ARM golden files):
+```sh
+# Scan a GBA ROM or GBA Video cartridge for Mobiclip v1/v2 or SFCD video streams:
+gbakit video scan path/to/game.gba [--json]
+
+# Export decoded video frames and audio tracks:
+gbakit video export path/to/game.gba -o out_video/ [--max-frames <n>]
+```
+
 ### Verify, Decode & Repair Battery Saves (`.sav`)
-[`gba-saves`](Architecture) embeds **549 verified GBA save definitions (531 mapped titles)** (lookup by 4-letter game code or custom JSON file):
+[`gba-saves`](Architecture) embeds clean-room verified definitions covering **814 / 814 saving families (1,543 saving ROMs = 100%)** (lookup by 4-letter game code or custom JSON file):
 ```sh
 gbakit save verify AHRE path/to/save.sav
 gbakit save decode AHRE path/to/save.sav
@@ -131,7 +158,7 @@ if let Some(patch) = patches::find_for_rom(&rom_bytes) {
 
 ## Deep-Dive Technical References
 
-- **[Audio Engines (10 GBA Sound Engines & Standalone Synth Crates)](Audio-Engines):** Full coverage of M4A/Sappy, Shin'en GAX, Factor 5 MusyX, Krawall, Konami KCE/RelocBank32, Rareware, Logik State GBAModPlay, Nintendo R&D1 "Kaede", Paragon 5, and Southpaw.
+- **[Audio Engines (13 GBA Sound Engines & Standalone Synth Crates)](Audio-Engines):** Full coverage of M4A/Sappy, Shin'en GAX, Factor 5 MusyX, Krawall, Konami KCE/RelocBank32, Rareware, Logik State GBAModPlay, Southpaw, Nintendo R&D1 "Kaede", Paragon 5, Nintendo EAD SMA, Engine Software (EIRE v2.0), and Cosmigo Sonix.
 - **[Debug Menus (82 Verified Micro-Patches)](Debug-Menus):** Complete catalog of all 82 clean-room `.ips` debug / test / sound-test patches across Waves 1–12.
 - **[Button-Combo Cheats (193 Verified Retail Titles)](Button-Combo-Cheats):** Complete catalog of all 193 4-way counterfactually verified button-combo cheats (143 Visual+RAM + 50 RAM) across Waves 1–3.
 - **[Cartridge Hardware & Physical Sensors](Cartridge-Hardware):** RTC chips, photodiode solar sensors, 2-axis accelerometers, piezoelectric gyros, and cartridge/Joybus rumble motors.

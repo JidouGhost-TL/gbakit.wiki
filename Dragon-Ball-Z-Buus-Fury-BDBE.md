@@ -8,6 +8,21 @@
 - **Engine / SDK Community:** `comm-003`
 - **Battery Save Media:** `None / unknown`
 
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x086fde38)
+- **Button Sequence:** `DOWN, DOWN, UP, R, L, R`
+- **Verdict:** RAM Unique Reaction (`CHEAT_UNIQUE_RAM_REACTION`)
+- **Target RAM Address:** `0x0300148D` · **ROM Table Address:** `0x086fde38`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique IWRAM/EWRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify BDBE
+```
+
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Dragon Ball Z - Buu's Fury Save Map](Dragon-Ball-Z-Buus-Fury-BDBE-Save-map)**.

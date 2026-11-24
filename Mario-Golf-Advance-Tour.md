@@ -1,16 +1,12 @@
 # Mario Golf - Advance Tour
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMGS-r0-1e681d97301e790a.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMGI-r0-86e8f9a3bdf8a55f.html)**
 
-- **Full Release Title:** Mario Golf - Advance Tour (Spain)
-- **Game Code / Family:** `BMGS` / `BMG`
-- **Release Key:** `BMGS-r0-1e681d97301e790a`
+- **Full Release Title:** Mario Golf - Advance Tour (Italy)
+- **Game Code / Family:** `BMGI` / `BMG`
+- **Release Key:** `BMGI-r0-86e8f9a3bdf8a55f`
 - **Engine / SDK Community:** `comm-046`
 - **Battery Save Media:** `SRAM 256K`
-
-## Screenshots
-
-![Boot](screenshots/BMGS-r0-1e681d97301e790a-boot.png) ![Loaded](screenshots/BMGS-r0-1e681d97301e790a-loaded.png)
 
 ## Communication & Multiplayer Capabilities
 
@@ -25,5 +21,5 @@
 - **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x0179dc`
 - **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x0280fc`
 - **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x028108`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x07d17c`, `0x096004`, `0x0962b4`, `0x0a1464` · SDK signatures: `MBOOT` at `0x028100`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x07d138`, `0x0ab7ca`, `0x148620`, `0x1496ec` · SDK signatures: `MBOOT` at `0x028100`
 - **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

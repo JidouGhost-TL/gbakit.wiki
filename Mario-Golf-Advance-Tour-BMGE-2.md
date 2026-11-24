@@ -1,10 +1,10 @@
 # Mario Golf - Advance Tour
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMGE-r0-f58b827e5b1d2ccb.html)** · **[Save Format Map](Mario-Golf-Advance-Tour-BMGE-2-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMGE-r0-f505c6409f36e1c4.html)**
 
-- **Full Release Title:** Mario Golf - Advance Tour (USA)
+- **Full Release Title:** Mario Golf - Advance Tour (USA) (Virtual Console)
 - **Game Code / Family:** `BMGE` / `BMG`
-- **Release Key:** `BMGE-r0-f58b827e5b1d2ccb`
+- **Release Key:** `BMGE-r0-f505c6409f36e1c4`
 - **Engine / SDK Community:** `comm-046`
 - **Battery Save Media:** `SRAM 256K`
 
@@ -23,14 +23,9 @@ Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in 
 gbakit cheat verify BMGE
 ```
 
-## Battery Save Format
+## Assets, Graphics & Audio
 
-Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Mario Golf - Advance Tour Save Map](Mario-Golf-Advance-Tour-BMGE-2-Save-map)**.
-
-- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/mario-golf-advance-tour-bmge-2/mario-golf-advance-tour-bmge-2.sav)
-- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/mario-golf-advance-tour-bmge-2/save-format.json)
-- **Confidence:** `HIGH`
-- **Mapped Fields:** `4` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `1` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_V113`
 
 ## Communication & Multiplayer Capabilities
 

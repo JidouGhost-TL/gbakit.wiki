@@ -1,16 +1,12 @@
 # Castlevania - Aria of Sorrow
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A2CE-r0-07f1acaf195aefe9.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A2CE-r0-910f88d3701e6c9f.html)**
 
-- **Full Release Title:** Castlevania - Aria of Sorrow (USA) (Virtual Console)
+- **Full Release Title:** Castlevania - Aria of Sorrow (USA)
 - **Game Code / Family:** `A2CE` / `A2C`
-- **Release Key:** `A2CE-r0-07f1acaf195aefe9`
+- **Release Key:** `A2CE-r0-910f88d3701e6c9f`
 - **Engine / SDK Community:** `comm-048`
 - **Battery Save Media:** `SRAM 256K`
-
-## Screenshots
-
-![Live VRAM Tiles](screenshots/A2CE-r0-07f1acaf195aefe9-vram.png)
 
 ## Verified Button-Combo Cheat
 
@@ -30,11 +26,6 @@ gbakit cheat verify A2CE
 | Before (Control) | After (Cheat Reaction) |
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/A2CE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/A2CE_reaction.png) |
-
-## Assets, Graphics & Audio
-
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `462` · RLE (`0x30`): `0` · Compressed Pointer Tables: `2` · SDK Save Tags: `SRAM_F_V102`
-- **Live mGBA VRAM/PRAM Probe (600f):** `1012` non-zero tiles · `22` active palettes · VRAM ROM matches: `20/100` · PRAM ROM matches: `1/4`
 
 ## Communication & Multiplayer Capabilities
 

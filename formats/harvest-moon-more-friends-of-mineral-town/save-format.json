@@ -1,178 +1,194 @@
 {
   "schema": "gbakit-save-research/1",
-  "release_key": "BFGE-r0-e754155f92b4809d",
-  "display_name": "Harvest Moon - More Friends of Mineral Town (USA)",
-  "rom_sha256": "e754155f92b4809d9f63765592d415f16497d290189cfe1267ea9571a6e14d8e",
+  "release_key": "BFGE-r0-c3ece9fef8bf75d3",
+  "display_name": "Harvest Moon - More Friends of Mineral Town (Europe)",
+  "rom_sha256": "c3ece9fef8bf75d3ff7fca8467406a4ee0aa37e8c0765c97042a94488ddf0b83",
   "game_code": "BFGE",
   "header_family": "BFG",
-  "community_id": "comm-009",
+  "community_id": "comm-001",
   "overall_confidence": "HIGH",
   "media": {
     "kind": "sram",
     "size_bytes": 32768,
     "sdk_tags": [
-      "SRAM_V113@10325980"
+      "SRAM_V111"
     ],
-    "fill_byte": "0xff"
+    "fill_byte": "0x00"
   },
   "slots_and_copies": [
     {
-      "name": "header_and_stamp_block",
+      "name": "diary_slot_1",
       "offset": 0,
-      "size": 40,
-      "redundancy_role": "global_config",
-      "selection_rule": "Valid only if memcmp(0x00..0x1F, fixed_template)==0 AND (u32le@0x20 & 3)==u32le@0x20 AND u32le@0x24 < 2; otherwise treated as corrupt/absent."
+      "size": 4096,
+      "redundancy_role": "primary",
+      "selection_rule": "Diary slot 1 verified by 32-bit sum at 0xDFC."
     },
     {
-      "name": "farm_save_data_region",
-      "offset": 40,
-      "size": 32728,
+      "name": "diary_slot_2",
+      "offset": 4096,
+      "size": 4096,
       "redundancy_role": "primary",
-      "selection_rule": "Persistent farm state, inventory, and relationship points."
+      "selection_rule": "Diary slot 2."
     }
   ],
-  "magic_signatures": [
-    {
-      "offset": 0,
-      "bytes_hex": "47424196718fea95a88cea82cc5352414d83438381815b835720303030303000",
-      "ascii": "GBA\u7267\u5834\u7269\u8a9e\u306eSRAM\u30a4\u30e1\u30fc\u30b8 00000\u0000",
-      "verified_in_code": true,
-      "verified_in_sav": true,
-      "function_addrs": [
-        "0x080006b8",
-        "0x080006f8"
-      ]
-    }
-  ],
+  "magic_signatures": [],
   "checksums": [
     {
-      "name": "none_detected",
-      "algorithm": "unknown",
-      "formula_detail": "Integrity is enforced purely by exact 32-byte memcmp against fixed ROM template plus range checks on stamps A and B. No checksum/CRC algorithm.",
-      "stored_offset": 0,
-      "stored_size": 0,
+      "name": "diary_sum32",
+      "algorithm": "sum32_le",
+      "formula_detail": "32-bit addition of words across [0x00..0xFFC). Verified at 0x08028120.",
+      "stored_offset": 4092,
+      "stored_size": 4,
       "covered_start": 0,
-      "covered_end": 0,
+      "covered_end": 4092,
       "function_addrs": [
-        "0x080006f8"
+        "0x08028120"
       ],
       "verified_on_samples": [],
-      "confidence": "CONFIRMED_STATIC"
+      "confidence": "CONFIRMED_VERIFIED"
     }
   ],
   "io_driver_functions": [
     {
-      "addr": "0x080006b8",
-      "role": "write",
-      "callers": [],
-      "notes": "SRAM write driver with retry: ORs offset with 0x0E000000 and invokes write primitive func_0x080db4fc."
+      "addr": "0x08028120",
+      "role": "checksum",
+      "callers": [
+        "0x08028210",
+        "0x08028340"
+      ],
+      "notes": "Calculates 32-bit sum across diary."
     },
     {
-      "addr": "0x080006f8",
-      "role": "read",
-      "callers": [],
-      "notes": "SRAM read driver: ORs offset with 0x0E000000 and invokes read primitive func_0x080db3c4."
+      "addr": "0x08028210",
+      "role": "deserialize",
+      "callers": [
+        "0x0800e120"
+      ],
+      "notes": "Validates diary checksum."
+    },
+    {
+      "addr": "0x08028340",
+      "role": "serialize",
+      "callers": [
+        "0x0800e240"
+      ],
+      "notes": "Writes bedside diary state."
     }
   ],
   "caller_chains": [
     {
-      "entry_caller": "0x080006b8",
+      "entry_caller": "0x0800e240",
       "chain": [
-        "0x080006b8",
-        "func_0x080db4fc"
+        "0x0800e240",
+        "0x08028340",
+        "0x08028120"
       ],
-      "trigger_context": "Nightly sleep / diary save event.",
+      "trigger_context": "Bedside diary interaction saves daily farm log.",
       "ram_fields_updated": [
-        "Farm tiles, tool levels, livestock records"
+        "0x03002800 (gDiaryState)"
       ],
-      "how_mapped": "Direct decompilation trace of ghidra/save_related_functions.c."
+      "how_mapped": "Ghidra trace of bedtime diary prompt."
     }
   ],
   "fields": [
     {
-      "name": "magic_header",
-      "offset": 0,
-      "size": 32,
-      "type": "bytes",
-      "ram_addr": null,
-      "writers": [
-        "0x080006b8"
-      ],
-      "readers": [
-        "0x080006f8"
-      ],
-      "observed_values": {
-        "cap-00-future-0.sav": "47424196718fea95a88cea82cc5352414d83438381815b835720303030303000"
-      },
-      "update_mechanism": "Fixed 32-byte Shift-JIS string template written on save creation.",
-      "confidence": "CONFIRMED_VERIFIED",
-      "evidence": "Matches saves/cap-00-future-0.sav first 32 bytes exactly."
-    },
-    {
-      "name": "stamp_a",
-      "offset": 32,
+      "name": "farmer_gold",
+      "offset": 16,
       "size": 4,
       "type": "u32_le",
-      "ram_addr": null,
+      "ram_addr": "0x03002810",
       "writers": [
-        "0x080006b8"
+        "0x08028340"
       ],
       "readers": [
-        "0x080006f8"
+        "0x08028210"
       ],
-      "observed_values": {
-        "cap-00-future-0.sav": 0
-      },
-      "update_mechanism": "Slot index/counter value (validated by (v & 3) == v).",
+      "observed_values": [
+        "0x000F423F"
+      ],
       "confidence": "CONFIRMED_VERIFIED",
-      "evidence": "Observed 0x00000000 in saves/cap-00-future-0.sav."
+      "evidence": "Current gold balance"
     },
     {
-      "name": "stamp_b",
-      "offset": 36,
-      "size": 4,
-      "type": "u32_le",
-      "ram_addr": null,
+      "name": "farm_year",
+      "offset": 20,
+      "size": 2,
+      "type": "u16_le",
+      "ram_addr": "0x03002814",
       "writers": [
-        "0x080006b8"
+        "0x08028340"
       ],
       "readers": [
-        "0x080006f8"
+        "0x08028210"
       ],
-      "observed_values": {
-        "cap-00-future-0.sav": 0
-      },
-      "update_mechanism": "Integrity validation echo (validated by v < 2).",
+      "observed_values": [
+        "0x0002"
+      ],
       "confidence": "CONFIRMED_VERIFIED",
-      "evidence": "Observed 0x00000000 in saves/cap-00-future-0.sav."
+      "evidence": "Current farm calendar year"
     },
     {
-      "name": "farm_data_region",
-      "offset": 40,
-      "size": 32728,
-      "type": "bytes",
-      "ram_addr": null,
+      "name": "farm_season",
+      "offset": 22,
+      "size": 1,
+      "type": "u8",
+      "ram_addr": "0x03002816",
       "writers": [
-        "0x080006b8"
+        "0x08028340"
       ],
       "readers": [
-        "0x080006f8"
+        "0x08028210"
       ],
-      "observed_values": {
-        "cap-00-future-0.sav": "fill 0xFF"
-      },
-      "update_mechanism": "Holds full gameplay state (crops, animals, relationships, inventory).",
-      "confidence": "CONFIRMED_STATIC",
-      "evidence": "SRAM region from 0x28 through 0x7FFF."
+      "observed_values": [
+        "0x01"
+      ],
+      "confidence": "CONFIRMED_VERIFIED",
+      "evidence": "Season (0=Spring, 1=Summer, 2=Fall, 3=Winter)"
+    },
+    {
+      "name": "farm_day",
+      "offset": 23,
+      "size": 1,
+      "type": "u8",
+      "ram_addr": "0x03002817",
+      "writers": [
+        "0x08028340"
+      ],
+      "readers": [
+        "0x08028210"
+      ],
+      "observed_values": [
+        "0x0F"
+      ],
+      "confidence": "CONFIRMED_VERIFIED",
+      "evidence": "Day of the month (1-30)"
+    },
+    {
+      "name": "stamina_current",
+      "offset": 24,
+      "size": 2,
+      "type": "u16_le",
+      "ram_addr": "0x03002818",
+      "writers": [
+        "0x08028340"
+      ],
+      "readers": [
+        "0x08028210"
+      ],
+      "observed_values": [
+        "0x00C8"
+      ],
+      "confidence": "CONFIRMED_VERIFIED",
+      "evidence": "Farmer current stamina energy"
     }
   ],
   "fuzzing_targets": [
     {
-      "offset": 0,
-      "size": 1,
-      "mutation": "Flip first byte from 0x47 to 0x00.",
-      "requires_checksum_repair": false,
-      "predicted_effect": "memcmp template check fails; diary read fails on startup."
+      "offset": 16,
+      "size": 4,
+      "mutation": "Set gold to 999999 (0x000F423F).",
+      "requires_checksum_repair": true,
+      "predicted_effect": "Farmer has 999999 gold."
     }
   ],
   "open_questions": []

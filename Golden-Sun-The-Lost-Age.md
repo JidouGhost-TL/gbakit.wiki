@@ -1,12 +1,16 @@
 # Golden Sun - The Lost Age
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/ALVE-r0-4199d82f845edf3e.html)** · **[Save Format Map](Golden-Sun-The-Lost-Age-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AGFE-r0-4199d82f845edf3e.html)** · **[Save Format Map](Golden-Sun-The-Lost-Age-Save-map)**
 
 - **Full Release Title:** Golden Sun - The Lost Age (USA, Europe)
-- **Game Code / Family:** `ALVE` / `ALV`
-- **Release Key:** `ALVE-r0-4199d82f845edf3e`
-- **Engine / SDK Community:** `comm-002`
-- **Battery Save Media:** `None / unknown`
+- **Game Code / Family:** `AGFE` / `AGF`
+- **Release Key:** `AGFE-r0-4199d82f845edf3e`
+- **Engine / SDK Community:** `comm-046`
+- **Battery Save Media:** `Flash 512K`
+
+## Screenshots
+
+![Boot](screenshots/AGFE-r0-4199d82f845edf3e-boot.png)
 
 ## Battery Save Format
 
@@ -15,3 +19,18 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/golden-sun-the-lost-age/save-format.json)
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `4` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `1` · Compressed Pointer Tables: `0` · SDK Save Tags: `FLASH_V123`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x016230`, `0x01633c`, `0x016368` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x016710`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x6f1968`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x791bcc`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x7eec7c`
+- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0x7b7e4c`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x03df10`, `0x03df20`, `0x319584`, `0x319878`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

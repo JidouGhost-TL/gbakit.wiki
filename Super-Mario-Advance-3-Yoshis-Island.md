@@ -1,10 +1,10 @@
 # Super Mario Advance 3 - Yoshi's Island
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A3AP-r0-c80b956254d01759.html)** · **[Save Format Map](Super-Mario-Advance-3-Yoshis-Island-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A3AE-r0-a8bb331a6f0ff7af.html)** · **[Save Format Map](Super-Mario-Advance-3-Yoshis-Island-Save-map)**
 
-- **Full Release Title:** Super Mario Advance 3 - Yoshi's Island (Europe) (En,Fr,De,Es,It)
-- **Game Code / Family:** `A3AP` / `A3A`
-- **Release Key:** `A3AP-r0-c80b956254d01759`
+- **Full Release Title:** Super Mario Advance 3 - Yoshi's Island (USA)
+- **Game Code / Family:** `A3AE` / `A3A`
+- **Release Key:** `A3AE-r0-a8bb331a6f0ff7af`
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `EEPROM 64K`
 
@@ -12,14 +12,13 @@
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Super Mario Advance 3 - Yoshi's Island Save Map](Super-Mario-Advance-3-Yoshis-Island-Save-map)**.
 
-- **Sample Save File:** [Download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/super-mario-advance-3-yoshis-island/super-mario-advance-3-yoshis-island.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/super-mario-advance-3-yoshis-island/save-format.json)
-- **Confidence:** `MEDIUM`
-- **Mapped Fields:** `19` · **Caller Chains:** `3` · **Python-Verified Checksums:** `4`
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `6` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
-- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x11208c`, `0x11228c`, `0x1122a8` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x1121c8`, `0x112440`, `0x1126ec`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x13225e`, `0x25c288`, `0x299112`, `0x2a0d3a`
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x10f518`, `0x10f718`, `0x10f734` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x10f654`, `0x10f8cc`, `0x10fb78`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x12f6d6`, `0x21260c`, `0x247366`, `0x2684ec`
 - **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

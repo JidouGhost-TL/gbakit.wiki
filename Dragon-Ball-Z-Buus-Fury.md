@@ -1,32 +1,25 @@
 # Dragon Ball Z - Buu's Fury
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BDBE-r0-940ad5f01db4465b.html)** · **[Save Format Map](Dragon-Ball-Z-Buus-Fury-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BG3E-r0-940ad5f01db4465b.html)**
 
 - **Full Release Title:** Dragon Ball Z - Buu's Fury (USA)
-- **Game Code / Family:** `BDBE` / `BDB`
-- **Release Key:** `BDBE-r0-940ad5f01db4465b`
-- **Engine / SDK Community:** `comm-003`
+- **Game Code / Family:** `BG3E` / `BG3`
+- **Release Key:** `BG3E-r0-940ad5f01db4465b`
+- **Engine / SDK Community:** `comm-024`
 - **Battery Save Media:** `None / unknown`
 
-## Verified Button-Combo Cheat
+## Screenshots
 
-Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+![Boot](screenshots/BG3E-r0-940ad5f01db4465b-boot.png)
 
-- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x086fde38)
-- **Button Sequence:** `DOWN, DOWN, UP, R, L, R`
-- **Verdict:** RAM Unique Reaction (`CHEAT_UNIQUE_RAM_REACTION`)
-- **Target RAM Address:** `0x0300148D` · **ROM Table Address:** `0x086fde38`
-- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
-- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique IWRAM/EWRAM state transition distinct from control, wrong, and reversed inputs
+## Assets, Graphics & Audio
 
-```sh
-gbakit cheat verify BDBE
-```
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V124`
 
-## Battery Save Format
+## Communication & Multiplayer Capabilities
 
-Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Dragon Ball Z - Buu's Fury Save Map](Dragon-Ball-Z-Buus-Fury-Save-map)**.
-
-- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/dragon-ball-z-buus-fury/save-format.json)
-- **Confidence:** `HIGH`
-- **Mapped Fields:** `5` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
+- **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x040ea4`, `0x38f1f8`, `0x38f570` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x03d4cc`, `0x040e8c`, `0x040f84`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x7b7734`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0b29ba`, `0x0fdd66`, `0x1215a0`, `0x1515a2` · SDK signatures: `MBOOT` at `0x7b7738`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

@@ -1,6 +1,6 @@
-> **[← Back to Digimon Racing](Digimon-Racing-BDGE)** · **[Save Data Index](Save-Data)** · Release Key: `BDGE-r0-f955ffeb7bed54f7` · Confidence: `HIGH`
+> **[← Back to Digimon Racing](Digimon-Racing)** · **[Save Data Index](Save-Data)** · Release Key: `BDGE-r0-f955ffeb7bed54f7` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/digimon-racing-bdge/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/digimon-racing/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Digimon Racing (USA) (En,Fr,De,Es,It)
 

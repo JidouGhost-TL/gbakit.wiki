@@ -1,6 +1,6 @@
-> **[← Back to Castlevania - Harmony of Dissonance](Castlevania-Harmony-of-Dissonance-BCHE)** · **[Save Data Index](Save-Data)** · Release Key: `BCHE-r0-85e0a40de22783ba` · Confidence: `HIGH`
+> **[← Back to Castlevania - Harmony of Dissonance](Castlevania-Harmony-of-Dissonance)** · **[Save Data Index](Save-Data)** · Release Key: `BCHE-r0-85e0a40de22783ba` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/castlevania-harmony-of-dissonance-bche/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/castlevania-harmony-of-dissonance/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Castlevania - Harmony of Dissonance (USA)
 

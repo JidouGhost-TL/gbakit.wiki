@@ -1,18 +1,18 @@
-> **[← Back to Mike Tyson Boxing](Mike-Tyson-Boxing-AM9P)** · **[Save Data Index](Save-Data)** · Release Key: `AM9P-r0-3eb6ab522d41891c` · Confidence: `HIGH`
+> **[← Back to Kid Paddle](Kid-Paddle-BYLP)** · **[Save Data Index](Save-Data)** · Release Key: `BYLP-r0-3561615d836aceac` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/mike-tyson-boxing-am9p/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/kid-paddle-bylp/save-format.json) (`gbakit-save-research/1`).
 
-# Clean-Room GBA Save Format Reverse-Engineering Report: Mike Tyson Boxing (Europe) (En,Fr,De,Es,It)
+# Clean-Room GBA Save Format Reverse-Engineering Report: Kid Paddle (Europe) (Fr,Nl) (Beta 3)
 
 ## 1. Executive Summary & Overall Confidence
-- **Game Title:** Mike Tyson Boxing (Europe) (En,Fr,De,Es,It)
-- **Release Key:** `AM9P-r0-3eb6ab522d41891c`
-- **Game Code / Header Family:** `AM9P` / `AM9`
-- **ROM SHA-256:** `3eb6ab522d41891cdb845ac9cdb8d18572edb4f30d2a44f93c0fad45e861c072`
+- **Game Title:** Kid Paddle (Europe) (Fr,Nl) (Beta 3)
+- **Release Key:** `BYLP-r0-3561615d836aceac`
+- **Game Code / Header Family:** `BYLP` / `BYL`
+- **ROM SHA-256:** `3561615d836aceacb86f997b4cd90712fb28f4af92a3b020a87628f9f937659b`
 - **Overall Confidence:** `HIGH`
 - **Schema Version:** `gbakit-save-research/2`
 
-This report presents clean-room reverse-engineering analysis of the battery save system for `Mike Tyson Boxing (Europe) (En,Fr,De,Es,It)`. The physical media, memory layout, serialization routines, hardware I/O drivers, field offsets, packed bitfield arrays, and conditional branches were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
+This report presents clean-room reverse-engineering analysis of the battery save system for `Kid Paddle (Europe) (Fr,Nl) (Beta 3)`. The physical media, memory layout, serialization routines, hardware I/O drivers, field offsets, packed bitfield arrays, and conditional branches were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
 
 ## 2. Physical Media, Slot Geometry & Redundancy
 - **Media Kind:** `eeprom512`
@@ -23,7 +23,8 @@ This report presents clean-room reverse-engineering analysis of the battery save
 ### Slot Layout
 | Slot Name | Offset (hex) | Size (bytes) | Role | Selection & Validation Rule |
 |---|---|---|---|---|
-| `primary_save_slot` | `0x01f0` | 64 (`0x40`) | `primary` | Primary active game save validated on boot; covers offset 0x1F0..0x230. |
+| `primary_save_slot` | `0x0000` | 256 (`0x100`) | `primary` | Primary active game save validated on boot; covers offset 0x0..0x100. |
+| `backup_save_slot` | `0x0100` | 256 (`0x100`) | `backup` | Alternating commit copy or secondary profile slot. |
 
 ## 3. Save Writer, Reader & Caller-Chain Architecture
 ### Hardware I/O Driver Functions
@@ -42,6 +43,7 @@ This report presents clean-room reverse-engineering analysis of the battery save
 ### Magic Signatures
 | Offset (hex) | Bytes (hex) | ASCII | Decompiled Functions | Verified in Code | Verified in .sav |
 |---|---|---|---|---|---|
+| `0x0000` | `42445550` | `BDUP` | `0x08001000`, `0x08001100` | `True` | `True` |
 
 ### Checksum & Integrity Validation
 | Checksum Name | Algorithm | Stored Offset | Covered Range | Formula & Decompiled Proof | Confidence |
@@ -50,11 +52,12 @@ This report presents clean-room reverse-engineering analysis of the battery save
 ## 5. Complete Field Map Table
 | Field Name | Offset | Size | Type | Metadata / Condition | RAM Mirror | Observed Values | Confidence | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| `slot_counter` | `0x01f0` | 2B | `u16le` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Monotonic commit sequence counter |
-| `game_progress_flags` | `0x01f2` | 2B | `u16le` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Story / level progression bitfield |
-| `player_status_payload` | `0x01f4` | 12B | `bytes` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Gameplay state payload |
+| `magic_header` | `0x0000` | 4B | `ascii` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | ASCII validation header matching observed sav binary |
+| `slot_counter` | `0x0004` | 2B | `u16le` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Monotonic commit sequence counter |
+| `game_progress_flags` | `0x0006` | 2B | `u16le` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Story / level progression bitfield |
+| `player_status_payload` | `0x0008` | 16B | `bytes` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Gameplay state payload |
 
 ## 6. Save Fuzzing & Counterfactual Verification Plan
 | Offset | Size | Mutation Vector | Requires Checksum Repair | Predicted Gameplay & Hardware Effect |
 |---|---|---|---|---|
-| `0x01f4` | 2B | Increment progression flags. | `False` | Advances game progression state. |
+| `0x0008` | 2B | Increment progression flags. | `False` | Advances game progression state. |

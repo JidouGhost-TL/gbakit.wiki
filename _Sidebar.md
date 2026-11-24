@@ -3,7 +3,7 @@
 - **[Home (A–Z Game Directory)](Home)**
 - **[Getting Started with `gbakit`](Getting-Started)**
 - **[Architecture (`gbakit` + `formatkit`)](Architecture)**
-- **[Audio Engines (10 Engines)](Audio-Engines)**
+- **[Audio Engines (13 Engines)](Audio-Engines)**
 - **[Debug Menus (82 Patches)](Debug-Menus)**
 - **[Button-Combo Cheats (193)](Button-Combo-Cheats)**
 - **[Non-Retail Cartridges (357 ROMs)](Non-Retail-Cartridges)**
@@ -19,4 +19,4 @@
 ---
 - **[Full 3,409-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 
-*Updated 2026-11-24 03:46 UTC*
+*Updated 2026-11-24 04:45 UTC*

@@ -1,16 +1,16 @@
 # Pokemon - Sapphire Version
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXPE-r2-02ca41513580a8b7.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXPE-r1-2f680a43e5c57aed.html)**
 
-- **Full Release Title:** Pokemon - Sapphire Version (USA, Europe) (Rev 2)
+- **Full Release Title:** Pokemon - Sapphire Version (USA, Europe) (Rev 1)
 - **Game Code / Family:** `AXPE` / `AXP`
-- **Release Key:** `AXPE-r2-02ca41513580a8b7`
+- **Release Key:** `AXPE-r1-2f680a43e5c57aed`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 
 ## Screenshots
 
-![Boot](screenshots/AXPE-r2-02ca41513580a8b7-boot.png)
+![Boot](screenshots/AXPE-r1-2f680a43e5c57aed-boot.png)
 
 ## Cartridge Hardware & Physical Peripherals
 

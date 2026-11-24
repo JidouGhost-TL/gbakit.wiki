@@ -1,10 +1,10 @@
 # Megaman - Battle Network 6 - Cybeast Falzar
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BR6P-r0-5c372fc70e7413a2.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BR6P-r0-bd392dfce8c12524.html)**
 
-- **Full Release Title:** Megaman - Battle Network 6 - Cybeast Falzar (Europe) (Virtual Console)
+- **Full Release Title:** Megaman - Battle Network 6 - Cybeast Falzar (Europe)
 - **Game Code / Family:** `BR6P` / `BR6`
-- **Release Key:** `BR6P-r0-5c372fc70e7413a2`
+- **Release Key:** `BR6P-r0-bd392dfce8c12524`
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `SRAM 256K`
 
