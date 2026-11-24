@@ -20,6 +20,13 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V121`
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Plain ASCII (uncompressed) (`308` ASCII strings · `200` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `6` · LZ77 `0x11/12`: `9` · Huffman `0x13`: `5` · RLE `0x14/15`: `6`
+- **Scene & Packaging Footprint:** `83` ROM pointer tables (`≥32` entries, `12` `≥200`) · `6` relative `u32` TOCs · `354` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot

@@ -17,6 +17,13 @@
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `1269` · RLE (`0x30`): `0` · Compressed Pointer Tables: `5` · SDK Save Tags: `SRAM_F_V102`
 - **Live mGBA VRAM/PRAM Probe (600f):** `548` non-zero tiles · `3` active palettes · VRAM ROM matches: `0/65` · PRAM ROM matches: `0/1`
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Compressed / custom-encoded text (`3` ASCII strings)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `10` · LZ77 `0x11/12`: `24` · Huffman `0x13`: `17` · RLE `0x14/15`: `7`
+- **Scene & Packaging Footprint:** `30` ROM pointer tables (`≥32` entries, `5` `≥200`) · `6` relative `u32` TOCs · `166` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

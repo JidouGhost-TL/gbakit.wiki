@@ -31,6 +31,13 @@ gbakit cheat verify ARNJ
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `1906` · RLE (`0x30`): `0` · Compressed Pointer Tables: `6` · SDK Save Tags: `EEPROM_V122`
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Shift-JIS (uncompressed) (`190` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `14` · LZ77 `0x11/12`: `22` · Huffman `0x13`: `13` · RLE `0x14/15`: `29`
+- **Scene & Packaging Footprint:** `19` ROM pointer tables (`≥32` entries, `6` `≥200`) · `4` relative `u32` TOCs · `145` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot

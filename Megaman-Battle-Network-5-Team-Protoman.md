@@ -1,12 +1,38 @@
 # Megaman - Battle Network 5 - Team Protoman
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRBP-r0-0daf07681f2f2cf4.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRBE-r0-de013102a3e0c9cb.html)**
 
-- **Full Release Title:** Megaman - Battle Network 5 - Team Protoman (Europe) (Virtual Console)
-- **Game Code / Family:** `BRBP` / `BRB`
-- **Release Key:** `BRBP-r0-0daf07681f2f2cf4`
+- **Full Release Title:** Megaman - Battle Network 5 - Team Protoman (USA) (Virtual Console)
+- **Game Code / Family:** `BRBE` / `BRB`
+- **Release Key:** `BRBE-r0-de013102a3e0c9cb`
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `SRAM 256K`
+
+## Verified Button-Combo Cheat
+
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x0813474c)
+- **Button Sequence:** `A, B, SELECT, START, LEFT, RIGHT, UP, DOWN, L, R`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x03003151` · **ROM Table Address:** `0x0813474c`
+- **Frame-Accurate Timing:** `boot=540f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique 240x160 framebuffer and RAM/VRAM state transition distinct from control, wrong, and reversed inputs
+
+```sh
+gbakit cheat verify BRBE
+```
+
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/BRBE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/BRBE_reaction.png) |
+
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** 16-bit / UTF-16LE text · custom 1-byte charmap (base 'A' = 0x26) (`4` ASCII strings · `5` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `2` · LZ77 `0x11/12`: `6` · Huffman `0x13`: `2` · RLE `0x14/15`: `9`
+- **Scene & Packaging Footprint:** `71` ROM pointer tables (`≥32` entries, `9` `≥200`) · `34` relative `u32` TOCs · `218` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
 ## Communication & Multiplayer Capabilities
 

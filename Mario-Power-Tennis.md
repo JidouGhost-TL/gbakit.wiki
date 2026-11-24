@@ -1,16 +1,19 @@
 # Mario Power Tennis
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BTMP-r0-0a27490e4cfa8ea1.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BTMP-r0-879746aed414b34b.html)**
 
-- **Full Release Title:** Mario Power Tennis (Europe) (En,Fr,De,Es,It)
+- **Full Release Title:** Mario Power Tennis (Europe) (En,Fr,De,Es,It) (Virtual Console)
 - **Game Code / Family:** `BTMP` / `BTM`
-- **Release Key:** `BTMP-r0-0a27490e4cfa8ea1`
+- **Release Key:** `BTMP-r0-879746aed414b34b`
 - **Engine / SDK Community:** `comm-046`
 - **Battery Save Media:** `SRAM 256K`
 
-## Screenshots
+## Text, Fonts & Scene Data
 
-![Boot](screenshots/BTMP-r0-0a27490e4cfa8ea1-boot.png) ![Loaded](screenshots/BTMP-r0-0a27490e4cfa8ea1-loaded.png)
+- **Primary Text Encoding:** Plain ASCII (uncompressed) (`107` ASCII strings)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `8` · LZ77 `0x11/12`: `19` · Huffman `0x13`: `12` · RLE `0x14/15`: `19`
+- **Scene & Packaging Footprint:** `42` ROM pointer tables (`≥32` entries, `5` `≥200`) · `138` relative `u32` TOCs · `186` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
 ## Communication & Multiplayer Capabilities
 

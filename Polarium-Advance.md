@@ -16,3 +16,10 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/polarium-advance/save-format.json)
 - **Confidence:** `LOW`
 - **Mapped Fields:** `10` · **Caller Chains:** `0` · **Python-Verified Checksums:** `0`
+
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Compressed / custom-encoded text
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `0` · LZ77 `0x11/12`: `6` · Huffman `0x13`: `1` · RLE `0x14/15`: `5`
+- **Scene & Packaging Footprint:** `3` ROM pointer tables (`≥32` entries, `0` `≥200`) · `2` relative `u32` TOCs · `193` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.

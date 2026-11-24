@@ -31,6 +31,13 @@ gbakit cheat verify BD8E
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `129` · RLE (`0x30`): `0` · Compressed Pointer Tables: `17` · SDK Save Tags: `EEPROM_V122`
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** 16-bit / UTF-16LE text (`15` ASCII strings · `10` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `26` · LZ77 `0x11/12`: `49` · Huffman `0x13`: `22` · RLE `0x14/15`: `16`
+- **Scene & Packaging Footprint:** `47` ROM pointer tables (`≥32` entries, `2` `≥200`) · `1` relative `u32` TOCs · `444` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

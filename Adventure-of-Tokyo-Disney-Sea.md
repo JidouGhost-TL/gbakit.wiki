@@ -31,6 +31,13 @@ gbakit cheat verify ADEJ
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/ADEJ_control.png) | ![After (Cheat Reaction)](screenshots/cheats/ADEJ_reaction.png) |
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Compressed / custom-encoded text (`1` ASCII strings)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `41` · LZ77 `0x11/12`: `61` · Huffman `0x13`: `24` · RLE `0x14/15`: `23`
+- **Scene & Packaging Footprint:** `34` ROM pointer tables (`≥32` entries, `4` `≥200`) · `2` relative `u32` TOCs · `159` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot

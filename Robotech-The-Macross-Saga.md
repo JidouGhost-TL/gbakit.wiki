@@ -31,6 +31,13 @@ gbakit cheat verify ARBE
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/ARBE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/ARBE_reaction.png) |
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Plain ASCII (uncompressed) (`624` ASCII strings)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `0` · LZ77 `0x11/12`: `9` · Huffman `0x13`: `0` · RLE `0x14/15`: `0`
+- **Scene & Packaging Footprint:** `33` ROM pointer tables (`≥32` entries, `10` `≥200`) · `93` relative `u32` TOCs · `602` OAM metasprite hits · FourCC archives: `TEXT`
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 🎮 4P Link Cable

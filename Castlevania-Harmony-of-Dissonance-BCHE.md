@@ -15,3 +15,10 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/castlevania-harmony-of-dissonance-bche/save-format.json)
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `6` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
+
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Compressed / custom-encoded text (`8` ASCII strings · `13` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `1` · LZ77 `0x11/12`: `2` · Huffman `0x13`: `2` · RLE `0x14/15`: `0`
+- **Scene & Packaging Footprint:** `29` ROM pointer tables (`≥32` entries, `0` `≥200`) · `169` relative `u32` TOCs · `372` OAM metasprite hits · FourCC archives: `GAX2`, `PACK`
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.

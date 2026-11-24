@@ -31,6 +31,13 @@ gbakit cheat verify A3QE
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/A3QE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/A3QE_reaction.png) |
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Plain ASCII (uncompressed) (`1,209` ASCII strings · `7` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `2` · LZ77 `0x11/12`: `2` · Huffman `0x13`: `3` · RLE `0x14/15`: `8`
+- **Scene & Packaging Footprint:** `24` ROM pointer tables (`≥32` entries, `13` `≥200`) · `95` relative `u32` TOCs · `384` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

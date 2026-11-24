@@ -44,6 +44,13 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `754` · RLE (`0x30`): `2` · Compressed Pointer Tables: `23` · SDK Save Tags: `FLASH512_V133`, `FLASH512_V133`, `FLASH512_V133`
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** LZ77-compressed ASCII (`10` ASCII strings · `200` Shift-JIS runs · `1` LZ77 ASCII blocks)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `16` · LZ77 `0x11/12`: `12` · Huffman `0x13`: `10` · RLE `0x14/15`: `10`
+- **Scene & Packaging Footprint:** `100` ROM pointer tables (`≥32` entries, `16` `≥200`) · `24` relative `u32` TOCs · `235` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

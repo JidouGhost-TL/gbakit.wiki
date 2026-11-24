@@ -46,15 +46,15 @@ if let Some(cheat) = patches::find_button_combo("A2CE") {
 | Code | Game Title | Wave | Verdict | Target RAM | Input Sequence | Effect |
 | --- | --- | ---: | --- | --- | --- | --- |
 | `A29J` | [Mickey to Minnie no Magical Quest 2](Mickey-to-Minnie-no-Magical-Quest-2) | 3 | RAM | `0x03000012` | `DOWN, A, B, SELECT, START, RIGHT, LEFT, UP, R, L` | Hidden Controller Sequence Unlock (ROM table 0x0806eb1c) |
-| `A2CE` | [Castlevania: Aria of Sorrow](Castlevania-Aria-of-Sorrow-A2CE) | 1 | **Visual + RAM** | `0x02000020` | `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, B, A` | Boss Rush Mode & Sound Test Unlock |
+| `A2CE` | [Castlevania: Aria of Sorrow](Castlevania-Aria-of-Sorrow-A2CE-2) | 1 | **Visual + RAM** | `0x02000020` | `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, B, A` | Boss Rush Mode & Sound Test Unlock |
 | `A2LE` | [Legends of Wrestling II](Legends-of-Wrestling-II) | 3 | **Visual + RAM** | `0x03000027` | `UP, DOWN, LEFT, RIGHT, A, B, R, L, SELECT, START` | Hidden Controller Sequence Unlock (ROM table 0x08034fd4) |
 | `A2OJ` | [K-1 Pocket Grand Prix 2](K-1-Pocket-Grand-Prix-2) | 3 | **Visual + RAM** | `0x0300000C` | `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, B, A` | Hidden Konami-Style Button-Combo Unlock (ROM table 0x0812f084) |
 | `A2ZJ` | [Zen-Nihon Shounen Soccer Taikai 2 - Mezase Nihon-ichi!](Zen-Nihon-Shounen-Soccer-Taikai-2-Mezase-Nihon-ichi) | 3 | **Visual + RAM** | `0x030008FB` | `START, RIGHT, LEFT, UP, RIGHT, LEFT, LEFT, UP, START, START, RIGHT, LEFT` | Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x080815d8) |
 | `A3QE` | [Sound of Thunder, A](Sound-of-Thunder-A) | 3 | **Visual + RAM** | `0x03002190` | `A, A, R, R, L, L, B, A, UP, DOWN` | Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x080642d0) |
-| `A3VE` | [Sonic Pinball Party](Sonic-Pinball-Party-A3VE) | 3 | RAM | `0x030020B1` | `UP, DOWN, LEFT, RIGHT, A, B, L, R, START, SELECT` | Hidden Controller Sequence Unlock (ROM table 0x08066c3c) |
+| `A3VE` | [Sonic Pinball Party](Sonic-Pinball-Party) | 3 | RAM | `0x030020B1` | `UP, DOWN, LEFT, RIGHT, A, B, L, R, START, SELECT` | Hidden Controller Sequence Unlock (ROM table 0x08066c3c) |
 | `A3XE` | [Megaman - Battle Network 3 - Blue Version](Megaman-Battle-Network-3-Blue-Version) | 3 | **Visual + RAM** | `0x03002240` | `A, B, SELECT, START, LEFT, RIGHT, UP, DOWN, L, R` | Hidden Controller Sequence Unlock (ROM table 0x0803c35c) |
 | `A4GE` | [Zatchbell! - Electric Arena](Zatchbell-Electric-Arena) | 3 | **Visual + RAM** | `0x0200093C` | `UP, L, R, DOWN, L, R, L, LEFT, RIGHT, R` | Hidden Controller Sequence Unlock (ROM table 0x0845ae62) |
-| `A4NE` | [Harvest Moon - Friends of Mineral Town](Harvest-Moon-Friends-of-Mineral-Town) | 3 | **Visual + RAM** | `0x03000404` | `A, A, DOWN, B, R, A, L` | Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x08102ad8) |
+| `A4NE` | [Harvest Moon - Friends of Mineral Town](Harvest-Moon-Friends-of-Mineral-Town-A4NE) | 3 | **Visual + RAM** | `0x03000404` | `A, A, DOWN, B, R, A, L` | Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x08102ad8) |
 | `A5WE` | [Rugrats - Go Wild](Rugrats-Go-Wild) | 3 | **Visual + RAM** | `0x02027090` | `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, B, A` | Hidden Konami-Style Button-Combo Unlock (ROM table 0x0804a77c) |
 | `A6BE` | [Megaman - Battle Network 3 - White Version](Megaman-Battle-Network-3-White-Version) | 3 | **Visual + RAM** | `0x03002240` | `A, B, SELECT, START, LEFT, RIGHT, UP, DOWN, L, R` | Hidden Controller Sequence Unlock (ROM table 0x0803c374) |
 | `A6DE` | [Disney Sports: Soccer](Disney-Sports-Soccer) | 1 | **Visual + RAM** | `0x02002000` | `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, B, A` | Secret All-Star Tournament Mode & Team Unlock |
@@ -68,7 +68,7 @@ if let Some(cheat) = patches::find_button_combo("A2CE") {
 | `AA2E` | [Super Mario Advance 2 - Super Mario World](Super-Mario-Advance-2-Super-Mario-World) | 3 | **Visual + RAM** | `0x03002F88` | `RIGHT, SELECT, LEFT, L, R, SELECT` | Hidden Controller Sequence Unlock (ROM table 0x080d45d0) |
 | `AALJ` | [Kidou Tenshi Angelic Layer](Kidou-Tenshi-Angelic-Layer-Misaki-to-Yume-no-Tenshi-tachi) | 1 | **Visual + RAM** | `0x03002200` | `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, A, B` | Secret Gallery & Sound Test Unlock |
 | `AB2E` | [Breath of Fire II](Breath-of-Fire-II) | 1 | **Visual + RAM** | `0x02000100` | `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, SELECT, START` | Bonus Sound Test & Character Art Gallery Unlock |
-| `ABDE` | [Boulder Dash EX](Boulder-Dash-EX) | 3 | **Visual + RAM** | `0x03000C8C` | `DOWN, RIGHT, A, B, SELECT, START, LEFT, UP, R, L` | Hidden Controller Sequence Unlock (ROM table 0x080919fc) |
+| `ABDE` | [Boulder Dash EX](Boulder-Dash-EX-ABDE) | 3 | **Visual + RAM** | `0x03000C8C` | `DOWN, RIGHT, A, B, SELECT, START, LEFT, UP, R, L` | Hidden Controller Sequence Unlock (ROM table 0x080919fc) |
 | `ABFE` | [Breath of Fire](Breath-of-Fire) | 1 | **Visual + RAM** | `0x02000100` | `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, SELECT, START` | Bonus Sound Test & Music Player Unlock |
 | `ACAE` | [Contra Advance: The Alien Wars EX](Contra-Advance-The-Alien-Wars-EX) | 2 | **Visual + RAM** | `0x03001A50` | `DOWN, DOWN, UP, UP, RIGHT, LEFT, RIGHT, LEFT, A, B` | 30 Lives / Stage Select Combo |
 | `ACEE` | [Crash Bandicoot: The Huge Adventure](Crash-Bandicoot-The-Huge-Adventure) | 2 | **Visual + RAM** | `0x02001000` | `DOWN, DOWN, UP, DOWN, RIGHT, DOWN, UP, DOWN, LEFT` | All Gems / Relic Unlock & World Warp |
@@ -109,7 +109,7 @@ if let Some(cheat) = patches::find_button_combo("A2CE") {
 | `ALGE` | [Dragon Ball Z: The Legacy of Goku](Dragon-Ball-Z-The-Legacy-of-Goku) | 2 | **Visual + RAM** | `0x02001814` | `UP, DOWN, LEFT, RIGHT, B, A` | Invincibility / Max Ki Energy Combo |
 | `AMAE` | [Super Mario Advance](Super-Mario-Advance) | 3 | **Visual + RAM** | `0x030007E8` | `START, RIGHT, LEFT, UP, SELECT, START, RIGHT, LEFT` | Hidden Controller Sequence Unlock (ROM table 0x080da850) |
 | `AMRE` | [Motocross Maniacs Advance](Motocross-Maniacs-Advance) | 1 | **Visual + RAM** | `0x03000800` | `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, B, A` | All Tracks & Secret Riders Unlocked |
-| `AN8E` | [Tales of Phantasia](Tales-of-Phantasia) | 3 | RAM | `0x03003842` | `LEFT, UP, R, LEFT, R, UP, DOWN` | Hidden Controller Sequence Unlock (ROM table 0x0820e6f0) |
+| `AN8E` | [Tales of Phantasia](Tales-of-Phantasia-AN8E) | 3 | RAM | `0x03003842` | `LEFT, UP, R, LEFT, R, UP, DOWN` | Hidden Controller Sequence Unlock (ROM table 0x0820e6f0) |
 | `ANPJ` | [Napoleon](Napoleon) | 3 | **Visual + RAM** | `0x03001CC7` | `START, RIGHT, LEFT, UP, START, START, RIGHT, LEFT, RIGHT, LEFT, LEFT, UP` | Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x080853bc) |
 | `AO7J` | [From TV Animation One Piece - Nanatsu-jima no Daihihou](From-TV-Animation-One-Piece-Nanatsu-jima-no-Daihihou) | 3 | **Visual + RAM** | `0x03000B18` | `RIGHT, A, LEFT, START, R, SELECT, UP, B, DOWN, A, B, SELECT, START` | Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x080c612c) |
 | `AP6J` | [Pinobee & Phoebee](Pinobee-and-Phoebee) | 3 | **Visual + RAM** | `0x03000090` | `L, R, L, R, LEFT, RIGHT, UP, DOWN, L, R, A` | Hidden Controller Sequence Unlock (ROM table 0x0805079a) |
@@ -118,7 +118,7 @@ if let Some(cheat) = patches::find_button_combo("A2CE") {
 | `APNJ` | [Pinky Monkey Town](Pinky-Monkey-Town) | 3 | RAM | `0x0300562F` | `R, SELECT, UP, B, START, DOWN` | Hidden Controller Sequence Unlock (ROM table 0x08226168) |
 | `APYE` | [Puyo Pop](Puyo-Pop) | 3 | RAM | `0x03003EBE` | `A, B, RIGHT, LEFT, R, L` | Hidden Controller Sequence Unlock (ROM table 0x08025240) |
 | `APZP` | [Pinball Advance](Pinball-Advance) | 3 | **Visual + RAM** | `0x030002D1` | `LEFT, A, DOWN, A, UP, SELECT` | Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x087d92b4) |
-| `AQME` | [Magical Quest 2 Starring Mickey & Minnie](Magical-Quest-2-Starring-Mickey-and-Minnie-AQME) | 3 | **Visual + RAM** | `0x03001729` | `DOWN, A, B, SELECT, START, RIGHT, LEFT, UP, R, L` | Hidden Controller Sequence Unlock (ROM table 0x0806ddd4) |
+| `AQME` | [Magical Quest 2 Starring Mickey & Minnie](Magical-Quest-2-Starring-Mickey-and-Minnie) | 3 | **Visual + RAM** | `0x03001729` | `DOWN, A, B, SELECT, START, RIGHT, LEFT, UP, R, L` | Hidden Controller Sequence Unlock (ROM table 0x0806ddd4) |
 | `AR3E` | [Ice Nine](Ice-Nine) | 3 | **Visual + RAM** | `0x0300109C` | `LEFT, UP, A, UP, LEFT, A, START, SELECT` | Hidden Controller Sequence Unlock (ROM table 0x0803c730) |
 | `AR9E` | [Reign of Fire](Reign-of-Fire) | 3 | RAM | `0x03007E85` | `B, UP, UP, DOWN, LEFT, RIGHT` | Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x08022668) |
 | `ARBE` | [Robotech - The Macross Saga](Robotech-The-Macross-Saga) | 3 | **Visual + RAM** | `0x03007E98` | `DOWN, A, SELECT, B, R, L` | Hidden Controller Sequence Unlock (ROM table 0x08439218) |
@@ -146,7 +146,7 @@ if let Some(cheat) = patches::find_button_combo("A2CE") {
 | `AWSE` | [Tiny Toon Adventures - Wacky Stackers](Tiny-Toon-Adventures-Wacky-Stackers) | 3 | **Visual + RAM** | `0x030001FC` | `UP, UP, UP, LEFT, RIGHT, START, SELECT, B, A, A` | Hidden Controller Sequence Unlock (ROM table 0x08022510) |
 | `AYHE` | [Starsky & Hutch](Starsky-and-Hutch) | 3 | RAM | `0x03007E18` | `LEFT, RIGHT, A, B, R, L` | Hidden Controller Sequence Unlock (ROM table 0x0816f6b0) |
 | `AZGJ` | [Jinsei Game Advance](Jinsei-Game-Advance) | 3 | RAM | `0x030060A0` | `DOWN, A, B, SELECT, START, RIGHT, LEFT, UP, R, L` | Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x083c7978) |
-| `AZIE` | [Street Fighter Alpha 3](Street-Fighter-Alpha-3) | 2 | **Visual + RAM** | `0x02000100` | `UP, L, DOWN, DOWN, A, RIGHT, RIGHT, B` | Character Unlock (Guile) / Survival Mode |
+| `AZIE` | [Street Fighter Alpha 3](Street-Fighter-Alpha-3-AZUE) | 2 | **Visual + RAM** | `0x02000100` | `UP, L, DOWN, DOWN, A, RIGHT, RIGHT, B` | Character Unlock (Guile) / Survival Mode |
 | `AZJE` | [Dragon Ball Z - Supersonic Warriors](Dragon-Ball-Z-Supersonic-Warriors) | 3 | **Visual + RAM** | `0x03000A6A` | `START, RIGHT, LEFT, LEFT, R, L, LEFT, SELECT, L, L, RIGHT` | Hidden Controller Sequence Unlock (ROM table 0x085dc0d0) |
 | `B2AP` | [2 in 1 - Asterix & Obelix - Bash Them All! + Asterix & Obelix XXL](2-in-1-Asterix-and-Obelix-Bash-Them-All-Asterix-and-Obelix-XXL) | 3 | **Visual + RAM** | `0x0203E472` | `DOWN, DOWN, UP, UP, L, L, R, R, LEFT, LEFT, RIGHT, RIGHT, R, R, L, L` | Hidden Controller Sequence Unlock (ROM table 0x080771d6) |
 | `B2VE` | [Snood 2 - On Vacation](Snood-2-On-Vacation) | 3 | RAM | `0x03001F00` | `LEFT, A, DOWN, B, UP, SELECT` | Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x0809129c) |
@@ -169,7 +169,7 @@ if let Some(cheat) = patches::find_button_combo("A2CE") {
 | `B82E` | [Dogz](Dogz) | 3 | RAM | `0x03000B60` | `SELECT, START, RIGHT, LEFT, DOWN, R, L` | Hidden Controller Sequence Unlock (ROM table 0x0820024e) |
 | `B8CE` | [Kingdom Hearts - Chain of Memories](Kingdom-Hearts-Chain-of-Memories) | 3 | RAM | `0x02034014` | `UP, UP, START, A, SELECT, B, SELECT` | Hidden Controller Sequence Unlock (ROM table 0x088bc6b8) |
 | `B8PJ` | [Power Pro Kun Pocket 1, 2](Power-Pro-Kun-Pocket-1-2) | 3 | **Visual + RAM** | `0x03000000` | `DOWN, LEFT, UP, RIGHT, A, B, UP, RIGHT, DOWN, LEFT, A, B` | Hidden Controller Sequence Unlock (ROM table 0x08551042) |
-| `BADE` | [Aladdin](Aladdin-BADE-2) | 2 | **Visual + RAM** | `0x02000000` | `A, LEFT, UP, DOWN, B, START, LEFT, DOWN` | Stage Skip Combo / Unlimited Apples |
+| `BADE` | [Aladdin](Aladdin-BADE) | 2 | **Visual + RAM** | `0x02000000` | `A, LEFT, UP, DOWN, B, START, LEFT, DOWN` | Stage Skip Combo / Unlimited Apples |
 | `BC2J` | [Crayon Shin-chan - Densetsu o Yobu Omake no Miyako Shockgaan!](Crayon-Shin-chan-Densetsu-o-Yobu-Omake-no-Miyako-Shockgaan) | 3 | **Visual + RAM** | `0x0300294C` | `R, R, R, LEFT, RIGHT, START` | Hidden Controller Sequence Unlock (ROM table 0x080ec8e8) |
 | `BCFE` | [Charlie and the Chocolate Factory](Charlie-and-the-Chocolate-Factory) | 3 | RAM | `0x02000009` | `LEFT, RIGHT, L, R, START, SELECT` | Hidden Controller Sequence Unlock (ROM table 0x0875e654) |
 | `BCJE` | [Charlotte's Web](Charlottes-Web) | 3 | RAM | `0x03000050` | `SELECT, LEFT, R, L, UP, DOWN` | Hidden Controller Sequence Unlock (ROM table 0x08e5f918) |
@@ -180,8 +180,8 @@ if let Some(cheat) = patches::find_button_combo("A2CE") {
 | `BEDE` | [Ed, Edd n Eddy - The Mis-Edventures](Ed-Edd-n-Eddy-The-Mis-Edventures) | 3 | RAM | `0x020034C4` | `A, B, A, B, UP, DOWN, UP` | Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x0818af58) |
 | `BFBP` | [2 Disney Games: Football + Skateboarding](2-Disney-Games-Disney-Sports-Football-Disney-Sports-Skateboarding) | 1 | **Visual + RAM** | `0x02001800` | `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, B, A` | Secret Tournament Modes & Max Skater Stats |
 | `BFDJ` | [Fruits Mura no Doubutsu-tachi](Fruits-Mura-no-Doubutsu-tachi) | 3 | **Visual + RAM** | `0x0300101D` | `A, SELECT, RIGHT, UP, B, SELECT, START, LEFT, B, SELECT, START, LEFT` | Hidden Controller Sequence Unlock (ROM table 0x0829dd90) |
-| `BFFE` | [Final Fantasy I & II - Dawn of Souls](Final-Fantasy-I-and-II-Dawn-of-Souls) | 3 | RAM | `0x03001F60` | `A, SELECT, RIGHT, UP, B, SELECT, START, LEFT` | Hidden Controller Sequence Unlock (ROM table 0x0825a2c4) |
-| `BFGE` | [Harvest Moon - More Friends of Mineral Town](Harvest-Moon-More-Friends-of-Mineral-Town) | 3 | **Visual + RAM** | `0x03000404` | `A, A, DOWN, B, R, A, L` | Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x0810b7b0) |
+| `BFFE` | [Final Fantasy I & II - Dawn of Souls](Final-Fantasy-I-and-II-Dawn-of-Souls-BFFE) | 3 | RAM | `0x03001F60` | `A, SELECT, RIGHT, UP, B, SELECT, START, LEFT` | Hidden Controller Sequence Unlock (ROM table 0x0825a2c4) |
+| `BFGE` | [Harvest Moon - More Friends of Mineral Town](Harvest-Moon-More-Friends-of-Mineral-Town-BFGE) | 3 | **Visual + RAM** | `0x03000404` | `A, A, DOWN, B, R, A, L` | Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x0810b7b0) |
 | `BFMJ` | [Futari wa Pretty Cure Max Heart - Maji Maji! Fight de IN Janai](Futari-wa-Pretty-Cure-Max-Heart-Maji-Maji-Fight-de-IN-Janai) | 3 | **Visual + RAM** | `0x030000F4` | `RIGHT, START, SELECT, R, L, R` | Hidden Controller Sequence Unlock (ROM table 0x084d40cc) |
 | `BFZE` | [F-Zero - GP Legend](F-Zero-GP-Legend) | 3 | **Visual + RAM** | `0x0300000D` | `B, A, B, A, UP, RIGHT, DOWN, LEFT` | Hidden Controller Sequence Unlock (ROM table 0x08542c9e) |
 | `BG2J` | [Kessaku Sen! - Ganbare Goemon 1, 2 - Yuki Hime to Magginesu](Kessaku-Sen-Ganbare-Goemon-1-2-Yuki-Hime-to-Magginesu) | 3 | **Visual + RAM** | `0x03004170` | `B, A, UP, DOWN, UP, DOWN` | Hidden Controller Sequence Unlock (ROM table 0x081561fc) |
@@ -211,9 +211,9 @@ if let Some(cheat) = patches::find_button_combo("A2CE") {
 | `BOAE` | [Open Season](Open-Season) | 3 | RAM | `0x03000078` | `A, B, L, R, UP, DOWN, LEFT, RIGHT, SELECT` | Hidden Controller Sequence Unlock (ROM table 0x0806e9e8) |
 | `BOMJ` | [Bomberman Jetters - Game Collection](Bomberman-Jetters-Game-Collection) | 3 | **Visual + RAM** | `0x030000F0` | `UP, DOWN, LEFT, RIGHT, A, B, L, R, START, SELECT` | Hidden Controller Sequence Unlock (ROM table 0x08606df8) |
 | `BPSJ` | [Cinnamoroll - Koko ni Iru yo](Cinnamoroll-Koko-ni-Iru-yo) | 3 | **Visual + RAM** | `0x03000078` | `START, RIGHT, LEFT, UP, RIGHT, LEFT, UP, DOWN, RIGHT, LEFT, UP, DOWN, RIGHT, LEFT, UP, DOWN` | Hidden Controller Sequence Unlock (ROM table 0x080b12d4) |
-| `BR6E` | [Megaman - Battle Network 6 - Cybeast Falzar](Megaman-Battle-Network-6-Cybeast-Falzar-BR6E-2) | 3 | **Visual + RAM** | `0x03001153` | `A, B, SELECT, START, LEFT, RIGHT, UP, DOWN, L, R` | Hidden Controller Sequence Unlock (ROM table 0x0813765c) |
-| `BRBE` | [Megaman - Battle Network 5 - Team Protoman](Megaman-Battle-Network-5-Team-Protoman-BRBE-2) | 3 | **Visual + RAM** | `0x03003151` | `A, B, SELECT, START, LEFT, RIGHT, UP, DOWN, L, R` | Hidden Controller Sequence Unlock (ROM table 0x0813474c) |
-| `BRKE` | [Megaman - Battle Network 5 - Team Colonel](Megaman-Battle-Network-5-Team-Colonel-BRKE-2) | 3 | **Visual + RAM** | `0x03003151` | `A, B, SELECT, START, LEFT, RIGHT, UP, DOWN, L, R` | Hidden Controller Sequence Unlock (ROM table 0x08134834) |
+| `BR6E` | [Megaman - Battle Network 6 - Cybeast Falzar](Megaman-Battle-Network-6-Cybeast-Falzar-BR6E) | 3 | **Visual + RAM** | `0x03001153` | `A, B, SELECT, START, LEFT, RIGHT, UP, DOWN, L, R` | Hidden Controller Sequence Unlock (ROM table 0x0813765c) |
+| `BRBE` | [Megaman - Battle Network 5 - Team Protoman](Megaman-Battle-Network-5-Team-Protoman-BRBE) | 3 | **Visual + RAM** | `0x03003151` | `A, B, SELECT, START, LEFT, RIGHT, UP, DOWN, L, R` | Hidden Controller Sequence Unlock (ROM table 0x0813474c) |
+| `BRKE` | [Megaman - Battle Network 5 - Team Colonel](Megaman-Battle-Network-5-Team-Colonel-BRKE) | 3 | **Visual + RAM** | `0x03003151` | `A, B, SELECT, START, LEFT, RIGHT, UP, DOWN, L, R` | Hidden Controller Sequence Unlock (ROM table 0x08134834) |
 | `BRSP` | [2 Games in 1 - Rugrats - Go Wild + SpongeBob SquarePants - SuperSponge](2-Games-in-1-Rugrats-Go-Wild-SpongeBob-SquarePants-SuperSponge) | 3 | **Visual + RAM** | `0x03000001` | `UP, UP, DOWN, DOWN, LEFT, RIGHT, LEFT, RIGHT, B, A` | Hidden Konami-Style Button-Combo Unlock (ROM table 0x0804a77c) |
 | `BRXJ` | [Vattroller X](Vattroller-X) | 3 | RAM | `0x03001A5C` | `SELECT, DOWN, A, B, LEFT, UP, R` | Hidden Controller Sequence Unlock (ROM table 0x08073bec) |
 | `BSME` | [Metal Slug Advance](Metal-Slug-Advance) | 3 | **Visual + RAM** | `0x03000232` | `A, A, RIGHT, LEFT, START, LEFT` | Hidden Controller Sequence Unlock (ROM table 0x083d0f28) |
@@ -239,4 +239,4 @@ if let Some(cheat) = patches::find_button_combo("A2CE") {
 | `BZME` | [Legend of Zelda, The - The Minish Cap](Legend-of-Zelda-The-The-Minish-Cap) | 3 | RAM | `0x03000003` | `RIGHT, UP, DOWN, START, DOWN, DOWN` | Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x080e44ee) |
 | `BZOJ` | [Zero One SP](Zero-One-SP) | 3 | **Visual + RAM** | `0x03000008` | `UP, RIGHT, DOWN, LEFT, A, B, L, R` | Hidden Controller Sequence Unlock (ROM table 0x083b02a6) |
 
-*Updated 2026-11-24 16:33 UTC*
+*Updated 2026-11-24 18:59 UTC*

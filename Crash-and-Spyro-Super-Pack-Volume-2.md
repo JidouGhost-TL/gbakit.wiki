@@ -35,6 +35,13 @@ gbakit cheat verify B52P
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `1008` · RLE (`0x30`): `5` · Compressed Pointer Tables: `25` · SDK Save Tags: `EEPROM_V122`, `EEPROM_V124`
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Plain ASCII (uncompressed) (`123` ASCII strings · `3` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `18` · LZ77 `0x11/12`: `24` · Huffman `0x13`: `11` · RLE `0x14/15`: `19`
+- **Scene & Packaging Footprint:** `54` ROM pointer tables (`≥32` entries, `1` `≥200`) · `65` relative `u32` TOCs · `366` OAM metasprite hits · FourCC archives: `GAX2`
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

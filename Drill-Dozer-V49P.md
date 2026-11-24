@@ -8,6 +8,13 @@
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Game Freak Gen 3 custom 1-byte charmap (base 'A' = 0xBB) (`26` ASCII strings · `3` Shift-JIS runs · `5` LZ77 ASCII blocks)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `14` · LZ77 `0x11/12`: `20` · Huffman `0x13`: `16` · RLE `0x14/15`: `10`
+- **Scene & Packaging Footprint:** `52` ROM pointer tables (`≥32` entries, `7` `≥200`) · `0` relative `u32` TOCs · `275` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Cartridge Hardware & Physical Peripherals
 
 - **Physical Peripherals:** 📳 Rumble Motor

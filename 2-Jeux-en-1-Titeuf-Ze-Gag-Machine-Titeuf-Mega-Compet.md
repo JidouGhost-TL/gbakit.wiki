@@ -31,6 +31,13 @@ gbakit cheat verify BT5F
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `275` · RLE (`0x30`): `30` · Compressed Pointer Tables: `0` · SDK Save Tags: none
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** 16-bit / UTF-16LE text (`19` ASCII strings)
+- **Font & VWF Indicators:** VWF width table: `No` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `3` · LZ77 `0x11/12`: `31` · Huffman `0x13`: `0` · RLE `0x14/15`: `3`
+- **Scene & Packaging Footprint:** `26` ROM pointer tables (`≥32` entries, `0` `≥200`) · `126` relative `u32` TOCs · `193` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot

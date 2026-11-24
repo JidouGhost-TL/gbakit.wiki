@@ -1,12 +1,19 @@
 # Mario Tennis Advance
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BTMJ-r0-17e5e2c7f5e683fb.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BTMJ-r0-3c98ffabbdf9dbc8.html)**
 
-- **Full Release Title:** Mario Tennis Advance (Japan) (Virtual Console)
+- **Full Release Title:** Mario Tennis Advance (Japan)
 - **Game Code / Family:** `BTMJ` / `BTM`
-- **Release Key:** `BTMJ-r0-17e5e2c7f5e683fb`
+- **Release Key:** `BTMJ-r0-3c98ffabbdf9dbc8`
 - **Engine / SDK Community:** `comm-046`
 - **Battery Save Media:** `SRAM 256K`
+
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Plain ASCII (uncompressed) (`107` ASCII strings)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `8` · LZ77 `0x11/12`: `19` · Huffman `0x13`: `12` · RLE `0x14/15`: `19`
+- **Scene & Packaging Footprint:** `42` ROM pointer tables (`≥32` entries, `5` `≥200`) · `138` relative `u32` TOCs · `186` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
 ## Communication & Multiplayer Capabilities
 

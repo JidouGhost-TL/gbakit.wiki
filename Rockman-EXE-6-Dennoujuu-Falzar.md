@@ -1,12 +1,19 @@
 # Rockman EXE 6 - Dennoujuu Falzar
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BR6J-r0-21300170c404371d.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BR6J-r0-79f89a909f645b34.html)**
 
-- **Full Release Title:** Rockman EXE 6 - Dennoujuu Falzar (Japan)
+- **Full Release Title:** Rockman EXE 6 - Dennoujuu Falzar (Japan) (Virtual Console)
 - **Game Code / Family:** `BR6J` / `BR6`
-- **Release Key:** `BR6J-r0-21300170c404371d`
+- **Release Key:** `BR6J-r0-79f89a909f645b34`
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `SRAM 256K`
+
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** LZ77-compressed ASCII · custom 1-byte charmap (base 'A' = 0x26) (`11` ASCII strings · `1` LZ77 ASCII blocks)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `3` · LZ77 `0x11/12`: `6` · Huffman `0x13`: `4` · RLE `0x14/15`: `11`
+- **Scene & Packaging Footprint:** `73` ROM pointer tables (`≥32` entries, `6` `≥200`) · `30` relative `u32` TOCs · `220` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
 ## Communication & Multiplayer Capabilities
 

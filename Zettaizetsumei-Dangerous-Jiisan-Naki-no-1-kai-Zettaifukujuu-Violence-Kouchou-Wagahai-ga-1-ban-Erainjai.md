@@ -31,6 +31,13 @@ gbakit cheat verify BZGJ
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `548` · RLE (`0x30`): `0` · Compressed Pointer Tables: `10` · SDK Save Tags: `SRAM_V113`
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** 16-bit / UTF-16LE text (`14` ASCII strings · `15` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `11` · LZ77 `0x11/12`: `22` · Huffman `0x13`: `6` · RLE `0x14/15`: `10`
+- **Scene & Packaging Footprint:** `13` ROM pointer tables (`≥32` entries, `4` `≥200`) · `2` relative `u32` TOCs · `519` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot

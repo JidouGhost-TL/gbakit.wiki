@@ -25,6 +25,20 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `FLASH_V123`
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Compressed / custom-encoded text (`8` ASCII strings · `1` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `6` · LZ77 `0x11/12`: `35` · Huffman `0x13`: `14` · RLE `0x14/15`: `23`
+- **Scene & Packaging Footprint:** `125` ROM pointer tables (`≥32` entries, `4` `≥200`) · `29` relative `u32` TOCs · `87` OAM metasprite hits
+
+### Verified ROM Offsets & Notes (Camelot / Nintendo · RPG)
+
+- **Verified Text Encoding:** Custom 255-tree context/bigram Huffman (tree pointer table @ 0x029EE4..0x02A2E0)
+- **VWF Width Table:** `0x0370B4`
+- **VWF Widths ('A'–'J' px):** `[6, 6, 6, 6, 6, 6, 6, 6, 4, 6]`
+- **Master Asset Pack:** `0x320000` (974 entries)
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

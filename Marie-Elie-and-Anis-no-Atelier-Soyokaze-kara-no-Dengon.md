@@ -20,6 +20,13 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Shift-JIS (uncompressed) (`14` ASCII strings · `36` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `8` · LZ77 `0x11/12`: `19` · Huffman `0x13`: `1` · RLE `0x14/15`: `10`
+- **Scene & Packaging Footprint:** `38` ROM pointer tables (`≥32` entries, `6` `≥200`) · `66` relative `u32` TOCs · `233` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot

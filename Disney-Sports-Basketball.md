@@ -26,6 +26,13 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `60` · RLE (`0x30`): `9833` · Compressed Pointer Tables: `30` · SDK Save Tags: `EEPROM_V122`
 - **Live mGBA VRAM/PRAM Probe (600f):** `1246` non-zero tiles · `31` active palettes · VRAM ROM matches: `0/152` · PRAM ROM matches: `2/4`
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** 16-bit / UTF-16LE text (`14` ASCII strings)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `1` · LZ77 `0x11/12`: `1` · Huffman `0x13`: `0` · RLE `0x14/15`: `2`
+- **Scene & Packaging Footprint:** `56` ROM pointer tables (`≥32` entries, `8` `≥200`) · `40` relative `u32` TOCs · `171` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

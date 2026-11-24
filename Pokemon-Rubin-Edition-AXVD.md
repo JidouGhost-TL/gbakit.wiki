@@ -1,10 +1,10 @@
 # Pokemon - Rubin-Edition
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXVD-r0-22b28a91be484178.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXVD-r1-e0b620d576bc503e.html)**
 
-- **Full Release Title:** Pokemon - Rubin-Edition (Germany)
+- **Full Release Title:** Pokemon - Rubin-Edition (Germany) (Rev 1)
 - **Game Code / Family:** `AXVD` / `AXV`
-- **Release Key:** `AXVD-r0-22b28a91be484178`
+- **Release Key:** `AXVD-r1-e0b620d576bc503e`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 

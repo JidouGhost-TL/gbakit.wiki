@@ -12,6 +12,13 @@
 
 ![Boot](screenshots/BLVJ-r0-aff1d97032fa2a92-boot.png)
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Custom 16-bit Huffman (`26` ASCII strings · `3` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `17` · LZ77 `0x11/12`: `16` · Huffman `0x13`: `1` · RLE `0x14/15`: `2`
+- **Scene & Packaging Footprint:** `82` ROM pointer tables (`≥32` entries, `27` `≥200`) · `57` relative `u32` TOCs · `490` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Cartridge Hardware & Physical Peripherals
 
 - **Physical Peripherals:** ⏰ Real-Time Clock (RTC)

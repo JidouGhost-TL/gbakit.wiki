@@ -31,6 +31,13 @@ gbakit cheat verify AALJ
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/AALJ_control.png) | ![After (Cheat Reaction)](screenshots/cheats/AALJ_reaction.png) |
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Shift-JIS (uncompressed) (`2` ASCII strings · `200` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `No` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `10` · LZ77 `0x11/12`: `19` · Huffman `0x13`: `5` · RLE `0x14/15`: `13`
+- **Scene & Packaging Footprint:** `33` ROM pointer tables (`≥32` entries, `4` `≥200`) · `0` relative `u32` TOCs · `58` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

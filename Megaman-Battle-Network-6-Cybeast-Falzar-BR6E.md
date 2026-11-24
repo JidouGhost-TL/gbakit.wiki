@@ -1,16 +1,12 @@
 # Megaman - Battle Network 6 - Cybeast Falzar
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BR6E-r0-8de4830cb09a55e5.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BR6E-r0-a37c1028adb72082.html)**
 
-- **Full Release Title:** Megaman - Battle Network 6 - Cybeast Falzar (USA) (Virtual Console)
+- **Full Release Title:** Megaman - Battle Network 6 - Cybeast Falzar (USA)
 - **Game Code / Family:** `BR6E` / `BR6`
-- **Release Key:** `BR6E-r0-8de4830cb09a55e5`
+- **Release Key:** `BR6E-r0-a37c1028adb72082`
 - **Engine / SDK Community:** `comm-001`
-- **Battery Save Media:** `SRAM 256K`
-
-## Screenshots
-
-![Boot](screenshots/BR6E-r0-8de4830cb09a55e5-boot.png)
+- **Battery Save Media:** `None / unknown`
 
 ## Verified Button-Combo Cheat
 
@@ -31,9 +27,12 @@ gbakit cheat verify BR6E
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/BR6E_control.png) | ![After (Cheat Reaction)](screenshots/cheats/BR6E_reaction.png) |
 
-## Assets, Graphics & Audio
+## Text, Fonts & Scene Data
 
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `1206` · RLE (`0x30`): `0` · Compressed Pointer Tables: `12` · SDK Save Tags: `SRAM_V113`, `SRAM_V113`, `SRAM_V113`, `SRAM_V113`
+- **Primary Text Encoding:** LZ77-compressed ASCII · custom 1-byte charmap (base 'A' = 0x26) (`11` ASCII strings · `1` LZ77 ASCII blocks)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `3` · LZ77 `0x11/12`: `6` · Huffman `0x13`: `4` · RLE `0x14/15`: `11`
+- **Scene & Packaging Footprint:** `73` ROM pointer tables (`≥32` entries, `6` `≥200`) · `30` relative `u32` TOCs · `220` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
 ## Communication & Multiplayer Capabilities
 

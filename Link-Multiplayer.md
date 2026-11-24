@@ -212,7 +212,7 @@ The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into t
 | --- | --- | --- | --- |
 | **Mario Kart: Super Circuit** | `AMKE` | **🎮 4P Link** · **💾 MultiBoot** | 4-player VS races and Battle Mode across Multi-Play link cables. |
 | [The Legend of Zelda: Four Swords](Legend-of-Zelda-The-A-Link-to-the-Past-and-Four-Swords) | `AZLE` | **🎮 4P Link** · **💾 MultiBoot** | 2 to 4-player cooperative puzzle solving and rupee competition. |
-| **Advance Wars** | `AWRE` | **🎮 4P Link** · **💾 MultiBoot** | Turn-based tactical multiplayer maps across linked consoles. |
+| [Advance Wars](Advance-Wars) | `AWRE` | **🎮 4P Link** · **💾 MultiBoot** | Turn-based tactical multiplayer maps across linked consoles. |
 | [Advance Wars 2: Black Hole Rising](Advance-Wars-2-Black-Hole-Rising) | `AW2E` | **🎮 4P Link** · **💾 MultiBoot** | Multi-cartridge and single-cartridge link tactical combat. |
 | [Pokemon - Ruby Version](Pokemon-Ruby-Version-AXVE-2) | `AXVE` | **🎮 4P Link** · **📺 Joybus** · **💾 MultiBoot** | Cable Club battles, trades, Record Corner, and 4-player Berry Blending. |
 | [Pokemon - Sapphire Version](Pokemon-Sapphire-Version-AXPE-2) | `AXPE` | **🎮 4P Link** · **📺 Joybus** · **💾 MultiBoot** | Cable Club trading and link battling with Ruby and Emerald. |
@@ -227,8 +227,8 @@ The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into t
 
 | Game Title | Code | Connected GameCube Game | Joybus Connectivity Features |
 | --- | --- | --- | --- |
-| [Metroid Fusion](Metroid-Fusion-AMTE) | `AMTE` | *Metroid Prime* | Unlocks the Metroid Fusion Suit skin and the complete original NES Metroid game in Metroid Prime. |
-| [Metroid: Zero Mission](Metroid-Zero-Mission-BMXE-2) | `BMXE` | *Metroid Prime 2: Echoes* | Transfers sound test soundtrack and exclusive Metroid gallery artwork to GameCube. |
+| [Metroid Fusion](Metroid-Fusion) | `AMTE` | *Metroid Prime* | Unlocks the Metroid Fusion Suit skin and the complete original NES Metroid game in Metroid Prime. |
+| [Metroid: Zero Mission](Metroid-Zero-Mission-BMXE-3) | `BMXE` | *Metroid Prime 2: Echoes* | Transfers sound test soundtrack and exclusive Metroid gallery artwork to GameCube. |
 | [Pokemon Pinball: Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire-BPPE) | `BPPE` | *Game Boy Player* | Sends Joybus rumble commands on `0x04000134` to vibrate GameCube controller motors. |
 | [Pokemon Ruby & Sapphire](Pokemon-Ruby-Version-AXVE-2) | `AXVE` | *Pokemon Colosseum / XD* | Uploads 3D party pokemon for colosseum battles and trade transfers. |
 | [Mario Golf: Advance Tour](Mario-Golf-Advance-Tour-BMGE-2) | `BMGE` | *Mario Golf: Toadstool Tour* | Transfers custom GBA golfers with gained experience levels into 3D GameCube tournaments. |
@@ -243,11 +243,11 @@ The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into t
 | [Pokemon - FireRed Version](Pokemon-FireRed-Version-BPRE) | `BPRE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless Union Room (up to 5 players), Direct Corner trades, battles, Berry Crusher. |
 | [Pokemon - LeafGreen Version](Pokemon-LeafGreen-Version-BPGE) | `BPGE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Seamless RF wireless connectivity with FireRed and Emerald versions. |
 | [Pokemon - Emerald Version](Pokemon-Emerald-Version) | `BPEE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Wireless Union Room, Berry Crusher minigame, multi-trainer wireless link battles. |
-| [Mega Man Battle Network 5: Team Protoman](Megaman-Battle-Network-5-Team-Protoman-BRBE-2) | `BRBE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless NetBattles, chip trader data exchange, and wireless tournament play. |
-| [Mega Man Battle Network 5: Team Colonel](Megaman-Battle-Network-5-Team-Colonel-BRKE-2) | `BRKE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Wireless cross-team battling and Navi chip distribution. |
+| [Mega Man Battle Network 5: Team Protoman](Megaman-Battle-Network-5-Team-Protoman-BRBE) | `BRBE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless NetBattles, chip trader data exchange, and wireless tournament play. |
+| [Mega Man Battle Network 5: Team Colonel](Megaman-Battle-Network-5-Team-Colonel-BRKE) | `BRKE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Wireless cross-team battling and Navi chip distribution. |
 | [Shin Bokura no Taiyou: Gyakushuu no Sabata (Boktai 3)](Shin-Bokura-no-Taiyou-Gyakushuu-no-Sabata) | `U33J` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless sunlight energy transfer, Crossover Battles with Mega Man, multiplayer co-op. |
 | [Sennen Kazoku](Sennen-Kazoku-BKAJ-2) | `BKAJ` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Nintendo spiritual successor to Tamagotchi with wireless family visiting. |
-| [Digimon Racing](Digimon-Racing-BDGP) | `BDGP` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless 4-player kart racing and item combat across radio channels. |
+| [Digimon Racing](Digimon-Racing) | `BDGP` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless 4-player kart racing and item combat across radio channels. |
 | [Classic NES Series: Dr. Mario](Classic-NES-Series-Dr-Mario) | `FDME` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Wireless 2-player competitive pill matching and virus clearing. |
 
 ---

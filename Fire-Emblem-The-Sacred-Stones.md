@@ -20,6 +20,24 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `21` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Custom 16-bit Huffman (`11` ASCII strings · `4` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `95` · LZ77 `0x11/12`: `27` · Huffman `0x13`: `11` · RLE `0x14/15`: `11`
+- **Scene & Packaging Footprint:** `110` ROM pointer tables (`≥32` entries, `7` `≥200`) · `2` relative `u32` TOCs · `121` OAM metasprite hits
+
+### Verified ROM Offsets & Notes (Intelligent Systems / Nintendo · Tactical RPG)
+
+- **Verified Text Encoding:** Custom canonical Huffman (2,903-node u16-pair tree @ 0x15A72C, root @ 0x15D484, 3,404-entry ptr table @ 0x15D488)
+- **Sample String Offset:** `0xf4b36`
+- **Sample Decoded Text:** `\x0D\x10+\x01\x0DBehold, the secret strike of\x01Frelia's pegasus knights!\x1F\x03\x01Tr`
+- **VWF Font Table:** `0x58C76C`
+- **VWF Glyph Struct:** `{next_ptr: u32, glyph_byte: u8, width_px: u8, pad: u16, bitmap_2bpp: [u8; 64]}`
+- **Sample Glyph 'A' Offset:** `0x589d2c`
+- **Sample Glyph 'A' Width:** `4 px`
+- **Chapter Asset Pointer Table:** `0x9A2E00` (254 entries)
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

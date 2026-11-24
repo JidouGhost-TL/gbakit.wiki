@@ -1,16 +1,23 @@
 # Pokemon - Edicion Zafiro
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXPS-r0-23f26d9858944b86.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXPS-r1-6b91637f07b902cf.html)**
 
-- **Full Release Title:** Pokemon - Edicion Zafiro (Spain)
+- **Full Release Title:** Pokemon - Edicion Zafiro (Spain) (Rev 1)
 - **Game Code / Family:** `AXPS` / `AXP`
-- **Release Key:** `AXPS-r0-23f26d9858944b86`
+- **Release Key:** `AXPS-r1-6b91637f07b902cf`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 
 ## Screenshots
 
-![Boot](screenshots/AXPS-r0-23f26d9858944b86-boot.png)
+![Boot](screenshots/AXPS-r1-6b91637f07b902cf-boot.png)
+
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Game Freak Gen 3 custom 1-byte charmap (base 'A' = 0xBB) (`23` ASCII strings · `2` Shift-JIS runs · `5` LZ77 ASCII blocks)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `1` · LZ77 `0x11/12`: `3` · Huffman `0x13`: `0` · RLE `0x14/15`: `5`
+- **Scene & Packaging Footprint:** `104` ROM pointer tables (`≥32` entries, `17` `≥200`) · `22` relative `u32` TOCs · `96` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
 ## Cartridge Hardware & Physical Peripherals
 

@@ -12,6 +12,13 @@
 
 ![Boot](screenshots/U3IJ-r0-6a0c358516567e10-boot.png)
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Plain ASCII (uncompressed) (`2,393` ASCII strings)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `2` · LZ77 `0x11/12`: `8` · Huffman `0x13`: `2` · RLE `0x14/15`: `2`
+- **Scene & Packaging Footprint:** `38` ROM pointer tables (`≥32` entries, `0` `≥200`) · `42` relative `u32` TOCs · `308` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Cartridge Hardware & Physical Peripherals
 
 - **Physical Peripherals:** ⏰ Real-Time Clock (RTC), ☀️ Solar Sensor

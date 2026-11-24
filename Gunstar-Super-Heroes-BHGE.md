@@ -24,6 +24,20 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `394` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V124`
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Custom 16-bit Huffman (`3` ASCII strings · `4` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `33` · LZ77 `0x11/12`: `29` · Huffman `0x13`: `8` · RLE `0x14/15`: `18`
+- **Scene & Packaging Footprint:** `70` ROM pointer tables (`≥32` entries, `22` `≥200`) · `18` relative `u32` TOCs · `428` OAM metasprite hits
+
+### Verified ROM Offsets & Notes (Treasure · Run-and-Gun)
+
+- **Verified Text Encoding:** Dual Plain ASCII HUD strings (0x8C67F) + UTF-16LE dialogue/story strings (0x5827D4)
+- **Sample ASCII HUD Offset:** `0x08C67F`
+- **Sample UTF-16LE Offset:** `0x5827D4`
+- **Sample UTF-16LE Text:** `Gunstar Heroes.\x00But nothing else`
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot

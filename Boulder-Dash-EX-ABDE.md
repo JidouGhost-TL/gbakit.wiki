@@ -27,6 +27,13 @@ gbakit cheat verify ABDE
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/ABDE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/ABDE_reaction.png) |
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Plain ASCII (uncompressed) (`1,129` ASCII strings)
+- **Font & VWF Indicators:** VWF width table: `No` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `25` · LZ77 `0x11/12`: `29` · Huffman `0x13`: `6` · RLE `0x14/15`: `17`
+- **Scene & Packaging Footprint:** `22` ROM pointer tables (`≥32` entries, `3` `≥200`) · `0` relative `u32` TOCs · `113` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

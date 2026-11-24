@@ -27,6 +27,13 @@ Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in 
 gbakit cheat verify AZGJ
 ```
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** LZ77-compressed ASCII (`3` ASCII strings · `5` LZ77 ASCII blocks)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `64` · LZ77 `0x11/12`: `60` · Huffman `0x13`: `17` · RLE `0x14/15`: `20`
+- **Scene & Packaging Footprint:** `60` ROM pointer tables (`≥32` entries, `4` `≥200`) · `6` relative `u32` TOCs · `732` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

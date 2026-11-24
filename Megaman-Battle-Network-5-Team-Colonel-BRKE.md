@@ -1,16 +1,12 @@
 # Megaman - Battle Network 5 - Team Colonel
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRKE-r0-7df7cf6ac0236351.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRKE-r0-d4b7aefc3918c9f8.html)**
 
-- **Full Release Title:** Megaman - Battle Network 5 - Team Colonel (USA) (Virtual Console)
+- **Full Release Title:** Megaman - Battle Network 5 - Team Colonel (USA)
 - **Game Code / Family:** `BRKE` / `BRK`
-- **Release Key:** `BRKE-r0-7df7cf6ac0236351`
+- **Release Key:** `BRKE-r0-d4b7aefc3918c9f8`
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `SRAM 256K`
-
-## Screenshots
-
-![Boot](screenshots/BRKE-r0-7df7cf6ac0236351-boot.png)
 
 ## Verified Button-Combo Cheat
 
@@ -31,9 +27,12 @@ gbakit cheat verify BRKE
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/BRKE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/BRKE_reaction.png) |
 
-## Assets, Graphics & Audio
+## Text, Fonts & Scene Data
 
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `1184` · RLE (`0x30`): `0` · Compressed Pointer Tables: `2` · SDK Save Tags: `SRAM_V113`
+- **Primary Text Encoding:** 16-bit / UTF-16LE text · custom 1-byte charmap (base 'A' = 0x26) (`4` ASCII strings · `5` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `2` · LZ77 `0x11/12`: `7` · Huffman `0x13`: `4` · RLE `0x14/15`: `9`
+- **Scene & Packaging Footprint:** `71` ROM pointer tables (`≥32` entries, `9` `≥200`) · `33` relative `u32` TOCs · `192` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
 ## Communication & Multiplayer Capabilities
 

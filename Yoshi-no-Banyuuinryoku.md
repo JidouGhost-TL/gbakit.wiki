@@ -12,6 +12,13 @@
 
 ![Boot](screenshots/KYGJ-r0-048d6b0f8f2f8230-boot.png)
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** 16-bit / UTF-16LE text (`2` ASCII strings)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `2` · LZ77 `0x11/12`: `4` · Huffman `0x13`: `0` · RLE `0x14/15`: `5`
+- **Scene & Packaging Footprint:** `23` ROM pointer tables (`≥32` entries, `2` `≥200`) · `7` relative `u32` TOCs · `84` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Cartridge Hardware & Physical Peripherals
 
 - **Physical Peripherals:** 🎯 Tilt / Gyro Sensor

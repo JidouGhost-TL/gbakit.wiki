@@ -1,10 +1,10 @@
 # Pokemon - Version Rubis
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXVF-r1-9678645ca67932a4.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXVF-r0-160185eb928c649b.html)**
 
-- **Full Release Title:** Pokemon - Version Rubis (France) (Rev 1)
+- **Full Release Title:** Pokemon - Version Rubis (France)
 - **Game Code / Family:** `AXVF` / `AXV`
-- **Release Key:** `AXVF-r1-9678645ca67932a4`
+- **Release Key:** `AXVF-r0-160185eb928c649b`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 

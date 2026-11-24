@@ -12,6 +12,13 @@
 
 ![Boot](screenshots/KHPJ-r0-ddc4bc2724cffb03-boot.png)
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** LZ77-compressed ASCII (`1` ASCII strings · `200` Shift-JIS runs · `1` LZ77 ASCII blocks)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `11` · LZ77 `0x11/12`: `19` · Huffman `0x13`: `8` · RLE `0x14/15`: `17`
+- **Scene & Packaging Footprint:** `17` ROM pointer tables (`≥32` entries, `2` `≥200`) · `0` relative `u32` TOCs · `152` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Cartridge Hardware & Physical Peripherals
 
 - **Physical Peripherals:** 🎯 Tilt / Gyro Sensor

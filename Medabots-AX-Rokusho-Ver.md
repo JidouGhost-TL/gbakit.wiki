@@ -27,6 +27,13 @@ gbakit cheat verify AK9E
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/AK9E_control.png) | ![After (Cheat Reaction)](screenshots/cheats/AK9E_reaction.png) |
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** LZ77-compressed ASCII (`14` ASCII strings · `1` Shift-JIS runs · `1` LZ77 ASCII blocks)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `14` · LZ77 `0x11/12`: `31` · Huffman `0x13`: `11` · RLE `0x14/15`: `29`
+- **Scene & Packaging Footprint:** `22` ROM pointer tables (`≥32` entries, `4` `≥200`) · `6` relative `u32` TOCs · `127` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

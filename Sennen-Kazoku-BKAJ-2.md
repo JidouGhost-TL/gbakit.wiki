@@ -1,16 +1,19 @@
 # Sennen Kazoku
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BKAJ-r1-219f91b477b908cc.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BKAJ-r1-eb178c04d0773554.html)**
 
-- **Full Release Title:** Sennen Kazoku (Japan) (Rev 1)
+- **Full Release Title:** Sennen Kazoku (Japan) (Rev 1) (Virtual Console)
 - **Game Code / Family:** `BKAJ` / `BKA`
-- **Release Key:** `BKAJ-r1-219f91b477b908cc`
+- **Release Key:** `BKAJ-r1-eb178c04d0773554`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 
-## Screenshots
+## Text, Fonts & Scene Data
 
-![Boot](screenshots/BKAJ-r1-219f91b477b908cc-boot.png)
+- **Primary Text Encoding:** Custom 16-bit Huffman (`43` ASCII strings · `200` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `0` · LZ77 `0x11/12`: `0` · Huffman `0x13`: `0` · RLE `0x14/15`: `0`
+- **Scene & Packaging Footprint:** `109` ROM pointer tables (`≥32` entries, `31` `≥200`) · `58` relative `u32` TOCs · `278` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
 ## Cartridge Hardware & Physical Peripherals
 

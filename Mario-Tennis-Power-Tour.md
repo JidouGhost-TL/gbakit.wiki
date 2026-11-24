@@ -1,21 +1,23 @@
 # Mario Tennis - Power Tour
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BTME-r0-bffa41f7ca1bd0c2.html)** · **[Save Format Map](Mario-Tennis-Power-Tour-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BTME-r0-b7d084b43a917bf7.html)**
 
-- **Full Release Title:** Mario Tennis - Power Tour (USA, Australia) (En,Fr,De,Es,It)
+- **Full Release Title:** Mario Tennis - Power Tour (USA) (En,Fr,De,Es,It) (Virtual Console)
 - **Game Code / Family:** `BTME` / `BTM`
-- **Release Key:** `BTME-r0-bffa41f7ca1bd0c2`
+- **Release Key:** `BTME-r0-b7d084b43a917bf7`
 - **Engine / SDK Community:** `comm-046`
 - **Battery Save Media:** `SRAM 256K`
 
-## Battery Save Format
+## Assets, Graphics & Audio
 
-Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Mario Tennis - Power Tour Save Map](Mario-Tennis-Power-Tour-Save-map)**.
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `1` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_V113`
 
-- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/mario-tennis-power-tour/mario-tennis-power-tour.sav)
-- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/mario-tennis-power-tour/save-format.json)
-- **Confidence:** `HIGH`
-- **Mapped Fields:** `4` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Plain ASCII (uncompressed) (`107` ASCII strings)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `8` · LZ77 `0x11/12`: `19` · Huffman `0x13`: `12` · RLE `0x14/15`: `19`
+- **Scene & Packaging Footprint:** `42` ROM pointer tables (`≥32` entries, `5` `≥200`) · `138` relative `u32` TOCs · `186` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
 ## Communication & Multiplayer Capabilities
 

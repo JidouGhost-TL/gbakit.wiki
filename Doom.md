@@ -31,6 +31,13 @@ gbakit cheat verify ADME
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/ADME_control.png) | ![After (Cheat Reaction)](screenshots/cheats/ADME_reaction.png) |
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Custom 16-bit Huffman (`103` ASCII strings)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `5` · LZ77 `0x11/12`: `7` · Huffman `0x13`: `5` · RLE `0x14/15`: `14`
+- **Scene & Packaging Footprint:** `19` ROM pointer tables (`≥32` entries, `1` `≥200`) · `118` relative `u32` TOCs · `209` OAM metasprite hits · FourCC archives: `TEXT`
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 🎮 4P Link Cable

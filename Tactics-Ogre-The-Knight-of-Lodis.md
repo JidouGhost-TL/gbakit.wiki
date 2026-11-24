@@ -44,6 +44,19 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `69` · RLE (`0x30`): `1` · Compressed Pointer Tables: `0` · SDK Save Tags: `FLASH_V126`
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** 16-bit / UTF-16LE text · custom 1-byte charmap (base 'A' = 0x1a) (`10` ASCII strings · `6` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `9` · LZ77 `0x11/12`: `15` · Huffman `0x13`: `13` · RLE `0x14/15`: `17`
+- **Scene & Packaging Footprint:** `48` ROM pointer tables (`≥32` entries, `11` `≥200`) · `107` relative `u32` TOCs · `299` OAM metasprite hits
+
+### Verified ROM Offsets & Notes (Quest / Atlus · Tactical RPG)
+
+- **Verified Text Encoding:** Custom 1-byte charmap (0x00='A', 0x1A='a', 0x89=' ', 0x88=NL, 0xFF=END)
+- **Sample Text Offset:** `0x74AEB0`
+- **Sample Decoded Text:** `enough members to attack\n<36> strongholds<40><8D><8A><FF>hA<81><BF>Team formation complete<3F>\n\n`
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

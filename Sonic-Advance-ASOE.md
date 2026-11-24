@@ -35,6 +35,19 @@ gbakit cheat verify ASNE
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `14` · RLE (`0x30`): `57` · Compressed Pointer Tables: `3` · SDK Save Tags: `FLASH_V126`
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** 16-bit / UTF-16LE text (`30` ASCII strings · `8` Shift-JIS runs)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `7` · LZ77 `0x11/12`: `3` · Huffman `0x13`: `0` · RLE `0x14/15`: `5`
+- **Scene & Packaging Footprint:** `9` ROM pointer tables (`≥32` entries, `4` `≥200`) · `2` relative `u32` TOCs · `502` OAM metasprite hits
+
+### Verified ROM Offsets & Notes (Dimps / Sega · Platformer)
+
+- **Verified Text Encoding:** Tile-graphic UI + minimal ASCII zone labels (0x682944)
+- **Level Pointer Table:** `0x0B7F4C` (72 entries)
+- **Sample ASCII HUD Offset:** `0x682944`
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

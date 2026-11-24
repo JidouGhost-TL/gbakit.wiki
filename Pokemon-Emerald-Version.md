@@ -20,6 +20,27 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `2` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Game Freak Gen 3 custom 1-byte charmap (base 'A' = 0xBB) (`30` ASCII strings · `21` Shift-JIS runs · `1` LZ77 ASCII blocks)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `1` · LZ77 `0x11/12`: `1` · Huffman `0x13`: `0` · RLE `0x14/15`: `0`
+- **Scene & Packaging Footprint:** `150` ROM pointer tables (`≥32` entries, `27` `≥200`) · `28` relative `u32` TOCs · `147` OAM metasprite hits
+
+### Verified ROM Offsets & Notes (Game Freak / Nintendo · RPG)
+
+- **Verified Text Encoding:** Custom 1-byte charmap (0x00=' ', 0xA1='0', 0xBB='A', 0xD5='a', 0xFC=ext, 0xFD=var, 0xFE=NL, 0xFF=END)
+- **Sample String Offset:** `0x1e881b`
+- **Sample Decoded Text:** `PROF. BIRCH?\pOh! What an adorable POKéMON!\nYou got it from PRO`
+- **VWF Width Table:** `0x633B03`
+- **VWF Widths ('A'–'J' px):** `[5, 5, 5, 4, 4, 5, 4, 5, 5, 5]`
+- **Map Group Table:** `0x485D60`
+- **Sample Map Header:** `0x4824B8`
+- **Map Layout (Metatiles):** `30×30` metatiles
+- **Map Events:** objects: 9, warps: 6, coord_scripts: 8, bg_events: 8
+- **First Object Event:** `0x525fd0`
+- **NPC Script Bytecode:** `0x1DC3FD`
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Cartridge Hardware & Physical Peripherals
 
 - **Physical Peripherals:** ⏰ Real-Time Clock (RTC)

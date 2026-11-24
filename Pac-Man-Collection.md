@@ -27,6 +27,13 @@ gbakit cheat verify APCE
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/APCE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/APCE_reaction.png) |
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Plain ASCII (uncompressed) (`116` ASCII strings)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `6` · LZ77 `0x11/12`: `8` · Huffman `0x13`: `1` · RLE `0x14/15`: `10`
+- **Scene & Packaging Footprint:** `16` ROM pointer tables (`≥32` entries, `1` `≥200`) · `8` relative `u32` TOCs · `253` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot

@@ -12,6 +12,13 @@
 
 ![Boot](screenshots/BR4J-r0-588a77da006fb0dc-boot.png)
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** LZ77-compressed ASCII (`13` ASCII strings · `2` Shift-JIS runs · `1` LZ77 ASCII blocks)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `9` · LZ77 `0x11/12`: `20` · Huffman `0x13`: `15` · RLE `0x14/15`: `23`
+- **Scene & Packaging Footprint:** `89` ROM pointer tables (`≥32` entries, `4` `≥200`) · `43` relative `u32` TOCs · `248` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Cartridge Hardware & Physical Peripherals
 
 - **Physical Peripherals:** ⏰ Real-Time Clock (RTC)
