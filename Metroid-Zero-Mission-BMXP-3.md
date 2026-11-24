@@ -1,25 +1,16 @@
 # Metroid - Zero Mission
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMXP-r0-0d061ff36c62ebbf.html)** · **[Save Format Map](Metroid-Zero-Mission-BMXP-3-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMXP-r0-87e37f07695b5593.html)**
 
-- **Full Release Title:** Metroid - Zero Mission (Europe) (En,Fr,De,Es,It)
+- **Full Release Title:** Metroid - Zero Mission (Europe) (En,Fr,De,Es,It) (Virtual Console)
 - **Game Code / Family:** `BMXP` / `BMX`
-- **Release Key:** `BMXP-r0-0d061ff36c62ebbf`
+- **Release Key:** `BMXP-r0-87e37f07695b5593`
 - **Engine / SDK Community:** `comm-047`
 - **Battery Save Media:** `SRAM 256K`
 
 ## Screenshots
 
-![Boot](screenshots/BMXP-r0-0d061ff36c62ebbf-boot.png) ![Loaded](screenshots/BMXP-r0-0d061ff36c62ebbf-loaded.png)
-
-## Battery Save Format
-
-Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Metroid - Zero Mission Save Map](Metroid-Zero-Mission-BMXP-3-Save-map)**.
-
-- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/metroid-zero-mission-bmxp-3/metroid-zero-mission-bmxp-3.sav)
-- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/metroid-zero-mission-bmxp-3/save-format.json)
-- **Confidence:** `MEDIUM`
-- **Mapped Fields:** `15` · **Caller Chains:** `3` · **Python-Verified Checksums:** `2`
+![Boot](screenshots/BMXP-r0-87e37f07695b5593-boot.png) ![Loaded](screenshots/BMXP-r0-87e37f07695b5593-loaded.png)
 
 ## Assets, Graphics & Audio
 

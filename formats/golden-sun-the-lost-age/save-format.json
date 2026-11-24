@@ -1,10 +1,10 @@
 {
   "schema": "gbakit-save-research/1",
-  "release_key": "AGFE-r0-4199d82f845edf3e",
+  "release_key": "ALVE-r0-4199d82f845edf3e",
   "display_name": "Golden Sun - The Lost Age (USA, Europe)",
-  "rom_sha256": "4199d82f845edf3e2e92f3783bca00190b5bc102d7c8aa339b951de280b1e6cc",
-  "game_code": "AGFE",
-  "header_family": "AGF",
+  "rom_sha256": "4199d82f845edf3e26bb87b8f972b9a738c6b2ff85f86a8779951717fb9b6a15",
+  "game_code": "ALVE",
+  "header_family": "ALV",
   "community_id": "comm-001",
   "overall_confidence": "HIGH",
   "media": {
@@ -36,6 +36,20 @@
       "size": 12288,
       "redundancy_role": "primary",
       "selection_rule": "File 3."
+    },
+    {
+      "name": "slot_4",
+      "offset": 36864,
+      "size": 12288,
+      "redundancy_role": "primary",
+      "selection_rule": "File 4."
+    },
+    {
+      "name": "slot_5",
+      "offset": 49152,
+      "size": 12288,
+      "redundancy_role": "primary",
+      "selection_rule": "File 5."
     }
   ],
   "magic_signatures": [],
@@ -78,7 +92,7 @@
       "callers": [
         "0x080165a0"
       ],
-      "notes": "Erases sectors and programs 12,288 bytes to Flash."
+      "notes": "Erases 3 sectors and programs 12,288 bytes to Flash."
     }
   ],
   "caller_chains": [
@@ -101,7 +115,7 @@
       "name": "party_leader_name",
       "offset": 0,
       "size": 8,
-      "type": "ascii",
+      "type": "string",
       "ram_addr": "0x02008000",
       "writers": [
         "0x080160b0"
@@ -119,7 +133,7 @@
       "name": "party_coins",
       "offset": 16,
       "size": 4,
-      "type": "u32_le",
+      "type": "u32le",
       "ram_addr": "0x02008010",
       "writers": [
         "0x080160b0"
@@ -155,7 +169,7 @@
       "name": "slot_checksum",
       "offset": 12272,
       "size": 4,
-      "type": "u32_le",
+      "type": "u32le",
       "ram_addr": "0x0200AFF0",
       "writers": [
         "0x080160b0"

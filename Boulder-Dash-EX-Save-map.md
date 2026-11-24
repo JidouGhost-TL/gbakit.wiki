@@ -1,8 +1,8 @@
-> **[← Back to Boulder Dash EX](Boulder-Dash-EX-ABDP)** · **[Save Data Index](Save-Data)** · Release Key: `ABDP-r0-7b1547e7c3c111eb` · Confidence: `MEDIUM`
+> **[← Back to Boulder Dash EX](Boulder-Dash-EX)** · **[Save Data Index](Save-Data)** · Release Key: `ABDP-r0-7b1547e7c3c111eb` · Confidence: `MEDIUM`
 
-**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/boulder-dash-ex-abdp/boulder-dash-ex-abdp.sav) — raw battery-save dump captured from clean-room emulation.
+**Sample save file:** [download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/boulder-dash-ex/boulder-dash-ex.sav) — raw battery-save dump captured from clean-room emulation.
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/boulder-dash-ex-abdp/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/boulder-dash-ex/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room Save Format Report: Boulder Dash EX (Europe) (En,Fr,De) [ABDP]
 

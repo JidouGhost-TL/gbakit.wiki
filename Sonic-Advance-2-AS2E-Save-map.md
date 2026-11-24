@@ -1,6 +1,6 @@
-> **[← Back to Sonic Advance 2](Sonic-Advance-2)** · **[Save Data Index](Save-Data)** · Release Key: `AS2E-r0-f2b7a3329401a027` · Confidence: `HIGH`
+> **[← Back to Sonic Advance 2](Sonic-Advance-2-AS2E)** · **[Save Data Index](Save-Data)** · Release Key: `AS2E-r0-f2b7a3329401a027` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/sonic-advance-2/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/sonic-advance-2-as2e/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Sonic Advance 2 (USA)
 

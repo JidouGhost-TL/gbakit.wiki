@@ -41,15 +41,21 @@ gbakit audio export path/to/game.gba -o out_audio/ [--song <id>]
 # Compile a ready-to-play SoundFont 2 (.sf2) bank directly from a GBA ROM:
 gbakit audio soundfont path/to/game.gba -o game.sf2 [--json]
 
+# Replace a GBA audio sample from a 16-bit WAV (PCM8, Pokémon Gen 3 DPCM, or IMA ADPCM4):
+gbakit audio replace path/to/game.gba --offset 0x45678 --wav new.wav -o modded.gba [--codec pcm8|dpcm|pcm8-unsigned|ima-adpcm|ima-adpcm-arm] [--allow-relocate] [--json]
+
 # Low-level DirectSound WaveData PCM extraction or m4a song header inspection:
 gbakit sound wav path/to/game.gba --offset 0x45678 -o sample.wav
 gbakit sound m4a path/to/game.gba --song-header 0x123400
 ```
 
-### Rip 4bpp/8bpp PPU Graphics, Palettes, Tilemaps & Sprites (`gbakit gfx`)
+### Rip & Replace 4bpp/8bpp PPU Graphics, Palettes, Tilemaps & Sprites (`gbakit gfx`)
 ```sh
 # Scan and rip palettes, 4bpp/8bpp tilesets, tilemaps, and sprites from a GBA ROM:
 gbakit gfx rip path/to/game.gba -o out_gfx/ [--palettes] [--tilesets] [--tilemaps] [--sprites] [--json]
+
+# Replace a 4bpp/8bpp tileset (and optional BGR555 palette) from PNG/PPM with BIOS recompression & pointer patching:
+gbakit gfx replace path/to/game.gba --offset 0x12340 --image sprite.png -o modded.gba [--bpp 4|8] [--palette-offset 0x10000] [--write-palette] [--allow-relocate] [--json]
 
 # Render a single 4bpp tile + BGR555 palette to PPM:
 gbakit gfx tile4 path/to/vram.bin --offset 0x0 --palette 0x10000 -o tile.ppm

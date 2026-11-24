@@ -1,10 +1,10 @@
 # Megaman - Battle Network 6 - Cybeast Gregar
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BR5E-r0-adedfc118720c601.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BR5P-r0-9eb8c3e26c037a45.html)**
 
-- **Full Release Title:** Megaman - Battle Network 6 - Cybeast Gregar (USA) (Virtual Console)
-- **Game Code / Family:** `BR5E` / `BR5`
-- **Release Key:** `BR5E-r0-adedfc118720c601`
+- **Full Release Title:** Megaman - Battle Network 6 - Cybeast Gregar (Europe)
+- **Game Code / Family:** `BR5P` / `BR5`
+- **Release Key:** `BR5P-r0-9eb8c3e26c037a45`
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `SRAM 256K`
 

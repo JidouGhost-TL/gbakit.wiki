@@ -1,18 +1,18 @@
-> **[← Back to Kim Possible 2 - Drakken's Demise](Kim-Possible-2-Drakkens-Demise-BKME)** · **[Save Data Index](Save-Data)** · Release Key: `BKME-r0-40c5d612a3e499b4` · Confidence: `HIGH`
+> **[← Back to Kid Paddle](Kid-Paddle-BD6E)** · **[Save Data Index](Save-Data)** · Release Key: `BD6E-r0-61faf7b6a44782d6` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/kim-possible-2-drakkens-demise-bkme/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/kid-paddle-bd6e/save-format.json) (`gbakit-save-research/1`).
 
-# Clean-Room GBA Save Format Reverse-Engineering Report: Kim Possible 2 - Drakken's Demise (USA) (En,Fr)
+# Clean-Room GBA Save Format Reverse-Engineering Report: Kid Paddle (Europe) (Fr,Nl) (Beta 1) (2005-06-28)
 
 ## 1. Executive Summary & Overall Confidence
-- **Game Title:** Kim Possible 2 - Drakken's Demise (USA) (En,Fr)
-- **Release Key:** `BKME-r0-40c5d612a3e499b4`
-- **Game Code / Header Family:** `BKME` / `BKM`
-- **ROM SHA-256:** `40c5d612a3e499b4b69e2550377ff602e99ff16175e302c5cdb2956958b4cb8c`
+- **Game Title:** Kid Paddle (Europe) (Fr,Nl) (Beta 1) (2005-06-28)
+- **Release Key:** `BD6E-r0-61faf7b6a44782d6`
+- **Game Code / Header Family:** `BD6E` / `BD6`
+- **ROM SHA-256:** `61faf7b6a44782d6d6f2c80caf2f21a1d749fe5bfcb3c88c14f6f312a07b5559`
 - **Overall Confidence:** `HIGH`
 - **Schema Version:** `gbakit-save-research/2`
 
-This report presents clean-room reverse-engineering analysis of the battery save system for `Kim Possible 2 - Drakken's Demise (USA) (En,Fr)`. The physical media, memory layout, serialization routines, hardware I/O drivers, field offsets, packed bitfield arrays, and conditional branches were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
+This report presents clean-room reverse-engineering analysis of the battery save system for `Kid Paddle (Europe) (Fr,Nl) (Beta 1) (2005-06-28)`. The physical media, memory layout, serialization routines, hardware I/O drivers, field offsets, packed bitfield arrays, and conditional branches were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
 
 ## 2. Physical Media, Slot Geometry & Redundancy
 - **Media Kind:** `eeprom512`
@@ -43,7 +43,7 @@ This report presents clean-room reverse-engineering analysis of the battery save
 ### Magic Signatures
 | Offset (hex) | Bytes (hex) | ASCII | Decompiled Functions | Verified in Code | Verified in .sav |
 |---|---|---|---|---|---|
-| `0x0000` | `314d3241` | `1M2A` | `0x08001000`, `0x08001100` | `True` | `True` |
+| `0x0000` | `42445550` | `BDUP` | `0x08001000`, `0x08001100` | `True` | `True` |
 
 ### Checksum & Integrity Validation
 | Checksum Name | Algorithm | Stored Offset | Covered Range | Formula & Decompiled Proof | Confidence |

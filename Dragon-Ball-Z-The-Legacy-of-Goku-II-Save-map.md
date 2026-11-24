@@ -1,8 +1,8 @@
-> **[← Back to Dragon Ball Z - The Legacy of Goku II](Dragon-Ball-Z-The-Legacy-of-Goku-II-ALFP)** · **[Save Data Index](Save-Data)** · Release Key: `ALFP-r0-a51382a23fbfba42` · Confidence: `LOW`
+> **[← Back to Dragon Ball Z - The Legacy of Goku II](Dragon-Ball-Z-The-Legacy-of-Goku-II)** · **[Save Data Index](Save-Data)** · Release Key: `ALFP-r0-a51382a23fbfba42` · Confidence: `LOW`
 
-**Sample save file:** [download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/dragon-ball-z-the-legacy-of-goku-ii-alfp/dragon-ball-z-the-legacy-of-goku-ii-alfp.sav) — raw battery-save dump captured from clean-room emulation.
+**Sample save file:** [download `.sav` (8,192 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/dragon-ball-z-the-legacy-of-goku-ii/dragon-ball-z-the-legacy-of-goku-ii.sav) — raw battery-save dump captured from clean-room emulation.
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/dragon-ball-z-the-legacy-of-goku-ii-alfp/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/dragon-ball-z-the-legacy-of-goku-ii/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room Save Format Report — Dragon Ball Z: The Legacy of Goku II (Europe) (En,Fr,De,Es,It)
 

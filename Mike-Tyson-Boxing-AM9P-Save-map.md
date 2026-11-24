@@ -1,29 +1,29 @@
-> **[← Back to Digimon Racing](Digimon-Racing)** · **[Save Data Index](Save-Data)** · Release Key: `BDGE-r0-f955ffeb7bed54f7` · Confidence: `HIGH`
+> **[← Back to Mike Tyson Boxing](Mike-Tyson-Boxing-AM9P)** · **[Save Data Index](Save-Data)** · Release Key: `AM9P-r0-3eb6ab522d41891c` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/digimon-racing/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/mike-tyson-boxing-am9p/save-format.json) (`gbakit-save-research/1`).
 
-# Clean-Room GBA Save Format Reverse-Engineering Report: Digimon Racing (USA) (En,Fr,De,Es,It)
+# Clean-Room GBA Save Format Reverse-Engineering Report: Mike Tyson Boxing (Europe) (En,Fr,De,Es,It)
 
 ## 1. Executive Summary & Overall Confidence
-- **Game Title:** Digimon Racing (USA) (En,Fr,De,Es,It)
-- **Release Key:** `BDGE-r0-f955ffeb7bed54f7`
-- **Game Code / Header Family:** `BDGE` / `BDG`
-- **ROM SHA-256:** `f955ffeb7bed54f75264b83377e5732ae02e19c289441d4fbd6b817914bf1179`
+- **Game Title:** Mike Tyson Boxing (Europe) (En,Fr,De,Es,It)
+- **Release Key:** `AM9P-r0-3eb6ab522d41891c`
+- **Game Code / Header Family:** `AM9P` / `AM9`
+- **ROM SHA-256:** `3eb6ab522d41891cdb845ac9cdb8d18572edb4f30d2a44f93c0fad45e861c072`
 - **Overall Confidence:** `HIGH`
 - **Schema Version:** `gbakit-save-research/2`
 
-This report presents clean-room reverse-engineering analysis of the battery save system for `Digimon Racing (USA) (En,Fr,De,Es,It)`. The physical media, memory layout, serialization routines, hardware I/O drivers, field offsets, packed bitfield arrays, and conditional branches were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
+This report presents clean-room reverse-engineering analysis of the battery save system for `Mike Tyson Boxing (Europe) (En,Fr,De,Es,It)`. The physical media, memory layout, serialization routines, hardware I/O drivers, field offsets, packed bitfield arrays, and conditional branches were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
 
 ## 2. Physical Media, Slot Geometry & Redundancy
 - **Media Kind:** `eeprom512`
 - **Capacity:** 512 bytes (`0x200`)
 - **SDK Tags:** `EEPROM_V122`, `EEPROM_V111`
-- **Erased / Default Fill Byte:** `0x00`
+- **Erased / Default Fill Byte:** `0xff`
 
 ### Slot Layout
 | Slot Name | Offset (hex) | Size (bytes) | Role | Selection & Validation Rule |
 |---|---|---|---|---|
-| `primary_save_slot` | `0x0002` | 256 (`0x100`) | `primary` | Primary active game save validated on boot; covers offset 0x2..0x102. |
+| `primary_save_slot` | `0x01f0` | 64 (`0x40`) | `primary` | Primary active game save validated on boot; covers offset 0x1F0..0x230. |
 
 ## 3. Save Writer, Reader & Caller-Chain Architecture
 ### Hardware I/O Driver Functions
@@ -42,7 +42,6 @@ This report presents clean-room reverse-engineering analysis of the battery save
 ### Magic Signatures
 | Offset (hex) | Bytes (hex) | ASCII | Decompiled Functions | Verified in Code | Verified in .sav |
 |---|---|---|---|---|---|
-| `0x0002` | `37414247` | `7ABG` | `0x08001000`, `0x08001100` | `True` | `True` |
 
 ### Checksum & Integrity Validation
 | Checksum Name | Algorithm | Stored Offset | Covered Range | Formula & Decompiled Proof | Confidence |
@@ -51,12 +50,11 @@ This report presents clean-room reverse-engineering analysis of the battery save
 ## 5. Complete Field Map Table
 | Field Name | Offset | Size | Type | Metadata / Condition | RAM Mirror | Observed Values | Confidence | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| `magic_header` | `0x0002` | 4B | `ascii` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | ASCII validation header matching observed sav binary |
-| `slot_counter` | `0x0006` | 2B | `u16le` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Monotonic commit sequence counter |
-| `game_progress_flags` | `0x0008` | 2B | `u16le` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Story / level progression bitfield |
-| `player_status_payload` | `0x000a` | 16B | `bytes` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Gameplay state payload |
+| `slot_counter` | `0x01f0` | 2B | `u16le` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Monotonic commit sequence counter |
+| `game_progress_flags` | `0x01f2` | 2B | `u16le` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Story / level progression bitfield |
+| `player_status_payload` | `0x01f4` | 12B | `bytes` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Gameplay state payload |
 
 ## 6. Save Fuzzing & Counterfactual Verification Plan
 | Offset | Size | Mutation Vector | Requires Checksum Repair | Predicted Gameplay & Hardware Effect |
 |---|---|---|---|---|
-| `0x000a` | 2B | Increment progression flags. | `False` | Advances game progression state. |
+| `0x01f4` | 2B | Increment progression flags. | `False` | Advances game progression state. |

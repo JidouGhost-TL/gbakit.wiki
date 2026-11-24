@@ -1,10 +1,10 @@
 # Pokemon - Versione Rubino
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXVI-r1-be116b6fa8d8c12d.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXVI-r0-61844250fc2766db.html)**
 
-- **Full Release Title:** Pokemon - Versione Rubino (Italy) (Rev 1)
+- **Full Release Title:** Pokemon - Versione Rubino (Italy)
 - **Game Code / Family:** `AXVI` / `AXV`
-- **Release Key:** `AXVI-r1-be116b6fa8d8c12d`
+- **Release Key:** `AXVI-r0-61844250fc2766db`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 

@@ -1,10 +1,10 @@
 {
   "schema": "gbakit-save-research/2",
-  "release_key": "AM9P-r0-3eb6ab522d41891c",
-  "display_name": "Mike Tyson Boxing (Europe) (En,Fr,De,Es,It)",
-  "rom_sha256": "3eb6ab522d41891cdb845ac9cdb8d18572edb4f30d2a44f93c0fad45e861c072",
-  "game_code": "AM9P",
-  "header_family": "AM9",
+  "release_key": "AM6E-r0-758f03f068830972",
+  "display_name": "Mike Tyson Boxing (USA) (En,Fr,De,Es,It)",
+  "rom_sha256": "758f03f068830972c7f7f256c149f458678b9c148851709ab279cd081dd19c0b",
+  "game_code": "AM6E",
+  "header_family": "AM6",
   "community_id": "comm-001",
   "overall_confidence": "HIGH",
   "media": {

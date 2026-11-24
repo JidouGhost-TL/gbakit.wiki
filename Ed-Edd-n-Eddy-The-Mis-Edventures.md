@@ -1,41 +1,34 @@
 # Ed, Edd n Eddy - The Mis-Edventures
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BEDE-r0-3885f9ba95fb1e8a.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BEDP-r0-5bad7265b089a07d.html)** · **[Save Format Map](Ed-Edd-n-Eddy-The-Mis-Edventures-Save-map)**
 
-- **Full Release Title:** Ed, Edd n Eddy - The Mis-Edventures (USA) (En,Fr)
-- **Game Code / Family:** `BEDE` / `BED`
-- **Release Key:** `BEDE-r0-3885f9ba95fb1e8a`
+- **Full Release Title:** Ed, Edd n Eddy - The Mis-Edventures (Europe) (En,Fr)
+- **Game Code / Family:** `BEDP` / `BED`
+- **Release Key:** `BEDP-r0-5bad7265b089a07d`
 - **Engine / SDK Community:** `comm-015`
-- **Battery Save Media:** `None / unknown`
+- **Battery Save Media:** `EEPROM 4K`
 
-## Verified Button-Combo Cheat
+## Screenshots
 
-Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
+![Boot](screenshots/BEDP-r0-5bad7265b089a07d-boot.png) ![Loaded](screenshots/BEDP-r0-5bad7265b089a07d-loaded.png)
 
-- **Effect:** Hidden Multi-Cheat Table Sequence Unlock (ROM table 0x0818af58)
-- **Button Sequence:** `A, B, A, B, UP, DOWN, UP`
-- **Verdict:** RAM Unique Reaction (`CHEAT_UNIQUE_RAM_REACTION`)
-- **Target RAM Address:** `0x020034C4` · **ROM Table Address:** `0x0818af58`
-- **Frame-Accurate Timing:** `boot=540f`, `hold=6f`, `release=6f`, `settle=60f`
-- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique IWRAM/EWRAM state transition distinct from control, wrong, and reversed inputs
+## Battery Save Format
 
-```sh
-gbakit cheat verify BEDE
-```
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Ed, Edd n Eddy - The Mis-Edventures Save Map](Ed-Edd-n-Eddy-The-Mis-Edventures-Save-map)**.
 
-## Assets, Graphics & Audio
-
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V124`
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/ed-edd-n-eddy-the-mis-edventures/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
-- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x020058`, `0x020188`, `0x024540` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x02465c`, `0x0246c0`, `0x02472c`
-- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x01f644`
-- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x779bf0`
-- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x01f60c`
-- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x779bf8`
-- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0x779bfc`
-- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x779bec`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x038516`, `0x72ec8a`, `0x75161c`, `0x752252`
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x020108`, `0x020238`, `0x0245f0` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x02470c`, `0x024770`, `0x0247dc`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x01f6f4`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x77a000`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x01f6bc`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x77a008`
+- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0x77a00c`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x779ffc`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0385c6`, `0x72f09a`, `0x751a2c`, `0x752662`
 - **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

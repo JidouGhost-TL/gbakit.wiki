@@ -1,12 +1,12 @@
 # Mario Golf - GBA Tour
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMGJ-r0-1cb988a7490c433a.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMGJ-r0-58e6fb2fcee1f539.html)**
 
-- **Full Release Title:** Mario Golf - GBA Tour (Japan) (Virtual Console)
+- **Full Release Title:** Mario Golf - GBA Tour (Japan)
 - **Game Code / Family:** `BMGJ` / `BMG`
-- **Release Key:** `BMGJ-r0-1cb988a7490c433a`
+- **Release Key:** `BMGJ-r0-58e6fb2fcee1f539`
 - **Engine / SDK Community:** `comm-046`
-- **Battery Save Media:** `None / unknown`
+- **Battery Save Media:** `SRAM 256K`
 
 ## Communication & Multiplayer Capabilities
 

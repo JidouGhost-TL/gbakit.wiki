@@ -1,8 +1,8 @@
-> **[← Back to Metroid - Zero Mission](Metroid-Zero-Mission-BMXP-3)** · **[Save Data Index](Save-Data)** · Release Key: `BMXP-r0-0d061ff36c62ebbf` · Confidence: `MEDIUM`
+> **[← Back to Metroid - Zero Mission](Metroid-Zero-Mission-BMXP-2)** · **[Save Data Index](Save-Data)** · Release Key: `BMXP-r0-0d061ff36c62ebbf` · Confidence: `MEDIUM`
 
-**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/metroid-zero-mission-bmxp-3/metroid-zero-mission-bmxp-3.sav) — raw battery-save dump captured from clean-room emulation.
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/metroid-zero-mission-bmxp-2/metroid-zero-mission-bmxp-2.sav) — raw battery-save dump captured from clean-room emulation.
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/metroid-zero-mission-bmxp-3/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/metroid-zero-mission-bmxp-2/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room Save Format Report: Metroid - Zero Mission (Europe) (En,Fr,De,Es,It)
 

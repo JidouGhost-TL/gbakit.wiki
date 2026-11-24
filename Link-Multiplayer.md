@@ -211,15 +211,15 @@ The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into t
 | Game Title | Code | Multiplayer Capabilities | Multi-Play Features |
 | --- | --- | --- | --- |
 | **Mario Kart: Super Circuit** | `AMKE` | **🎮 4P Link** · **💾 MultiBoot** | 4-player VS races and Battle Mode across Multi-Play link cables. |
-| [The Legend of Zelda: Four Swords](Legend-of-Zelda-The-A-Link-to-the-Past-and-Four-Swords-AZLE) | `AZLE` | **🎮 4P Link** · **💾 MultiBoot** | 2 to 4-player cooperative puzzle solving and rupee competition. |
+| [The Legend of Zelda: Four Swords](Legend-of-Zelda-The-A-Link-to-the-Past-and-Four-Swords) | `AZLE` | **🎮 4P Link** · **💾 MultiBoot** | 2 to 4-player cooperative puzzle solving and rupee competition. |
 | **Advance Wars** | `AWRE` | **🎮 4P Link** · **💾 MultiBoot** | Turn-based tactical multiplayer maps across linked consoles. |
 | [Advance Wars 2: Black Hole Rising](Advance-Wars-2-Black-Hole-Rising) | `AW2E` | **🎮 4P Link** · **💾 MultiBoot** | Multi-cartridge and single-cartridge link tactical combat. |
 | [Pokemon - Ruby Version](Pokemon-Ruby-Version-AXVE-2) | `AXVE` | **🎮 4P Link** · **📺 Joybus** · **💾 MultiBoot** | Cable Club battles, trades, Record Corner, and 4-player Berry Blending. |
 | [Pokemon - Sapphire Version](Pokemon-Sapphire-Version-AXPE-2) | `AXPE` | **🎮 4P Link** · **📺 Joybus** · **💾 MultiBoot** | Cable Club trading and link battling with Ruby and Emerald. |
 | [Pokemon - Emerald Version](Pokemon-Emerald-Version) | `BPEE` | **🎮 4P Link** · **📺 Joybus** · **📡 Wireless** · **💾 MultiBoot** | Battle Frontier Multi-Battle mode, wireless Union Room, Berry Crusher. |
 | [Golden Sun](Golden-Sun) | `AGSE` | **🎮 4P Link** · **💾 MultiBoot** | Link battle arena duel mode using saved party data. |
-| [Golden Sun: The Lost Age](Golden-Sun-The-Lost-Age) | `AGFE` | **🎮 4P Link** · **💾 MultiBoot** | Serial link cable character transfer and arena battling. |
-| [Sonic Advance](Sonic-Advance) | `ASOE` | **🎮 4P Link** · **💾 MultiBoot** | 4-player competitive race mode and single-cartridge Chao hunt. |
+| [Golden Sun: The Lost Age](Golden-Sun-The-Lost-Age-AGFE) | `AGFE` | **🎮 4P Link** · **💾 MultiBoot** | Serial link cable character transfer and arena battling. |
+| [Sonic Advance](Sonic-Advance-ASOE) | `ASOE` | **🎮 4P Link** · **💾 MultiBoot** | 4-player competitive race mode and single-cartridge Chao hunt. |
 | [Kirby & The Amazing Mirror](Kirby-and-The-Amazing-Mirror-B8KE) | `B8KE` | **🎮 4P Link** · **💾 MultiBoot** | 4-player cooperative labyrinth exploration and Cell Phone warp summons. |
 | [F-Zero: Maximum Velocity](F-Zero-Maximum-Velocity) | `AFZE` | **🎮 4P Link** · **💾 MultiBoot** | High-speed 4-player futuristic hovercar Grand Prix. |
 
@@ -228,10 +228,10 @@ The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into t
 | Game Title | Code | Connected GameCube Game | Joybus Connectivity Features |
 | --- | --- | --- | --- |
 | [Metroid Fusion](Metroid-Fusion-AMTE) | `AMTE` | *Metroid Prime* | Unlocks the Metroid Fusion Suit skin and the complete original NES Metroid game in Metroid Prime. |
-| [Metroid: Zero Mission](Metroid-Zero-Mission-BMXE-2) | `BMXE` | *Metroid Prime 2: Echoes* | Transfers sound test soundtrack and exclusive Metroid gallery artwork to GameCube. |
+| [Metroid: Zero Mission](Metroid-Zero-Mission-BMXE-3) | `BMXE` | *Metroid Prime 2: Echoes* | Transfers sound test soundtrack and exclusive Metroid gallery artwork to GameCube. |
 | [Pokemon Pinball: Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire-BPPE) | `BPPE` | *Game Boy Player* | Sends Joybus rumble commands on `0x04000134` to vibrate GameCube controller motors. |
 | [Pokemon Ruby & Sapphire](Pokemon-Ruby-Version-AXVE-2) | `AXVE` | *Pokemon Colosseum / XD* | Uploads 3D party pokemon for colosseum battles and trade transfers. |
-| [Mario Golf: Advance Tour](Mario-Golf-Advance-Tour-BMGE-2) | `BMGE` | *Mario Golf: Toadstool Tour* | Transfers custom GBA golfers with gained experience levels into 3D GameCube tournaments. |
+| [Mario Golf: Advance Tour](Mario-Golf-Advance-Tour-BMGE) | `BMGE` | *Mario Golf: Toadstool Tour* | Transfers custom GBA golfers with gained experience levels into 3D GameCube tournaments. |
 | [Mario Tennis: Power Tour](Mario-Tennis-Power-Tour-BTME) | `BTME` | *Mario Power Tennis* | Transfers customized RPG tennis characters into GameCube tournaments. |
 | [Sonic Advance 3](Sonic-Advance-3-B3SE) | `B3SE` | *Sonic Adventure 2: Battle* | Transfers virtual pet Chao into the GBA Tiny Chao Garden for handheld nurturing. |
 | [Mega Man Zero 3](Megaman-Zero-3-BZ3E) | `BZ3E` | *Mega Man Network Transmission* | Unlocks hidden cyber-elf cards, chip customizers, and battle modifications. |
@@ -244,10 +244,10 @@ The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into t
 | [Pokemon - LeafGreen Version](Pokemon-LeafGreen-Version-BPGE) | `BPGE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Seamless RF wireless connectivity with FireRed and Emerald versions. |
 | [Pokemon - Emerald Version](Pokemon-Emerald-Version) | `BPEE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Wireless Union Room, Berry Crusher minigame, multi-trainer wireless link battles. |
 | [Mega Man Battle Network 5: Team Protoman](Megaman-Battle-Network-5-Team-Protoman-BRBE) | `BRBE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless NetBattles, chip trader data exchange, and wireless tournament play. |
-| [Mega Man Battle Network 5: Team Colonel](Megaman-Battle-Network-5-Team-Colonel-BRKE-2) | `BRKE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Wireless cross-team battling and Navi chip distribution. |
+| [Mega Man Battle Network 5: Team Colonel](Megaman-Battle-Network-5-Team-Colonel-BRKE) | `BRKE` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Wireless cross-team battling and Navi chip distribution. |
 | [Shin Bokura no Taiyou: Gyakushuu no Sabata (Boktai 3)](Shin-Bokura-no-Taiyou-Gyakushuu-no-Sabata) | `U33J` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless sunlight energy transfer, Crossover Battles with Mega Man, multiplayer co-op. |
 | [Sennen Kazoku](Sennen-Kazoku-BKAJ-2) | `BKAJ` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Nintendo spiritual successor to Tamagotchi with wireless family visiting. |
-| [Digimon Racing](Digimon-Racing-BDGP) | `BDGP` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless 4-player kart racing and item combat across radio channels. |
+| [Digimon Racing](Digimon-Racing) | `BDGP` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Cordless 4-player kart racing and item combat across radio channels. |
 | [Classic NES Series: Dr. Mario](Classic-NES-Series-Dr-Mario) | `FDME` | `RFU_V1024`, `RFU-MBOOT`, `NINTENDOSio32ID` | Wireless 2-player competitive pill matching and virus clearing. |
 
 ---

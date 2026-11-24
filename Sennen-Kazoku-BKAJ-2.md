@@ -1,16 +1,12 @@
 # Sennen Kazoku
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BKAJ-r1-219f91b477b908cc.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BKAJ-r1-eb178c04d0773554.html)**
 
-- **Full Release Title:** Sennen Kazoku (Japan) (Rev 1)
+- **Full Release Title:** Sennen Kazoku (Japan) (Rev 1) (Virtual Console)
 - **Game Code / Family:** `BKAJ` / `BKA`
-- **Release Key:** `BKAJ-r1-219f91b477b908cc`
+- **Release Key:** `BKAJ-r1-eb178c04d0773554`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
-
-## Screenshots
-
-![Boot](screenshots/BKAJ-r1-219f91b477b908cc-boot.png)
 
 ## Cartridge Hardware & Physical Peripherals
 

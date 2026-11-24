@@ -1,8 +1,8 @@
-> **[← Back to Sonic Advance](Sonic-Advance-ASOJ)** · **[Save Data Index](Save-Data)** · Release Key: `ASOJ-r0-017573e07c55da4b` · Confidence: `MEDIUM`
+> **[← Back to Sonic Advance](Sonic-Advance)** · **[Save Data Index](Save-Data)** · Release Key: `ASOJ-r0-017573e07c55da4b` · Confidence: `MEDIUM`
 
-**Sample save file:** [download `.sav` (65,536 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/sonic-advance-asoj/sonic-advance-asoj.sav) — raw battery-save dump captured from clean-room emulation.
+**Sample save file:** [download `.sav` (65,536 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/sonic-advance/sonic-advance.sav) — raw battery-save dump captured from clean-room emulation.
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/sonic-advance-asoj/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/sonic-advance/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room Save Format Report — Sonic Advance (Japan) (En,Ja) [ASOJ]
 
