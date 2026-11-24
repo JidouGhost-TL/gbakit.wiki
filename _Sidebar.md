@@ -3,6 +3,8 @@
 - **[Home (A–Z Game Directory)](Home)**
 - **[Getting Started with `gbakit`](Getting-Started)**
 - **[Architecture (`gbakit` + `formatkit`)](Architecture)**
+- **[Audio Engines (10 Engines)](Audio-Engines)**
+- **[Debug Menus (82 Patches)](Debug-Menus)**
 - **[Cartridge Hardware &amp; Physical Sensors (78)](Cartridge-Hardware)**
 - **[Link Cable &amp; Multiplayer (3082)](Link-Multiplayer)**
   - [Nintendo Wireless Adapter RFU (123)](Wireless-Adapter-RFU)
@@ -15,4 +17,4 @@
 ---
 - **[Full 3,377-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 
-*Updated 2026-11-23 16:15 UTC*
+*Updated 2026-11-24 00:26 UTC*

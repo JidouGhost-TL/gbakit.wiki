@@ -12,7 +12,7 @@ Browse the complete searchable corpus of **3,377 GBA ROMs** (**1,708 header fami
 
 - **Launch Full Corpus Browser:** **[https://jidoughost-tl.github.io/gbakit/](https://jidoughost-tl.github.io/gbakit/)**
 
-**Browse by topic:** [Getting Started](Getting-Started) · [Cartridge Hardware](Cartridge-Hardware) (78 titles) · [Link & Multiplayer](Link-Multiplayer) (3,082 titles: [Wireless RFU](Wireless-Adapter-RFU) · [Joybus](GameCube-Joybus) · [MultiBoot Museum](MultiBoot-Museum)) · [Save data](Save-Data) (531 games) · [Common data formats](Common-Data-Formats) · [Engine & SDK communities](Engine-SDK-Communities) (91) · [Hardware MMIO](Ghidra-Hardware-MMIO) · [Architecture](Architecture)
+**Browse by topic:** [Getting Started](Getting-Started) · [Audio Engines](Audio-Engines) (10 engines) · [Debug Menus](Debug-Menus) (82 patches) · [Cartridge Hardware](Cartridge-Hardware) (78 titles) · [Link & Multiplayer](Link-Multiplayer) (3,082 titles: [Wireless RFU](Wireless-Adapter-RFU) · [Joybus](GameCube-Joybus) · [MultiBoot Museum](MultiBoot-Museum)) · [Save data](Save-Data) (531 games) · [Common data formats](Common-Data-Formats) · [Engine & SDK communities](Engine-SDK-Communities) (91) · [Hardware MMIO](Ghidra-Hardware-MMIO) · [Architecture](Architecture)
 
 ## Featured Researched Games (772 Titles)
 
@@ -44,10 +44,10 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Aero the Acro-Bat](Aero-the-Acro-Bat) | `AAOE` | `comm-002` | **Save file + format** · **Verified checksum** · BIOS assets · **💾 MultiBoot** |
 | [AGB Aging Cartridge](AGB-Aging-Cartridge) | `TCHK` | `comm-001` | **Save file + format** · **📺 Joybus** · **🎮 4P Link** |
 | [AirForce Delta Storm](AirForce-Delta-Storm) | `AAKE` | `comm-066` | **VRAM/PRAM probe** · **💾 MultiBoot** |
-| [Aladdin](Aladdin) | `BADE` | `comm-076` | **Save format** · **Verified checksum** · **💾 MultiBoot** |
-| [Aladdin](Aladdin-AJ6J) | `AJ6J` | `comm-076` | **Save file + format** · **Verified checksum** · **VRAM/PRAM probe** · **💾 MultiBoot** |
+| [Aladdin](Aladdin) | `BADP` | `comm-076` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** |
 | [Aladdin](Aladdin-BADE) | `BADE` | `comm-076` | **Save format** · **Verified checksum** |
-| [Aladdin](Aladdin-BADP) | `BADP` | `comm-076` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** |
+| [Aladdin](Aladdin-BADE-2) | `BADE` | `comm-076` | **Save format** · **Verified checksum** · **💾 MultiBoot** |
+| [Aladdin](Aladdin-AJ6J) | `AJ6J` | `comm-076` | **Save file + format** · **Verified checksum** · **VRAM/PRAM probe** · **💾 MultiBoot** |
 | [All-Star Baseball 2004](All-Star-Baseball-2004) | `AA3E` | `comm-009` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
 | [All-Star Baseball 2004](All-Star-Baseball-2004-ASNB) | `ASNB` | `comm-009` | **Save file + format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [All-Star Baseball 2004 Featuring Derek Jeter](All-Star-Baseball-2004-Featuring-Derek-Jeter) | `AA7E` | `comm-009` | **Save format** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
@@ -88,8 +88,8 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Blackthorne](Blackthorne) | `AQXE` | `comm-002` | **Save format** |
 | [Blender Bros.](Blender-Bros) | `ABRE` | `comm-010` | **Save file + format** · **Verified checksum** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
 | [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand) | `U3IP` | `—` | **⏰ Real-Time Clock (RTC)** · **☀️ Solar Sensor** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand-A3IJ) | `A3IJ` | `comm-010` | BIOS assets · **⏰ Real-Time Clock (RTC)** · **☀️ Solar Sensor** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand-U3IE) | `U3IE` | `—` | **⏰ Real-Time Clock (RTC)** · **☀️ Solar Sensor** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand-A3IJ) | `A3IJ` | `comm-010` | BIOS assets · **⏰ Real-Time Clock (RTC)** · **☀️ Solar Sensor** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Boktai 2 - Solar Boy Django](Boktai-2-Solar-Boy-Django) | `U32P` | `—` | **⏰ Real-Time Clock (RTC)** · **☀️ Solar Sensor** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Boktai 2 - Solar Boy Django](Boktai-2-Solar-Boy-Django-U32E) | `U32E` | `—` | **⏰ Real-Time Clock (RTC)** · **☀️ Solar Sensor** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Bokura no Taiyou - Taiyou Action RPG](Bokura-no-Taiyou-Taiyou-Action-RPG) | `U3IJ` | `—` | **⏰ Real-Time Clock (RTC)** · **☀️ Solar Sensor** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
@@ -115,8 +115,8 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Cardcaptor Sakura - Sakura Card Hen - Sakura to Card to Otomodachi](Cardcaptor-Sakura-Sakura-Card-Hen-Sakura-to-Card-to-Otomodachi) | `BKSJ` | `comm-002` | **Save format** · BIOS assets · **💾 MultiBoot** |
 | [Carrera Power Slide](Carrera-Power-Slide) | `AEDP` | `comm-004` | **Save file + format** · **Verified checksum** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
 | [Cars](Cars) | `BCAE` | `comm-004` | **Save file + format** · **Verified checksum** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** |
-| [Castlevania - Aria of Sorrow](Castlevania-Aria-of-Sorrow) | `A2CE` | `comm-048` | **VRAM/PRAM probe** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
-| [Castlevania - Aria of Sorrow](Castlevania-Aria-of-Sorrow-A2CP) | `A2CP` | `comm-048` | **Save file + format** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Castlevania - Aria of Sorrow](Castlevania-Aria-of-Sorrow) | `A2CP` | `comm-048` | **Save file + format** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Castlevania - Aria of Sorrow](Castlevania-Aria-of-Sorrow-A2CE) | `A2CE` | `comm-048` | **VRAM/PRAM probe** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
 | [Castlevania - Byakuya no Concerto](Castlevania-Byakuya-no-Concerto) | `ACHJ` | `comm-048` | **Save file + format** · **💾 MultiBoot** |
 | [Castlevania - Circle of the Moon](Castlevania-Circle-of-the-Moon) | `AAME` | `comm-009` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** |
 | [Castlevania - Harmony of Dissonance](Castlevania-Harmony-of-Dissonance) | `BCHE` | `comm-015` | **Save format** · **Verified checksum** |
@@ -188,16 +188,16 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Dr. Sudoku](Dr-Sudoku) | `BUOE` | `comm-057` | **Save format** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
 | [Dragon Ball - Advanced Adventure](Dragon-Ball-Advanced-Adventure) | `BDVE` | `comm-016` | **Save format** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
 | [Dragon Ball Z - Bukuu Tougeki](Dragon-Ball-Z-Bukuu-Tougeki) | `AZJJ` | `—` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Dragon Ball Z - Buu's Fury](Dragon-Ball-Z-Buus-Fury) | `BDBE` | `comm-003` | **Save format** · **Verified checksum** |
-| [Dragon Ball Z - Buu's Fury](Dragon-Ball-Z-Buus-Fury-BG3E) | `BG3E` | `comm-024` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Dragon Ball Z - Buu's Fury](Dragon-Ball-Z-Buus-Fury) | `BG3E` | `comm-024` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Dragon Ball Z - Buu's Fury](Dragon-Ball-Z-Buus-Fury-BDBE) | `BDBE` | `comm-003` | **Save format** · **Verified checksum** |
 | [Dragon Ball Z - Collectible Card Game](Dragon-Ball-Z-Collectible-Card-Game) | `ADZE` | `—` | **Save format** · **📺 Joybus** · **💾 MultiBoot** |
-| [Dragon Ball Z - The Legacy of Goku II](Dragon-Ball-Z-The-Legacy-of-Goku-II) | `ALFE` | `comm-024` | **VRAM/PRAM probe** · **📺 Joybus** · **💾 MultiBoot** |
+| [Dragon Ball Z - The Legacy of Goku II](Dragon-Ball-Z-The-Legacy-of-Goku-II) | `B2LE` | `comm-003` | **Save format** · **Verified checksum** |
+| [Dragon Ball Z - The Legacy of Goku II](Dragon-Ball-Z-The-Legacy-of-Goku-II-ALFE) | `ALFE` | `comm-024` | **VRAM/PRAM probe** · **📺 Joybus** · **💾 MultiBoot** |
 | [Dragon Ball Z - The Legacy of Goku II](Dragon-Ball-Z-The-Legacy-of-Goku-II-ALFP) | `ALFP` | `comm-024` | **Save file + format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** |
-| [Dragon Ball Z - The Legacy of Goku II](Dragon-Ball-Z-The-Legacy-of-Goku-II-B2LE) | `B2LE` | `comm-003` | **Save format** · **Verified checksum** |
 | [Dragon Quest Monsters - Caravan Heart](Dragon-Quest-Monsters-Caravan-Heart) | `A9HJ` | `comm-065` | **VRAM/PRAM probe** · BIOS assets · **💾 MultiBoot** |
 | [Drake & Josh](Drake-and-Josh) | `AJYE` | `comm-015` | **VRAM/PRAM probe** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Drill Dozer](Drill-Dozer) | `V49P` | `—` | **📳 Rumble Motor** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Drill Dozer](Drill-Dozer-V49E) | `V49E` | `—` | **📳 Rumble Motor** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Drill Dozer](Drill-Dozer) | `V49E` | `—` | **📳 Rumble Motor** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Drill Dozer](Drill-Dozer-V49P) | `V49P` | `—` | **📳 Rumble Motor** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Driv3r](Driv3r) | `B3RE` | `comm-003` | **Save file + format** · **Verified checksum** · BIOS assets · **💾 MultiBoot** |
 | [Driven](Driven) | `ADVE` | `comm-071` | **Save format** · **VRAM/PRAM probe** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
 | [Driver 2 Advance](Driver-2-Advance) | `ADUE` | `comm-036` | **Save format** · **VRAM/PRAM probe** · BIOS assets · **💾 MultiBoot** |
@@ -253,9 +253,9 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Famicom Mini 30 - SD Gundam World - Gachapon Senshi Scramble Wars](Famicom-Mini-30-SD-Gundam-World-Gachapon-Senshi-Scramble-Wars) | `FSDJ` | `—` | **Save format** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Famicom Mini Collection](Famicom-Mini-Collection) | `FICC` | `—` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Family Tennis Advance](Family-Tennis-Advance) | `AATJ` | `comm-013` | **Save format** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
-| [Fantastic 4](Fantastic-4) | `BF4X` | `comm-008` | **DirectSound (9 samples)** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Fantastic 4](Fantastic-4-BF4P) | `BF4P` | `comm-008` | **Save format** · **DirectSound (9 samples)** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Fantastic 4](Fantastic-4) | `BF4P` | `comm-008` | **Save format** · **DirectSound (9 samples)** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Fantastic 4](Fantastic-4-BF4E) | `BF4E` | `comm-008` | **DirectSound (9 samples)** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
+| [Fantastic 4](Fantastic-4-BF4X) | `BF4X` | `comm-008` | **DirectSound (9 samples)** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Fantastic 4 - Flame On](Fantastic-4-Flame-On) | `BH4P` | `comm-008` | **DirectSound (5 samples)** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Fantastic 4 - Flame On](Fantastic-4-Flame-On-BH4E) | `BH4E` | `comm-008` | **Save format** · **DirectSound (5 samples)** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Fantastici 4, I](Fantastici-4-I) | `BF4I` | `comm-008` | **DirectSound (9 samples)** · **💾 MultiBoot** · **🎮 4P Link** |
@@ -302,8 +302,8 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Greg Hastings' Tournament Paintball Max'd](Greg-Hastings-Tournament-Paintball-Maxd) | `BGQE` | `comm-001` | **Save format** · BIOS assets · **💾 MultiBoot** |
 | [Groove Adventure Rave - Hikari to Yami no Daikessen](Groove-Adventure-Rave-Hikari-to-Yami-no-Daikessen) | `ARVJ` | `comm-045` | **Save format** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Guilty Gear X - Advance Edition](Guilty-Gear-X-Advance-Edition) | `AGXE` | `comm-073` | **VRAM/PRAM probe** · **💾 MultiBoot** |
-| [Gunstar Super Heroes](Gunstar-Super-Heroes) | `BHGE` | `comm-001` | **Save format** · **Verified checksum** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** |
-| [Gunstar Super Heroes](Gunstar-Super-Heroes-BHGE) | `BHGE` | `comm-001` | **Save format** · **Verified checksum** |
+| [Gunstar Super Heroes](Gunstar-Super-Heroes) | `BHGE` | `comm-001` | **Save format** · **Verified checksum** |
+| [Gunstar Super Heroes](Gunstar-Super-Heroes-BHGE) | `BHGE` | `comm-001` | **Save format** · **Verified checksum** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** |
 | [Gyakuten Saiban 2](Gyakuten-Saiban-2) | `A3GJ` | `comm-049` | **VRAM/PRAM probe** · BIOS assets · **💾 MultiBoot** |
 
 ### H
@@ -317,8 +317,8 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Hamster Monogatari 3 GBA](Hamster-Monogatari-3-GBA) | `A83J` | `comm-012` | **VRAM/PRAM probe** · **🎮 4P Link** |
 | [Hamster Paradise - Pure Heart](Hamster-Paradise-Pure-Heart) | `A82J` | `comm-018` | **Save format** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
 | [Hamster Paradise Advanchu](Hamster-Paradise-Advanchu) | `AHAJ` | `comm-018` | **Save format** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
-| [Hamtaro - Ham-Ham Games](Hamtaro-Ham-Ham-Games) | `B85A` | `comm-001` | **Save file + format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
-| [Hamtaro - Ham-Ham Games](Hamtaro-Ham-Ham-Games-B85P) | `B85P` | `comm-001` | BIOS assets · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Hamtaro - Ham-Ham Games](Hamtaro-Ham-Ham-Games) | `B85P` | `comm-001` | BIOS assets · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Hamtaro - Ham-Ham Games](Hamtaro-Ham-Ham-Games-B85A) | `B85A` | `comm-001` | **Save file + format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Hamtaro - Ham-Ham Heartbreak](Hamtaro-Ham-Ham-Heartbreak) | `AH3P` | `—` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Hamtaro - Rainbow Rescue](Hamtaro-Rainbow-Rescue) | `A84E` | `comm-001` | **Save file + format** · **Verified checksum** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** |
 | [Happy Feet](Happy-Feet) | `BH3P` | `comm-015` | **Save file + format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
@@ -329,10 +329,10 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Harry Potter and the Order of the Phoenix](Harry-Potter-and-the-Order-of-the-Phoenix) | `BJXE` | `comm-006` | **Save file + format** · **Verified checksum** · BIOS assets · **💾 MultiBoot** |
 | [Harry Potter and the Prisoner of Azkaban](Harry-Potter-and-the-Prisoner-of-Azkaban) | `BHTE` | `comm-006` | **Save file + format** · **Verified checksum** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Harry Potter and the Sorcerer's Stone](Harry-Potter-and-the-Sorcerers-Stone) | `AHRE` | `comm-004` | **Save file + format** · **Verified checksum** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** |
-| [Harvest Moon - Friends of Mineral Town](Harvest-Moon-Friends-of-Mineral-Town) | `A4NE` | `comm-009` | **Save file + format** · **📺 Joybus** · **💾 MultiBoot** |
-| [Harvest Moon - Friends of Mineral Town](Harvest-Moon-Friends-of-Mineral-Town-A4OH) | `A4OH` | `—` | **Save format** · **Verified checksum** |
-| [Harvest Moon - More Friends of Mineral Town](Harvest-Moon-More-Friends-of-Mineral-Town) | `BFGE` | `comm-009` | **Save file + format** · **📺 Joybus** · **💾 MultiBoot** |
-| [Harvest Moon - More Friends of Mineral Town](Harvest-Moon-More-Friends-of-Mineral-Town-BFGE) | `BFGE` | `comm-009` | **Save format** · **Verified checksum** |
+| [Harvest Moon - Friends of Mineral Town](Harvest-Moon-Friends-of-Mineral-Town) | `A4OH` | `—` | **Save format** · **Verified checksum** |
+| [Harvest Moon - Friends of Mineral Town](Harvest-Moon-Friends-of-Mineral-Town-A4NE) | `A4NE` | `comm-009` | **Save file + format** · **📺 Joybus** · **💾 MultiBoot** |
+| [Harvest Moon - More Friends of Mineral Town](Harvest-Moon-More-Friends-of-Mineral-Town) | `BFGE` | `comm-009` | **Save format** · **Verified checksum** |
+| [Harvest Moon - More Friends of Mineral Town](Harvest-Moon-More-Friends-of-Mineral-Town-BFGE) | `BFGE` | `comm-009` | **Save file + format** · **📺 Joybus** · **💾 MultiBoot** |
 | [Hatena Satena](Hatena-Satena) | `AHSJ` | `—` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Hello Kitty Collection - Miracle Fashion Maker](Hello-Kitty-Collection-Miracle-Fashion-Maker) | `AKTJ` | `comm-027` | **VRAM/PRAM probe** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** |
 | [High Heat Major League Baseball 2003](High-Heat-Major-League-Baseball-2003) | `AHHE` | `comm-074` | **VRAM/PRAM probe** · **💾 MultiBoot** · **🎮 4P Link** |
@@ -379,18 +379,18 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Kami no Kijutsu - Illusion of the Evil Eyes](Kami-no-Kijutsu-Illusion-of-the-Evil-Eyes) | `AG2J` | `comm-045` | **Save format** · **VRAM/PRAM probe** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
 | [Karnaaj Rally](Karnaaj-Rally) | `AYKE` | `—` | **Save file + format** · **💾 MultiBoot** |
 | [Keroro Gunsou - Taiketsu! Gekisou Keronprix Daisakusen de Arimasu!!](Keroro-Gunsou-Taiketsu-Gekisou-Keronprix-Daisakusen-de-Arimasu) | `BKJJ` | `—` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
-| [Kid Paddle](Kid-Paddle) | `BYLP` | `comm-003` | **Save format** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
-| [Kid Paddle](Kid-Paddle-BD6E) | `BD6E` | `comm-003` | **Save format** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
+| [Kid Paddle](Kid-Paddle) | `BD6E` | `comm-003` | **Save format** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
+| [Kid Paddle](Kid-Paddle-BYLP) | `BYLP` | `comm-003` | **Save format** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
 | [Kill Switch](Kill-Switch) | `BKHP` | `comm-005` | **Save format** · **💾 MultiBoot** |
-| [Kim Possible 2 - Drakken's Demise](Kim-Possible-2-Drakkens-Demise) | `BKMP` | `comm-015` | **DirectSound (5 samples)** · **💾 MultiBoot** |
-| [Kim Possible 2 - Drakken's Demise](Kim-Possible-2-Drakkens-Demise-BKME) | `BKME` | `comm-015` | **Save format** · **DirectSound (5 samples)** · **💾 MultiBoot** |
+| [Kim Possible 2 - Drakken's Demise](Kim-Possible-2-Drakkens-Demise) | `BKME` | `comm-015` | **Save format** · **DirectSound (5 samples)** · **💾 MultiBoot** |
+| [Kim Possible 2 - Drakken's Demise](Kim-Possible-2-Drakkens-Demise-BKMP) | `BKMP` | `comm-015` | **DirectSound (5 samples)** · **💾 MultiBoot** |
 | [King Kong - The Official Game of the Movie](King-Kong-The-Official-Game-of-the-Movie) | `BKQP` | `comm-019` | **Save format** · **💾 MultiBoot** |
 | [King of Fighters EX 2, The - Howling Blood](King-of-Fighters-EX-2-The-Howling-Blood) | `AEXE` | `comm-004` | **Save format** · **📺 Joybus** · **💾 MultiBoot** |
 | [King of Fighters EX, The - NeoBlood](King-of-Fighters-EX-The-NeoBlood) | `AKOE` | `comm-073` | **Save format** · **💾 MultiBoot** |
 | [Kingdom Hearts - Chain of Memories](Kingdom-Hearts-Chain-of-Memories) | `B8CE` | `comm-001` | **Save file + format** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Kinniku Banzuke - Kongou-kun no Daibouken!](Kinniku-Banzuke-Kongou-kun-no-Daibouken) | `AK4J` | `comm-002` | **Save format** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Kirby & The Amazing Mirror](Kirby-and-The-Amazing-Mirror) | `B8KE` | `comm-016` | **Save format** · **Verified checksum** |
-| [Kirby & The Amazing Mirror](Kirby-and-The-Amazing-Mirror-B8KE) | `B8KE` | `comm-016` | **Save format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Kirby & The Amazing Mirror](Kirby-and-The-Amazing-Mirror) | `B8KE` | `comm-016` | **Save format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Kirby & The Amazing Mirror](Kirby-and-The-Amazing-Mirror-B8KE) | `B8KE` | `comm-016` | **Save format** · **Verified checksum** |
 | [Kirby - Nightmare in Dream Land](Kirby-Nightmare-in-Dream-Land) | `A7KE` | `—` | **Save format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Kisekko Gurumii - Chesty to Nuigurumi-tachi no Mahou no Bouken](Kisekko-Gurumii-Chesty-to-Nuigurumi-tachi-no-Mahou-no-Bouken) | `A2VJ` | `comm-002` | **Save format** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
 | [Kiss x Kiss - Seirei Gakuen](Kiss-x-Kiss-Seirei-Gakuen) | `B2KJ` | `—` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
@@ -455,15 +455,15 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Magical Vacation](Magical-Vacation) | `AMVJ` | `comm-009` | **Save format** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Marie, Elie & Anis no Atelier - Soyokaze kara no Dengon](Marie-Elie-and-Anis-no-Atelier-Soyokaze-kara-no-Dengon) | `ANSJ` | `—` | **Save format** · **💾 MultiBoot** |
 | [Mario & Luigi - Superstar Saga](Mario-and-Luigi-Superstar-Saga) | `A88E` | `comm-001` | **Save file + format** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Mario Golf - Advance Tour](Mario-Golf-Advance-Tour) | `BMGF` | `comm-046` | **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
-| [Mario Golf - Advance Tour](Mario-Golf-Advance-Tour-BMGP) | `BMGP` | `comm-046` | **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Mario Golf - Advance Tour](Mario-Golf-Advance-Tour) | `BMGE` | `comm-046` | **Save file + format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Mario Golf - Advance Tour](Mario-Golf-Advance-Tour-BMGE) | `BMGE` | `comm-046` | BIOS assets · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
-| [Mario Golf - Advance Tour](Mario-Golf-Advance-Tour-BMGS) | `BMGS` | `comm-046` | **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
-| [Mario Golf - Advance Tour](Mario-Golf-Advance-Tour-BMGD) | `BMGD` | `comm-046` | **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Mario Golf - Advance Tour](Mario-Golf-Advance-Tour-BMGP) | `BMGP` | `comm-046` | **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Mario Golf - Advance Tour](Mario-Golf-Advance-Tour-BMGP-2) | `BMGP` | `comm-046` | **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
-| [Mario Golf - Advance Tour](Mario-Golf-Advance-Tour-BMGE-2) | `BMGE` | `comm-046` | **Save file + format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
-| [Mario Golf - Advance Tour](Mario-Golf-Advance-Tour-BMGU) | `BMGU` | `comm-046` | **Save file + format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Mario Golf - Advance Tour](Mario-Golf-Advance-Tour-BMGF) | `BMGF` | `comm-046` | **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Mario Golf - Advance Tour](Mario-Golf-Advance-Tour-BMGI) | `BMGI` | `comm-046` | **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Mario Golf - Advance Tour](Mario-Golf-Advance-Tour-BMGS) | `BMGS` | `comm-046` | **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Mario Golf - Advance Tour](Mario-Golf-Advance-Tour-BMGU) | `BMGU` | `comm-046` | **Save file + format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Mario Golf - Advance Tour](Mario-Golf-Advance-Tour-BMGD) | `BMGD` | `comm-046` | **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Mario Golf - GBA Tour](Mario-Golf-GBA-Tour) | `BMGJ` | `comm-046` | **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Mario Golf - GBA Tour](Mario-Golf-GBA-Tour-BMGJ) | `BMGJ` | `comm-046` | **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Mario Party Advance](Mario-Party-Advance) | `B8ME` | `comm-001` | **Save format** · **Verified checksum** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
@@ -480,50 +480,50 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Mawaru - Made in Wario](Mawaru-Made-in-Wario) | `RZWJ` | `—` | **📳 Rumble Motor** · **🎯 Tilt / Gyro Sensor** · **📺 Joybus** · **💾 MultiBoot** |
 | [Medarot Ni Core - Kabuto](Medarot-Ni-Core-Kabuto) | `A5KJ` | `comm-013` | **VRAM/PRAM probe** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
 | [Meet the Robinsons](Meet-the-Robinsons) | `BRHP` | `comm-001` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** |
-| [Megaman & Bass](Megaman-and-Bass) | `A6ME` | `comm-062` | **VRAM/PRAM probe** · **💾 MultiBoot** |
-| [Megaman & Bass](Megaman-and-Bass-A6ME) | `A6ME` | `comm-062` | **Save format** · **💾 MultiBoot** |
-| [Megaman - Battle Network 4 - Red Sun](Megaman-Battle-Network-4-Red-Sun) | `B4WE` | `comm-001` | **Save format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Megaman - Battle Network 4 - Red Sun](Megaman-Battle-Network-4-Red-Sun-B4WE) | `B4WE` | `comm-001` | **Save format** · **Verified checksum** |
+| [Megaman & Bass](Megaman-and-Bass) | `A6ME` | `comm-062` | **Save format** · **💾 MultiBoot** |
+| [Megaman & Bass](Megaman-and-Bass-A6ME) | `A6ME` | `comm-062` | **VRAM/PRAM probe** · **💾 MultiBoot** |
+| [Megaman - Battle Network 4 - Red Sun](Megaman-Battle-Network-4-Red-Sun) | `B4WE` | `comm-001` | **Save format** · **Verified checksum** |
+| [Megaman - Battle Network 4 - Red Sun](Megaman-Battle-Network-4-Red-Sun-B4WE) | `B4WE` | `comm-001` | **Save format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Megaman - Battle Network 5 - Team Colonel](Megaman-Battle-Network-5-Team-Colonel) | `BRKP` | `comm-001` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
-| [Megaman - Battle Network 5 - Team Colonel](Megaman-Battle-Network-5-Team-Colonel-BRKE) | `BRKE` | `comm-001` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
-| [Megaman - Battle Network 5 - Team Colonel](Megaman-Battle-Network-5-Team-Colonel-BRKE-2) | `BRKE` | `comm-001` | BIOS assets · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Megaman - Battle Network 5 - Team Colonel](Megaman-Battle-Network-5-Team-Colonel-BRKE) | `BRKE` | `comm-001` | BIOS assets · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Megaman - Battle Network 5 - Team Colonel](Megaman-Battle-Network-5-Team-Colonel-BRKP) | `BRKP` | `comm-001` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
-| [Megaman - Battle Network 5 - Team Protoman](Megaman-Battle-Network-5-Team-Protoman) | `BRBE` | `comm-001` | BIOS assets · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
-| [Megaman - Battle Network 5 - Team Protoman](Megaman-Battle-Network-5-Team-Protoman-BRBE) | `BRBE` | `comm-001` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Megaman - Battle Network 5 - Team Colonel](Megaman-Battle-Network-5-Team-Colonel-BRKE-2) | `BRKE` | `comm-001` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Megaman - Battle Network 5 - Team Protoman](Megaman-Battle-Network-5-Team-Protoman) | `BRBP` | `comm-001` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Megaman - Battle Network 5 - Team Protoman](Megaman-Battle-Network-5-Team-Protoman-BRBE) | `BRBE` | `comm-001` | BIOS assets · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Megaman - Battle Network 5 - Team Protoman](Megaman-Battle-Network-5-Team-Protoman-BRBE-2) | `BRBE` | `comm-001` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Megaman - Battle Network 5 - Team Protoman](Megaman-Battle-Network-5-Team-Protoman-BRBP) | `BRBP` | `comm-001` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
-| [Megaman - Battle Network 5 - Team Protoman](Megaman-Battle-Network-5-Team-Protoman-BRBP-2) | `BRBP` | `comm-001` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
-| [Megaman - Battle Network 6 - Cybeast Falzar](Megaman-Battle-Network-6-Cybeast-Falzar) | `BR6E` | `comm-001` | BIOS assets · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
-| [Megaman - Battle Network 6 - Cybeast Falzar](Megaman-Battle-Network-6-Cybeast-Falzar-BR6E) | `BR6E` | `comm-001` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Megaman - Battle Network 6 - Cybeast Falzar](Megaman-Battle-Network-6-Cybeast-Falzar) | `BR6E` | `comm-001` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Megaman - Battle Network 6 - Cybeast Falzar](Megaman-Battle-Network-6-Cybeast-Falzar-BR6P) | `BR6P` | `comm-001` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Megaman - Battle Network 6 - Cybeast Falzar](Megaman-Battle-Network-6-Cybeast-Falzar-BR6P-2) | `BR6P` | `comm-001` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Megaman - Battle Network 6 - Cybeast Falzar](Megaman-Battle-Network-6-Cybeast-Falzar-BR6E) | `BR6E` | `comm-001` | BIOS assets · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Megaman - Battle Network 6 - Cybeast Gregar](Megaman-Battle-Network-6-Cybeast-Gregar) | `BR5E` | `comm-001` | BIOS assets · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
-| [Megaman - Battle Network 6 - Cybeast Gregar](Megaman-Battle-Network-6-Cybeast-Gregar-BR5P) | `BR5P` | `comm-001` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Megaman - Battle Network 6 - Cybeast Gregar](Megaman-Battle-Network-6-Cybeast-Gregar-BR5E) | `BR5E` | `comm-001` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Megaman - Battle Network 6 - Cybeast Gregar](Megaman-Battle-Network-6-Cybeast-Gregar-BR5P) | `BR5P` | `comm-001` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Megaman - Battle Network 6 - Cybeast Gregar](Megaman-Battle-Network-6-Cybeast-Gregar-BR5P-2) | `BR5P` | `comm-001` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Megaman Zero](Megaman-Zero) | `AZCE` | `comm-021` | **Save format** · **Verified checksum** · **💾 MultiBoot** |
-| [Megaman Zero 2](Megaman-Zero-2) | `A62E` | `comm-021` | **VRAM/PRAM probe** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
-| [Megaman Zero 2](Megaman-Zero-2-A62E) | `A62E` | `comm-021` | **Save format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Megaman Zero 2](Megaman-Zero-2-A62E-2) | `A62E` | `comm-021` | **Save format** · **Verified checksum** |
+| [Megaman Zero 2](Megaman-Zero-2) | `A62E` | `comm-021` | **Save format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Megaman Zero 2](Megaman-Zero-2-A62E) | `A62E` | `comm-021` | **Save format** · **Verified checksum** |
+| [Megaman Zero 2](Megaman-Zero-2-A62E-2) | `A62E` | `comm-021` | **VRAM/PRAM probe** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
 | [Megaman Zero 3](Megaman-Zero-3) | `BZ3E` | `comm-021` | **Save format** · **Verified checksum** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Megaman Zero 3](Megaman-Zero-3-BZ3E) | `BZ3E` | `comm-021` | **Save format** · **Verified checksum** |
 | [Megaman Zero 4](Megaman-Zero-4) | `B4ZE` | `comm-021` | **Save format** · **Verified checksum** · BIOS assets · **💾 MultiBoot** |
 | [Metal Max 2 Kai](Metal-Max-2-Kai) | `A9TJ` | `comm-022` | **VRAM/PRAM probe** |
 | [Metalgun Slinger](Metalgun-Slinger) | `AAPJ` | `comm-001` | **Save format** · BIOS assets · **💾 MultiBoot** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission) | `BMXE` | `comm-047` | **DirectSound (77 samples)** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission) | `BMXJ` | `comm-047` | **DirectSound (77 samples)** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP) | `BMXP` | `comm-047` | **Save file + format** · **Verified checksum** · **DirectSound (77 samples)** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP-2) | `BMXP` | `comm-047` | **Save file + format** · **Verified checksum** · **DirectSound (77 samples)** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE) | `BMXE` | `comm-047` | **DirectSound (77 samples)** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Metroid - Zero Mission](Metroid-Zero-Mission-BMXJ) | `BMXJ` | `comm-047` | **DirectSound (77 samples)** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE) | `BMXE` | `comm-047` | **Save format** · **Verified checksum** · **DirectSound (77 samples)** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP-2) | `BMXP` | `comm-047` | **Save file + format** · **Verified checksum** · **DirectSound (77 samples)** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Metroid - Zero Mission](Metroid-Zero-Mission-BMXP-3) | `BMXP` | `comm-047` | **DirectSound (77 samples)** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE-2) | `BMXE` | `comm-047` | **DirectSound (77 samples)** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXJ-2) | `BMXJ` | `comm-047` | **DirectSound (77 samples)** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Metroid Fusion](Metroid-Fusion) | `AMTE` | `comm-047` | **Save format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** |
-| [Metroid Fusion](Metroid-Fusion-METJ) | `METJ` | `comm-047` | **DirectSound (111 samples)** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** |
-| [Metroid Fusion](Metroid-Fusion-METJ-2) | `METJ` | `comm-047` | **Save file + format** · **Verified checksum** · **DirectSound (111 samples)** · **📺 Joybus** · **💾 MultiBoot** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE-2) | `BMXE` | `comm-047` | **DirectSound (77 samples)** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Metroid - Zero Mission](Metroid-Zero-Mission-BMXE-3) | `BMXE` | `comm-047` | **Save format** · **Verified checksum** · **DirectSound (77 samples)** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Metroid Fusion](Metroid-Fusion) | `METJ` | `comm-047` | **Save file + format** · **Verified checksum** · **DirectSound (111 samples)** · **📺 Joybus** · **💾 MultiBoot** |
 | [Metroid Fusion](Metroid-Fusion-AMTP) | `AMTP` | `comm-047` | **Save file + format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** |
+| [Metroid Fusion](Metroid-Fusion-AMTE) | `AMTE` | `comm-047` | **Save format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** |
+| [Metroid Fusion](Metroid-Fusion-METJ) | `METJ` | `comm-047` | **DirectSound (111 samples)** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** |
 | [Mickey to Minnie no Magical Quest 2](Mickey-to-Minnie-no-Magical-Quest-2) | `A29J` | `comm-040` | **VRAM/PRAM probe** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Mike Tyson Boxing](Mike-Tyson-Boxing) | `AM9P` | `comm-008` | **Save format** · **📺 Joybus** · **💾 MultiBoot** |
-| [Mike Tyson Boxing](Mike-Tyson-Boxing-AM6E) | `AM6E` | `comm-008` | **Save format** · **📺 Joybus** · **💾 MultiBoot** |
+| [Mike Tyson Boxing](Mike-Tyson-Boxing) | `AM6E` | `comm-008` | **Save format** · **📺 Joybus** · **💾 MultiBoot** |
+| [Mike Tyson Boxing](Mike-Tyson-Boxing-AM9P) | `AM9P` | `comm-008` | **Save format** · **📺 Joybus** · **💾 MultiBoot** |
 | [Mini Moni. - Mika no Happy Morning Chatty](Mini-Moni-Mika-no-Happy-Morning-Chatty) | `AHCJ` | `comm-011` | **Save file + format** · **💾 MultiBoot** |
 | [Mini Moni. - Onegai Ohoshi-sama!](Mini-Moni-Onegai-Ohoshi-sama) | `AOHJ` | `comm-080` | **VRAM/PRAM probe** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Minna de Puyo Puyo](Minna-de-Puyo-Puyo) | `APYJ` | `comm-002` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
@@ -664,18 +664,18 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Pokemon - Versione Zaffiro](Pokemon-Versione-Zaffiro) | `AXPI` | `—` | **⏰ Real-Time Clock (RTC)** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Pokemon - Versione Zaffiro](Pokemon-Versione-Zaffiro-AXPI) | `AXPI` | `—` | **⏰ Real-Time Clock (RTC)** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Pokemon Mystery Dungeon - Red Rescue Team](Pokemon-Mystery-Dungeon-Red-Rescue-Team) | `B24E` | `comm-001` | **Save format** · **Verified checksum** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** |
-| [Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire) | `BPPP` | `comm-011` | **📳 Rumble Motor** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire-BPPJ) | `BPPJ` | `comm-011` | **📳 Rumble Motor** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire) | `BPPJ` | `comm-011` | **📳 Rumble Motor** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire-BPPE) | `BPPE` | `comm-011` | **Save format** · **Verified checksum** · BIOS assets · **📳 Rumble Motor** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire-BPPJ-2) | `BPPJ` | `comm-011` | **📳 Rumble Motor** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire-BPPJ) | `BPPJ` | `comm-011` | **📳 Rumble Motor** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire-BPPP) | `BPPP` | `comm-011` | **📳 Rumble Motor** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Polarium Advance](Polarium-Advance) | `BIIE` | `comm-002` | **Save file + format** |
 | [Polly Pocket! - Super Splash Island](Polly-Pocket-Super-Splash-Island) | `AOTE` | `comm-081` | **VRAM/PRAM probe** · BIOS assets |
 | [Power Poke Dash](Power-Poke-Dash) | `BBQJ` | `comm-030` | **Save format** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Power Pro Kun Pocket 1, 2](Power-Pro-Kun-Pocket-1-2) | `B8PJ` | `comm-030` | **Save format** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Power Pro Kun Pocket 3](Power-Pro-Kun-Pocket-3) | `AP3J` | `comm-002` | **Save format** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Power Pro Kun Pocket 4](Power-Pro-Kun-Pocket-4) | `AP4J` | `comm-030` | **Save format** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Power Pro Kun Pocket 5](Power-Pro-Kun-Pocket-5) | `A5PJ` | `comm-030` | **Save format** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Power Pro Kun Pocket 5](Power-Pro-Kun-Pocket-5-A5PJ) | `A5PJ` | `comm-030` | **VRAM/PRAM probe** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Power Pro Kun Pocket 5](Power-Pro-Kun-Pocket-5) | `A5PJ` | `comm-030` | **VRAM/PRAM probe** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Power Pro Kun Pocket 5](Power-Pro-Kun-Pocket-5-A5PJ) | `A5PJ` | `comm-030` | **Save format** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Power Pro Kun Pocket 6](Power-Pro-Kun-Pocket-6) | `BP6J` | `comm-030` | **Save format** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Power Pro Kun Pocket 7](Power-Pro-Kun-Pocket-7) | `BP7J` | `comm-030` | **Save format** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Powerpuff Girls, The - Mojo Jojo A-Go-Go](Powerpuff-Girls-The-Mojo-Jojo-A-Go-Go) | `APTP` | `comm-008` | **Save format** · **💾 MultiBoot** · **🎮 4P Link** |
@@ -748,8 +748,8 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Shrek - Hassle at the Castle](Shrek-Hassle-at-the-Castle-AH4E) | `AH4E` | `comm-037` | **VRAM/PRAM probe** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
 | [Shrek - Reekin' Havoc](Shrek-Reekin-Havoc) | `AOIE` | `—` | **Save format** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Shrek - Smash n' Crash Racing](Shrek-Smash-n-Crash-Racing) | `B4IE` | `comm-008` | **Save format** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Shrek - Super Slam](Shrek-Super-Slam) | `B4UP` | `comm-006` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
-| [Shrek - Super Slam](Shrek-Super-Slam-B4UE) | `B4UE` | `comm-006` | **Save format** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Shrek - Super Slam](Shrek-Super-Slam) | `B4UE` | `comm-006` | **Save format** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
+| [Shrek - Super Slam](Shrek-Super-Slam-B4UP) | `B4UP` | `comm-006` | **💾 MultiBoot** · **🎮 4P Link** · **📡 Wireless** |
 | [Shrek - Swamp Kart Speedway](Shrek-Swamp-Kart-Speedway) | `AS4E` | `comm-004` | **Save format** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Shrek the Third](Shrek-the-Third) | `B3HP` | `comm-005` | **Save file + format** · **Verified checksum** · **📺 Joybus** · **💾 MultiBoot** |
 | [Silent Scope](Silent-Scope) | `AIPE` | `—` | **Save format** · **💾 MultiBoot** · **🎮 4P Link** |
@@ -797,10 +797,10 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Super Bubble Pop](Super-Bubble-Pop) | `AVZP` | `comm-003` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** |
 | [Super Mario Advance](Super-Mario-Advance) | `AMAE` | `comm-009` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Super Mario Advance 2 - Super Mario World](Super-Mario-Advance-2-Super-Mario-World) | `AA2E` | `comm-001` | **Save format** · **Verified checksum** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
-| [Super Mario Advance 3 - Yoshi's Island](Super-Mario-Advance-3-Yoshis-Island) | `A3AE` | `comm-001` | **Save format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Super Mario Advance 3 - Yoshi's Island](Super-Mario-Advance-3-Yoshis-Island-A3AP) | `A3AP` | `comm-001` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
-| [Super Mario Advance 4 - Super Mario Bros. 3](Super-Mario-Advance-4-Super-Mario-Bros-3) | `AX4E` | `comm-001` | **Save format** · **Verified checksum** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
-| [Super Mario Advance 4 - Super Mario Bros. 3](Super-Mario-Advance-4-Super-Mario-Bros-3-AX4P) | `AX4P` | `comm-001` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Super Mario Advance 3 - Yoshi's Island](Super-Mario-Advance-3-Yoshis-Island) | `A3AP` | `comm-001` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Super Mario Advance 3 - Yoshi's Island](Super-Mario-Advance-3-Yoshis-Island-A3AE) | `A3AE` | `comm-001` | **Save format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Super Mario Advance 4 - Super Mario Bros. 3](Super-Mario-Advance-4-Super-Mario-Bros-3) | `AX4P` | `comm-001` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Super Mario Advance 4 - Super Mario Bros. 3](Super-Mario-Advance-4-Super-Mario-Bros-3-AX4E) | `AX4E` | `comm-001` | **Save format** · **Verified checksum** · BIOS assets · **💾 MultiBoot** · **🎮 4P Link** |
 | [Super Monkey Ball Jr.](Super-Monkey-Ball-Jr) | `ALUP` | `comm-009` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Super Puzzle Fighter II](Super-Puzzle-Fighter-II) | `AZ8E` | `comm-002` | **Save format** · BIOS assets · **💾 MultiBoot** |
 | [Super Robot Taisen - Original Generation](Super-Robot-Taisen-Original-Generation) | `AOGE` | `comm-001` | **Save format** · **Verified checksum** |

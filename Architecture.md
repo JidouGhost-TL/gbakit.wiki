@@ -24,14 +24,15 @@ This document defines how GBA asset, compression, graphics, audio, archive, and 
 
 ---
 
-## Current `gbakit` Workspace Layout (on `formatkit = "=0.1.2"`)
+## Current `gbakit` Workspace Layout (on `formatkit 0.1.9`)
 
-| Crate | Responsibility | `formatkit` Primitives Used |
+| Crate | Responsibility | `formatkit` / Synth Primitives Used |
 | --- | --- | --- |
 | `gba-rom` | 192-byte AGB header parser, complement check, ROM bus mapping (`0x08000000`), SDK save-tag scanner, ROM pointer-table scanner, Multiboot (`0x02000000`) header helpers | `formatkit_core::{Reader, PointerTable, scan_u32_pointer_tables, Endian, Error, Result}` |
-| `gba-compress` | Complete GBA BIOS codecs: LZ77 (`0x10` WRAM/VRAM), RLE (`0x30`), Huffman 4/8-bit decode & encode (`0x24`/`0x28`), `BitUnPack` (`SWI 0x10`), and `Diff8`/`Diff16` delta filters (`0x81`/`0x82`) | `formatkit_core::MsbInterleavedBitReader`, `formatkit_codec::{DecodeOutcome, sliding_window::append_match, delta::*}` |
-| `gba-gfx` | BGR555 palettes, allocation-free 4bpp/8bpp tiles, OAM sprites & affine matrices (`ObjAttr`/`ObjAffine`), text BG compositor, Mode 3/4 framebuffers, 1bpp/2bpp font glyphs | `formatkit_pixel::{rgba5551_to_rgba, unpack_4bpp_into, pack_4bpp_into, unpack_1bpp_into, unpack_2bpp_into, apply_palette, NibbleOrder, BitOrder, IndexPolicy}` |
-| `gba-sound` | GBA DirectSound 16-byte WaveData PCM extraction + `m4a` / MusicPlayer2000 voicegroups, song headers, song tables, and track sequence bytecode parser | `formatkit_core::{Reader, Error, Result}` |
-| `gba-save` | Declarative GBA battery-save schema engine, 21 checksum algorithms (`sum8`/`16`/`32`, word-sums, `xor`, `Crc16`), verification, repair, and field decode/edit | `formatkit_core::checksum::*` |
-| `gba-saves` | Embedded registry of **31 clean-room verified GBA save definitions** (31/31 verified against real `.sav` binaries) | `gba-save` |
-| `gbakit` / `gbakit-cli` | Facade crate and CLI (`inspect`, `decompress`, `save verify/decode/fix`, `sound wav`, `gfx tile4`) | `formatkit-patch` |
+| `gba-compress` | Complete GBA BIOS codecs: LZ77 (`0x10` WRAM/VRAM), LZ11, RLE (`0x30`), Huffman 4/8-bit decode & encode (`0x24`/`0x28`), `BitUnPack` (`SWI 0x10`), `Diff8`/`Diff16` delta filters (`0x81`/`0x82`), plus studio codecs (Hudson LZ, Konami Dict, Shin'en Mode 7) | `formatkit_core::MsbInterleavedBitReader`, `formatkit_codec::{DecodeOutcome, sliding_window::append_match, delta::*}` |
+| `gba-gfx` | BGR555 palettes, allocation-free 4bpp/8bpp tiles, **4bpp/8bpp graphics ripper** (palettes, tilesets, tilemaps, sprites), OAM sprites & affine matrices (`ObjAttr`/`ObjAffine`), text BG compositor, Mode 3/4 framebuffers, 1bpp/2bpp font glyphs | `formatkit_pixel::{rgba5551_to_rgba, unpack_4bpp_into, pack_4bpp_into, unpack_1bpp_into, unpack_2bpp_into, apply_palette, NibbleOrder, BitOrder, IndexPolicy}` |
+| `gba-sound` | Multi-engine GBA audio toolkit covering all **[10 GBA sound engines](Audio-Engines)**: Nintendo M4A/Sappy (6 ARM mixer variants + MIDI + SF2), Shin'en GAX, Factor 5 MusyX, Krawall (3 revisions + MOD/S3M), Konami KCE / RelocBank32 (KCEH + 151 cross-studio soundbanks + 5 KCEJ generations), Rareware GBA MIDI Synth, Logik State GBAModPlay (v2/v3 + IMA ADPCM), Nintendo R&D1 "Kaede", Paragon 5 Tracker, and Southpaw — delegating byte-exact DSP/mixing to standalone `gax`, `musyx`, `m4a`, `krawall`, and `konami-kce` crates | `formatkit_core::{Reader, Error, Result}`, `gax`, `musyx`, `m4a`, `krawall`, `konami-kce` |
+| `gba-save` | Declarative GBA battery-save schema engine, 25+ checksum algorithms (`sum8`/`16`/`32`, word-sums, `xor`, `SumXor16Le`, `Rol32AddLe`, `Crc16`/`Crc16Xmodem`), transparent EEPROM `rev8` block reversal, `SaveGeometry` padding detection/trimming, verification, repair, and field decode/edit | `formatkit_core::checksum::*` |
+| `gba-saves` | Embedded registry of **549 clean-room verified GBA save definitions (531 mapped titles)** verified against real `.sav` binaries | `gba-save` |
+| `gba-patches` | Embedded registry of **[82 verified clean-room `.ips` debug-menu micro-patches](Debug-Menus)** (Waves 1–12), button-combo cheats, and unified IPS / UPS / BPS patcher | `formatkit_patch::{ips, ups, bps, vli}` |
+| `gbakit` / `gbakit-cli` | Facade crate and CLI (`info`/`inspect`, `analyze`, `rom`, `multiboot`, `compress`, `patch`, `cheat`, `save`, `sound`, `audio scan/export/soundfont`, `link`, `sensor`, `gfx rip/tile4`) | `formatkit-patch` |

@@ -26,7 +26,24 @@ Cross-checked **1,064** embedded SDK ASCII tags against observed mGBA battery-sa
 - Communities with exact 256B ROM-to-VRAM block matches: **40** (666,880 bytes)
 - Communities with exact 256B ROM-to-PRAM palette block matches: **55** (25,344 bytes)
 
-## 4. DirectSound WaveData PCM Samples by Community (53 / 70 Audio ROMs)
+## 4. Multi-Engine Audio & DirectSound WaveData PCM (53 / 70 DirectSound ROMs)
+
+Across the full 3,377-ROM GBA corpus, `gbakit` supports **10 distinct GBA sound engines** (see **[Audio Engines](Audio-Engines)** for detailed engine specifications, standalone byte-exact Rust synth crates, and CLI usage):
+
+| # | Sound Engine | Variants / Features | Corpus Coverage | `gbakit` Export Formats |
+| ---: | --- | --- | --- | --- |
+| 1 | **Nintendo M4A / Sappy** | 6 ARM mixer variants (`Standard`, `PokemonGen3` [4-bit quadratic DPCM + reverse], `Mono`, `EarlyV1Stereo`, `EarlyV1Mono`, `MetroidRd1`) | Dominant GBA SDK engine | MIDI (`.mid`), WAV16, SoundFont 2 (`.sf2`) |
+| 2 | **Shin'en GAX** | `v1.99d` (signed PCM), `v3.01` / `v3.05` (unsigned PCM) | Shin'en & licensed titles | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`gax`) |
+| 3 | **Factor 5 MusyX** | Sample pools, envelopes, macro synth & reverb | Factor 5 / licensed titles | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`musyx`) |
+| 4 | **Krawall** | `EarlyLsr2`, `MidSignedUnpack`, `Standard` | 129 titles | MOD / S3M, WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`krawall`) |
+| 5 | **Konami KCE / RelocBank32** | KCEH + 151 cross-studio 32-byte soundbanks + 5 KCEJ generations | 216 titles | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`konami-kce`) |
+| 6 | **Rareware GBA MIDI Synth** | Custom Rareware sample banks & MIDI sequencer | 18 titles | WAV16, SoundFont 2 (`.sf2`) |
+| 7 | **Logik State GBAModPlay** | v2 / v3 + 4-bit IMA ADPCM | 58 titles | WAV16, SoundFont 2 (`.sf2`) |
+| 8 | **Nintendo R&D1 "Kaede"** | *WarioWare* engine — verbatim `.mid` + PCM8 | 18 titles | Verbatim MIDI (`.mid`), WAV16, SoundFont 2 (`.sf2`) |
+| 9 | **Paragon 5 Tracker** | Compact pattern tracker & sample pool | 16 titles | WAV16, SoundFont 2 (`.sf2`) |
+| 10 | **Southpaw** | Custom GBA sample & sequence driver | 20 titles | WAV16, SoundFont 2 (`.sf2`) |
+
+### DirectSound WaveData PCM Samples by Community
 
 | Community | Maker | ROMs Matched | PCM Samples | Looped | Total PCM | Top Titles |
 | --- | --- | ---: | ---: | ---: | ---: | --- |

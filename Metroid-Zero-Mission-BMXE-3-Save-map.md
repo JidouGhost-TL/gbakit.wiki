@@ -1,6 +1,6 @@
-> **[← Back to Metroid - Zero Mission](Metroid-Zero-Mission-BMXE)** · **[Save Data Index](Save-Data)** · Release Key: `BMXE-r0-fc94f65380b65b87` · Confidence: `HIGH`
+> **[← Back to Metroid - Zero Mission](Metroid-Zero-Mission-BMXE-3)** · **[Save Data Index](Save-Data)** · Release Key: `BMXE-r0-fc94f65380b65b87` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/metroid-zero-mission-bmxe/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/metroid-zero-mission-bmxe-3/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Metroid - Zero Mission (USA)
 

@@ -1,6 +1,6 @@
-> **[← Back to Shrek - Super Slam](Shrek-Super-Slam-B4UE)** · **[Save Data Index](Save-Data)** · Release Key: `B4UE-r0-429d12571575453a` · Confidence: `HIGH`
+> **[← Back to Shrek - Super Slam](Shrek-Super-Slam)** · **[Save Data Index](Save-Data)** · Release Key: `B4UE-r0-429d12571575453a` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/shrek-super-slam-b4ue/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/shrek-super-slam/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Shrek - Super Slam (USA)
 

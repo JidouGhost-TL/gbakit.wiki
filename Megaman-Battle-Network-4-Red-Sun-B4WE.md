@@ -1,16 +1,12 @@
 # Megaman - Battle Network 4 - Red Sun
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/B4WE-r0-69c5670b526993e5.html)** · **[Save Format Map](Megaman-Battle-Network-4-Red-Sun-B4WE-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/B4WE-r0-b04adfca9cae47fc.html)** · **[Save Format Map](Megaman-Battle-Network-4-Red-Sun-B4WE-Save-map)**
 
 - **Full Release Title:** Megaman - Battle Network 4 - Red Sun (USA)
 - **Game Code / Family:** `B4WE` / `B4W`
-- **Release Key:** `B4WE-r0-69c5670b526993e5`
+- **Release Key:** `B4WE-r0-b04adfca9cae47fc`
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `None / unknown`
-
-## Screenshots
-
-![Boot](screenshots/B4WE-r0-69c5670b526993e5-boot.png)
 
 ## Battery Save Format
 
@@ -18,4 +14,13 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/megaman-battle-network-4-red-sun-b4we/save-format.json)
 - **Confidence:** `HIGH`
-- **Mapped Fields:** `5` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
+- **Mapped Fields:** `6` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x110c70`, `0x110d30`, `0x110ebc` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x110d3c`, `0x111348`, `0x11143c`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x0b1834`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x5d8d00`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0ddf04`, `0x1b1cda`, `0x1be64e`, `0x1c2ec2`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

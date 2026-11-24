@@ -1,20 +1,12 @@
 # Megaman - Battle Network 5 - Team Protoman
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRBE-r0-b35f5890f54784c9.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRBP-r0-88e626b6bf6155c2.html)**
 
-- **Full Release Title:** Megaman - Battle Network 5 - Team Protoman (USA)
-- **Game Code / Family:** `BRBE` / `BRB`
-- **Release Key:** `BRBE-r0-b35f5890f54784c9`
+- **Full Release Title:** Megaman - Battle Network 5 - Team Protoman (Europe)
+- **Game Code / Family:** `BRBP` / `BRB`
+- **Release Key:** `BRBP-r0-88e626b6bf6155c2`
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `SRAM 256K`
-
-## Screenshots
-
-![Boot](screenshots/BRBE-r0-b35f5890f54784c9-boot.png)
-
-## Assets, Graphics & Audio
-
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `1182` · RLE (`0x30`): `0` · Compressed Pointer Tables: `2` · SDK Save Tags: `SRAM_V113`
 
 ## Communication & Multiplayer Capabilities
 

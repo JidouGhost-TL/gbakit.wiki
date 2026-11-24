@@ -1,6 +1,6 @@
-> **[← Back to Fantastic 4](Fantastic-4-BF4P)** · **[Save Data Index](Save-Data)** · Release Key: `BF4P-r0-b6ec89a0c9b2bf83` · Confidence: `HIGH`
+> **[← Back to Fantastic 4](Fantastic-4)** · **[Save Data Index](Save-Data)** · Release Key: `BF4P-r0-b6ec89a0c9b2bf83` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/fantastic-4-bf4p/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/fantastic-4/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Fantastic 4 (Europe)
 

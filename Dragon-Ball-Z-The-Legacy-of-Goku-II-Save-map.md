@@ -1,6 +1,6 @@
-> **[← Back to Dragon Ball Z - The Legacy of Goku II](Dragon-Ball-Z-The-Legacy-of-Goku-II-B2LE)** · **[Save Data Index](Save-Data)** · Release Key: `B2LE-r0-6e6c370c339ec917` · Confidence: `HIGH`
+> **[← Back to Dragon Ball Z - The Legacy of Goku II](Dragon-Ball-Z-The-Legacy-of-Goku-II)** · **[Save Data Index](Save-Data)** · Release Key: `B2LE-r0-6e6c370c339ec917` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/dragon-ball-z-the-legacy-of-goku-ii-b2le/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/dragon-ball-z-the-legacy-of-goku-ii/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Dragon Ball Z - The Legacy of Goku II (USA)
 

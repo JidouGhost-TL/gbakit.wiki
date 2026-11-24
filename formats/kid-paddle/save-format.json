@@ -1,10 +1,10 @@
 {
   "schema": "gbakit-save-research/2",
-  "release_key": "BYLP-r0-3561615d836aceac",
-  "display_name": "Kid Paddle (Europe) (Fr,Nl) (Beta 3)",
-  "rom_sha256": "3561615d836aceacb86f997b4cd90712fb28f4af92a3b020a87628f9f937659b",
-  "game_code": "BYLP",
-  "header_family": "BYL",
+  "release_key": "BD6E-r0-61faf7b6a44782d6",
+  "display_name": "Kid Paddle (Europe) (Fr,Nl) (Beta 1) (2005-06-28)",
+  "rom_sha256": "61faf7b6a44782d6d6f2c80caf2f21a1d749fe5bfcb3c88c14f6f312a07b5559",
+  "game_code": "BD6E",
+  "header_family": "BD6",
   "community_id": "comm-001",
   "overall_confidence": "HIGH",
   "media": {

@@ -1,16 +1,16 @@
 # Kid Paddle
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BYLP-r0-3561615d836aceac.html)** · **[Save Format Map](Kid-Paddle-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BD6E-r0-61faf7b6a44782d6.html)** · **[Save Format Map](Kid-Paddle-Save-map)**
 
-- **Full Release Title:** Kid Paddle (Europe) (Fr,Nl) (Beta 3)
-- **Game Code / Family:** `BYLP` / `BYL`
-- **Release Key:** `BYLP-r0-3561615d836aceac`
+- **Full Release Title:** Kid Paddle (Europe) (Fr,Nl) (Beta 1) (2005-06-28)
+- **Game Code / Family:** `BD6E` / `BD6`
+- **Release Key:** `BD6E-r0-61faf7b6a44782d6`
 - **Engine / SDK Community:** `comm-003`
 - **Battery Save Media:** `EEPROM 4K`
 
 ## Screenshots
 
-![Boot](screenshots/BYLP-r0-3561615d836aceac-boot.png) ![Loaded](screenshots/BYLP-r0-3561615d836aceac-loaded.png)
+![Boot](screenshots/BD6E-r0-61faf7b6a44782d6-boot.png) ![Loaded](screenshots/BD6E-r0-61faf7b6a44782d6-loaded.png)
 
 ## Battery Save Format
 
@@ -27,6 +27,6 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
-- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x23e294`, `0x23e3d0`, `0x23e790` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x23ea3c`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0a5bdc`, `0x36c9d8`, `0x36e2d8`, `0x36ebd4`
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x21c6c4`, `0x21c800`, `0x21cbc0` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x21ce6c`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x363204`, `0x364b04`, `0x365400`, `0x3677bc`
 - **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

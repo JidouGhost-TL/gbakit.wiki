@@ -1,28 +1,30 @@
 # Super Mario Advance 4 - Super Mario Bros. 3
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AX4E-r0-d99f8e5288b9ae17.html)** · **[Save Format Map](Super-Mario-Advance-4-Super-Mario-Bros-3-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AX4P-r0-8f5f0f3dc8dc2cc5.html)** · **[Save Format Map](Super-Mario-Advance-4-Super-Mario-Bros-3-Save-map)**
 
-- **Full Release Title:** Super Mario Advance 4 - Super Mario Bros. 3 (USA)
-- **Game Code / Family:** `AX4E` / `AX4`
-- **Release Key:** `AX4E-r0-d99f8e5288b9ae17`
+- **Full Release Title:** Super Mario Advance 4 - Super Mario Bros. 3 (Europe) (En,Fr,De,Es,It)
+- **Game Code / Family:** `AX4P` / `AX4`
+- **Release Key:** `AX4P-r0-8f5f0f3dc8dc2cc5`
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `Flash 1M`
+
+## Screenshots
+
+![Boot](screenshots/AX4P-r0-8f5f0f3dc8dc2cc5-boot.png) ![Loaded](screenshots/AX4P-r0-8f5f0f3dc8dc2cc5-loaded.png)
 
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Super Mario Advance 4 - Super Mario Bros. 3 Save Map](Super-Mario-Advance-4-Super-Mario-Bros-3-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (131,072 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/super-mario-advance-4-super-mario-bros-3/super-mario-advance-4-super-mario-bros-3.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/super-mario-advance-4-super-mario-bros-3/save-format.json)
-- **Confidence:** `HIGH`
-- **Mapped Fields:** `7` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
-
-## Assets, Graphics & Audio
-
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `317` · RLE (`0x30`): `0` · Compressed Pointer Tables: `18` · SDK Save Tags: `FLASH1M_V102`
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `16` · **Caller Chains:** `6` · **Python-Verified Checksums:** `3`
+- **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
 
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
-- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0a847c`, `0x0a86f0`, `0x0a8774` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0a8664`, `0x0a86ec`, `0x0a8770`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0e6d92`, `0x115520`, `0x2ea81e`, `0x333422` · ARM SWI 0x25 (`0xEF000025`): `0x3b0388`
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0aab40`, `0x0aadb4`, `0x0aae38` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0aad28`, `0x0aadb0`, `0x0aae34`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0eaaa6`, `0x119224`, `0x24b15c`, `0x2bc7f4` · ARM SWI 0x25 (`0xEF000025`): `0x455784`
 - **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

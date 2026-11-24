@@ -1,16 +1,12 @@
 # Rockman EXE 4.5 - Real Operation
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BR4J-r0-588a77da006fb0dc.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BR4J-r0-be703c3821d86305.html)**
 
-- **Full Release Title:** Rockman EXE 4.5 - Real Operation (Japan)
+- **Full Release Title:** Rockman EXE 4.5 - Real Operation (Japan) (Virtual Console)
 - **Game Code / Family:** `BR4J` / `BR4`
-- **Release Key:** `BR4J-r0-588a77da006fb0dc`
+- **Release Key:** `BR4J-r0-be703c3821d86305`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
-
-## Screenshots
-
-![Boot](screenshots/BR4J-r0-588a77da006fb0dc-boot.png)
 
 ## Cartridge Hardware & Physical Peripherals
 

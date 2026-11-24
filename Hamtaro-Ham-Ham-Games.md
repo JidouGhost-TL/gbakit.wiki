@@ -1,25 +1,20 @@
 # Hamtaro - Ham-Ham Games
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/B85A-r0-2b20acddd425242b.html)** · **[Save Format Map](Hamtaro-Ham-Ham-Games-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/B85P-r0-d5fb1e05c2661fa2.html)**
 
-- **Full Release Title:** Hamtaro - Ham-Ham Games (Japan, USA) (En,Ja)
-- **Game Code / Family:** `B85A` / `B85`
-- **Release Key:** `B85A-r0-2b20acddd425242b`
+- **Full Release Title:** Hamtaro - Ham-Ham Games (Europe) (En,Fr,De,Es,It)
+- **Game Code / Family:** `B85P` / `B85`
+- **Release Key:** `B85P-r0-d5fb1e05c2661fa2`
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `SRAM 256K`
 
 ## Screenshots
 
-![Boot](screenshots/B85A-r0-2b20acddd425242b-boot.png) ![Loaded](screenshots/B85A-r0-2b20acddd425242b-loaded.png)
+![Boot](screenshots/B85P-r0-d5fb1e05c2661fa2-boot.png) ![Loaded](screenshots/B85P-r0-d5fb1e05c2661fa2-loaded.png)
 
-## Battery Save Format
+## Assets, Graphics & Audio
 
-Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Hamtaro - Ham-Ham Games Save Map](Hamtaro-Ham-Ham-Games-Save-map)**.
-
-- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/hamtaro-ham-ham-games/hamtaro-ham-ham-games.sav)
-- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/hamtaro-ham-ham-games/save-format.json)
-- **Confidence:** `MEDIUM`
-- **Mapped Fields:** `15` · **Caller Chains:** `4` · **Python-Verified Checksums:** `1`
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `2` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_V113`
 
 ## Communication & Multiplayer Capabilities
 

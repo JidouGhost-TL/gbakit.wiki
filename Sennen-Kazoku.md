@@ -1,21 +1,17 @@
 # Sennen Kazoku
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BKAJ-r0-0000c46dc2c00c45.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BKAJ-r1-eb178c04d0773554.html)**
 
-- **Full Release Title:** Sennen Kazoku (Japan)
+- **Full Release Title:** Sennen Kazoku (Japan) (Rev 1) (Virtual Console)
 - **Game Code / Family:** `BKAJ` / `BKA`
-- **Release Key:** `BKAJ-r0-0000c46dc2c00c45`
+- **Release Key:** `BKAJ-r1-eb178c04d0773554`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
-
-## Screenshots
-
-![Boot](screenshots/BKAJ-r0-0000c46dc2c00c45-boot.png)
 
 ## Cartridge Hardware & Physical Peripherals
 
 - **Physical Peripherals:** ⏰ Real-Time Clock (RTC)
-- **RTC SDK Signature:** `SIIRTC_V001` at offset `0x580bf8`
+- **RTC SDK Signature:** `SIIRTC_V001` at offset `0x580c5c`
 - **Cartridge GPIO Register:** `0x080000C4` (`GPIO_PORT_DIRECTION`) · `4` load references in code
 - **Cartridge GPIO Register:** `0x080000C6` (`GPIO_PORT_DATA`) · `4` load references in code
 - **Cartridge GPIO Register:** `0x080000C8` (`GPIO_PORT_CONTROL`) · `2` load references in code
@@ -24,8 +20,8 @@
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
-- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x09aec8`, `0x10cc0c`, `0x10cd44` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x10d260`, `0x24a6c8`, `0x24a78c`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x580a54`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x580a60`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x07df20`, `0x257320`, `0x26a5a0`, `0x26bee2` · SDK signatures: `MBOOT` at `0x580a58`
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x09af28`, `0x10cc6c`, `0x10cda4` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x10d2c0`, `0x24a728`, `0x24a7ec`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x580ab8`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x580ac4`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x26a604`, `0x26bf46`, `0x271986`, `0x2bd938` · SDK signatures: `MBOOT` at `0x580abc`
 - **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

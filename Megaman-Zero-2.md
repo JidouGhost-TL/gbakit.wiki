@@ -1,21 +1,20 @@
 # Megaman Zero 2
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A62E-r0-43ab6753ac99d00b.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A62E-r0-4bb8b71ca8d50b5a.html)** · **[Save Format Map](Megaman-Zero-2-Save-map)**
 
-- **Full Release Title:** Megaman Zero 2 (USA) (Virtual Console)
+- **Full Release Title:** Megaman Zero 2 (USA)
 - **Game Code / Family:** `A62E` / `A62`
-- **Release Key:** `A62E-r0-43ab6753ac99d00b`
+- **Release Key:** `A62E-r0-4bb8b71ca8d50b5a`
 - **Engine / SDK Community:** `comm-021`
 - **Battery Save Media:** `SRAM 256K`
 
-## Screenshots
+## Battery Save Format
 
-![Boot](screenshots/A62E-r0-43ab6753ac99d00b-boot.png) ![Live VRAM Tiles](screenshots/A62E-r0-43ab6753ac99d00b-vram.png)
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Megaman Zero 2 Save Map](Megaman-Zero-2-Save-map)**.
 
-## Assets, Graphics & Audio
-
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `1190` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_V113`
-- **Live mGBA VRAM/PRAM Probe (600f):** `1837` non-zero tiles · `26` active palettes · VRAM ROM matches: `17/46` · PRAM ROM matches: `1/4`
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/megaman-zero-2/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
 ## Communication & Multiplayer Capabilities
 

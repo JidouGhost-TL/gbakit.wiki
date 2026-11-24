@@ -1,6 +1,6 @@
 # Getting Started with `gbakit`
 
-[`gbakit`](https://github.com/JidouGhost-TL/gbakit) is an open-source, clean-room Rust toolkit and CLI for inspecting Game Boy Advance (AGB) ROMs, decompressing/recompressing GBA BIOS assets, decoding PPU graphics, extracting DirectSound / `m4a` audio, and verifying/repairing GBA battery saves (`.sav`), built on top of [`formatkit`](https://github.com/JidouGhost-TL/formatkit) (`=0.1.2`).
+[`gbakit`](https://github.com/JidouGhost-TL/gbakit) is an open-source, clean-room Rust toolkit and CLI for inspecting Game Boy Advance (AGB) ROMs, decompressing/recompressing GBA BIOS assets, ripping PPU graphics, scanning & exporting audio across **10 GBA sound engines**, applying **82 verified debug-menu micro-patches**, and verifying/repairing GBA battery saves (`.sav`), built on top of [`formatkit`](https://github.com/JidouGhost-TL/formatkit) (`0.1.9`).
 
 ## Building from Source
 
@@ -25,7 +25,51 @@ Prints the 192-byte AGB header (title, game code, maker code, complement checksu
 
 ### Decompress GBA BIOS Streams (`LZ77 0x10`, `RLE 0x30`, `Huffman 0x24/0x28`)
 ```sh
-gbakit decompress path/to/game.gba --offset 0x12340 -o asset.bin
+gbakit compress decode-lz77 path/to/game.gba 0x12340 asset.bin
+gbakit compress decode-rle  path/to/game.gba 0x24000 map.bin
+```
+
+### Multi-Engine Audio Scanning, Export & SoundFont Compilation (`gbakit audio`)
+`gbakit` auto-detects and extracts audio across **10 GBA sound engines** (see **[Audio Engines](Audio-Engines)** for full details):
+```sh
+# Auto-detect the GBA sound engine and list songs, samples, or soundbanks:
+gbakit audio scan path/to/game.gba [--json]
+
+# Export sequences (MIDI / MOD / S3M) and 16-bit WAV samples from any supported engine:
+gbakit audio export path/to/game.gba -o out_audio/ [--song <id>]
+
+# Compile a ready-to-play SoundFont 2 (.sf2) bank directly from a GBA ROM:
+gbakit audio soundfont path/to/game.gba -o game.sf2 [--json]
+
+# Low-level DirectSound WaveData PCM extraction or m4a song header inspection:
+gbakit sound wav path/to/game.gba --offset 0x45678 -o sample.wav
+gbakit sound m4a path/to/game.gba --song-header 0x123400
+```
+
+### Rip 4bpp/8bpp PPU Graphics, Palettes, Tilemaps & Sprites (`gbakit gfx`)
+```sh
+# Scan and rip palettes, 4bpp/8bpp tilesets, tilemaps, and sprites from a GBA ROM:
+gbakit gfx rip path/to/game.gba -o out_gfx/ [--palettes] [--tilesets] [--tilemaps] [--sprites] [--json]
+
+# Render a single 4bpp tile + BGR555 palette to PPM:
+gbakit gfx tile4 path/to/vram.bin --offset 0x0 --palette 0x10000 -o tile.ppm
+```
+
+### Debug Menu Micro-Patches & Unified IPS / UPS / BPS Patching (`gbakit patch`)
+[`gba-patches`](Debug-Menus) embeds **82 clean-room verified `.ips` debug-menu micro-patches** (Waves 1–12) plus unified IPS, UPS, and BPS patching:
+```sh
+# List all 82 embedded debug / test / sound-test micro-patches:
+gbakit patch list-debug-menus [--json]
+
+# Auto-detect a ROM by header and apply its embedded debug-menu patch:
+gbakit patch debug-menu path/to/game.gba -o game-debug.gba
+
+# Dry-run / verify patch application against a ROM:
+gbakit patch test path/to/game.gba [--json]
+
+# Apply or create standalone IPS, UPS, or BPS patches:
+gbakit patch apply  patch.ips original.gba patched.gba
+gbakit patch create original.gba modified.gba -o patch.bps --format bps
 ```
 
 ### Inspect, Probe & Trim Battery Saves (`gbakit save`)
@@ -42,46 +86,43 @@ gbakit save trim padded.sav -o canonical.sav [--force] [--size <bytes>] [--game 
 ```
 
 ### Verify, Decode & Repair Battery Saves (`.sav`)
-[`gba-saves`](Architecture) embeds verified GBA save definitions (lookup by 4-letter game code or custom JSON file):
+[`gba-saves`](Architecture) embeds **549 verified GBA save definitions (531 mapped titles)** (lookup by 4-letter game code or custom JSON file):
 ```sh
 gbakit save verify AHRE path/to/save.sav
 gbakit save decode AHRE path/to/save.sav
 gbakit save fix    AHRE path/to/damaged.sav -o repaired.sav
 ```
 
-### Extract DirectSound PCM Audio to WAV
-```sh
-gbakit sound wav path/to/game.gba --offset 0x45678 -o sample.wav
-```
-
-### Render a 4bpp Tile + BGR555 Palette to PPM
-```sh
-gbakit gfx tile4 path/to/vram.bin --offset 0x0 --palette 0x10000 -o tile.ppm
-```
-
 ## Using `gbakit` as a Rust Library
 
-Add `gbakit` (or individual crates: `gba-rom`, `gba-compress`, `gba-gfx`, `gba-sound`, `gba-save`, `gba-saves`) to your `Cargo.toml`:
+Add `gbakit` (or individual crates: `gba-rom`, `gba-compress`, `gba-gfx`, `gba-sound`, `gba-save`, `gba-saves`, `gba-patches`) to your `Cargo.toml`:
 
 ```rust
-use gbakit::rom::{AgbHeader, scan_save_tags};
-use gbakit::compress::{decode_lz77, encode_lz77_vram, DEFAULT_MAX_OUTPUT};
+use gbakit::rom::{AgbHeader, scan_sdk_save_tags};
+use gbakit::compress::{decode_lz77, DEFAULT_MAX_OUTPUT};
 use gbakit::saves;
 use gbakit::save::{verify_save, fix_checksums};
+use gbakit::patches;
 
 let header = AgbHeader::parse(&rom_bytes)?;
-let tags = scan_save_tags(&rom_bytes);
+let tags = scan_sdk_save_tags(&rom_bytes);
 let decompressed = decode_lz77(&rom_bytes[0x1000..], DEFAULT_MAX_OUTPUT)?;
 
-if let Some(def) = saves::find("AHRE") {
+if let Some(def) = saves::find("AHRE")? {
     let report = verify_save(&def, &sav_bytes)?;
-    println!("valid: {}", report.all_valid());
+    println!("valid: {}", report.valid);
+}
+
+if let Some(patch) = patches::find_for_rom(&rom_bytes) {
+    let debug_rom = patch.apply(&rom_bytes)?;
+    println!("unlocked debug menu for {} ({} bytes)", patch.display_name, debug_rom.len());
 }
 ```
 
-## Hardware & Communication References
+## Deep-Dive Technical References
 
-For hardware register specifications, communication protocols, and physical sensor interfaces:
+- **[Audio Engines (10 GBA Sound Engines & Standalone Synth Crates)](Audio-Engines):** Full coverage of M4A/Sappy, Shin'en GAX, Factor 5 MusyX, Krawall, Konami KCE/RelocBank32, Rareware, Logik State GBAModPlay, Nintendo R&D1 "Kaede", Paragon 5, and Southpaw.
+- **[Debug Menus (82 Verified Micro-Patches)](Debug-Menus):** Complete catalog of all 82 clean-room `.ips` debug / test / sound-test patches across Waves 1–12.
 - **[Cartridge Hardware & Physical Sensors](Cartridge-Hardware):** RTC chips, photodiode solar sensors, 2-axis accelerometers, piezoelectric gyros, and cartridge/Joybus rumble motors.
 - **[Link Cable & Multiplayer Communications](Link-Multiplayer):** 4-player 16-bit ring network SIO, Single-Cartridge MultiBoot (SWI `0x25`), GameCube Joybus (DOL-011), and Nintendo Wireless Adapter (AGB-015 RFU).
   - **[Nintendo Wireless Adapter (AGB-015 RFU)](Wireless-Adapter-RFU):** RF frame breakdown, 20-command SIO protocol, and catalog of 123 titles.
