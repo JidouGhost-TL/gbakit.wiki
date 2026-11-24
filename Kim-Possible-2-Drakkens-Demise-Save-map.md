@@ -1,6 +1,6 @@
-> **[← Back to Kim Possible 2 - Drakken's Demise](Kim-Possible-2-Drakkens-Demise-BKME)** · **[Save Data Index](Save-Data)** · Release Key: `BKME-r0-40c5d612a3e499b4` · Confidence: `HIGH`
+> **[← Back to Kim Possible 2 - Drakken's Demise](Kim-Possible-2-Drakkens-Demise)** · **[Save Data Index](Save-Data)** · Release Key: `BKME-r0-40c5d612a3e499b4` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/kim-possible-2-drakkens-demise-bkme/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/kim-possible-2-drakkens-demise/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Kim Possible 2 - Drakken's Demise (USA) (En,Fr)
 

@@ -1,12 +1,12 @@
 # Rockman EXE 5 - Team of Blues
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRBJ-r0-8cea3b512770660d.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRBJ-r0-284ae3c7c9d3b6ea.html)**
 
-- **Full Release Title:** Rockman EXE 5 - Team of Blues (Japan) (Virtual Console)
+- **Full Release Title:** Rockman EXE 5 - Team of Blues (Japan)
 - **Game Code / Family:** `BRBJ` / `BRB`
-- **Release Key:** `BRBJ-r0-8cea3b512770660d`
+- **Release Key:** `BRBJ-r0-284ae3c7c9d3b6ea`
 - **Engine / SDK Community:** `comm-001`
-- **Battery Save Media:** `SRAM 256K`
+- **Battery Save Media:** `None / unknown`
 
 ## Communication & Multiplayer Capabilities
 

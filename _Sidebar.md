@@ -5,6 +5,7 @@
 - **[Architecture (`gbakit` + `formatkit`)](Architecture)**
 - **[Audio Engines (10 Engines)](Audio-Engines)**
 - **[Debug Menus (82 Patches)](Debug-Menus)**
+- **[Button-Combo Cheats (193)](Button-Combo-Cheats)**
 - **[Non-Retail Cartridges (357 ROMs)](Non-Retail-Cartridges)**
 - **[Cartridge Hardware &amp; Physical Sensors (78)](Cartridge-Hardware)**
 - **[Link Cable &amp; Multiplayer (3082)](Link-Multiplayer)**
@@ -18,4 +19,4 @@
 ---
 - **[Full 3,409-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 
-*Updated 2026-11-24 03:11 UTC*
+*Updated 2026-11-24 03:29 UTC*

@@ -1,6 +1,6 @@
-> **[← Back to Pokemon - LeafGreen Version](Pokemon-LeafGreen-Version-BPGE)** · **[Save Data Index](Save-Data)** · Release Key: `BPGE-r0-78d310d557ceebc5` · Confidence: `HIGH`
+> **[← Back to Pokemon - LeafGreen Version](Pokemon-LeafGreen-Version)** · **[Save Data Index](Save-Data)** · Release Key: `BPGE-r0-78d310d557ceebc5` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pokemon-leafgreen-version-bpge/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pokemon-leafgreen-version/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Pokemon - LeafGreen Version (USA, Europe)
 

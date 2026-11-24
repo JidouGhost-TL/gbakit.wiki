@@ -1,6 +1,6 @@
 # Getting Started with `gbakit`
 
-[`gbakit`](https://github.com/JidouGhost-TL/gbakit) is an open-source, clean-room Rust toolkit and CLI for inspecting Game Boy Advance (AGB) ROMs, decompressing/recompressing GBA BIOS assets, ripping PPU graphics, scanning & exporting audio across **10 GBA sound engines**, applying **82 verified debug-menu micro-patches**, and verifying/repairing GBA battery saves (`.sav`), built on top of [`formatkit`](https://github.com/JidouGhost-TL/formatkit) (`0.1.9`).
+[`gbakit`](https://github.com/JidouGhost-TL/gbakit) is an open-source, clean-room Rust toolkit and CLI for inspecting Game Boy Advance (AGB) ROMs, decompressing/recompressing GBA BIOS assets, ripping PPU graphics, scanning & exporting audio across **10 GBA sound engines**, applying **82 verified debug-menu micro-patches**, verifying **193 button-combo cheats**, and verifying/repairing GBA battery saves (`.sav`), built on top of [`formatkit`](https://github.com/JidouGhost-TL/formatkit) (`0.1.9`).
 
 ## Building from Source
 
@@ -72,6 +72,16 @@ gbakit patch apply  patch.ips original.gba patched.gba
 gbakit patch create original.gba modified.gba -o patch.bps --format bps
 ```
 
+### Verified Button-Combo Cheats (`gbakit cheat`)
+[`gba-patches`](Button-Combo-Cheats) also embeds **193 clean-room 4-way counterfactually verified button-combo cheats** (143 Visual+RAM + 50 RAM, zero ROM patching required):
+```sh
+# List all 193 embedded verified retail GBA button-combo cheats:
+gbakit cheat list [--json]
+
+# Inspect & verify frame-accurate timing, input sequence, and target RAM address for a title:
+gbakit cheat verify A2CE [--json]
+```
+
 ### Inspect, Probe & Trim Battery Saves (`gbakit save`)
 Inspect physical cartridge save geometry and strip flat emulator padding:
 ```sh
@@ -123,6 +133,7 @@ if let Some(patch) = patches::find_for_rom(&rom_bytes) {
 
 - **[Audio Engines (10 GBA Sound Engines & Standalone Synth Crates)](Audio-Engines):** Full coverage of M4A/Sappy, Shin'en GAX, Factor 5 MusyX, Krawall, Konami KCE/RelocBank32, Rareware, Logik State GBAModPlay, Nintendo R&D1 "Kaede", Paragon 5, and Southpaw.
 - **[Debug Menus (82 Verified Micro-Patches)](Debug-Menus):** Complete catalog of all 82 clean-room `.ips` debug / test / sound-test patches across Waves 1–12.
+- **[Button-Combo Cheats (193 Verified Retail Titles)](Button-Combo-Cheats):** Complete catalog of all 193 4-way counterfactually verified button-combo cheats (143 Visual+RAM + 50 RAM) across Waves 1–3.
 - **[Cartridge Hardware & Physical Sensors](Cartridge-Hardware):** RTC chips, photodiode solar sensors, 2-axis accelerometers, piezoelectric gyros, and cartridge/Joybus rumble motors.
 - **[Link Cable & Multiplayer Communications](Link-Multiplayer):** 4-player 16-bit ring network SIO, Single-Cartridge MultiBoot (SWI `0x25`), GameCube Joybus (DOL-011), and Nintendo Wireless Adapter (AGB-015 RFU).
   - **[Nintendo Wireless Adapter (AGB-015 RFU)](Wireless-Adapter-RFU):** RF frame breakdown, 20-command SIO protocol, and catalog of 123 titles.

@@ -1,8 +1,8 @@
 {
   "schema": "gbakit-save-research/1",
-  "release_key": "B8KE-r0-0f3603575e7dec26",
+  "release_key": "B8KE-r0-cfb194cd0cb37378",
   "display_name": "Kirby & The Amazing Mirror (USA)",
-  "rom_sha256": "0f3603575e7dec26402434aa6b88b030fc6593539fcb9560a6ae5f04a5fb18a9",
+  "rom_sha256": "cfb194cd0cb373787094a962852e3e564fb2ecdb0609fe065afdd8de3f4e11f1",
   "game_code": "B8KE",
   "header_family": "B8K",
   "community_id": "comm-001",
@@ -36,16 +36,44 @@
       "size": 2048,
       "redundancy_role": "primary",
       "selection_rule": "File 2 primary slot."
+    },
+    {
+      "name": "file_2_backup",
+      "offset": 6144,
+      "size": 2048,
+      "redundancy_role": "backup",
+      "selection_rule": "File 2 backup replica."
+    },
+    {
+      "name": "file_3_primary",
+      "offset": 8192,
+      "size": 2048,
+      "redundancy_role": "primary",
+      "selection_rule": "File 3 primary slot."
+    },
+    {
+      "name": "file_3_backup",
+      "offset": 10240,
+      "size": 2048,
+      "redundancy_role": "backup",
+      "selection_rule": "File 3 backup replica."
+    },
+    {
+      "name": "system_settings",
+      "offset": 12288,
+      "size": 1024,
+      "redundancy_role": "configuration",
+      "selection_rule": "Sound test, button bindings, and minigame records."
     }
   ],
   "magic_signatures": [],
   "checksums": [
     {
-      "name": "file_1_sum16",
-      "algorithm": "sum16_le",
-      "formula_detail": "16-bit word sum across payload bytes [0x08..0x0800). Verified at 0x0800a96c.",
+      "name": "file_1_triple_integrity",
+      "algorithm": "triple_sum16_complement",
+      "formula_detail": "Triple invariant: sum16, ~sum16, and -sum16 across 2040 payload bytes. Validated at 0x0800a96c.",
       "stored_offset": 0,
-      "stored_size": 2,
+      "stored_size": 6,
       "covered_start": 8,
       "covered_end": 2048,
       "function_addrs": [
@@ -63,7 +91,7 @@
       "callers": [
         "0x0800aa64"
       ],
-      "notes": "Calculates 16-bit word sum."
+      "notes": "Calculates 16-bit word sum and checks ~sum and -sum invariants."
     },
     {
       "addr": "0x0800aa64",
@@ -71,7 +99,7 @@
       "callers": [
         "0x08002bb0"
       ],
-      "notes": "Reads slot, verifies integrity; if invalid, falls back to backup copy."
+      "notes": "Reads slot, verifies triple integrity; if invalid, falls back to backup copy."
     },
     {
       "addr": "0x0800aae0",
@@ -79,7 +107,7 @@
       "callers": [
         "0x08002cf8"
       ],
-      "notes": "Commits payload to primary SRAM."
+      "notes": "Updates checksum triad and commits payload to primary and backup SRAM."
     }
   ],
   "caller_chains": [
@@ -103,7 +131,7 @@
       "name": "checksum_raw",
       "offset": 0,
       "size": 2,
-      "type": "u16_le",
+      "type": "u16le",
       "ram_addr": "0x02003800",
       "writers": [
         "0x0800aae0"
@@ -116,6 +144,42 @@
       ],
       "confidence": "CONFIRMED_VERIFIED",
       "evidence": "16-bit sum of payload words"
+    },
+    {
+      "name": "checksum_inv",
+      "offset": 2,
+      "size": 2,
+      "type": "u16le",
+      "ram_addr": "0x02003802",
+      "writers": [
+        "0x0800aae0"
+      ],
+      "readers": [
+        "0x0800a974"
+      ],
+      "observed_values": [
+        "0xC7B5"
+      ],
+      "confidence": "CONFIRMED_VERIFIED",
+      "evidence": "Bitwise NOT of raw checksum"
+    },
+    {
+      "name": "checksum_neg",
+      "offset": 4,
+      "size": 2,
+      "type": "u16le",
+      "ram_addr": "0x02003804",
+      "writers": [
+        "0x0800aae0"
+      ],
+      "readers": [
+        "0x0800a97c"
+      ],
+      "observed_values": [
+        "0xC7B6"
+      ],
+      "confidence": "CONFIRMED_VERIFIED",
+      "evidence": "Two's complement negation of raw checksum"
     },
     {
       "name": "kirby_lives",
@@ -139,7 +203,7 @@
       "name": "completion_percent",
       "offset": 10,
       "size": 2,
-      "type": "u16_le",
+      "type": "u16le",
       "ram_addr": "0x0200380A",
       "writers": [
         "0x08002d24"
@@ -178,7 +242,7 @@
       "size": 1,
       "mutation": "Set lives to 99 (0x63).",
       "requires_checksum_repair": true,
-      "predicted_effect": "Kirby spawns with 99 lives if checksum updated."
+      "predicted_effect": "Kirby spawns with 99 lives if triple checksum header updated."
     }
   ],
   "open_questions": []

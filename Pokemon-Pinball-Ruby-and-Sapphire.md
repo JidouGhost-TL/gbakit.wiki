@@ -1,12 +1,28 @@
 # Pokemon Pinball - Ruby & Sapphire
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BPPJ-r1-67a2adc8f97b039e.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BPPE-r0-1a2bbb845456873d.html)** · **[Save Format Map](Pokemon-Pinball-Ruby-and-Sapphire-Save-map)**
 
-- **Full Release Title:** Pokemon Pinball - Ruby & Sapphire (Japan) (Rev 1)
-- **Game Code / Family:** `BPPJ` / `BPP`
-- **Release Key:** `BPPJ-r1-67a2adc8f97b039e`
+- **Full Release Title:** Pokemon Pinball - Ruby & Sapphire (USA)
+- **Game Code / Family:** `BPPE` / `BPP`
+- **Release Key:** `BPPE-r0-1a2bbb845456873d`
 - **Engine / SDK Community:** `comm-011`
 - **Battery Save Media:** `SRAM 256K`
+
+## Screenshots
+
+![Boot](screenshots/BPPE-r0-1a2bbb845456873d-boot.png) ![Loaded](screenshots/BPPE-r0-1a2bbb845456873d-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Pokemon Pinball - Ruby & Sapphire Save Map](Pokemon-Pinball-Ruby-and-Sapphire-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pokemon-pinball-ruby-and-sapphire/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `7` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `13` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_F_V102`
 
 ## Cartridge Hardware & Physical Peripherals
 
@@ -17,6 +33,6 @@
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
-- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0013d8`, `0x00165c`, `0x001954` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x001430`, `0x0014a8`, `0x001518`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x52f7c6`, `0x614d38`
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x0013e0`, `0x001660`, `0x001958` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x001438`, `0x0014b0`, `0x00151c`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x548ec2`, `0x62e434`
 - **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

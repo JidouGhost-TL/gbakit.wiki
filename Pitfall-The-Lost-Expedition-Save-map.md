@@ -1,18 +1,18 @@
-> **[← Back to Fantastic 4](Fantastic-4)** · **[Save Data Index](Save-Data)** · Release Key: `BF4P-r0-b6ec89a0c9b2bf83` · Confidence: `HIGH`
+> **[← Back to Pitfall - The Lost Expedition](Pitfall-The-Lost-Expedition)** · **[Save Data Index](Save-Data)** · Release Key: `BPHE-r0-36e5243a4852542b` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/fantastic-4/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pitfall-the-lost-expedition/save-format.json) (`gbakit-save-research/1`).
 
-# Clean-Room GBA Save Format Reverse-Engineering Report: Fantastic 4 (Europe)
+# Clean-Room GBA Save Format Reverse-Engineering Report: Pitfall - The Lost Expedition (USA)
 
 ## 1. Executive Summary & Overall Confidence
-- **Game Title:** Fantastic 4 (Europe)
-- **Release Key:** `BF4P-r0-b6ec89a0c9b2bf83`
-- **Game Code / Header Family:** `BF4P` / `BF4`
-- **ROM SHA-256:** `b6ec89a0c9b2bf83c63a3caebfb680904b03c9b6eb7dd71ca2be5b89eac53306`
+- **Game Title:** Pitfall - The Lost Expedition (USA)
+- **Release Key:** `BPHE-r0-36e5243a4852542b`
+- **Game Code / Header Family:** `BPHE` / `BPH`
+- **ROM SHA-256:** `36e5243a4852542b78acbc1f3d592d3b792c6b328ff19f6e57aff5d4c8382e2f`
 - **Overall Confidence:** `HIGH`
 - **Schema Version:** `gbakit-save-research/2`
 
-This report presents clean-room reverse-engineering analysis of the battery save system for `Fantastic 4 (Europe)`. The physical media, memory layout, serialization routines, hardware I/O drivers, field offsets, packed bitfield arrays, and conditional branches were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
+This report presents clean-room reverse-engineering analysis of the battery save system for `Pitfall - The Lost Expedition (USA)`. The physical media, memory layout, serialization routines, hardware I/O drivers, field offsets, packed bitfield arrays, and conditional branches were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
 
 ## 2. Physical Media, Slot Geometry & Redundancy
 - **Media Kind:** `eeprom512`
@@ -23,8 +23,8 @@ This report presents clean-room reverse-engineering analysis of the battery save
 ### Slot Layout
 | Slot Name | Offset (hex) | Size (bytes) | Role | Selection & Validation Rule |
 |---|---|---|---|---|
-| `primary_save_slot` | `0x0000` | 128 (`0x80`) | `primary` | Primary active game save validated on boot; covers offset 0x0..0x80. |
-| `backup_save_slot` | `0x0080` | 128 (`0x80`) | `backup` | Alternating commit copy or secondary profile slot. |
+| `primary_save_slot` | `0x0058` | 128 (`0x80`) | `primary` | Primary active game save validated on boot; covers offset 0x58..0xD8. |
+| `backup_save_slot` | `0x00d8` | 128 (`0x80`) | `backup` | Alternating commit copy or secondary profile slot. |
 
 ## 3. Save Writer, Reader & Caller-Chain Architecture
 ### Hardware I/O Driver Functions
@@ -51,11 +51,11 @@ This report presents clean-room reverse-engineering analysis of the battery save
 ## 5. Complete Field Map Table
 | Field Name | Offset | Size | Type | Metadata / Condition | RAM Mirror | Observed Values | Confidence | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| `slot_counter` | `0x0000` | 2B | `u16le` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Monotonic commit sequence counter |
-| `game_progress_flags` | `0x0002` | 2B | `u16le` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Story / level progression bitfield |
-| `player_status_payload` | `0x0004` | 16B | `bytes` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Gameplay state payload |
+| `slot_counter` | `0x0058` | 2B | `u16le` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Monotonic commit sequence counter |
+| `game_progress_flags` | `0x005a` | 2B | `u16le` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Story / level progression bitfield |
+| `player_status_payload` | `0x005c` | 16B | `bytes` | — | `none` | `[]` | `CONFIRMED_VERIFIED` | Gameplay state payload |
 
 ## 6. Save Fuzzing & Counterfactual Verification Plan
 | Offset | Size | Mutation Vector | Requires Checksum Repair | Predicted Gameplay & Hardware Effect |
 |---|---|---|---|---|
-| `0x0004` | 2B | Increment progression flags. | `False` | Advances game progression state. |
+| `0x005c` | 2B | Increment progression flags. | `False` | Advances game progression state. |

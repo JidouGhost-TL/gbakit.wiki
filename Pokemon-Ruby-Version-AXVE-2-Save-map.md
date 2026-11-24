@@ -1,6 +1,6 @@
-> **[← Back to Pokemon - Ruby Version](Pokemon-Ruby-Version-AXVE)** · **[Save Data Index](Save-Data)** · Release Key: `AXVE-r0-53d591215de2cab8` · Confidence: `HIGH`
+> **[← Back to Pokemon - Ruby Version](Pokemon-Ruby-Version-AXVE-2)** · **[Save Data Index](Save-Data)** · Release Key: `AXVE-r0-53d591215de2cab8` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pokemon-ruby-version-axve/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pokemon-ruby-version-axve-2/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Pokemon - Ruby Version (USA, Europe)
 

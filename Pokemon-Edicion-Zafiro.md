@@ -1,16 +1,16 @@
 # Pokemon - Edicion Zafiro
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXPS-r0-23f26d9858944b86.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXPS-r1-6b91637f07b902cf.html)**
 
-- **Full Release Title:** Pokemon - Edicion Zafiro (Spain)
+- **Full Release Title:** Pokemon - Edicion Zafiro (Spain) (Rev 1)
 - **Game Code / Family:** `AXPS` / `AXP`
-- **Release Key:** `AXPS-r0-23f26d9858944b86`
+- **Release Key:** `AXPS-r1-6b91637f07b902cf`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 
 ## Screenshots
 
-![Boot](screenshots/AXPS-r0-23f26d9858944b86-boot.png)
+![Boot](screenshots/AXPS-r1-6b91637f07b902cf-boot.png)
 
 ## Cartridge Hardware & Physical Peripherals
 
