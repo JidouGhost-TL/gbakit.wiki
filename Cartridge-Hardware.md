@@ -88,8 +88,8 @@ Used in *WarioWare: Twisted! / Mawaru - Made in Wario* (`RZW`).
 | Title | Code | Family | Hardware Capabilities | Bus / Registers | Evidence / Notes |
 | --- | --- | --- | --- | --- | --- |
 | `91402c881595a39b` | `—` | `UNK` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
-| [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand-U3IP) | `U3IP` | `U3I` | ⏰ Real-Time Clock (RTC), ☀️ Solar Sensor | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` · Photodiode ADC on GPIO bit 3 |
-| [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand) | `U3IE` | `U3I` | ⏰ Real-Time Clock (RTC), ☀️ Solar Sensor | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` · Photodiode ADC on GPIO bit 3 |
+| [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand) | `U3IP` | `U3I` | ⏰ Real-Time Clock (RTC), ☀️ Solar Sensor | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` · Photodiode ADC on GPIO bit 3 |
+| [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand-U3IE) | `U3IE` | `U3I` | ⏰ Real-Time Clock (RTC), ☀️ Solar Sensor | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` · Photodiode ADC on GPIO bit 3 |
 | [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand-A3IJ) | `A3IJ` | `A3I` | ⏰ Real-Time Clock (RTC), ☀️ Solar Sensor | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` · Photodiode ADC on GPIO bit 3 |
 | [Boktai 2 - Solar Boy Django](Boktai-2-Solar-Boy-Django-U32P) | `U32P` | `U32` | ⏰ Real-Time Clock (RTC), ☀️ Solar Sensor | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` · Photodiode ADC on GPIO bit 3 |
 | [Boktai 2 - Solar Boy Django](Boktai-2-Solar-Boy-Django) | `U32E` | `U32` | ⏰ Real-Time Clock (RTC), ☀️ Solar Sensor | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` · Photodiode ADC on GPIO bit 3 |
@@ -103,40 +103,40 @@ Used in *WarioWare: Twisted! / Mawaru - Made in Wario* (`RZW`).
 | [Mawaru - Made in Wario](Mawaru-Made-in-Wario) | `RZWJ` | `RZW` | 📳 Rumble Motor, 🎯 Tilt / Gyro Sensor | `0x080000C4`, `0x080000C6`, `0x080000C8` | Cartridge vibration motor (GPIO bit 3) · NEC/TOKIN piezo gyro + AD7466 ADC |
 | [Pocket Monsters - Emerald](Pocket-Monsters-Emerald) | `BPEJ` | `BPE` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pocket Monsters - Ruby](Pocket-Monsters-Ruby-AXVJ-2) | `AXVJ` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
-| [Pocket Monsters - Ruby](Pocket-Monsters-Ruby-AXVJ) | `AXVJ` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pocket Monsters - Ruby](Pocket-Monsters-Ruby) | `AXVJ` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
-| [Pocket Monsters - Sapphire](Pocket-Monsters-Sapphire) | `AXPJ` | `AXP` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
-| [Pocket Monsters - Sapphire](Pocket-Monsters-Sapphire-AXPJ) | `AXPJ` | `AXP` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
+| [Pocket Monsters - Ruby](Pocket-Monsters-Ruby-AXVJ) | `AXVJ` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pocket Monsters - Sapphire](Pocket-Monsters-Sapphire-AXPJ-2) | `AXPJ` | `AXP` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
+| [Pocket Monsters - Sapphire](Pocket-Monsters-Sapphire-AXPJ) | `AXPJ` | `AXP` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
+| [Pocket Monsters - Sapphire](Pocket-Monsters-Sapphire) | `AXPJ` | `AXP` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - 10th Anniversary Distribution](Pokemon-10th-Anniversary-Distribution-BUUJ-2) | `BUUJ` | `BUU` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - 10th Anniversary Distribution](Pokemon-10th-Anniversary-Distribution-BUUJ-4) | `BUUJ` | `BUU` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
-| [Pokemon - 10th Anniversary Distribution](Pokemon-10th-Anniversary-Distribution-BUUJ-3) | `BUUJ` | `BUU` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - 10th Anniversary Distribution](Pokemon-10th-Anniversary-Distribution) | `BUUJ` | `BUU` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
+| [Pokemon - 10th Anniversary Distribution](Pokemon-10th-Anniversary-Distribution-BUUJ-3) | `BUUJ` | `BUU` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - 10th Anniversary Distribution](Pokemon-10th-Anniversary-Distribution-BUUJ) | `BUUJ` | `BUU` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
-| [Pokemon - Aura Mew Distribution](Pokemon-Aura-Mew-Distribution-BUUJ) | `BUUJ` | `BUU` | ⏰ Real-Time Clock (RTC) | — | — |
 | [Pokemon - Aura Mew Distribution](Pokemon-Aura-Mew-Distribution-BUUJ-4) | `BUUJ` | `BUU` | ⏰ Real-Time Clock (RTC) | — | — |
-| [Pokemon - Aura Mew Distribution](Pokemon-Aura-Mew-Distribution-BUUJ-2) | `BUUJ` | `BUU` | ⏰ Real-Time Clock (RTC) | — | — |
-| [Pokemon - Aura Mew Distribution](Pokemon-Aura-Mew-Distribution) | `BUUJ` | `BUU` | ⏰ Real-Time Clock (RTC) | — | — |
+| [Pokemon - Aura Mew Distribution](Pokemon-Aura-Mew-Distribution-BUUJ) | `BUUJ` | `BUU` | ⏰ Real-Time Clock (RTC) | — | — |
 | [Pokemon - Aura Mew Distribution](Pokemon-Aura-Mew-Distribution-BUUJ-3) | `BUUJ` | `BUU` | ⏰ Real-Time Clock (RTC) | — | — |
+| [Pokemon - Aura Mew Distribution](Pokemon-Aura-Mew-Distribution) | `BUUJ` | `BUU` | ⏰ Real-Time Clock (RTC) | — | — |
+| [Pokemon - Aura Mew Distribution](Pokemon-Aura-Mew-Distribution-BUUJ-2) | `BUUJ` | `BUU` | ⏰ Real-Time Clock (RTC) | — | — |
 | [Pokemon - Aurora Ticket Distribution](Pokemon-Aurora-Ticket-Distribution) | `JPAJ` | `JPA` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Doel Deoxys Distribution](Pokemon-Doel-Deoxys-Distribution) | `BUUJ` | `BUU` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Edicion Esmeralda](Pokemon-Edicion-Esmeralda) | `BPES` | `BPE` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
-| [Pokemon - Edicion Rubi](Pokemon-Edicion-Rubi) | `AXVS` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Edicion Rubi](Pokemon-Edicion-Rubi-AXVS) | `AXVS` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
+| [Pokemon - Edicion Rubi](Pokemon-Edicion-Rubi) | `AXVS` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Edicion Zafiro](Pokemon-Edicion-Zafiro-AXPS) | `AXPS` | `AXP` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Edicion Zafiro](Pokemon-Edicion-Zafiro) | `AXPS` | `AXP` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Emerald Version](Pokemon-Emerald-Version) | `BPEE` | `BPE` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
-| [Pokemon - Rubin-Edition](Pokemon-Rubin-Edition) | `AXVD` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
-| [Pokemon - Rubin-Edition](Pokemon-Rubin-Edition-AXVD-2) | `AXVD` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Rubin-Edition](Pokemon-Rubin-Edition-AXVD) | `AXVD` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
+| [Pokemon - Rubin-Edition](Pokemon-Rubin-Edition-AXVD-2) | `AXVD` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
+| [Pokemon - Rubin-Edition](Pokemon-Rubin-Edition) | `AXVD` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Ruby Version](Pokemon-Ruby-Version-AXVE) | `AXVE` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
-| [Pokemon - Ruby Version](Pokemon-Ruby-Version) | `AXVE` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Ruby Version](Pokemon-Ruby-Version-AXVE-2) | `AXVE` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
+| [Pokemon - Ruby Version](Pokemon-Ruby-Version) | `AXVE` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Saphir-Edition](Pokemon-Saphir-Edition-AXPD) | `AXPD` | `AXP` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Saphir-Edition](Pokemon-Saphir-Edition) | `AXPD` | `AXP` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
+| [Pokemon - Sapphire Version](Pokemon-Sapphire-Version-AXPE) | `AXPE` | `AXP` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Sapphire Version](Pokemon-Sapphire-Version) | `AXPE` | `AXP` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Sapphire Version](Pokemon-Sapphire-Version-AXPE-2) | `AXPE` | `AXP` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
-| [Pokemon - Sapphire Version](Pokemon-Sapphire-Version-AXPE) | `AXPE` | `AXP` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Smaragd-Edition](Pokemon-Smaragd-Edition) | `BPED` | `BPE` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Version Emeraude](Pokemon-Version-Emeraude) | `BPEF` | `BPE` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Version Rubis](Pokemon-Version-Rubis-AXVF) | `AXVF` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
@@ -146,18 +146,18 @@ Used in *WarioWare: Twisted! / Mawaru - Made in Wario* (`RZW`).
 | [Pokemon - Versione Rubino](Pokemon-Versione-Rubino) | `AXVI` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Versione Rubino](Pokemon-Versione-Rubino-AXVI) | `AXVI` | `AXV` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Versione Smeraldo](Pokemon-Versione-Smeraldo) | `BPEI` | `BPE` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
-| [Pokemon - Versione Zaffiro](Pokemon-Versione-Zaffiro) | `AXPI` | `AXP` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon - Versione Zaffiro](Pokemon-Versione-Zaffiro-AXPI) | `AXPI` | `AXP` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
+| [Pokemon - Versione Zaffiro](Pokemon-Versione-Zaffiro) | `AXPI` | `AXP` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire-BPPP) | `BPPP` | `BPP` | 📳 Rumble Motor | `0x04000134` | Game Boy Player Joybus rumble (RCNT 0xC000) |
 | [Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire) | `BPPJ` | `BPP` | 📳 Rumble Motor | `0x04000134` | Game Boy Player Joybus rumble (RCNT 0xC000) |
 | [Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire-BPPJ) | `BPPJ` | `BPP` | 📳 Rumble Motor | `0x04000134` | Game Boy Player Joybus rumble (RCNT 0xC000) |
 | [Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire-BPPE) | `BPPE` | `BPP` | 📳 Rumble Motor | `0x04000134` | Game Boy Player Joybus rumble (RCNT 0xC000) |
-| [Rockman EXE 4.5 - Real Operation](Rockman-EXE-4-5-Real-Operation-BR4J) | `BR4J` | `BR4` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Rockman EXE 4.5 - Real Operation](Rockman-EXE-4-5-Real-Operation) | `BR4J` | `BR4` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
+| [Rockman EXE 4.5 - Real Operation](Rockman-EXE-4-5-Real-Operation-BR4J) | `BR4J` | `BR4` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Screw Breaker - Goushin DoriRureRo](Screw-Breaker-Goushin-DoriRureRo) | `V49J` | `V49` | 📳 Rumble Motor | `0x080000C4`, `0x080000C6` | Cartridge vibration motor (GPIO bit 3) |
 | [Sennen Kazoku](Sennen-Kazoku) | `BKAJ` | `BKA` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
-| [Sennen Kazoku](Sennen-Kazoku-BKAJ) | `BKAJ` | `BKA` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Sennen Kazoku](Sennen-Kazoku-BKAJ-2) | `BKAJ` | `BKA` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
+| [Sennen Kazoku](Sennen-Kazoku-BKAJ) | `BKAJ` | `BKA` | ⏰ Real-Time Clock (RTC) | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` |
 | [Shin Bokura no Taiyou - Gyakushuu no Sabata](Shin-Bokura-no-Taiyou-Gyakushuu-no-Sabata) | `U33J` | `U33` | ⏰ Real-Time Clock (RTC), ☀️ Solar Sensor | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` · Photodiode ADC on GPIO bit 3 |
 | [WarioWare - Twisted!](WarioWare-Twisted) | `RZWE` | `RZW` | 📳 Rumble Motor, 🎯 Tilt / Gyro Sensor | `0x080000C4`, `0x080000C6`, `0x080000C8` | Cartridge vibration motor (GPIO bit 3) · NEC/TOKIN piezo gyro + AD7466 ADC |
 | [Yoshi no Banyuuinryoku](Yoshi-no-Banyuuinryoku) | `KYGJ` | `KYG` | 🎯 Tilt / Gyro Sensor | `0x0E008000`, `0x0E008100`, `0x0E008200`, `0x0E008300`, `0x0E008400`, `0x0E008500` | ROHM BU3668K 12-bit accelerometer |

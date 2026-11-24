@@ -1,31 +1,12 @@
 # Megaman - Battle Network 5 - Team Protoman
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRBE-r0-de013102a3e0c9cb.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRBP-r0-0daf07681f2f2cf4.html)**
 
-- **Full Release Title:** Megaman - Battle Network 5 - Team Protoman (USA) (Virtual Console)
-- **Game Code / Family:** `BRBE` / `BRB`
-- **Release Key:** `BRBE-r0-de013102a3e0c9cb`
+- **Full Release Title:** Megaman - Battle Network 5 - Team Protoman (Europe) (Virtual Console)
+- **Game Code / Family:** `BRBP` / `BRB`
+- **Release Key:** `BRBP-r0-0daf07681f2f2cf4`
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `SRAM 256K`
-
-## Verified Button-Combo Cheat
-
-Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
-
-- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x0813474c)
-- **Button Sequence:** `A, B, SELECT, START, LEFT, RIGHT, UP, DOWN, L, R`
-- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
-- **Target RAM Address:** `0x03003151` · **ROM Table Address:** `0x0813474c`
-- **Frame-Accurate Timing:** `boot=540f`, `hold=6f`, `release=6f`, `settle=60f`
-- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique 240x160 framebuffer and RAM/VRAM state transition distinct from control, wrong, and reversed inputs
-
-```sh
-gbakit cheat verify BRBE
-```
-
-| Before (Control) | After (Cheat Reaction) |
-| :---: | :---: |
-| ![Before (Control)](screenshots/cheats/BRBE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/BRBE_reaction.png) |
 
 ## Communication & Multiplayer Capabilities
 

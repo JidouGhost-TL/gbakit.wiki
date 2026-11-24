@@ -13,10 +13,11 @@
   - [GameCube Joybus Protocol (894)](GameCube-Joybus)
 - **[Save Data (531 Mapped)](Save-Data)**
 - **[Common Data Formats](Common-Data-Formats)**
+- **[Text, Fonts &amp; Scene Formats (1,698 Families)](Text-and-Scene-Formats)**
 - **[Engine &amp; SDK Communities (91)](Engine-SDK-Communities)**
 - **[Hardware MMIO](Ghidra-Hardware-MMIO)**
 
 ---
 - **[Full 3,409-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 
-*Updated 2026-11-24 15:56 UTC*
+*Updated 2026-11-24 16:33 UTC*

@@ -1,43 +1,26 @@
 # Aladdin
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BADE-r0-8faf7635d203fde1.html)** · **[Save Format Map](Aladdin-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BADP-r0-f42b1216b27bc47f.html)** · **[Save Format Map](Aladdin-Save-map)**
 
-- **Full Release Title:** Aladdin (USA) (En,Fr,De,Es)
-- **Game Code / Family:** `BADE` / `BAD`
-- **Release Key:** `BADE-r0-8faf7635d203fde1`
+- **Full Release Title:** Aladdin (Europe) (En,Fr,De,Es)
+- **Game Code / Family:** `BADP` / `BAD`
+- **Release Key:** `BADP-r0-f42b1216b27bc47f`
 - **Engine / SDK Community:** `comm-076`
-- **Battery Save Media:** `None / unknown`
+- **Battery Save Media:** `EEPROM 4K`
 
-## Verified Button-Combo Cheat
+## Screenshots
 
-Zero-patch retail controller cheat (Wave 2), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
-
-- **Effect:** Stage Skip Combo / Unlimited Apples
-- **Button Sequence:** `A, LEFT, UP, DOWN, B, START, LEFT, DOWN`
-- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
-- **Target RAM Address:** `0x02000000`
-- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
-- **Activation Indicator:** Genie chime sound and stage skips immediately to next area
-
-```sh
-gbakit cheat verify BADE
-```
-
-| Before (Control) | After (Cheat Reaction) |
-| :---: | :---: |
-| ![Before (Control)](screenshots/cheats/BADE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/BADE_reaction.png) |
+![Boot](screenshots/BADP-r0-f42b1216b27bc47f-boot.png) ![Loaded](screenshots/BADP-r0-f42b1216b27bc47f-loaded.png)
 
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Aladdin Save Map](Aladdin-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (512 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/aladdin/aladdin.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/aladdin/save-format.json)
-- **Confidence:** `HIGH`
-- **Mapped Fields:** `5` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
-
-## Assets, Graphics & Audio
-
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V122`
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `15` · **Caller Chains:** `7` · **Python-Verified Checksums:** `1`
+- **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
 
 ## Communication & Multiplayer Capabilities
 

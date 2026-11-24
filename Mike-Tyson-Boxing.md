@@ -1,16 +1,16 @@
 # Mike Tyson Boxing
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AM6E-r0-758f03f068830972.html)** · **[Save Format Map](Mike-Tyson-Boxing-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AM9P-r0-3eb6ab522d41891c.html)** · **[Save Format Map](Mike-Tyson-Boxing-Save-map)**
 
-- **Full Release Title:** Mike Tyson Boxing (USA) (En,Fr,De,Es,It)
-- **Game Code / Family:** `AM6E` / `AM6`
-- **Release Key:** `AM6E-r0-758f03f068830972`
+- **Full Release Title:** Mike Tyson Boxing (Europe) (En,Fr,De,Es,It)
+- **Game Code / Family:** `AM9P` / `AM9`
+- **Release Key:** `AM9P-r0-3eb6ab522d41891c`
 - **Engine / SDK Community:** `comm-008`
 - **Battery Save Media:** `EEPROM 4K`
 
 ## Screenshots
 
-![Boot](screenshots/AM6E-r0-758f03f068830972-boot.png) ![Loaded](screenshots/AM6E-r0-758f03f068830972-loaded.png)
+![Boot](screenshots/AM9P-r0-3eb6ab522d41891c-boot.png) ![Loaded](screenshots/AM9P-r0-3eb6ab522d41891c-loaded.png)
 
 ## Battery Save Format
 

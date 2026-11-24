@@ -1,21 +1,21 @@
 # Boktai - The Sun Is in Your Hand
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/U3IE-r0-aad4eaf0b3ab9f80.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/U3IP-r0-214285b09200848d.html)**
 
-- **Full Release Title:** Boktai - The Sun Is in Your Hand (USA)
-- **Game Code / Family:** `U3IE` / `U3I`
-- **Release Key:** `U3IE-r0-aad4eaf0b3ab9f80`
+- **Full Release Title:** Boktai - The Sun Is in Your Hand (Europe) (En,Fr,De,Es,It)
+- **Game Code / Family:** `U3IP` / `U3I`
+- **Release Key:** `U3IP-r0-214285b09200848d`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 
 ## Screenshots
 
-![Boot](screenshots/U3IE-r0-aad4eaf0b3ab9f80-boot.png)
+![Boot](screenshots/U3IP-r0-214285b09200848d-boot.png)
 
 ## Cartridge Hardware & Physical Peripherals
 
 - **Physical Peripherals:** ⏰ Real-Time Clock (RTC), ☀️ Solar Sensor
-- **RTC SDK Signature:** `SIIRTC_V001` at offset `0x58458c`
+- **RTC SDK Signature:** `SIIRTC_V001` at offset `0x562c10`
 - **Cartridge GPIO Register:** `0x080000C4` (`GPIO_PORT_DIRECTION`) · `4` load references in code
 - **Cartridge GPIO Register:** `0x080000C6` (`GPIO_PORT_DATA`) · `4` load references in code
 - **Cartridge GPIO Register:** `0x080000C8` (`GPIO_PORT_CONTROL`) · `4` load references in code
@@ -25,7 +25,7 @@
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
-- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x1cce7c`, `0x1ccf4c`, `0x1ccfa8` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x1cd048`, `0x1cdaa4`
-- **GameCube Joybus:** RCNT mode literal `0x0000c304` (`0xC000` mode) at offset `0x1d0880`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x1f05a8`, `0x22d134`, `0x2a69f4`, `0x2bb3ec`
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x1c7b44`, `0x1c7c14`, `0x1c7c70` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x1c7d10`, `0x1c876c`
+- **GameCube Joybus:** RCNT mode literal `0x0000c304` (`0xC000` mode) at offset `0x1cb518`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x1eb2a8`, `0x227e34`, `0x2a16f4`, `0x2b60ec`
 - **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

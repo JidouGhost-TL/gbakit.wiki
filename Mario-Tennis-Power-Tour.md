@@ -1,16 +1,21 @@
 # Mario Tennis - Power Tour
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BTME-r0-b7d084b43a917bf7.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BTME-r0-bffa41f7ca1bd0c2.html)** · **[Save Format Map](Mario-Tennis-Power-Tour-Save-map)**
 
-- **Full Release Title:** Mario Tennis - Power Tour (USA) (En,Fr,De,Es,It) (Virtual Console)
+- **Full Release Title:** Mario Tennis - Power Tour (USA, Australia) (En,Fr,De,Es,It)
 - **Game Code / Family:** `BTME` / `BTM`
-- **Release Key:** `BTME-r0-b7d084b43a917bf7`
+- **Release Key:** `BTME-r0-bffa41f7ca1bd0c2`
 - **Engine / SDK Community:** `comm-046`
 - **Battery Save Media:** `SRAM 256K`
 
-## Assets, Graphics & Audio
+## Battery Save Format
 
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `1` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_V113`
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Mario Tennis - Power Tour Save Map](Mario-Tennis-Power-Tour-Save-map)**.
+
+- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/mario-tennis-power-tour/mario-tennis-power-tour.sav)
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/mario-tennis-power-tour/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `4` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
 ## Communication & Multiplayer Capabilities
 

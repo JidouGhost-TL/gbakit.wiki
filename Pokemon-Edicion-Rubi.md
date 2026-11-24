@@ -1,10 +1,10 @@
 # Pokemon - Edicion Rubi
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXVS-r0-b03c3d0230889a40.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXVS-r1-0db39958c19abced.html)**
 
-- **Full Release Title:** Pokemon - Edicion Rubi (Spain)
+- **Full Release Title:** Pokemon - Edicion Rubi (Spain) (Rev 1)
 - **Game Code / Family:** `AXVS` / `AXV`
-- **Release Key:** `AXVS-r0-b03c3d0230889a40`
+- **Release Key:** `AXVS-r1-0db39958c19abced`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 

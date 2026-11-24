@@ -61,6 +61,33 @@ gbakit gfx replace path/to/game.gba --offset 0x12340 --image sprite.png -o modde
 gbakit gfx tile4 path/to/vram.bin --offset 0x0 --palette 0x10000 -o tile.ppm
 ```
 
+### Text, Charmaps (`.tbl`) & VWF Font Sheets (`gbakit text`)
+```sh
+# List built-in charmaps (ascii, pokemon-gen3-en, shift-jis) and scan pointer tables:
+gbakit text tables [--json]
+gbakit text scan path/to/game.gba --table pokemon-gen3-en [--min-entries 10] [--json]
+
+# Extract or replace strings in-place or via 0xFF free-space relocation + pointer patching:
+gbakit text extract path/to/game.gba --offset 0x1C582D --table pokemon-gen3-en [--json]
+gbakit text replace path/to/game.gba --offset 0x1C582D --table pokemon-gen3-en --text "Custom text!" --allow-relocate -o modded.gba [--json]
+
+# Dump or re-inject 1bpp/2bpp bitmap/VWF font sheets as PNG/PPM:
+gbakit text font-dump    path/to/game.gba --offset 0x200000 --count 128 --width 8 --height 16 --bpp 2 -o font.png
+gbakit text font-replace path/to/game.gba --offset 0x200000 --image font.png --count 128 --width 8 --height 16 --bpp 2 -o modded.gba
+```
+
+### Live `libmgba` Modding Write-Back Proof
+Every write-back pipeline (`gfx replace`, `audio replace`, `text replace`) is verified end-to-end by modifying retail ROMs and booting them in headless `libmgba.so.0.10`:
+
+| Pipeline & Title | Operation | Before | After |
+| --- | --- | :---: | :---: |
+| **`gbakit gfx replace`** — *Pokémon FireRed* (`BPRE`) | In-place `lz77-vram` 8bpp BG0 logo (`0xEAB8C4`) | ![FireRed Before](images/modding/bpre_before.png) | ![FireRed After](images/modding/bpre_after.png) |
+| **`gbakit gfx replace`** — *Advance Wars* (`AWRE`) | Relocated `lz77-vram` 4bpp OBJ logo (`0x1374A8 -> 0x3F7B80`, 1 ptr patched) | ![Advance Wars Before](images/modding/awre_before.png) | ![Advance Wars After](images/modding/awre_after.png) |
+| **`gbakit gfx replace`** — *Metroid: Zero Mission* (`BMXE`) | Relocated `lz77-vram` 4bpp OBJ icons (`0x45C0F4 -> 0x760D38`, 2 ptrs patched) | ![Metroid ZM Before](images/modding/bmxe_before.png) | ![Metroid ZM After](images/modding/bmxe_after.png) |
+| **`gbakit text replace`** — *Pokémon FireRed* (`BPRE`) | Relocated `pokemon-gen3-en` VWF string (`0x1C582D -> 0x456734`, 1 ptr patched) | ![FireRed Text Before](images/modding/bpre_text_before.png) | ![FireRed Text After](images/modding/bpre_text_after.png) |
+
+`gbakit audio replace` is also live-verified in `libmgba.so.0.10` on *Pokémon FireRed* (`BPRE`, M4A `WaveData` `0x4A741C`, both in-place and relocated with 23 voicegroup pointers patched, `56.28%` / `48.39%` live DirectSound stereo PCM diff over 600 frames).
+
 ### Debug Menu Micro-Patches & Unified IPS / UPS / BPS Patching (`gbakit patch`)
 [`gba-patches`](Debug-Menus) embeds **82 clean-room verified `.ips` debug-menu micro-patches** (Waves 1–12) plus unified IPS, UPS, and BPS patching:
 ```sh
