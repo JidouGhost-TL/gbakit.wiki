@@ -1,16 +1,16 @@
 # Sonic Advance
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/ASOJ-r0-017573e07c55da4b.html)** · **[Save Format Map](Sonic-Advance-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/ASOP-r0-a57c8c1a3e19a65b.html)** · **[Save Format Map](Sonic-Advance-Save-map)**
 
-- **Full Release Title:** Sonic Advance (Japan) (En,Ja)
-- **Game Code / Family:** `ASOJ` / `ASO`
-- **Release Key:** `ASOJ-r0-017573e07c55da4b`
+- **Full Release Title:** Sonic Advance (Europe) (En,Ja,Fr,De,Es)
+- **Game Code / Family:** `ASOP` / `ASO`
+- **Release Key:** `ASOP-r0-a57c8c1a3e19a65b`
 - **Engine / SDK Community:** `comm-016`
 - **Battery Save Media:** `Flash 512K`
 
 ## Screenshots
 
-![Boot](screenshots/ASOJ-r0-017573e07c55da4b-boot.png) ![Loaded](screenshots/ASOJ-r0-017573e07c55da4b-loaded.png)
+![Boot](screenshots/ASOP-r0-a57c8c1a3e19a65b-boot.png) ![Loaded](screenshots/ASOP-r0-a57c8c1a3e19a65b-loaded.png)
 
 ## Battery Save Format
 
@@ -19,11 +19,12 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Save File:** [Download `.sav` (65,536 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/sonic-advance/sonic-advance.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/sonic-advance/save-format.json)
 - **Confidence:** `MEDIUM`
-- **Mapped Fields:** `14` · **Caller Chains:** `3` · **Python-Verified Checksums:** `1`
+- **Mapped Fields:** `14` · **Caller Chains:** `4` · **Python-Verified Checksums:** `1`
+- **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
 
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
 - **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x006d74`, `0x007100`, `0x007180` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x00727c`, `0x0072e0`, `0x007350`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0997fe`, `0x41c636`, `0x4a6a50`, `0x57fe92`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x099aee`, `0x42034e`, `0x586f8e`, `0x5a424e`
 - **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

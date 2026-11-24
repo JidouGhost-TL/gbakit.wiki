@@ -1,21 +1,21 @@
 # Zoku Bokura no Taiyou - Taiyou Shounen Django
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/U32J-r0-dbdd96dc07d23f12.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/U32J-r1-65856f9d2eff795a.html)**
 
-- **Full Release Title:** Zoku Bokura no Taiyou - Taiyou Shounen Django (Japan)
+- **Full Release Title:** Zoku Bokura no Taiyou - Taiyou Shounen Django (Japan) (Rev 1)
 - **Game Code / Family:** `U32J` / `U32`
-- **Release Key:** `U32J-r0-dbdd96dc07d23f12`
+- **Release Key:** `U32J-r1-65856f9d2eff795a`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 
 ## Screenshots
 
-![Boot](screenshots/U32J-r0-dbdd96dc07d23f12-boot.png)
+![Boot](screenshots/U32J-r1-65856f9d2eff795a-boot.png)
 
 ## Cartridge Hardware & Physical Peripherals
 
 - **Physical Peripherals:** ⏰ Real-Time Clock (RTC), ☀️ Solar Sensor
-- **RTC SDK Signature:** `SIIRTC_V001` at offset `0x5a8ac4`
+- **RTC SDK Signature:** `SIIRTC_V001` at offset `0x5a8b70`
 - **Cartridge GPIO Register:** `0x080000C4` (`GPIO_PORT_DIRECTION`) · `4` load references in code
 - **Cartridge GPIO Register:** `0x080000C6` (`GPIO_PORT_DATA`) · `4` load references in code
 - **Cartridge GPIO Register:** `0x080000C8` (`GPIO_PORT_CONTROL`) · `4` load references in code
@@ -25,11 +25,11 @@
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
-- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x237a54`, `0x237b24`, `0x237b80` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x237c20`, `0x23866c`, `0x2481e8`
-- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x7b0d40`
-- **GameCube Joybus:** RCNT mode literal `0x0000c304` (`0xC000` mode) at offset `0x23d1c8`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU_V1024` at offset `0x5a8a54`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x5a8a60`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x5a8a6c`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x262454`, `0x29ee80`, `0x3122e0`, `0x326cd8` · SDK signatures: `MBOOT` at `0x5a8a64`
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x237b00`, `0x237bd0`, `0x237c2c` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x237ccc`, `0x238718`, `0x248294`
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x7b0dec`
+- **GameCube Joybus:** RCNT mode literal `0x0000c304` (`0xC000` mode) at offset `0x23d274`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU_V1024` at offset `0x5a8b00`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x5a8b0c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x5a8b18`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x262500`, `0x29ef2c`, `0x31238c`, `0x326d84` · SDK signatures: `MBOOT` at `0x5a8b10`
 - **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

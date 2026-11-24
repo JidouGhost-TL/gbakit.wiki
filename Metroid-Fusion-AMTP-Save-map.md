@@ -1,8 +1,8 @@
-> **[← Back to Metroid Fusion](Metroid-Fusion)** · **[Save Data Index](Save-Data)** · Release Key: `AMTP-r0-a024ef6fa8ff1944` · Confidence: `LOW`
+> **[← Back to Metroid Fusion](Metroid-Fusion-AMTP)** · **[Save Data Index](Save-Data)** · Release Key: `AMTP-r0-a024ef6fa8ff1944` · Confidence: `LOW`
 
-**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/metroid-fusion/metroid-fusion.sav) — raw battery-save dump captured from clean-room emulation.
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/metroid-fusion-amtp/metroid-fusion-amtp.sav) — raw battery-save dump captured from clean-room emulation.
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/metroid-fusion/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/metroid-fusion-amtp/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room Save Format Report — Metroid Fusion (Europe) (En,Fr,De,Es,It)
 

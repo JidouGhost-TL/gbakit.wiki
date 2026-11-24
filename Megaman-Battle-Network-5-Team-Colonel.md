@@ -1,20 +1,12 @@
 # Megaman - Battle Network 5 - Team Colonel
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRKE-r0-7df7cf6ac0236351.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRKP-r0-4ade0c4ebcf2d3f2.html)**
 
-- **Full Release Title:** Megaman - Battle Network 5 - Team Colonel (USA) (Virtual Console)
-- **Game Code / Family:** `BRKE` / `BRK`
-- **Release Key:** `BRKE-r0-7df7cf6ac0236351`
+- **Full Release Title:** Megaman - Battle Network 5 - Team Colonel (Europe) (Virtual Console)
+- **Game Code / Family:** `BRKP` / `BRK`
+- **Release Key:** `BRKP-r0-4ade0c4ebcf2d3f2`
 - **Engine / SDK Community:** `comm-001`
-- **Battery Save Media:** `SRAM 256K`
-
-## Screenshots
-
-![Boot](screenshots/BRKE-r0-7df7cf6ac0236351-boot.png)
-
-## Assets, Graphics & Audio
-
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `1184` · RLE (`0x30`): `0` · Compressed Pointer Tables: `2` · SDK Save Tags: `SRAM_V113`
+- **Battery Save Media:** `None / unknown`
 
 ## Communication & Multiplayer Capabilities
 

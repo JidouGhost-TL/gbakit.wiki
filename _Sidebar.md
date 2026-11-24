@@ -5,6 +5,7 @@
 - **[Architecture (`gbakit` + `formatkit`)](Architecture)**
 - **[Audio Engines (10 Engines)](Audio-Engines)**
 - **[Debug Menus (82 Patches)](Debug-Menus)**
+- **[Non-Retail Cartridges (357 ROMs)](Non-Retail-Cartridges)**
 - **[Cartridge Hardware &amp; Physical Sensors (78)](Cartridge-Hardware)**
 - **[Link Cable &amp; Multiplayer (3082)](Link-Multiplayer)**
   - [Nintendo Wireless Adapter RFU (123)](Wireless-Adapter-RFU)
@@ -15,6 +16,6 @@
 - **[Hardware MMIO](Ghidra-Hardware-MMIO)**
 
 ---
-- **[Full 3,377-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
+- **[Full 3,409-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 
-*Updated 2026-11-24 01:42 UTC*
+*Updated 2026-11-24 03:11 UTC*

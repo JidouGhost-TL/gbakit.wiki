@@ -1,8 +1,8 @@
-> **[← Back to Mario Golf - Advance Tour](Mario-Golf-Advance-Tour)** · **[Save Data Index](Save-Data)** · Release Key: `BMGE-r0-f58b827e5b1d2ccb` · Confidence: `HIGH`
+> **[← Back to Mario Golf - Advance Tour](Mario-Golf-Advance-Tour-BMGE)** · **[Save Data Index](Save-Data)** · Release Key: `BMGE-r0-f58b827e5b1d2ccb` · Confidence: `HIGH`
 
-**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/mario-golf-advance-tour/mario-golf-advance-tour.sav) — raw battery-save dump captured from clean-room emulation.
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/mario-golf-advance-tour-bmge/mario-golf-advance-tour-bmge.sav) — raw battery-save dump captured from clean-room emulation.
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/mario-golf-advance-tour/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/mario-golf-advance-tour-bmge/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Mario Golf - Advance Tour (USA)
 

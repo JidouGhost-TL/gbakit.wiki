@@ -1,16 +1,16 @@
 # Pokemon - Version Saphir
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXPF-r1-476ef6e6534894d0.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXPF-r0-687dcb560ad4ecec.html)**
 
-- **Full Release Title:** Pokemon - Version Saphir (France) (Rev 1)
+- **Full Release Title:** Pokemon - Version Saphir (France)
 - **Game Code / Family:** `AXPF` / `AXP`
-- **Release Key:** `AXPF-r1-476ef6e6534894d0`
+- **Release Key:** `AXPF-r0-687dcb560ad4ecec`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 
 ## Screenshots
 
-![Boot](screenshots/AXPF-r1-476ef6e6534894d0-boot.png)
+![Boot](screenshots/AXPF-r0-687dcb560ad4ecec-boot.png)
 
 ## Cartridge Hardware & Physical Peripherals
 

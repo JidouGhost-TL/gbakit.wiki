@@ -1,17 +1,17 @@
-> **[← Back to Pokemon - Sapphire Version](Pokemon-Sapphire-Version)** · **[Save Data Index](Save-Data)** · Release Key: `AXPE-r0-c36c1b899503e882` · Confidence: `HIGH`
+> **[← Back to Pokemon - Ruby Version](Pokemon-Ruby-Version-AXVE)** · **[Save Data Index](Save-Data)** · Release Key: `AXVE-r0-53d591215de2cab8` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pokemon-sapphire-version/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pokemon-ruby-version-axve/save-format.json) (`gbakit-save-research/1`).
 
-# Clean-Room GBA Save Format Reverse-Engineering Report: Pokemon - Sapphire Version (USA, Europe)
+# Clean-Room GBA Save Format Reverse-Engineering Report: Pokemon - Ruby Version (USA, Europe)
 
 ## 1. Executive Summary & Overall Confidence
-- **Game Title:** Pokemon - Sapphire Version (USA, Europe)
-- **Release Key:** `AXPE-r0-c36c1b899503e882`
-- **Game Code / Header Family:** `AXPE` / `AXP`
-- **ROM SHA-256:** `c36c1b899503e8823ee7eb607eea583adcef7ea92ff804838b193c227f2c6657`
+- **Game Title:** Pokemon - Ruby Version (USA, Europe)
+- **Release Key:** `AXVE-r0-53d591215de2cab8`
+- **Game Code / Header Family:** `AXVE` / `AXV`
+- **ROM SHA-256:** `53d591215de2cab847d14fbcf8c516f0128cfa8556f1236065e0535aa5936d4e`
 - **Overall Confidence:** `HIGH`
 
-This report presents clean-room reverse-engineering analysis of the battery save system for `Pokemon - Sapphire Version (USA, Europe)`. The physical media, memory layout, serialization routines, hardware I/O drivers, and field offsets were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
+This report presents clean-room reverse-engineering analysis of the battery save system for `Pokemon - Ruby Version (USA, Europe)`. The physical media, memory layout, serialization routines, hardware I/O drivers, and field offsets were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
 
 ## 2. Physical Media, Slot Geometry & Redundancy
 - **Media Kind:** `flash1m`
@@ -52,7 +52,7 @@ This report presents clean-room reverse-engineering analysis of the battery save
 ## 5. Complete Field Map Table
 | Field Name | Offset | Size | Type | RAM Mirror | Writers | Readers | Observed Values | Confidence | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
-| `player_name` | `0x0000` | 7B | `string` | `0x03004ac0` | `0x080ba834` | `0x080ba620` | `["SAPPH  "]` | `CONFIRMED_VERIFIED` | Trainer name string |
+| `player_name` | `0x0000` | 7B | `string` | `0x03004ac0` | `0x080ba834` | `0x080ba620` | `["RUBY   "]` | `CONFIRMED_VERIFIED` | Trainer name string |
 | `sector_magic` | `0x0ff8` | 4B | `u32le` | `0x02030004` | `0x080ba834` | `0x080ba620` | `["0x08012025"]` | `CONFIRMED_VERIFIED` | Canonical Gen 3 magic 0x08012025 |
 
 ## 6. Save Fuzzing & Counterfactual Verification Plan
