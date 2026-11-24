@@ -65,4 +65,4 @@ gbakit sound wav path/to/game.gba --offset 0x45678 -o sample.wav
 gbakit sound m4a path/to/game.gba --song-header 0x123400
 ```
 
-*Updated 2026-11-24 18:59 UTC*
+*Updated 2026-11-24 21:43 UTC*

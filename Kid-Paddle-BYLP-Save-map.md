@@ -1,18 +1,18 @@
-> **[← Back to Kid Paddle](Kid-Paddle-BD6E)** · **[Save Data Index](Save-Data)** · Release Key: `BD6E-r0-61faf7b6a44782d6` · Confidence: `HIGH`
+> **[← Back to Kid Paddle](Kid-Paddle-BYLP)** · **[Save Data Index](Save-Data)** · Release Key: `BYLP-r0-3561615d836aceac` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/kid-paddle-bd6e/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/kid-paddle-bylp/save-format.json) (`gbakit-save-research/1`).
 
-# Clean-Room GBA Save Format Reverse-Engineering Report: Kid Paddle (Europe) (Fr,Nl) (Beta 1) (2005-06-28)
+# Clean-Room GBA Save Format Reverse-Engineering Report: Kid Paddle (Europe) (Fr,Nl) (Beta 3)
 
 ## 1. Executive Summary & Overall Confidence
-- **Game Title:** Kid Paddle (Europe) (Fr,Nl) (Beta 1) (2005-06-28)
-- **Release Key:** `BD6E-r0-61faf7b6a44782d6`
-- **Game Code / Header Family:** `BD6E` / `BD6`
-- **ROM SHA-256:** `61faf7b6a44782d6d6f2c80caf2f21a1d749fe5bfcb3c88c14f6f312a07b5559`
+- **Game Title:** Kid Paddle (Europe) (Fr,Nl) (Beta 3)
+- **Release Key:** `BYLP-r0-3561615d836aceac`
+- **Game Code / Header Family:** `BYLP` / `BYL`
+- **ROM SHA-256:** `3561615d836aceacb86f997b4cd90712fb28f4af92a3b020a87628f9f937659b`
 - **Overall Confidence:** `HIGH`
 - **Schema Version:** `gbakit-save-research/2`
 
-This report presents clean-room reverse-engineering analysis of the battery save system for `Kid Paddle (Europe) (Fr,Nl) (Beta 1) (2005-06-28)`. The physical media, memory layout, serialization routines, hardware I/O drivers, field offsets, packed bitfield arrays, and conditional branches were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
+This report presents clean-room reverse-engineering analysis of the battery save system for `Kid Paddle (Europe) (Fr,Nl) (Beta 3)`. The physical media, memory layout, serialization routines, hardware I/O drivers, field offsets, packed bitfield arrays, and conditional branches were derived exclusively from trace-guided decompilation in Ghidra and real emulator `.sav` binary captures.
 
 ## 2. Physical Media, Slot Geometry & Redundancy
 - **Media Kind:** `eeprom512`

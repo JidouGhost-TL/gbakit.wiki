@@ -1,16 +1,16 @@
 # Pocket Monsters - Sapphire
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXPJ-r0-6a5ff7656531ab41.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXPJ-r1-1d0d335740875c52.html)**
 
-- **Full Release Title:** Pocket Monsters - Sapphire (Japan)
+- **Full Release Title:** Pocket Monsters - Sapphire (Japan) (Rev 1)
 - **Game Code / Family:** `AXPJ` / `AXP`
-- **Release Key:** `AXPJ-r0-6a5ff7656531ab41`
+- **Release Key:** `AXPJ-r1-1d0d335740875c52`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 
 ## Screenshots
 
-![Boot](screenshots/AXPJ-r0-6a5ff7656531ab41-boot.png)
+![Boot](screenshots/AXPJ-r1-1d0d335740875c52-boot.png)
 
 ## Text, Fonts & Scene Data
 

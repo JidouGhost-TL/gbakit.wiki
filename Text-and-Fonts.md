@@ -46,11 +46,11 @@ Derived from our 1,698-family corpus taxonomy and 20 verified retail deep dives 
 | **Camelot** | [Golden Sun](Golden-Sun) (`AGSE`) | 255-tree order-1 bigram/context Huffman (`0x029EE4`) | 1bpp VWF + flat ASCII width table (`0x0370B4`); 974-entry master asset pack (`0x320000`) |
 | **Capcom / Flagship / Inti Creates** | [Zelda: Minish Cap](Legend-of-Zelda-The-The-Minish-Cap) (`BZME`), [Mega Man Battle Network](Megaman-Battle-Network) (`AREE`), [Mega Man Zero](Megaman-Zero-AZCE) (`AZCE`), [Gyakuten Saiban](Gyakuten-Saiban) (`ASBJ`) | Plain ASCII + binary control codes (*Minish Cap*) · Custom 1-byte `.tbl` (`0x5F`/`0x0B`) + inline VM (*MMBN/MMZ*) · 16-bit script/kanji (*GS*) | 1bpp/2bpp VWF & 16×16 kanji sheets; relative `u32` string tables (`0x9B1DEC`) & pointer tables |
 | **Nintendo R&D1 / AlphaDream / HAL** | [Metroid Fusion](Metroid-Fusion) (`AMTE`), [Mario & Luigi: Superstar Saga](Mario-and-Luigi-Superstar-Saga) (`A88E`), [Mother 3](Mother-3) (`A3UJ`), [Kirby: Nightmare in Dream Land](Kirby-Nightmare-in-Dream-Land) (`A7KE`) | 16-bit LE custom charmap (*Metroid*, *Mother 3*) · Plain ASCII (*M&L*) · Tile-graphic UI (*Kirby*) | 60-byte room headers + RLE/LZ77 layers (*Metroid*); categorized `0x08xxxxxx` pointer tables |
-| **Konami KCE** | [Castlevania: Aria of Sorrow](Castlevania-Aria-of-Sorrow-A2CE-2) (`A2CE`), *Boktai* | Plain ASCII (`0x01 0x00` prefix + `0x03..0x07` control codes) · Shift-JIS | 2,895-entry string pointer table (`0x506B38`) & 1,077-entry animation frame table (`0x638FB8`) |
+| **Konami KCE** | [Castlevania: Aria of Sorrow](Castlevania-Aria-of-Sorrow) (`A2CE`), *Boktai* | Plain ASCII (`0x01 0x00` prefix + `0x03..0x07` control codes) · Shift-JIS | 2,895-entry string pointer table (`0x506B38`) & 1,077-entry animation frame table (`0x638FB8`) |
 | **Square Enix / Quest** | [Final Fantasy Tactics Advance](Final-Fantasy-Tactics-Advance) (`AFXE`), [Tactics Ogre](Tactics-Ogre-The-Knight-of-Lodis) (`ATOE`) | BIOS LZ77 + dictionary/Huffman (*FFTA*) · Custom 1-byte charmap `'A' = 0x00` (*Tactics Ogre*) | 2bpp VWF + width table (`0x98D318`); large `0x08xxxxxx` ROM pointer tables |
 | **WayForward** | [Sigma Star Saga](Sigma-Star-Saga) (`B3GE`) | Plain ASCII null-terminated dialogue | Relative `u32` archive TOCs (`0x25154C`, 334 entries) + `WAYF` engine signature |
 | **Vicarious Visions** | [Tony Hawk's American Sk8land](Tony-Hawks-American-Sk8land) (`BH9E`) | Plain ASCII strings | Relative `u32` packed asset TOCs (`0x042138`, 68 entries) |
-| **Treasure / Shin'en / Dimps** | [Gunstar Super Heroes](Gunstar-Super-Heroes-BHGE) (`BHGE`), [Iridion II](Iridion-II-AI2E) (`AI2E`), [Sonic Advance](Sonic-Advance-ASOE) (`ASOE`) | Dual ASCII HUD + UTF-16LE dialogue (*GSH*) · Multi-language ASCII (*Iridion II*) · Tile UI (*Sonic*) | `GAX2` engine blocks (150 families); 72-entry level pointer tables (`0x0B7F4C`) |
+| **Treasure / Shin'en / Dimps** | [Gunstar Super Heroes](Gunstar-Super-Heroes) (`BHGE`), [Iridion II](Iridion-II) (`AI2E`), [Sonic Advance](Sonic-Advance) (`ASOE`) | Dual ASCII HUD + UTF-16LE dialogue (*GSH*) · Multi-language ASCII (*Iridion II*) · Tile UI (*Sonic*) | `GAX2` engine blocks (150 families); 72-entry level pointer tables (`0x0B7F4C`) |
 
 ### Top Publishers by Primary Text Strategy (1,698 Families)
 
@@ -92,4 +92,4 @@ gbakit text font-dump    path/to/game.gba --offset 0x200000 --count 128 --width 
 gbakit text font-replace path/to/game.gba --offset 0x200000 --image font.png --count 128 --width 8 --height 16 --bpp 2 -o modded.gba
 ```
 
-*Updated 2026-11-24 18:59 UTC*
+*Updated 2026-11-24 21:43 UTC*

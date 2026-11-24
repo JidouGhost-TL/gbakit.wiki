@@ -2,6 +2,7 @@
 
 - **[Home (A–Z Game Directory)](Home)**
 - **[Getting Started with `gbakit`](Getting-Started)**
+- **[Modding Showcase (`libmgba` Proof)](Modding-Showcase)**
 - **[Architecture (`gbakit` + `formatkit`)](Architecture)**
 - **[Audio Engines (13 Engines)](Audio-Engines)**
 - **[Debug Menus (82 Patches)](Debug-Menus)**
@@ -20,4 +21,4 @@
 ---
 - **[Full 3,409-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 
-*Updated 2026-11-24 18:59 UTC*
+*Updated 2026-11-24 21:43 UTC*

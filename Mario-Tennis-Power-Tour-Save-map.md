@@ -1,8 +1,8 @@
-> **[← Back to Mario Tennis - Power Tour](Mario-Tennis-Power-Tour-BTME)** · **[Save Data Index](Save-Data)** · Release Key: `BTME-r0-bffa41f7ca1bd0c2` · Confidence: `HIGH`
+> **[← Back to Mario Tennis - Power Tour](Mario-Tennis-Power-Tour)** · **[Save Data Index](Save-Data)** · Release Key: `BTME-r0-bffa41f7ca1bd0c2` · Confidence: `HIGH`
 
-**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/mario-tennis-power-tour-btme/mario-tennis-power-tour-btme.sav) — raw battery-save dump captured from clean-room emulation.
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/mario-tennis-power-tour/mario-tennis-power-tour.sav) — raw battery-save dump captured from clean-room emulation.
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/mario-tennis-power-tour-btme/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/mario-tennis-power-tour/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Mario Tennis - Power Tour (USA, Australia) (En,Fr,De,Es,It)
 

@@ -1,20 +1,20 @@
 # Pokemon - FireRed Version
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BPRE-r1-729041b940afe031.html)** · **[Save Format Map](Pokemon-FireRed-Version-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BPRE-r0-3d0c79f1627022e1.html)**
 
-- **Full Release Title:** Pokemon - FireRed Version (USA, Europe) (Rev 1)
+- **Full Release Title:** Pokemon - FireRed Version (USA, Europe)
 - **Game Code / Family:** `BPRE` / `BPR`
-- **Release Key:** `BPRE-r1-729041b940afe031`
+- **Release Key:** `BPRE-r0-3d0c79f1627022e1`
 - **Engine / SDK Community:** `comm-016`
-- **Battery Save Media:** `Flash 1M`
+- **Battery Save Media:** `None / unknown`
 
-## Battery Save Format
+## Screenshots
 
-Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Pokemon - FireRed Version Save Map](Pokemon-FireRed-Version-Save-map)**.
+![Boot](screenshots/BPRE-r0-3d0c79f1627022e1-boot.png)
 
-- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pokemon-firered-version/save-format.json)
-- **Confidence:** `HIGH`
-- **Mapped Fields:** `8` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `2159` · RLE (`0x30`): `0` · Compressed Pointer Tables: `14` · SDK Save Tags: `FLASH1M_V103`
 
 ## Text, Fonts & Scene Data
 
@@ -26,22 +26,22 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter
-- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x009b34`, `0x00a430`, `0x00b074` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x00b2fc`, `0x00b8d4`, `0x00b998`
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x009b20`, `0x00a41c`, `0x00b060` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x00b2e8`, `0x00b8c0`, `0x00b984`
 - **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0xd24a04`
-- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x70db0c`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU_V1024` at offset `0x6fc0bc`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x6fc0c8`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x6fc0d4`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU WAIT` at offset `0x43ed02`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU BOOT` at offset `0x43ed11`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU ERROR` at offset `0x43ed20`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU RESET` at offset `0x43ed2f`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU CONFIG` at offset `0x43ed3e`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU START` at offset `0x43ed4d`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU START` at offset `0x43ed7a`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU SC POLL` at offset `0x43ed5c`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU SP POLL` at offset `0x43ed6b`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU SEND ERR` at offset `0x43ed89`
-- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU CP POLL` at offset `0x43ed98`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x1e3be6`, `0x40a1c8`, `0x43e384`, `0x44028e` · SDK signatures: `MBOOT` at `0x6fc0cc`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x70daac`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU_V1024` at offset `0x6fc05c`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU-MBOOT` at offset `0x6fc068`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `NINTENDOSio32ID` at offset `0x6fc074`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU WAIT` at offset `0x43ec92`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU BOOT` at offset `0x43eca1`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU ERROR` at offset `0x43ecb0`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU RESET` at offset `0x43ecbf`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU CONFIG` at offset `0x43ecce`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU START` at offset `0x43ecdd`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU START` at offset `0x43ed0a`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU SC POLL` at offset `0x43ecec`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU SP POLL` at offset `0x43ecfb`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU SEND ERR` at offset `0x43ed19`
+- **Nintendo Wireless Adapter (AGB-015):** RFU driver signature `RFU CP POLL` at offset `0x43ed28`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x1e3b76`, `0x40a158`, `0x43e314`, `0x44021e` · SDK signatures: `MBOOT` at `0x6fc06c`
 - **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

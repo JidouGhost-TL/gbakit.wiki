@@ -1,16 +1,16 @@
 # Pokemon - Saphir-Edition
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXPD-r0-93273046f4a89990.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXPD-r1-c27271a60fdeadc6.html)**
 
-- **Full Release Title:** Pokemon - Saphir-Edition (Germany)
+- **Full Release Title:** Pokemon - Saphir-Edition (Germany) (Rev 1)
 - **Game Code / Family:** `AXPD` / `AXP`
-- **Release Key:** `AXPD-r0-93273046f4a89990`
+- **Release Key:** `AXPD-r1-c27271a60fdeadc6`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 
 ## Screenshots
 
-![Boot](screenshots/AXPD-r0-93273046f4a89990-boot.png)
+![Boot](screenshots/AXPD-r1-c27271a60fdeadc6-boot.png)
 
 ## Text, Fonts & Scene Data
 

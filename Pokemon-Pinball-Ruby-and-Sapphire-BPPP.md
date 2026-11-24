@@ -8,6 +8,13 @@
 - **Engine / SDK Community:** `comm-011`
 - **Battery Save Media:** `None / unknown`
 
+## Text, Fonts & Scene Data
+
+- **Primary Text Encoding:** Minimal / tile-graphic UI text (`11` ASCII strings)
+- **Font & VWF Indicators:** VWF width table: `No` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `0` · LZ77 `0x11/12`: `4` · Huffman `0x13`: `0` · RLE `0x14/15`: `0`
+- **Scene & Packaging Footprint:** `17` ROM pointer tables (`≥32` entries, `1` `≥200`) · `8` relative `u32` TOCs · `228` OAM metasprite hits
+- **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
 ## Cartridge Hardware & Physical Peripherals
 
 - **Physical Peripherals:** 📳 Rumble Motor

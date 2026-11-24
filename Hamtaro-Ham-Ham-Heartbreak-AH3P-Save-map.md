@@ -1,8 +1,8 @@
-> **[← Back to Hamtaro - Ham-Ham Heartbreak](Hamtaro-Ham-Ham-Heartbreak)** · **[Save Data Index](Save-Data)** · Release Key: `AH3P-r0-401968322b324538` · Confidence: `MEDIUM`
+> **[← Back to Hamtaro - Ham-Ham Heartbreak](Hamtaro-Ham-Ham-Heartbreak-AH3P)** · **[Save Data Index](Save-Data)** · Release Key: `AH3P-r0-401968322b324538` · Confidence: `MEDIUM`
 
-**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/hamtaro-ham-ham-heartbreak/hamtaro-ham-ham-heartbreak.sav) — raw battery-save dump captured from clean-room emulation.
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/hamtaro-ham-ham-heartbreak-ah3p/hamtaro-ham-ham-heartbreak-ah3p.sav) — raw battery-save dump captured from clean-room emulation.
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/hamtaro-ham-ham-heartbreak/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/hamtaro-ham-ham-heartbreak-ah3p/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room Save Format Report: Hamtaro - Ham-Ham Heartbreak (Europe) (En,Fr,De,Es,It) [AH3P]
 

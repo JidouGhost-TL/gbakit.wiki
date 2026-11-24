@@ -1,10 +1,10 @@
 # Pocket Monsters - Ruby
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXVJ-r0-e911caa1ffbf8704.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AXVJ-r1-a7ea012b67a27da2.html)**
 
-- **Full Release Title:** Pocket Monsters - Ruby (Japan)
+- **Full Release Title:** Pocket Monsters - Ruby (Japan) (Rev 1)
 - **Game Code / Family:** `AXVJ` / `AXV`
-- **Release Key:** `AXVJ-r0-e911caa1ffbf8704`
+- **Release Key:** `AXVJ-r1-a7ea012b67a27da2`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 

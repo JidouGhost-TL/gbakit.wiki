@@ -1,25 +1,20 @@
 # Metroid - Zero Mission
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMXP-r0-0d061ff36c62ebbf.html)** · **[Save Format Map](Metroid-Zero-Mission-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BMXE-r0-fc94f65380b65b87.html)** · **[Save Format Map](Metroid-Zero-Mission-Save-map)**
 
-- **Full Release Title:** Metroid - Zero Mission (Europe) (En,Fr,De,Es,It)
-- **Game Code / Family:** `BMXP` / `BMX`
-- **Release Key:** `BMXP-r0-0d061ff36c62ebbf`
+- **Full Release Title:** Metroid - Zero Mission (USA)
+- **Game Code / Family:** `BMXE` / `BMX`
+- **Release Key:** `BMXE-r0-fc94f65380b65b87`
 - **Engine / SDK Community:** `comm-047`
 - **Battery Save Media:** `SRAM 256K`
-
-## Screenshots
-
-![Boot](screenshots/BMXP-r0-0d061ff36c62ebbf-boot.png) ![Loaded](screenshots/BMXP-r0-0d061ff36c62ebbf-loaded.png)
 
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Metroid - Zero Mission Save Map](Metroid-Zero-Mission-Save-map)**.
 
-- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/metroid-zero-mission/metroid-zero-mission.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/metroid-zero-mission/save-format.json)
-- **Confidence:** `MEDIUM`
-- **Mapped Fields:** `15` · **Caller Chains:** `3` · **Python-Verified Checksums:** `2`
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `5` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
 ## Assets, Graphics & Audio
 
@@ -35,7 +30,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
-- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x089e20`, `0x089e7c`, `0x08a248` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x089f3c`, `0x089fa0`, `0x08a00c`
-- **GameCube Joybus:** RCNT mode literal `0x0000c304` (`0xC000` mode) at offset `0x072240`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x005206`, `0x0bfc3c`, `0x197f30`, `0x470aec`
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x089194`, `0x0891f0`, `0x0895bc` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x0892b0`, `0x089314`, `0x089380`
+- **GameCube Joybus:** RCNT mode literal `0x0000c304` (`0xC000` mode) at offset `0x0720f4`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0051b2`, `0x0befb0`, `0x1972a4`, `0x40c59a`
 - **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

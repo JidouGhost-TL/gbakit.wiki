@@ -1,6 +1,6 @@
-> **[← Back to Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire-BPPE)** · **[Save Data Index](Save-Data)** · Release Key: `BPPE-r0-1a2bbb845456873d` · Confidence: `HIGH`
+> **[← Back to Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire)** · **[Save Data Index](Save-Data)** · Release Key: `BPPE-r0-1a2bbb845456873d` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pokemon-pinball-ruby-and-sapphire-bppe/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pokemon-pinball-ruby-and-sapphire/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Pokemon Pinball: Ruby & Sapphire (USA)
 

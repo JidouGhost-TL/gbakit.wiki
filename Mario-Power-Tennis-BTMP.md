@@ -1,16 +1,12 @@
 # Mario Power Tennis
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BTMP-r0-0a27490e4cfa8ea1.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BTMP-r0-879746aed414b34b.html)**
 
-- **Full Release Title:** Mario Power Tennis (Europe) (En,Fr,De,Es,It)
+- **Full Release Title:** Mario Power Tennis (Europe) (En,Fr,De,Es,It) (Virtual Console)
 - **Game Code / Family:** `BTMP` / `BTM`
-- **Release Key:** `BTMP-r0-0a27490e4cfa8ea1`
+- **Release Key:** `BTMP-r0-879746aed414b34b`
 - **Engine / SDK Community:** `comm-046`
 - **Battery Save Media:** `SRAM 256K`
-
-## Screenshots
-
-![Boot](screenshots/BTMP-r0-0a27490e4cfa8ea1-boot.png) ![Loaded](screenshots/BTMP-r0-0a27490e4cfa8ea1-loaded.png)
 
 ## Text, Fonts & Scene Data
 

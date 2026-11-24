@@ -1,12 +1,16 @@
 # Megaman - Battle Network 5 - Team Protoman
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRBE-r0-de013102a3e0c9cb.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BRBE-r0-b35f5890f54784c9.html)**
 
-- **Full Release Title:** Megaman - Battle Network 5 - Team Protoman (USA) (Virtual Console)
+- **Full Release Title:** Megaman - Battle Network 5 - Team Protoman (USA)
 - **Game Code / Family:** `BRBE` / `BRB`
-- **Release Key:** `BRBE-r0-de013102a3e0c9cb`
+- **Release Key:** `BRBE-r0-b35f5890f54784c9`
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `SRAM 256K`
+
+## Screenshots
+
+![Boot](screenshots/BRBE-r0-b35f5890f54784c9-boot.png)
 
 ## Verified Button-Combo Cheat
 
@@ -26,6 +30,10 @@ gbakit cheat verify BRBE
 | Before (Control) | After (Cheat Reaction) |
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/BRBE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/BRBE_reaction.png) |
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `1182` · RLE (`0x30`): `0` · Compressed Pointer Tables: `2` · SDK Save Tags: `SRAM_V113`
 
 ## Text, Fonts & Scene Data
 

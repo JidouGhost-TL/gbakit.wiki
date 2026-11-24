@@ -1,25 +1,31 @@
 # Hamtaro - Ham-Ham Heartbreak
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AH3P-r0-401968322b324538.html)** · **[Save Format Map](Hamtaro-Ham-Ham-Heartbreak-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AH3E-r0-06f359a322fdba92.html)**
 
-- **Full Release Title:** Hamtaro - Ham-Ham Heartbreak (Europe) (En,Fr,De,Es,It)
-- **Game Code / Family:** `AH3P` / `AH3`
-- **Release Key:** `AH3P-r0-401968322b324538`
+- **Full Release Title:** Hamtaro - Ham-Ham Heartbreak (USA)
+- **Game Code / Family:** `AH3E` / `AH3`
+- **Release Key:** `AH3E-r0-06f359a322fdba92`
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `SRAM 256K`
 
-## Screenshots
+## Verified Button-Combo Cheat
 
-![Boot](screenshots/AH3P-r0-401968322b324538-boot.png) ![Loaded](screenshots/AH3P-r0-401968322b324538-loaded.png)
+Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in headless `libmgba` — see **[Button-Combo Cheats](Button-Combo-Cheats)**.
 
-## Battery Save Format
+- **Effect:** Hidden Controller Sequence Unlock (ROM table 0x080920f0)
+- **Button Sequence:** `RIGHT, START, A, B, START, START, LEFT, RIGHT, RIGHT, START, A`
+- **Verdict:** Visual + RAM Unique Reaction (`CHEAT_UNIQUE_VISUAL_AND_RAM_REACTION`)
+- **Target RAM Address:** `0x0300133C` · **ROM Table Address:** `0x080920f0`
+- **Frame-Accurate Timing:** `boot=360f`, `hold=6f`, `release=6f`, `settle=60f`
+- **Activation Indicator:** Headless libmgba 4-way counterfactual verified: unique 240x160 framebuffer and RAM/VRAM state transition distinct from control, wrong, and reversed inputs
 
-Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Hamtaro - Ham-Ham Heartbreak Save Map](Hamtaro-Ham-Ham-Heartbreak-Save-map)**.
+```sh
+gbakit cheat verify AH3E
+```
 
-- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/hamtaro-ham-ham-heartbreak/hamtaro-ham-ham-heartbreak.sav)
-- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/hamtaro-ham-ham-heartbreak/save-format.json)
-- **Confidence:** `MEDIUM`
-- **Mapped Fields:** `11` · **Caller Chains:** `2` · **Python-Verified Checksums:** `1`
+| Before (Control) | After (Cheat Reaction) |
+| :---: | :---: |
+| ![Before (Control)](screenshots/cheats/AH3E_control.png) | ![After (Cheat Reaction)](screenshots/cheats/AH3E_reaction.png) |
 
 ## Text, Fonts & Scene Data
 
@@ -31,6 +37,6 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable
-- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x011198`, `0x0111cc`, `0x011460` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x011458`
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x27ca30`, `0x2ab664`, `0x2c2e2e`, `0x30ff20`
+- **Multi-Player SIO (4P):** 16-bit ring network · `SIOCNT` (`0x04000128`) literals at `0x010d4c`, `0x010d80`, `0x011014` · `SIODATA32/SIOMULTI0` (`0x04000120`) literals at `0x01100c`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x26c510`, `0x29a41c`, `0x2b1be6`, `0x2e134c`
 - **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

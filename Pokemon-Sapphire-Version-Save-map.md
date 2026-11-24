@@ -1,6 +1,6 @@
-> **[← Back to Pokemon - Sapphire Version](Pokemon-Sapphire-Version-AXPE-2)** · **[Save Data Index](Save-Data)** · Release Key: `AXPE-r0-c36c1b899503e882` · Confidence: `HIGH`
+> **[← Back to Pokemon - Sapphire Version](Pokemon-Sapphire-Version)** · **[Save Data Index](Save-Data)** · Release Key: `AXPE-r0-c36c1b899503e882` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pokemon-sapphire-version-axpe-2/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pokemon-sapphire-version/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Pokemon - Sapphire Version (USA, Europe)
 

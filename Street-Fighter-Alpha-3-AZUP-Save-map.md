@@ -1,6 +1,6 @@
-> **[← Back to Street Fighter Alpha 3](Street-Fighter-Alpha-3)** · **[Save Data Index](Save-Data)** · Release Key: `AZUP-r0-5696d5cf33c73b5d` · Confidence: `HIGH`
+> **[← Back to Street Fighter Alpha 3](Street-Fighter-Alpha-3-AZUP)** · **[Save Data Index](Save-Data)** · Release Key: `AZUP-r0-5696d5cf33c73b5d` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/street-fighter-alpha-3/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/street-fighter-alpha-3-azup/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Street Fighter Alpha 3 (Europe)
 

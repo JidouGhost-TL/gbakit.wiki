@@ -1,31 +1,35 @@
 # Iridion II
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/1234-r0-c3e296ed6806f48f.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/AI2E-r0-8f89c1ab8fb52f30.html)**
 
-- **Full Release Title:** Iridion II (USA) (Beta)
-- **Game Code / Family:** `1234` / `123`
-- **Release Key:** `1234-r0-c3e296ed6806f48f`
+- **Full Release Title:** Iridion II (USA)
+- **Game Code / Family:** `AI2E` / `AI2`
+- **Release Key:** `AI2E-r0-8f89c1ab8fb52f30`
 - **Engine / SDK Community:** `comm-005`
-- **Battery Save Media:** `EEPROM 4K`
+- **Battery Save Media:** `None / unknown`
 
 ## Screenshots
 
-![Boot](screenshots/1234-r0-c3e296ed6806f48f-boot.png) ![Live VRAM Tiles](screenshots/1234-r0-c3e296ed6806f48f-vram.png)
+![Boot](screenshots/AI2E-r0-8f89c1ab8fb52f30-boot.png)
 
 ## Assets, Graphics & Audio
 
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `285` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V122`
-- **Live mGBA VRAM/PRAM Probe (600f):** `1599` non-zero tiles · `28` active palettes · VRAM ROM matches: `0/171` · PRAM ROM matches: `1/4`
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `383` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: none
 
 ## Text, Fonts & Scene Data
 
-- **Primary Text Encoding:** 16-bit / UTF-16LE text (`63` ASCII strings)
-- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `9` · LZ77 `0x11/12`: `16` · Huffman `0x13`: `10` · RLE `0x14/15`: `12`
-- **Scene & Packaging Footprint:** `6` ROM pointer tables (`≥32` entries, `0` `≥200`) · `3` relative `u32` TOCs · `1,229` OAM metasprite hits · FourCC archives: `GAX2`, `TEXT`, `LZ77`
+- **Primary Text Encoding:** Plain ASCII (uncompressed) (`228` ASCII strings)
+- **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `11` · LZ77 `0x11/12`: `59` · Huffman `0x13`: `12` · RLE `0x14/15`: `13`
+- **Scene & Packaging Footprint:** `8` ROM pointer tables (`≥32` entries, `0` `≥200`) · `2` relative `u32` TOCs · `220` OAM metasprite hits · FourCC archives: `GAX2`, `LZ77`
+
+### Verified ROM Offsets & Notes (Shin'en Multimedia · Shoot-'em-up)
+
+- **Verified Text Encoding:** Multi-language plain ASCII (En/De/Fr/Es/It) + Shin'en packed assets
+- **Sample String Offset:** `0x3ee05`
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot
-- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x2574cc`, `0x4cc99c`, `0x4d75fa`, `0x4d7a28` · ARM SWI 0x25 (`0xEF000025`): `0x22f6e0`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x0a4ff4`, `0x0b4fc8`, `0x0bfd0c`, `0x0c79e4`
 - **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

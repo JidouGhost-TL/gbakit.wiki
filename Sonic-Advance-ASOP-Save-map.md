@@ -1,8 +1,8 @@
-> **[← Back to Sonic Advance](Sonic-Advance)** · **[Save Data Index](Save-Data)** · Release Key: `ASOP-r0-a57c8c1a3e19a65b` · Confidence: `MEDIUM`
+> **[← Back to Sonic Advance](Sonic-Advance-ASOP)** · **[Save Data Index](Save-Data)** · Release Key: `ASOP-r0-a57c8c1a3e19a65b` · Confidence: `MEDIUM`
 
-**Sample save file:** [download `.sav` (65,536 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/sonic-advance/sonic-advance.sav) — raw battery-save dump captured from clean-room emulation.
+**Sample save file:** [download `.sav` (65,536 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/sonic-advance-asop/sonic-advance-asop.sav) — raw battery-save dump captured from clean-room emulation.
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/sonic-advance/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/sonic-advance-asop/save-format.json) (`gbakit-save-research/1`).
 
 # Sonic Advance (Europe) (En,Ja,Fr,De,Es) — Clean-Room GBA Save Format Report
 

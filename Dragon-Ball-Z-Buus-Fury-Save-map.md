@@ -1,6 +1,6 @@
-> **[← Back to Dragon Ball Z - Buu's Fury](Dragon-Ball-Z-Buus-Fury-BDBE)** · **[Save Data Index](Save-Data)** · Release Key: `BDBE-r0-940ad5f01db4465b` · Confidence: `HIGH`
+> **[← Back to Dragon Ball Z - Buu's Fury](Dragon-Ball-Z-Buus-Fury)** · **[Save Data Index](Save-Data)** · Release Key: `BDBE-r0-940ad5f01db4465b` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/dragon-ball-z-buus-fury-bdbe/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/dragon-ball-z-buus-fury/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Dragon Ball Z - Buu's Fury (USA)
 
