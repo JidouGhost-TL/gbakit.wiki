@@ -1,320 +1,202 @@
-> **[← Back to Metroid Fusion](Metroid-Fusion)** · **[Save Data Index](Save-Data)** · Release Key: `METJ-r0-5277658adc0f5f68` · Confidence: `MEDIUM`
+> **[← Back to Metroid Fusion](Metroid-Fusion)** · **[Save Data Index](Save-Data)** · Release Key: `AMTP-r0-a024ef6fa8ff1944` · Confidence: `LOW`
 
 **Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/metroid-fusion/metroid-fusion.sav) — raw battery-save dump captured from clean-room emulation.
 
 **Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/metroid-fusion/save-format.json) (`gbakit-save-research/1`).
 
-# Clean-Room Save Format Report — Metroid Fusion (Europe) (En,Fr,De,Es,It) (Beta) (2002-09-11)
+# Clean-Room Save Format Report — Metroid Fusion (Europe) (En,Fr,De,Es,It)
 
-**Release key:** `METJ-r0-5277658adc0f5f68`
-**ROM SHA-256:** `5277658adc0f5f681065bf11e163b3cbb4b53b3afa6180d35f124419f6fb7883` (as supplied; see PACKET.md)
+- **Release key:** `AMTP-r0-a024ef6fa8ff1944`
+- **Game code / header family:** `AMTP` / `AMT`
+- **ROM SHA-256:** `a024ef6fa8ff19444bc6c31a714eb6cab44464b39227fcd434e409fca1cd8198`
+- **Engine / SDK community:** `comm-047`
+- **Save media:** SRAM 256K (32,768 bytes), fill byte `0xFF`
+- **Samples analyzed:** `saves/cap-00-future-0.sav` (sha256 `517a9f04…9aa8e`), `saves/cap-01-future-1.sav` (sha256 `c16519af…10248`) — a sequential pair of checkpoint captures from the same cartridge instance.
 
-All findings below are derived exclusively from the files in this workspace: the two real `.sav`
-binaries in `saves/`, the pre-computed hexdump/diff file, and the trace-guided Ghidra
-decompilation/callgraph in `ghidra/`. No third-party game-specific research was consulted.
-
----
+All findings below are derived **only** from these `.sav` bytes, `ghidra/decompiled.c`, `ghidra/callgraph.json`, `ghidra/save_related_functions.c`, and standard GBA hardware facts (SRAM/Flash `0x0E000000`, EEPROM `0x0D000000` via DMA3 `0x040000D4`, EWRAM `0x02000000`, IWRAM `0x03000000`, WAITCNT `0x04000204`). No third-party game-specific documentation was consulted.
 
 ## 1. Executive Summary & Overall Confidence
 
-**Overall confidence: MEDIUM.**
+**Overall confidence: MEDIUM-LOW.**
 
-What is **proven** (decompiled code + `.sav` bytes agree, byte-exact Python verification):
+What is proven (CONFIRMED_VERIFIED, matched against both static code *and* real `.sav` bytes):
 
-- The cartridge uses a flat **32 KiB battery-backed SRAM** at `0x0E000000`. No EEPROM (DMA3
-  `0x040000D4`) or Flash command-sequence (`0x5555`/`0x2AAA`) code paths exist anywhere in the
-  100-function decompilation — the literal `0xe000000` address appears in exactly 3 places, all of
-  which are plain byte-copy calls, matching the packet's declared `SRAM 256K` media type.
-- A 128-byte header/config block occupies SRAM offset `0x00–0x7F`. It carries a running
-  **one's-complement-pair checksum** (`sum32` at `0x00`, `~sum32` at `0x04`) over all 32 words of
-  the block, a two-byte tag `"01"` at `0x08–0x09`, a flag byte at `0x0B`, and a fixed 20-byte ASCII
-  build tag `"AGBMetroid_USVerE003"` at `0x0C–0x1F`. The checksum formula was reproduced in Python
-  against **both** `.sav` files and matches exactly (see §4).
-- A write-verification ("can this cart actually save?") probe routine exists
-  (`FUN_0807d3d4` @ `0x0807d3d4`) that writes 16 bytes to SRAM, reads them back, mutates them,
-  rewrites, and compares — a classic SRAM-presence self-test, independent of the header block.
-- A 16-byte footer at `0x7FF0–0x7FFF` contains the ASCII tag `"METDSAVE\x00\x00"` followed by 6
-  bytes of `0xFF` fill, identical and byte-for-byte unchanged across both captured `.sav` files.
+- The cartridge uses battery-backed **SRAM, 32,768 bytes**, accessed by raw byte-copy (no Flash sector-erase commands, no EEPROM DMA3 serial bitstream observed anywhere in the traced functions — consistent with plain SRAM, not Flash/EEPROM).
+- A 32-byte **header/version block** is present **twice**, byte-identical, at offset `0x0000` and offset `0x7100`, in *both* samples. It decodes to a 4-byte opaque constant, an ASCII tag `VF01`, two flag/version bytes, and a 20-byte ASCII build string `AGBMetroid_USVerE004`.
+- A 128-byte block at `0x7040–0x70BF`, sandwiched between the two header copies, is **blank (all `0x00`)** in the first capture and **populated** in the second capture with a literal ASCII tag-delimited record: `...STARTKEYLANGUAGE` + 1 payload byte (`0x02`) + `ENDKEY_LANGUAGE_` + zero padding. This is the *only* region that differs between the two samples (39 bytes changed, all inside `0x7040–0x7066`).
+- The GBA hardware-level SRAM write driver cluster (`FUN_08004bf0`/`FUN_08004c54`/`FUN_08004cc4`/`FUN_08004d28`) is identified and traced: raw byte-copy to/from `0x0E000000`, wrapped in a write-then-read-back-verify retry loop (3 attempts).
 
-What remains **open / unresolved** (flagged explicitly below, not asserted as fact):
+What remains open (HYPOTHESIS / UNKNOWN):
 
-- The exact trigger/caller of the top-level dispatcher `FUN_0807cb60` (no caller edge exists in
-  `ghidra/callgraph.json`; it is almost certainly reached through an un-recovered jump table from
-  the save/options menu, which is outside this workspace's decompiled set).
-- Whether `FUN_0807cc34`'s second candidate buffer (RAM offset `+0x80` words relative to its first
-  argument) corresponds to a genuine second physical SRAM copy, or to a RAM-resident template used
-  only for repair/compare. No second populated 128-byte block was observed anywhere in either
-  `.sav` file.
-- The nature of the literal ASCII strings `"fSTARTKEYLANGUAGE"` / `"ENDKEY_LANGUAGE_"` found at
-  SRAM `0x7045–0x7066` in `cap-01-future-1.sav` only. This text does **not** appear anywhere in
-  `ghidra/decompiled.c`, so it cannot be attributed to any traced save-writer. It is flagged as a
-  **HYPOTHESIS**, most plausibly explained by the full-SRAM bulk-copy writer (`FUN_08000d74`,
-  §3) flushing an entire 32 KiB RAM mirror in one `0x8000`-byte DMA — if that mirror buffer was not
-  fully re-initialized before the copy, stale developer/debug text already resident in EWRAM (this
-  is a *Beta* ROM) could leak through at a fixed relative offset without ever being deliberately
-  "written" by a field-level save routine.
-- The purpose of the zero-filled 256-byte block at `0x0100–0x01FF`. No decompiled function
-  references this absolute SRAM offset; it is zero (not `0xFF`) in both captures, which is enough
-  to say it is *deliberately cleared* rather than untouched, but not enough to say by what.
-
----
+- The **exact meaning** of the `0x02` byte sandwiched inside the `STARTKEYLANGUAGE…ENDKEY_LANGUAGE_` tag (plausibly a language-selection index, given the title region `En,Fr,De,Es,It`) is a **hypothesis only** — we have a single non-blank sample, so we cannot cross-validate the value against a different language selection.
+- The decompiled self-validating checksum writer/reader pair (`FUN_0807eebc` / `FUN_0807f078`) does **not** match the byte layout actually observed at `0x7040` in `cap-01-future-1.sav` (proven below in §4 by a failed invariant check). So the true checksum/integrity mechanism protecting the observed `STARTKEYLANGUAGE` block, if any, is **UNKNOWN**.
+- The opaque 4-byte constant at the start of each header copy (`BE D7 A9 B9`) is static across both samples; its purpose (fixed build-time magic vs. some other constant) is **UNKNOWN**.
+- Whether the 32KB SRAM image holds additional slots/fields that simply weren't touched by these two early checkpoints is **UNKNOWN** — only 3 of 32,768 bytes-worth of ranges are non-blank in either sample.
 
 ## 2. Physical Media, Slot Geometry & Redundancy
 
 | Property | Value | Evidence |
 |---|---|---|
-| Media | SRAM, 32 KiB (`0x8000` bytes) flat, mapped at `0x0E000000` | `FUN_08000d74` writes exactly `0x8000` bytes to `0xe000000`; packet declares `SRAM 256K`(kbit) = 32 KiB |
-| SDK save tag in ROM | none detected | packet metadata |
-| Dominant fill byte | `0xFF` | both `.sav` files; erased-SRAM default |
-| Populated regions | `0x0000–0x007F` (header/config, checksummed), `0x0100–0x01FF` (zero-filled, purpose unresolved), `0x7040–0x70BF` (volatile/unexplained region, see §1), `0x7FF0–0x7FFF` (footer tag) | `saves/hexdump_and_diffs.txt` |
-| Slots / copies | **One** confirmed populated 128-byte header block (`0x00–0x7F`). A second RAM-side candidate is referenced by validator code (`FUN_0807cc34(1)`) but no second populated 128-byte block exists on disk in either capture — region `0x80–0xFF` is `0xFF` fill in both files. | Python scan of both `.sav` files (§4); `FUN_0807cc34` |
-| Redundancy mechanism | Checksum-pair self-consistency (`sum32` + `~sum32` at `0x00/0x04`), *not* a second full backup copy in the SRAM region we can observe | `FUN_0807caf4`, `FUN_0807cc34` |
-| Selection rule | `FUN_0807cb60` calls `FUN_0807cc34(0)` and `FUN_0807cc34(1)` and branches on whether each returns `0` (valid). If slot 0 is valid, its data is kept; otherwise slot/backup-candidate logic in the `else` branch is taken. The exact fallback semantics are only partially recoverable because several intermediate RAM globals (`_DAT_0807cbb8/bc/c0/c4/c8`) are opaque in this trace. | `FUN_0807cb60` (`ghidra/save_related_functions.c:116`) |
-| Generation/sequence counter | None identified. No monotonically-incrementing field was found; the only numeric header fields are the checksum pair and a static `"01"` tag. | Field map (§5) |
+| Media type | SRAM, mapped at `0x0E000000` | No Flash command sequences (`0x5555`/`0x2AAA` bank-select writes) or EEPROM DMA3 (`0x040000D4`) bitstream code found anywhere in the 88 traced functions; all save I/O is plain pointer/byte-copy loops (`FUN_08004c54`, `FUN_08004cc4`) targeting `0xe000000` literal immediates. |
+| Total size | 32,768 bytes (`0x8000`) | `.sav` file size; also the literal size constant `0x8000` passed to `FUN_08004c54(uVar1, 0xe000000, 0x8000)` inside `FUN_08000c60`. |
+| SDK save tag | none detected | No `AGB_SRAM`/known linker-symbol strings found; decompiled functions are address-only (`FUN_0xxxxxxxx`), candidate-only Ghidra output. |
+| Active (non-`0xFF`) ranges | `0x0000–0x001F` (32B), `0x7040–0x70BF` (128B), `0x7100–0x711F` (32B) | `saves/hexdump_and_diffs.txt`, confirmed independently via Python (§4). |
+| Header redundancy | 2 byte-identical 32-byte copies, at `0x0000` and `0x7100` | Verified in Python: `data[0:0x20] == data[0x7100:0x7120]` is `True` for both samples. |
+| Mutable record geometry | One 128-byte block (`0x7040–0x70BF`) physically located **between** the two header copies | Observed directly; not asserted from code, since no traced writer could be matched to this exact offset (see §3–4). |
+| Generation / sequence counters | None observed | The only non-blank, non-header bytes found are the ASCII tag block; no monotonic counter field identified in either sample. |
+| Selection rule | Unknown | No boot-time code in the traced set reads offset `0x0000` vs `0x7100` and chooses between them; `FUN_0807ef28` validates **three** 128-byte candidate slots via `FUN_0807f078(0|1|2)`, but none of those candidate slot base addresses could be statically resolved to `0x7040`/`0x0000`/`0x7100` (see §3). |
 
----
+**Working geometry hypothesis (not proven):** the two identical 32-byte blocks at `0x0000` and `0x7100` behave as a start/end "bracket" pair framing one logical ~28.4 KB record (common anti-corruption idiom: either copy can be used to locate/validate the record even if the payload between them is damaged). This is **consistent with**, but not proven by, the evidence — we have no code that reads both copies and compares them.
 
 ## 3. Save Writer, Reader & Caller-Chain Architecture
 
-### 3.1 Low-level hardware I/O primitives
+All addresses are ROM addresses (`0x08xxxxxx`); all are flagged `mode=thumb candidate only` by Ghidra and contain `UNRECOVERED_JUMPTABLE` tail-call warnings, meaning the **end of every function's control flow (and sometimes its true callers) is not fully statically recoverable**. This caveat applies to every claim in this section.
 
-No raw SRAM byte-copy loop, Flash bank-select/command sequence, or EEPROM DMA3 bitstream code
-exists in the decompiled set. All SRAM access instead goes through two generic copy wrappers that
-happen to be called with the literal SRAM base `0x0E000000` as one argument:
+### 3.1 Low-level hardware I/O driver cluster (confirmed via `ghidra/decompiled.c`)
 
-- **`func_0x08004dc8(src, dst, len)`** — generic memory copy, used as the **SRAM WRITE** primitive
-  whenever `dst == 0xe000000` (seen at `decompiled.c:205,222`). It is also used elsewhere in the
-  ROM (`decompiled.c:239,257,311,331,349`) with non-SRAM destinations, confirming it is a
-  general-purpose copier, not an SRAM-specific driver — the save semantics come entirely from the
-  literal `0xe000000` argument at the three seed call sites.
-- **`func_0x08004c90(src, dst, len)`** — same shape, used as the **SRAM READ** primitive when
-  `src == 0xe000000` (`decompiled.c:292`). Also reused elsewhere with unrelated addresses
-  (`decompiled.c:275`, copying `0x7f00` bytes — almost certainly a graphics/tilemap buffer, not
-  save-related; excluded from this analysis).
-- **`func_0x080030a0(mode, fill_or_src, dst, len, align)`** — a CpuSet/memset-like utility used to
-  stage the RAM-side mirror buffer immediately before a full 32 KiB flush (`decompiled.c:204`) and
-  elsewhere for unrelated BSS/VRAM clears (`decompiled.c:112-114`). It is **not** SRAM-specific;
-  its role here is purely to prepare the source buffer passed to `func_0x08004dc8`.
+| Addr | Role | Decompiled behavior | Called by |
+|---|---|---|---|
+| `0x08004bf0` | SRAM-adjacent wait-state setup + dispatch | `*_DAT_08004c1c = *_DAT_08004c1c & mask \| 3;` — a read-modify-write of a hardware control register with the low 2 bits forced to `3` (the canonical "set wait-state field to its maximum/slowest value" bit pattern used for `WAITCNT`-class registers at `0x04000204`), followed by a 16-bit copy loop and a tail-call into an unresolved `func_0x080a3a94`. | `FUN_0807fae0` |
+| `0x08004c54` | **Raw byte-copy driver (write path)** | `for (n = param_3; n != 0; n--) *param_2++ = *param_1++;` after the same `& mask \| 3` register fixup. Called as `FUN_08004c54(src, 0xe000000, 0x8000)` — i.e. copies a full 32KB RAM mirror into SRAM at `0x0E000000`. | `FUN_08004d28` (and directly by `FUN_08000c60` for the full-save flush) |
+| `0x08004cc4` | **Raw byte-copy driver (verify/read-back path)** | Structurally identical shape to `08004c54` (same register fixup + copy pattern) but operating with its own distinct `_DAT_08004cf*` globals and returning a status value used by the caller as a pass/fail flag. | `FUN_08004d28` |
+| `0x08004d28` | **Write-then-verify retry wrapper** | `for (i = 0; i < 3; i++) { FUN_08004c54(...); r = FUN_08004cc4(...); if (r == 0) break; }` — classic "write, read back, retry up to 3×" SRAM-robustness pattern. | `FUN_0807fae0`, `0x080045a8`, `0x0807fdb0` (reused generically for non-save DMA buffer copies too — see caveat below) |
 
-### 3.2 The three confirmed SRAM MMIO seed functions
+**Caveat:** `FUN_08004d28`/`FUN_08002fec` are also called from clearly non-save, graphics/OAM-transfer code paths (`FUN_080045a8`, `FUN_0807fb84` with transfer sizes `0x1200` matching tile/OBJ data, not save records). These are **generic DMA/copy utility functions reused by multiple subsystems**, not save-dedicated. Only the specific call sites with destination `0xe000000` are save-relevant.
 
-| Addr | Role | Call | Bytes | Confidence |
-|---|---|---|---|---|
-| `0x08000d74` | **Full-SRAM writer** — flushes the entire 32 KiB RAM mirror to SRAM in one shot | `func_0x080030a0(3, src, dst, 0x8000, 0x10)` then `func_0x08004dc8(dst, 0xe000000, 0x8000)` | `0x8000` (32768) | CONFIRMED_STATIC |
-| `0x08000dac` | **Header-block writer** — writes just the 128-byte checksummed header | `func_0x08004dc8(src, 0xe000000, 0x80)` | `0x80` (128) | CONFIRMED_VERIFIED (size matches checksum-covered region exactly) |
-| `0x08000e50` | **Boot-time reader** — loads the first 256 bytes of SRAM (header block + the always-blank `0x80–0xFF` span) into RAM | `func_0x08004c90(0xe000000, dst, 0x100)` | `0x100` (256) | CONFIRMED_STATIC |
+### 3.2 Save-subsystem wrapper layer
 
-### 3.3 Serialization / checksum routine
+| Addr | Role | Decompiled behavior | Callers (from `ghidra/callgraph.json`) |
+|---|---|---|---|
+| `0x08000c60` | **Full-save flush** (entire 32KB) | Enqueues a DMA job (`func_0x08002fec(3, src, dst, 0x8000, 0x10)`, unresolved callee) then calls the raw driver `FUN_08004c54(src, 0xe000000, 0x8000)` — copies the *entire* 32,768-byte RAM save mirror to SRAM. Ends in an unrecovered indirect jump. | `0x0807ef28` |
+| `0x08000c98` | **128-byte slot I/O** | Two calls to `FUN_08004d28(..., 0x80)` (0x80 = 128 bytes — matches the exact size of the `0x7040–0x70BF` block observed in the `.sav` files), moving data between two small struct pointers before/after. | `0x0807eebc`, `0x0807ef28` |
+| `0x08000da8` | **One-time 0x180-byte init read** | Two calls to `FUN_08004bf0`, sizes `0x100` (256B) and `0x80` (128B). Only invoked from `0x0807ef28` when a "first run" flag byte is `0`. | `0x0807ef28` |
+| `0x0807eebc` | **Record serialize + self-checksum writer** for one 128-byte slot | Writes header/tag bytes into the slot buffer, copies a 20-byte sub-block from another RAM source, then computes a running 32-bit sum over the *entire* 128-byte buffer (8 iterations × 4 words) and stores `sum` at word 0 / `~sum` at word 1 of the buffer, then calls `FUN_08000c98()` to flush it to SRAM. Full byte-level trace in §4 — **does not match the actual `0x7040` bytes in our samples.** | `0x0807ef28` |
+| `0x0807f078(slot)` | **Record validate + self-checksum reader** for slot `{0,1,2}` | Selects one of two 128-byte candidate buffer bases depending on `slot` (`0`/`2` → one base, `1` → `base+0x20`), recomputes the same 32-bit running sum over the whole buffer, and sets 3 independent fail bits: bit0 = computed sum ≠ stored word0, bit1 = a 20-byte sub-region mismatches a reference copy, bit2 = word0 ≠ `~word1`. Returns this 3-bit status. | none found (candidate-only; likely reached via an unresolved jump table) |
+| `0x0807ef28` | **Top-level save-slot dispatcher** | Calls `FUN_0807f078(0)`, `(1)`, `(2)` to validate three redundant 128-byte candidate slots, then branches on the 3 resulting status words to decide which slot's data to copy where, finally calling `FUN_08000c60` (full 32KB flush) and `FUN_0807eebc` (re-serialize+write) when any slot was found invalid. No callers found in the traced set (entry point reached via an unrecovered jump table, probably from the title/options/pause-menu handler). | none found |
+| `0x0807eea4` | Save subsystem umbrella entry | Calls `0807ef28`, `0807fb84`, `080800f4`, `08080264` in sequence (slot repair, then two unrelated-looking subsystems). | none found |
 
-**`FUN_0807caf4`** (`0x0807caf4`) is the header-block serializer. It:
-1. Writes byte `0x30` (`'0'`) at struct offset `0x08` and `0x31` (`'1'`) at offset `0x09`.
-2. Writes one byte from `*_DAT_0807cb58` at offset `0x0A`, and the constant `1` at offset `0x0B`.
-3. Copies 20 bytes from a fixed source (`_DAT_0807cb5c`) into offsets `0x0C–0x1F` — this is the
-   `"AGBMetroid_USVerE003"` build tag.
-4. Zeroes the first word (offset `0x00`) and sets the second word to `0xFFFFFFFF` (offset `0x04`) as
-   checksum placeholders.
-5. Sums all 32 little-endian 32-bit words of the 128-byte block (loop over 8 groups of 4 words) into
-   `uVar3`.
-6. Stores `uVar3` at offset `0x00` and `~uVar3` at offset `0x04`.
-7. Calls `FUN_08000dac` to flush the finished 128-byte block to SRAM.
+### 3.3 How each caller mutates the in-RAM struct before flushing
 
-This is a **sum32 / one's-complement-pair** checksum: `stored_sum + stored_complement == 0xFFFFFFFF`
-always holds by construction, giving the validator a cheap internal-consistency check independent
-of recomputing the sum.
+Because every one of these functions is `candidate only` with unrecovered jump tables, Ghidra could not resolve the **absolute addresses** of the IWRAM/EWRAM mirror structs (they appear as `_DAT_0807ef1c`, `puRam0807f040`, etc. — globals Ghidra could not bind to a concrete `0x02xxxxxx`/`0x03xxxxxx` address). What *is* visible:
 
-### 3.4 Validator / reader-side integrity check
-
-**`FUN_0807cc34(param_1)`** (`0x0807cc34`) validates a 128-byte candidate block (`param_1==0`
-selects the block at a base pointer; `param_1==1` selects base pointer `+ 0x80` bytes). It:
-1. Recomputes the same 32-word sum and compares it against the stored sum (bit `0x1` of the result
-   if mismatched).
-2. Compares the 20-byte build tag against a reference string `_DAT_0807cca4` byte-by-byte (bit
-   `0x2` if any byte differs).
-3. Checks `stored_sum == ~stored_complement` (bit `0x4` if the pair is inconsistent).
-
-A return value of `0` means "fully valid." `FUN_0807cb60` calls this twice (`param_1=0,1`) and uses
-the results to choose which in-RAM candidate becomes the active save state before any further
-mutation.
-
-### 3.5 Caller chain — how each caller reaches the hardware
-
-```
-FUN_0807cb60            (0x0807cb60)  — top-level save-menu entry; no static/traced caller
- ├─ func_0x0807d3d4()                 — SRAM presence self-test (write/read/mutate/verify, 16 B)
- ├─ if (*_DAT_0807cbb4 == 0)
- │    └─ FUN_08000e50() → func_0x08004c90(0xe000000, ram_mirror, 0x100)   [READ 256 B]
- ├─ FUN_0807cc34(0)                   — validate candidate slot A
- ├─ FUN_0807cc34(1)                   — validate candidate slot B (RAM +0x80)
- ├─ (branch on validity) mutates in-RAM struct fields at 0x02xxxxxx/0x03xxxxxx
- │    (exact RAM target addresses are opaque _DAT_0807cbbc/_DAT_0807cbb8/etc. in this trace)
- └─ if a save is due:
-      ├─ FUN_08000d74()  → func_0x08004dc8(ram_mirror, 0xe000000, 0x8000)  [WRITE full 32 KiB]
-      └─ FUN_0807caf4()  — recompute checksum + build tag, then
-           └─ FUN_08000dac() → func_0x08004dc8(header, 0xe000000, 0x80)   [WRITE 128 B header]
-```
-
-`FUN_0807caf4` is the only traced caller of `FUN_08000dac` besides `FUN_0807cb60` itself
-(`ghidra/callgraph.json`: `"0x08000dac": {"callers": ["0x0807caf4", "0x0807cb60"]}`), i.e. the
-128-byte header is only ever written immediately after the checksum is (re)computed — there is no
-path that writes stale/unchecksummed header bytes.
-
-`FUN_0807cb60` has **zero** recorded callers in `ghidra/callgraph.json`. The decompiler could not
-recover the indirect jump table at `0x0807cc2c`/`0x0807cae4` that reaches it, so the actual
-trigger (save-menu confirm, auto-save-on-exit, etc.) is outside this workspace's visibility and is
-left as an open question.
-
----
+- `FUN_0807eebc` writes into its target buffer **before** checksumming: a byte at `+0x02`, a byte at `+0x09`, a byte at `+0x0A` copied from an external source, a flag byte at `+0x0B`, and a 20-byte block copied into `+0x0C..+0x1F` from a second external source (`_DAT_0807ef24`). These are plausibly: a two-digit text/version field (`0x30`='0', `0x31`='1' literal ASCII digits), a copied status/flag byte, an "is-dirty" flag, and a 20-byte sub-record (player name, timer, or similar) — but none of this maps onto the actual 128-byte block we can see in the `.sav` files (see §4), so these are **HYPOTHESIS**, not verified mutation semantics.
+- `FUN_0807ef28` mutates up to three local 3-word staging structures (`puVar1`/`puVar4`) by copying fields out of whichever slot status was good into a "working" struct, before calling `FUN_08000c60` (full flush) and `FUN_0807eebc` (slot re-write). This is consistent with a "repair the save by majority vote across 3 redundant copies" pattern, but the exact in-RAM struct addresses are unresolved.
 
 ## 4. Magic Signatures & Checksum / Integrity Algorithm
 
-### 4.1 Checksum algorithm
+### 4.1 Header magic (CONFIRMED_VERIFIED)
 
-- **Algorithm:** `sum32` over 32 little-endian 32-bit words (128 bytes), stored as a
-  sum/one's-complement pair.
-- **Covered range:** SRAM `0x00–0x7F` inclusive (the full header block), *including* the two
-  checksum words themselves, which are forced to `0x00000000` and `0xFFFFFFFF` respectively before
-  the sum is taken (`FUN_0807caf4`, steps 4–6 above).
-- **Stored offset:** sum at `0x00` (4 bytes, LE), complement at `0x04` (4 bytes, LE).
-- **Endianness:** little-endian (ARM default / matches raw byte order in both `.sav` files).
-- **Decompiled proof:** `FUN_0807caf4` / `ghidra/decompiled.c:2676-2708` (identical copy also in
-  `ghidra/save_related_functions.c:63-109`).
-
-### 4.2 Python verification against the real `.sav` files
-
-```python
-import struct, hashlib
-for fn in ["saves/cap-00-future-0.sav", "saves/cap-01-future-1.sav"]:
-    data = open(fn, "rb").read()
-    blk = data[0:0x80]
-    stored_sum  = struct.unpack_from("<I", blk, 0)[0]
-    stored_comp = struct.unpack_from("<I", blk, 4)[0]
-    words = list(struct.unpack_from("<32I", blk, 0))
-    words[0], words[1] = 0, 0xFFFFFFFF          # placeholders forced by FUN_0807caf4 before summing
-    total = sum(words) & 0xFFFFFFFF
-    comp  = (~total) & 0xFFFFFFFF
-    print(fn, "sum match:", stored_sum == total, "comp match:", stored_comp == comp)
-```
-
-**Actual output (re-run in this workspace):**
+Both 32-byte header copies (`0x0000` and `0x7100`), identical in both samples:
 
 ```
-saves/cap-00-future-0.sav sum match: True comp match: True   (stored_sum=0xb8a9d7be)
-saves/cap-01-future-1.sav sum match: True comp match: True   (stored_sum=0xb8a9d7be, identical)
+be d7 a9 b9 41 28 56 46 30 31 00 01 41 47 42 4d 65 74 72 6f 69 64 5f 55 53 56 65 72 45 30 30 34
 ```
 
-Both samples verify **exactly**. The checksum is identical across both captures because the
-checksummed region (`0x00–0x7F`) did not change between captures — all 39 bytes that differ
-between `cap-00` and `cap-01` live at `0x7040–0x7066`, entirely outside the checksum's covered
-range. This also means this checksum provides **no integrity coverage whatsoever** for the
-volatile `0x7040` region or the `0x100–0x1FF` block — no second checksum routine covering those
-regions was found anywhere in the 100-function decompilation.
+| Sub-range | Bytes | Decoding |
+|---|---|---|
+| `+0x00..+0x03` | `BE D7 A9 B9` | Opaque 4-byte constant, not ASCII. Static across both samples/both copies. Purpose **UNKNOWN**. |
+| `+0x04..+0x05` | `41 28` | `A(` — not clearly meaningful ASCII; purpose **UNKNOWN**. |
+| `+0x06..+0x09` | `56 46 30 31` | ASCII `"VF01"` — read as a save-format version tag. |
+| `+0x0A..+0x0B` | `00 01` | Two flag/version bytes. |
+| `+0x0C..+0x1F` | `41 47 42 4D 65 74 72 6F 69 64 5F 55 53 56 65 72 45 30 30 34` | ASCII `"AGBMetroid_USVerE004"` — an AGB-SDK-style build/version string (`AGB` = Game Boy Advance SDK project prefix convention). |
 
-### 4.3 Magic / signature strings
+This string is independently corroborated by the packet's own ROM-wide ASCII string scan (`ascii_magic_strings`), so it is present both as a static ROM string **and** verified byte-for-byte in both `.sav` samples at two offsets.
 
-| Offset | Bytes (hex) | ASCII | Verified in code | Verified in `.sav` | Notes |
-|---|---|---|---|---|---|
-| `0x0C` | `41 47 42 4d 65 74 72 6f 69 64 5f 55 53 56 65 72 45 30 30 33` | `AGBMetroid_USVerE003` | Yes — literal 20-byte copy source in `FUN_0807caf4` | Yes, identical in both files | CONFIRMED_VERIFIED — genuine build-tag magic |
-| `0x7FF0` | `4d 45 54 44 53 41 56 45 00 00` | `METDSAVE\0\0` | **No** — string not present in any decompiled function; not produced by any traced writer | Yes, identical in both files | CONFIRMED_STATIC (bytes proven) but **writer unknown** — likely written by a cartridge-header/linker-embedded constant outside the traced function set, or by the opaque RAM-mirror source buffer consumed by `FUN_08000d74`'s full-SRAM flush |
-| `0x06-0x09` | `56 47 30 31` | `VG01` | Coincidental | present, identical in both files | **Not a real independent magic.** `0x06-0x07` are the top two bytes of the checksum-complement word (value happens to be `0x47562841` → bytes `41 28 56 47`, so bytes 6-7 render as ASCII `VG`); `0x08-0x09` are the genuine static `"01"` tag written by `FUN_0807caf4` step 1. The scanner's "VG01" is an artifact of concatenating a checksum byte-pair with an adjacent real tag, not a single designed 4-byte magic. |
+### 4.2 `STARTKEYLANGUAGE` / `ENDKEY_LANGUAGE_` tag block (CONFIRMED_STATIC presence, HYPOTHESIS semantics)
 
----
+Block at `0x7040–0x70BF` (128 bytes), blank in `cap-00-future-0.sav`, populated in `cap-01-future-1.sav`:
+
+```
+1f 01 0a 99 f5 66 53 54 41 52 54 4b 45 59 4c 41 4e 47 55 41 47 45 02 45 4e 44 4b 45 59 5f 4c 41
+4e 47 55 41 47 45 5f 00 00 ... (zero-padded to 128 bytes)
+```
+
+Decoded: 4 opaque bytes (`1F 01 0A 99`), 1 opaque byte (`F5`), ASCII `"f"`, ASCII `"STARTKEYLANGUAGE"` (16 bytes, abs `0x7046–0x7055`), **one payload byte `0x02`** (abs `0x7056`), ASCII `"ENDKEY_LANGUAGE_"` (16 bytes, abs `0x7057–0x7066`), then zero padding to the end of the 128-byte block.
+
+This is a literal `STARTKEY<name>…value…ENDKEY_<name>_` bracket — a pattern consistent with a generic in-house/SDK debug-dump macro that labels a named variable with start/end tags around its value, which this build appears to have left active. It brackets a single byte whose only plausible semantic link (given the title's `En,Fr,De,Es,It` region) is a **language-selection index** — `0x02` would be the third entry if 0-indexed (`En=0, Fr=1, De=2, Es=3, It=4`, i.e. German). **This is a hypothesis**: we have only one non-blank sample, so we cannot confirm the byte tracks the language selector rather than something else incidentally also named "LANGUAGE".
+
+The 4 opaque bytes (`1F 01 0A 99`) and 1 opaque byte (`F5`) preceding the ASCII tag do not correspond to any offset covered by the traced `FUN_0807eebc`/`FUN_0807f078` checksum pair's buffer layout (that pair expects its own checksum words at `+0x00` and `+0x04` of its buffer, and fixed bytes `0x30`/`0x31` at `+0x02`/`+0x09` — none of which appear at these offsets). Their purpose is **UNKNOWN**.
+
+### 4.3 Self-validating checksum pair (`FUN_0807eebc` / `FUN_0807f078`) — verified NOT to match the observed bytes
+
+**Algorithm as decompiled:** for a 128-byte (32×`u32`) little-endian buffer, the writer (`FUN_0807eebc`) zeroes word 0, sets word 1 to `0xFFFFFFFF`, then computes `sum = Σ(all 32 words)` (a plain 32-bit wrapping sum, no carry propagation beyond 32 bits) over the buffer *including* the just-zeroed/filled words 0–1, and finally stores `word0 = sum`, `word1 = ~sum`. Because `x + ~x == 0xFFFFFFFF` exactly for any 32-bit `x`, this creates a **self-checking invariant**: for a valid, unmodified buffer, re-summing *all 32 words as stored* (reader `FUN_0807f078`) must reproduce the stored `word0` value, and separately `word1` must always equal `~word0`.
+
+**Python verification against the actual `.sav` bytes** (`saves/cap-01-future-1.sav`, offset `0x7040`):
+
+```
+word0 @ 0x7040 = 0x990a011f
+word1 @ 0x7044 = 0x545366f5
+~word0         = 0x66f5fee0   (expected to equal word1 if this writer produced this block)
+identity holds (word1 == ~word0)?  False
+```
+
+**Conclusion: the checksum algorithm traced in `FUN_0807eebc`/`FUN_0807f078` does NOT describe the data actually present at `0x7040` in either sample.** Either:
+1. this function pair's three redundant 128-byte candidate slots live at SRAM offsets our two early-game captures never populated (most likely — these are "future-0/1" checkpoint captures, plausibly very early in the game, and the `STARTKEYLANGUAGE` block may simply be a separate, smaller config write that happens before any real slot is ever serialized), or
+2. the `0x7040` block was produced by a writer outside the 88-function/5-seed trace set entirely.
+
+No simple checksum (sum8/sum16/sum32 over the tag payload, with or without the 4-byte prefix, in either byte order) reproduces the stored prefix bytes `1F 01 0A 99` either (all combinations tested — see raw session output). **The true integrity mechanism (if any) protecting the `STARTKEYLANGUAGE` block is UNKNOWN.**
 
 ## 5. Complete Field Map Table
 
 | Offset (hex) | Size | Type / Endianness | RAM Mirror Addr | Writers / Callers | Readers | Observed Values in `.sav` | Confidence | How Mapped & Updated |
 |---|---|---|---|---|---|---|---|---|
-| `0x00` | 4 | u32_le | unresolved (`_DAT_0807cb54` base, opaque abs. addr) | `FUN_0807caf4` (step 6) | `FUN_0807cc34` (checksum re-sum, `!= stored` test) | `0xb8a9d7be` (both files, identical) | CONFIRMED_VERIFIED | Decompiled checksum-store instruction; byte-exact Python re-derivation matches both `.sav` files (§4.2) |
-| `0x04` | 4 | u32_le | same struct, `+4` | `FUN_0807caf4` (step 6, `~uVar3`) | `FUN_0807cc34` (`stored_sum == ~stored_comp` test) | `0x47562841` (both files, identical) | CONFIRMED_VERIFIED | Same as above; `sum+comp==0xFFFFFFFF` proven in Python |
-| `0x08` | 1 | ascii `'0'` (`0x30`) | struct `+8` | `FUN_0807caf4` step 1 | — | `0x30` both files | CONFIRMED_VERIFIED | Literal immediate store in decompiled code, byte matches `.sav` |
-| `0x09` | 1 | ascii `'1'` (`0x31`) | struct `+9` | `FUN_0807caf4` step 1 | — | `0x31` both files | CONFIRMED_VERIFIED | Literal immediate store, byte matches `.sav` |
-| `0x0A` | 1 | u8 / unknown semantic | struct `+0xA` | `FUN_0807caf4` step 2, source `*_DAT_0807cb58` (opaque global) | — | `0x00` both files | CONFIRMED_STATIC | Store instruction decompiled; source global not resolvable to a named field in this trace — value happens to be `0x00` in both captures |
-| `0x0B` | 1 | u8 flag, constant `1` | struct `+0xB` | `FUN_0807caf4` step 2 (literal `1`) | — | `0x01` both files | CONFIRMED_VERIFIED | Literal immediate store, byte matches `.sav` |
-| `0x0C-0x1F` | 20 | ascii, fixed | struct `+0xC..+0x1F` | `FUN_0807caf4` step 3 (byte-copy loop, source `_DAT_0807cb5c`) | `FUN_0807cc34` step 2 (byte-compare loop vs `_DAT_0807cca4`) | `AGBMetroid_USVerE003` both files | CONFIRMED_VERIFIED | Copy-loop and compare-loop both decompiled; string matches `.sav` exactly |
-| `0x20-0x7F` | 96 | bytes, reserved/unused | struct `+0x20..+0x7F` | not written by any traced function (included in checksum sum only because the loop covers all 32 words) | included in checksum sum | `0xFF` fill, both files | CONFIRMED_STATIC | No writer found for these bytes individually; they are swept into the checksum sum as-is |
-| `0x80-0xFF` | 128 | bytes, candidate "slot B" / unused | second `FUN_0807cc34(1)` RAM candidate (+0x80 words from arg) | not observed to be written | `FUN_0807cc34(1)` validator path | `0xFF` fill, both files (i.e. never populated on disk) | HYPOTHESIS | Validator code explicitly checks a second 128-byte candidate; no evidence the second copy is ever materialized at this absolute SRAM offset in practice |
-| `0x100-0x1FF` | 256 | bytes, unknown | n/a | none found (no code references absolute offset `0x100` within SRAM) | `FUN_08000e50` reads SRAM `0x00-0xFF`, **not** this range, despite the active-range scanner flagging it | `0x00` fill, both files | UNKNOWN | Flagged purely by the active-byte scanner (zero vs. surrounding `0xFF`); no decompiled function was found to explain why it is zeroed specifically |
-| `0x7040-0x7044` | 5 | bytes, unknown (counter/seed-shaped) | n/a | not found in decompiled set | not found | `cap-00`: `00 00 00 00 00`; `cap-01`: `1f 01 0a 99 f5` | UNKNOWN | Present only in the diff; no writer traced. Byte pattern is not ASCII and does not match the checksum shape used elsewhere (not a sum/complement pair) |
-| `0x7045-0x7066` | 34 | ascii | n/a | not found in decompiled set | not found | `cap-00`: all `0x00`; `cap-01`: `fSTARTKEYLANGUAGE\x02ENDKEY_LANGUAGE_` | HYPOTHESIS | Text does not appear in `ghidra/decompiled.c`. Most plausible explanation given the traced architecture: leaked through the full-32KiB bulk writer `FUN_08000d74` (§3.2) from an uninitialized region of its RAM-mirror source buffer, rather than deliberately written field data. Treated as **not a verified game save field.** |
-| `0x7067-0x70BF` | 89 | bytes, unused | n/a | n/a | n/a | `0x00` fill, both files | CONFIRMED_STATIC | Zero padding surrounding the `0x7040` anomaly |
-| `0x7FF0-0x7FF7` | 8 | ascii, fixed | n/a | not found in decompiled set | not found | `METDSAVE` both files | CONFIRMED_STATIC | Bytes proven identical in both `.sav` files; no traced writer function produces this string, so it cannot be attributed to a specific `0x08xxxxxx` address from this workspace |
-| `0x7FF8-0x7FF9` | 2 | bytes, fixed `0x0000` | n/a | — | — | `00 00` both files | CONFIRMED_STATIC | Part of the same unexplained footer |
-| `0x7FFA-0x7FFF` | 6 | bytes, fill | n/a | — | — | `0xFF` fill both files | CONFIRMED_STATIC | Erased-SRAM default, trailing the footer tag |
+| `0x0000–0x0003` | 4 | bytes, opaque | unresolved | unknown | unknown | `BE D7 A9 B9` (both samples) | CONFIRMED_STATIC | Direct hex inspection; static across both samples and both header copies. No decompiled writer traced. |
+| `0x0004–0x0005` | 2 | bytes, opaque | unresolved | unknown | unknown | `41 28` (both samples) | CONFIRMED_STATIC | Direct hex inspection. |
+| `0x0006–0x0009` | 4 | ascii | unresolved | unknown | unknown | `"VF01"` (both samples) | CONFIRMED_STATIC | Direct hex inspection; corroborated by ROM-wide ASCII string scan in packet metadata. |
+| `0x000A–0x000B` | 2 | bytes | unresolved | unknown | unknown | `00 01` (both samples) | CONFIRMED_STATIC | Direct hex inspection. |
+| `0x000C–0x001F` | 20 | ascii | unresolved | unknown | unknown | `"AGBMetroid_USVerE004"` (both samples) | CONFIRMED_STATIC | Direct hex inspection; corroborated by ROM-wide ASCII string scan. |
+| `0x0020–0x703F` | 8,224 | bytes, unused | n/a | n/a | n/a | all `0xFF` (both samples) | CONFIRMED_VERIFIED | Direct hex inspection — untouched SRAM fill. |
+| `0x7040–0x7043` | 4 | bytes, opaque | unresolved | unknown (not `0807eebc`, per §4.3) | unknown | `00 00 00 00` (cap-00) / `1F 01 0A 99` (cap-01) | HYPOTHESIS | Byte-diff between samples; semantic role (counter/checksum/length) not determined — tested against sum8/16/32 of the tag payload with no match. |
+| `0x7044` | 1 | byte, opaque | unresolved | unknown | unknown | `00` (cap-00) / `F5` (cap-01) | UNKNOWN | Byte-diff only. |
+| `0x7045` | 1 | ascii | unresolved | unknown | unknown | `00` (cap-00) / `66` (`'f'`) (cap-01) | CONFIRMED_STATIC | Byte-diff; literal ASCII char preceding the tag. |
+| `0x7046–0x7055` | 16 | ascii | unresolved | unknown | unknown | all `00` (cap-00) / `"STARTKEYLANGUAGE"` (cap-01) | CONFIRMED_STATIC | Byte-diff + ASCII decode; exact literal string. |
+| `0x7056` | 1 | u8 (candidate: language index) | unresolved | unknown | unknown | `00` (cap-00) / `02` (cap-01) | HYPOTHESIS | Byte sandwiched between `STARTKEYLANGUAGE` and `ENDKEY_LANGUAGE_` tags; plausibly the selected language index for this En/Fr/De/Es/It release, unconfirmed with only one non-blank sample. |
+| `0x7057–0x7066` | 16 | ascii | unresolved | unknown | unknown | all `00` (cap-00) / `"ENDKEY_LANGUAGE_"` (cap-01) | CONFIRMED_STATIC | Byte-diff + ASCII decode; exact literal string. |
+| `0x7067–0x70BF` | 89 | bytes, unused (within the 128-byte candidate slot) | unresolved | — | — | all `00` (cap-01) / all `00` (cap-00) | CONFIRMED_VERIFIED | Direct hex inspection — zero-padding past the written tag, inside the 128-byte block that the 88-function trace associates with a (non-matching) checksum record. |
+| `0x70C0–0x70FF` | 64 | bytes, unused | n/a | n/a | n/a | all `0xFF` (both samples) | CONFIRMED_VERIFIED | Direct hex inspection. |
+| `0x7100–0x711F` | 32 | identical layout to `0x0000–0x001F` | unresolved | unknown | unknown | byte-identical to `0x0000–0x001F` in both samples | CONFIRMED_VERIFIED | Direct hex inspection + equality check (`data[0:0x20] == data[0x7100:0x7120]` → `True` for both samples). |
+| `0x7120–0x7FFF` | 3,808 | bytes, unused | n/a | n/a | n/a | all `0xFF` (both samples) | CONFIRMED_VERIFIED | Direct hex inspection. |
 
----
+No field in this table reaches `CONFIRMED_VERIFIED` for *semantics* (only for raw byte presence) because every candidate writer traced in code (`FUN_0807eebc`) was proven in §4.3 **not** to match the bytes actually observed.
 
 ## 6. Save Fuzzing & Counterfactual Verification Plan
 
-All mutations below target the paired pre/post `.ss` emulator save states that should accompany
-future capture rounds (per the project's mandatory paired-save-state rule); none currently exist in
-`states/` for this legacy checkpoint cohort, so these are **predictions to run**, not results.
+No paired `.ss` save states exist in this packet's `states/` directory (0 states shipped — "legacy checkpoint cohort"), so none of the following can be executed yet; this is a **plan for the next capture round**, to be run once paired pre/post `.ss` states are attached to future `.sav` snapshots for this release key.
 
-1. **Checksum-sum corruption (negative control).**
-   - Mutate `0x00` (one byte, e.g. `+1`) without touching `0x04`.
-   - Do **not** repair.
-   - Predicted effect: `FUN_0807cc34(0)` returns a non-zero validity mask (bit `0x1` set) on next
-     boot; `FUN_0807cb60`'s slot-selection branch should treat candidate 0 as invalid and fall back
-     to whatever its `else` branch resolves to. Observable: boot-time save should be rejected
-     (reset-to-default build tag / fresh-file behavior), confirming the checksum is load-bearing.
+1. **Language-byte hypothesis test** (`0x7056`).
+   - Mutation: flip `0x02` → `0x00`, `0x01`, `0x03`, `0x04` in turn (covering all 5 EFIGS indices).
+   - Requires checksum repair: unknown — no verified checksum covers this offset (see §4.3), so no repair step is currently defined. Record whether the game crashes/rejects the save on load, which is itself evidence for or against an unverified integrity check existing over this region.
+   - Predicted effect (if hypothesis correct): in-game text language changes to match the new index on next boot/load. If the byte is unrelated, no visible effect, and the tag content may simply be re-written verbatim on next save (compare pre/post `.sav` bytes to see if the engine "heals" the value).
+2. **Tag-prefix mutation** (`0x7040–0x7045`, the opaque 4+1+1 bytes before `STARTKEYLANGUAGE`).
+   - Mutation: zero all 6 bytes; separately, randomize them.
+   - Predicted effect: if these bytes are a length/counter guarding the tag, the game should detect corruption and re-initialize or skip the block on load; if they are inert, no observable effect at all — either outcome is informative about whether an unverified writer actually checks them.
+3. **Full-block corruption probe** (`0x7040–0x70BF`, all 128 bytes).
+   - Mutation: fill the entire block with `0xFF` (restoring it to the "blank" `cap-00` appearance) on a save captured from a state where the block was previously populated (`cap-01`-like state).
+   - Predicted effect: tests whether the game can tolerate loss of this block entirely (e.g. falls back to a default language) or treats it as fatal corruption — this also indirectly tests the "which slot/offset does `FUN_0807ef28`'s 3-way redundant checksum scheme actually protect" open question from §3–4, since if this block *is* one of those 3 candidate slots, the game's slot-repair logic (majority vote across the other 2) should kick in and visibly rewrite this block from a different in-RAM copy on the next save.
+4. **Header-mirror divergence probe** (`0x0000–0x001F` vs `0x7100–0x711F`).
+   - Mutation: corrupt only one of the two identical 32-byte header copies (e.g. flip the `VF01` tag to `VF00` at `0x0000` only, leaving `0x7100` intact), from a fresh/restore state.
+   - Predicted effect: if a selection/fallback rule exists (per the open question in §2), the game should still boot normally using the intact copy, and ideally repair the corrupted one on next save. If no such rule exists, this is the first concrete evidence the two copies are not actually cross-validated at runtime.
+5. **Full-save wipe regression control.**
+   - Mutation: overwrite the entire 32,768-byte image with `0xFF` (matching the ROM's own fill byte) and boot.
+   - Predicted effect: clean "no save data" first-boot state — this is the negative control confirming our fill-byte assumption and confirming none of the above probes accidentally depend on data outside the 3 active ranges identified in §2.
 
-2. **Checksum-repaired build-tag corruption.**
-   - Mutate one byte inside `0x0C-0x1F` (the `"AGBMetroid_USVerE003"` tag), then recompute and
-     rewrite the sum/complement pair at `0x00/0x04` so the checksum passes.
-   - Predicted effect: `FUN_0807cc34` bit `0x1` clears (checksum now "valid") but bit `0x2` sets
-     (tag mismatch) — this is the test that distinguishes "checksum algorithm correctly implemented"
-     from "the whole 128-byte block, including the tag, is actually enforced on load."
+Each mutation above should be run from a matched-duration fresh boot and a matched-duration restore-from-state control, per the standing falsifiable-hypothesis/matched-duration-control requirement, with both pre- and post-mutation `.ss` states retained (bounded to the aggregate screenshot/state caps already in force for this project).
 
-3. **Complement-consistency-only corruption.**
-   - Set `0x04` to some value `!= ~stored_sum` while leaving `0x00` and its true sum relationship
-     intact (i.e., break only the self-consistency check, not the recompute check).
-   - Predicted effect: bit `0x4` sets in `FUN_0807cc34`'s result even though the recomputed sum at
-     `0x00` still matches. Confirms the two checks are independent, not derived from the same
-     comparison.
-
-4. **`0x7040` region clear/repeat.**
-   - From a state where `0x7040-0x7066` is populated (as in `cap-01`), force it back to all-zero
-     and reload under the emulator, then step forward the same number of frames as the original
-     capture.
-   - Predicted effect, if the HYPOTHESIS in §5 is correct (uninitialized-buffer leak): the region
-     stays zero indefinitely unless the same full-buffer flush (`FUN_08000d74`) runs again with a
-     differently-uninitialized mirror — i.e. the content should **not** be deterministically
-     reproducible gameplay data. If instead this turns out to be a real field, repeated identical
-     play sessions from the same `.ss` should reproduce the *same* bytes at `0x7040` every time;
-     any non-reproducibility across repeat runs is strong evidence for the leak hypothesis.
-
-5. **`0x100-0x1FF` perturbation.**
-   - Fill `0x100-0x1FF` with a non-zero marker pattern, reload, and observe whether any boot-time
-     reader (only `FUN_08000e50`, which reads `0x00-0xFF`, was traced touching nearby SRAM) ever
-     reads or re-zeroes this block.
-   - Predicted effect: since no traced function references this absolute offset, the marker pattern
-     should persist unchanged through a boot/save cycle if this analysis is complete; any observed
-     change would prove an untraced writer exists and should prompt re-running the Ghidra trace with
-     a wider function set.
-
-6. **Footer tag corruption.**
-   - Mutate `0x7FF0` (`'M'` → any other byte).
-   - Predicted effect unknown by design (no writer/reader traced) — this test is purely to discover
-     whether any boot-time code path depends on this tag at all (e.g. cartridge/region validation),
-     since none was found in the available 100-function decompilation.
-
-**Checksum repair helper (for tests 2 & 3 above):**
+## Appendix: Verification Commands Run
 
 ```python
-import struct
-def repair_checksum(path):
-    data = bytearray(open(path, "rb").read())
-    words = list(struct.unpack_from("<32I", data, 0))
-    words[0], words[1] = 0, 0xFFFFFFFF
-    total = sum(words) & 0xFFFFFFFF
-    struct.pack_into("<I", data, 0x00, total)
-    struct.pack_into("<I", data, 0x04, (~total) & 0xFFFFFFFF)
-    open(path, "wb").write(data)
+# Header mirror equality (both samples)
+data[0:0x20] == data[0x7100:0x7120]   # -> True, True
+
+# Checksum identity test on cap-01 @ 0x7040
+word0, word1 = struct.unpack_from('<II', data, 0x7040)
+word0            # 0x990a011f
+word1            # 0x545366f5
+(~word0) & 0xffffffff   # 0x66f5fee0
+word1 == (~word0 & 0xffffffff)   # False  <-- disproves the FUN_0807eebc/FUN_0807f078 model for this block
+
+# Tag framing
+blk.find(b'STARTKEYLANGUAGE')   # block-relative 0x6  -> absolute 0x7046
+blk.find(b'ENDKEY_LANGUAGE_')   # block-relative 0x17 -> absolute 0x7057
+data[0x7056:0x7057]             # b'\x02'  <- the single payload byte between the tags
 ```
-
-### Open questions carried into `save-format.json`
-
-- Who calls `FUN_0807cb60` (unresolved jump table)?
-- What RAM-absolute addresses do `_DAT_0807cbbc/_DAT_0807cbb8/_DAT_0807cbc0/_DAT_0807cbc4/_DAT_0807cbc8` refer to, and do they correspond to real in-RAM save-struct mirrors at `0x02xxxxxx`/`0x03xxxxxx`?
-- Is there a second physical 128-byte header slot anywhere in the 32 KiB SRAM that simply wasn't populated in these two captures, or is `FUN_0807cc34(1)`'s second candidate purely RAM-side?
-- What writes `"METDSAVE"` at `0x7FF0`, and what (if anything) reads it back?
-- Is the `0x7040` text block genuine leaked debug content from this Beta build, or a real (as-yet-unidentified) save field?
-- What (un-traced) code clears `0x100-0x1FF` to zero, and why does it differ from the `0xFF` fill used everywhere else?

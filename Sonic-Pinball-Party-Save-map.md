@@ -1,168 +1,329 @@
-> **[← Back to Sonic Pinball Party](Sonic-Pinball-Party)** · **[Save Data Index](Save-Data)** · Release Key: `A3VE-r0-5690eb0a58ac2461` · Confidence: `MEDIUM`
+> **[← Back to Sonic Pinball Party](Sonic-Pinball-Party)** · **[Save Data Index](Save-Data)** · Release Key: `A86J-r0-cd45bf565840e4b3` · Confidence: `MEDIUM`
 
 **Sample save file:** [download `.sav` (65,536 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/sonic-pinball-party/sonic-pinball-party.sav) — raw battery-save dump captured from clean-room emulation.
 
 **Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/sonic-pinball-party/save-format.json) (`gbakit-save-research/1`).
 
-# Clean-Room Save Format Report — Sonic Pinball Party (USA) (En,Ja,Fr,De,Es,It)
+# GBA Save Format Reverse-Engineering Report — Sonic Pinball Party (Japan) (En,Ja,Fr,De,Es,It)
 
-- **Release Key:** `A3VE-r0-5690eb0a58ac2461`
-- **Game Code / Header Family:** `A3VE` / `A3V`
-- **ROM SHA-256:** `5690eb0a58ac24616fd6747a8aedddc7777f28d6f3579cb4428ea8fa5d30208b`
-- **SDK Save Tag:** `FLASH512_V131@2922592` (standard AGB SDK flash-size autodetect string, generic across many Flash-512K titles)
-- **Methodology:** All findings below were derived strictly from `saves/cap-00-future-0.sav`, `saves/cap-01-future-1.sav`, `saves/hexdump_and_diffs.txt`, `ghidra/decompiled.c` (129 functions), `ghidra/save_related_functions.c` (7 pre-extracted MMIO-adjacent functions), `ghidra/callgraph.json`, and standard documented GBA hardware behavior (SRAM/Flash bus at `0x0E000000`, Flash command protocol, EWRAM/IWRAM address ranges). No third-party game-specific research was consulted.
+Clean-room analysis derived strictly from this workspace: `saves/*.sav` (2 binaries),
+`saves/hexdump_and_diffs.txt`, `ghidra/decompiled.c` (129 functions),
+`ghidra/save_related_functions.c` (5 MMIO seeds + neighbours), and
+`ghidra/callgraph.json`, plus standard GBA hardware facts (Flash/SRAM window
+`0x0E000000`, EWRAM `0x02000000`, IWRAM `0x03000000`, WAITCNT `0x04000204`).
+No third-party game-specific source was used.
+
+- Release key: `A86J-r0-cd45bf565840e4b3` · Game code `A86J` · ROM SHA-256 `cd45bf565840e4b32e40e9262acf66ca15be072d5191447e326e48ad2de41565`
+- Samples: `cap-00-future-0.sav` (SHA-256 `823781071753ba55…`), `cap-01-future-1.sav` (SHA-256 `08eb3c3ba59e36c1…`)
 
 ## 1. Executive Summary & Overall Confidence
 
-**Overall Confidence: MEDIUM**
+**Overall confidence: MEDIUM** (on-disk layout: HIGH; field semantics and RAM addressing: LOW–MEDIUM).
 
-What was **proven** (code + `.sav` bytes together, or `.sav` bytes alone with no code claim attached):
-- The save media is GBA **Flash 512K** (64 KiB), addressed through the `0x0E000000` flash bus window, with a 16×4096-byte sector layout. This is proven both by the hardware `FUN_080605b0` sector-erase routine (which only accepts sector indices `0..15`, i.e. `0x1000`-byte sectors across a 64 KiB device) and by the `.sav` files themselves, which are exactly `65536` bytes and whose only non-blank (`0xFF`-fill) data sits exactly on `0x1000`-aligned sector boundaries.
-- The save uses a **two-sector, sequence-counted, ping-pong ("A/B") redundancy scheme**: sector 0 (`0x0000-0x0FFF`) and sector 1 (`0x1000-0x1FFF`) each hold an independent, byte-identical copy of the save record except for one 4-byte field at record offset `0x08`, which is a **monotonically-incrementing generation/sequence counter** (`1` in the sector-0 copy, `2` in the sector-1 copy in the two-snapshot sample we have). This is proven directly by diffing `cap-00` against `cap-01`: `cap-01`'s sector-1 body is byte-for-byte identical to its sector-0 body except for that single counter byte.
-- The record begins with an 8-byte ASCII magic signature `"SONIC_PB"`, confirmed identically in both sectors of both capture files.
-- A 20-entry × 16-byte default high-score table (named entries, descending scores) is present and repeats 3-4 times within the record, almost certainly once per pinball table/board. This is a structural, byte-level finding; the semantic claim ("one table per pinball board") is a **hypothesis**, not proven.
+Proven by both decompiled code **and** `.sav` bytes (`CONFIRMED_VERIFIED`):
 
-What remains **open / unresolved**:
-- **No caller of the flash write/erase driver was found anywhere in the 129-function decompiled corpus.** `ghidra/callgraph.json` shows `FUN_08060420` (driver init) and `FUN_080605b0` (sector erase+program) have **zero** recorded callers. This means the actual game-logic function that assembles the in-RAM save struct, decides which sector to write, bumps the sequence counter, and invokes the flash driver is **not present in this workspace** and cannot be clean-room traced beyond what the raw `.sav` bytes themselves reveal.
-- **No checksum or CRC was found.** Every standard algorithm tried (sum8, sum16-LE, XOR8, XOR16, CRC32, two's-complement) was checked against the only candidate trailer bytes (the final 2 bytes of each 4096-byte sector, offset `0x0FFE-0x0FFF`) and none matched; moreover those trailer bytes are **identical** in the gen-1 and gen-2 copies even though the body changed, which actively disproves the hypothesis that they are a checksum over the sector body. The save format appears to rely on the two-sector redundancy scheme alone (always keep one older, previously-committed-good copy) rather than on payload integrity verification.
-- The precise meaning of most header fields (bytes `0x0C-0x23`) and of the score-table "slot 4" anomaly (see §5) are unmapped and marked `HYPOTHESIS`/`UNKNOWN`.
+- Media is **Flash 512Kbit (64 KiB)**, SDK tag `FLASH512_V131`, fill/erased byte `0xFF`.
+- The save image is a **ring of 10 rotating 4 KiB (0x1000) sectors** at file offsets
+  `0x0000, 0x1000, …, 0x9000`; the remaining `0xA000–0xFFFF` is never used by this format.
+- Every sector starts with the 8-byte ASCII magic **`SONIC_PB`** and a **64-bit
+  little-endian sequence counter** at `+0x08`. The loader picks the valid sector
+  with the largest sequence; the writer writes sector `(sequence − 1) mod 10`.
+  This is directly observed: `cap-00` contains only sector 0 (seq 1); `cap-01`
+  adds sector 1 (seq 2), byte-identical except byte `0x08`.
+- The only integrity check is a **16-bit byte-sum of the first 4 bytes only**
+  (`'S'+'O'+'N'+'I' = 0x0139`), stored **big-endian at sector offset `0xFFE`**.
+  It matches on all 3 valid copies in the corpus; a full-block sum does **not**
+  match. This is a near-constant magic-derived check word, **not** a payload CRC:
+  sequence, configuration and all high-score bytes are outside its coverage.
+- Default/factory contents (magic, seq = 1, field `0x14` = 100, seven config
+  u16s, three byte arrays, u16s at `0xCC/0xCE/0xD0`, and four factory
+  high-score tables of 20 entries each: scores 1 000 000 000 down to
+  50 000 000 in steps of 50 000 000 with 3-letter names) are fully reconstructed
+  from `FUN_080494cc`/`FUN_08030e8c` and match the samples byte for byte.
+
+Static-only (`CONFIRMED_STATIC`): the writer/reader call chains, the
+pending-update flag at `+0x11`, the deferred save in `FUN_08049d50`, and the
+RAM-mirror staging performed by the loader.
+
+Open / unknown: the exact RAM mirror address of the save struct (Ghidra emits
+unresolved `_DAT_08049xxx` pointer constants, so no `0x02xxxxxx`/`0x03xxxxxx`
+address is honestly assignable — every `ram_addr` in `save-format.json` is
+therefore `null`); the *meanings* of most header fields; the exact opcodes
+behind two RAM-driver thunks; whether ring sectors 2–9 are populated in
+longer play (only sectors 0–1 observed).
 
 ## 2. Physical Media, Slot Geometry & Redundancy
 
 | Property | Value | Evidence |
 |---|---|---|
-| Media type | Flash 512K (64 KiB), mapped at `0x0E000000` | SDK tag `FLASH512_V131`; `.sav` file size = 65536 bytes; `FUN_080605b0` rejects sector indices `>= 0x10` (16 sectors × 4096B = 65536B) |
-| Erase granularity | 4096 bytes (1 flash sector) | `FUN_080605b0` issues the sector-erase command sequence once per call, parameterized only by a sector index `0..15`; observed active/mutated ranges in `.sav` are exactly `0x1000`-aligned |
-| Active/used region | Only sectors 0 and 1 (`0x0000-0x1FFF` of the 64 KiB device) are ever non-blank in the sample | `saves/hexdump_and_diffs.txt`; confirmed in this analysis |
-| Number of logical copies | 2 (ping-pong "A/B") | `cap-00` has data only in sector 0; `cap-01` has data in sector 0 **and** sector 1, with the two copies identical except the sequence counter |
-| Redundancy / selection rule | Sector holding the **higher** value at record offset `0x08` (sequence counter) is the authoritative/newest copy; the other sector is the previous-generation backup, left un-erased until the next write cycle reuses it | Direct byte diff: sector 0 counter=`1`, sector 1 counter=`2` in `cap-01`; sector 0 in `cap-00` also has counter=`1` and is byte-identical to sector 0 in `cap-01` (no backup had been created yet at that point) |
-| Generation/sequence counter | 4-byte LE field at record offset `0x08` (absolute flash offsets `0x0008`/`0x1008`) | Verified via Python byte-diff (see §4) |
-| Wear-leveling beyond 2 sectors | **Not observed; cannot be confirmed or ruled out.** Only 2 capture snapshots exist, both using sectors 0/1 only. A full 16-sector round-robin scheme is plausible (would reduce flash wear) but unproven | Hypothesis — only 2 samples available |
+| Media kind | Flash 512Kbit (`flash512`) | Packet metadata `FLASH512_V131@2922596`; Flash command sequences (`0xAA@0x5555`, `0x55@0x2AAA`, `0x90`/`0x80`/`0x30`/`0xA0`/`0xF0`) at `0x0E000000` in `FUN_0805ff48`, `FUN_080605b4`, `FUN_08060650` |
+| Total size | 65 536 bytes (0x10000) | Both `.sav` files are 65 536 bytes |
+| Erased/fill byte | `0xFF` | All unused sectors are uniformly `0xFF` |
+| Sector (slot) size | 0x1000 (4 096) bytes | Every read/write call passes size `0x1000` (`FUN_0806019c(...,0x1000)`, `FUN_08060300(...,0x1000)`); copies occur at 0x1000-aligned file offsets |
+| Number of slots | **10** rotating sectors (offsets `0x0000`–`0x9000`) | Loader `FUN_08048dd0` loops `sector < 10`; writer computes `(seq−1) mod 10` via `FUN_08060ef8` |
+| Bytes `0xA000–0xFFFF` | Unused (always `0xFF` in samples) | No code path addresses sector ≥ 10 |
+| Generation counter | u64 LE at sector `+0x08` (low u32 `+0x08`, high u32 `+0x0C`) | `FUN_080494cc` sets 1/0; `FUN_08049644` increments with carry; observed 1 → 2 |
+| Selection rule | Among sectors with valid magic **and** valid check word, choose the largest 64-bit sequence; if none, factory-initialise | `FUN_08048dd0` scan + max-sequence loop; fallback call to `FUN_080492e8` |
+| Redundancy model | Write-to-next-sector ring (never overwrites the last good copy in place) | Sector for seq *n* is `(n−1) % 10`; `cap-00`→`cap-01` diff is exactly the addition of sector 1 |
+
+There is **no separate backup/global-config slot**: all 10 sectors are
+identical-format generations of the same 0x1000 struct. The PACKET profile's
+"active range `0x0–0x1FFF`" is simply sectors 0–1 of this ring in `cap-01`.
+
+One caveat on the selection rule: the loader's max-sequence comparison is
+`(seq_high != 0) || (best_low < seq_low)`, which can mishandle high-word/wrap
+cases. This is noted as an open question and a fuzzing target (Section 6).
 
 ## 3. Save Writer, Reader & Caller-Chain Architecture
 
-### 3.1 Low-level hardware I/O driver (traced, `ghidra/save_related_functions.c` + `ghidra/decompiled.c`)
+### 3.1 Low-level Flash driver (AgbFlash-style, executed from RAM)
 
-All addresses below are from the 7 functions pre-extracted as save-bus/MMIO seeds, cross-checked against their full decompilation in `ghidra/decompiled.c`.
+The driver is copied from ROM to RAM by `FUN_08060138` and invoked through
+unrecovered jumptable thunks at `0x08060894–0x080608d0`; consequently several
+low-level roles are proven by their command sequences and call patterns
+rather than by recovered bodies.
 
-| Addr | Role | Decompiled evidence | Confidence |
-|---|---|---|---|
-| `0x0805ff44` | **Flash chip-ID probe.** Issues the standard JEDEC-style "software ID entry" command sequence (writes `0xAA` then `0x55` then `0x90` to the flash command ports), busy-waits, reads two ID bytes via `func_0x080608a4(...)` from the flash bank at `0x0E000000`, then issues the ID-exit command (`0xF0` written twice), and finally jumps through an unresolved jump table keyed by `(manufacturer_id<<8)|device_id`. | `ghidra/decompiled.c:4608-4644` | CONFIRMED_STATIC (command bytes are literal in the decompilation; jump target table itself is not recovered) |
-| `0x08060420` | **Flash driver dispatcher/init.** Calls `FUN_0805ff44` to get the chip ID, then linearly scans a driver-descriptor array (`*piVar2`) comparing a 16-bit chip-ID field at struct offset `0x28` against the probed ID, and on match copies 5 function-pointer fields (offsets `0x00,0x04,0x08,0x0C,0x10`) out of the matched descriptor into fixed globals before tail-jumping into the matched driver's init entry point. This is a classic "flash vendor quirk table" pattern (different flash chips — e.g. Macronix vs. Sanyo/Panasonic — need slightly different command timings/erase-suspend behavior). | `ghidra/decompiled.c:4834-4873` | CONFIRMED_STATIC |
-| `0x08060134` | Small helper: copies a 16-bit-word buffer of parametric length from a source pointer into a caller-supplied stack buffer, then tail-jumps through an unresolved table. Used by `FUN_080605b0` to snapshot/restore state (likely sector-erase verify buffer or chip-ID backup) around a destructive flash operation. | `ghidra/decompiled.c:4730-4760` | CONFIRMED_STATIC |
-| `0x080605b0` | **Sector erase + program entry.** For sector index `<0x10`: writes the flash **sector-erase command sequence** `0xAA, 0x55, 0x80, 0xAA, 0x55, 0x30` to the standard flash command addresses, computes the target sector's base address as `(sector_index << shift) + 0x0E000000` (where `shift` is read out of the matched driver descriptor, cf. `0x08060420`), calls `FUN_08060134` to snapshot a verify buffer, then calls `func_0x0806089c(2, sector_base, 0xFF, ...)` — a program/verify trampoline — before tail-jumping to a jump table. | `ghidra/decompiled.c:4873-4915` (= `ghidra/save_related_functions.c` lines 183-227) | CONFIRMED_STATIC |
-| `0x08060198` | **Bank-aware flash write wrapper.** For sector/bank values `>0xF` on devices with a bank-select register (flash 128K/1M-style), calls the out-of-corpus function `func_0x0805ff20(bank)` to switch banks before computing the final flash address and calling `func_0x0806089c(...)`. On this title's actual 512K chip this bank-switch branch is dead code (512K flash has only 1 bank), but the SDK driver is shared/generic across Flash512/1M titles. | `ghidra/decompiled.c:4760-4797` (= seeds lines 70-105) | CONFIRMED_STATIC |
-| `0x080602fc` | **Bank-aware flash read wrapper.** Mirror image of `0x08060198` for reads; same bank-select pattern, same caveat that the bank-switch path is unreachable on a 512K chip. | `ghidra/decompiled.c:4797-4834` (= seeds lines 107-142) | CONFIRMED_STATIC |
-| `0x080612a0` | Generic unsigned 32-bit division/remainder routine (standard compiler-runtime shift-subtract division). **Not save-specific** — included in the seed set only because it matched an MMIO-adjacent heuristic; no flash/EEPROM/SRAM address appears anywhere in its body. | `ghidra/decompiled.c:5333-5423` | CONFIRMED_STATIC (false-positive seed match, documented for completeness) |
+| Addr | Role | What it does |
+|---|---|---|
+| `0x0805ff48` | Identify | Unlock `0xAA@0x5555`/`0x55@0x2AAA`, command `0x90`, reads maker/device IDs at `0x0E000000`, then `0xF0` reset (issued twice); also calls `FUN_08060138` to stage the RAM driver |
+| `0x08060424` | Identify wrapper | Sets WAITCNT bits (`\| 3`), calls `0x0805ff48`, scans the flash-type table (entry `+0x28` id/name field), copies the matched 0x14-byte device descriptor to globals; called by `0x08048d98` |
+| `0x08060138` | Driver staging | Copies the RAM-resident flash driver stub from ROM into a stack/RAM buffer |
+| `0x0806019c` | **ReadFlash** | `(sector, offset, dst, size)`; flash address = `(sector << device_shift) + offset + 0x0E000000`, dispatched via thunk `0x080608a0`; for 128 KiB parts (size word `== 0x20000`) first switches bank via `FUN_0805ff24` (sector `>> 4`, in-sector `& 0xF`) |
+| `0x08060300` | **WriteFlash** | `(sector, src, size)`; same address computation, source/destination swapped relative to ReadFlash; always called with size `0x1000` by the save paths |
+| `0x080605b4` | EraseFlashSector | Sector `< 0x10` only: unlock, `0x80`, unlock again, `0x30` at the sector address, then poll/verify via `0x080608a0`. No direct static caller — reached through the RAM thunk layer |
+| `0x08060650` | Program unit | Unlock, `0xA0` program command, writes one unit and verifies; not used by the 0x1000 save path (static-only) |
+| `0x0806000c` | Type select | Called as `FUN_0806000c(3, &out)` before every save/init write; selects flash type/timeout profile (name-level semantics are a hypothesis, call pattern is `CONFIRMED_STATIC`) |
+| `0x0806089c` | Pre-write thunk | Invoked up to 3 times before each WriteFlash; write proceeds only when it returns 0 — the erase-and/or-verify step (exact opcode unrecovered) |
+| `0x08060898` | Init thunk | Called once per sector 0–9 during factory init (`FUN_080492e8`) — per-sector erase/prepare (hypothesis on exact opcode) |
+| `0x0805feb8` | Copy (BIOS SWI `0x0B`, CpuSet) | Used as memcpy to stage score tables between the RAM working table (`+0x1E0`) and the save struct (`+0x22C`) |
 
-Supporting trampolines referenced by the above but **not recovered** by Ghidra (register-indirect jump tables that could not be resolved to static targets): `0x0806089c` (the actual byte-program-and-verify loop), `0x080608a4` (ID-byte read), `0x08060890`, `0x08060894`, `0x08060898`, `0x080608cc` (further polymorphic driver entry points). These are almost certainly per-vendor flash driver implementations selected by `0x08060420`'s dispatch table, but their bodies are opaque in this corpus. `func_0x0805ff20` (bank-select helper invoked by `0x08060198`/`0x080602fc`) is referenced but has **no definition anywhere in `ghidra/decompiled.c`** — it is outside the 129-function trace window.
+There is **no EEPROM/DMA3 path and no SRAM byte-copy path** for this format:
+all save traffic goes through the Flash window `0x0E000000`.
 
-### 3.2 Serialization / deserialization & checksum routines
+### 3.2 Checksum, serialisation and orchestration functions
 
-**None were found.** No function in `ghidra/decompiled.c` or `ghidra/save_related_functions.c` builds, walks, or validates the `"SONIC_PB"`-prefixed record structure, and no checksum/CRC computation touching flash-bus addresses was located. See §4 for the negative checksum-verification result.
+| Addr | Role | Summary |
+|---|---|---|
+| `0x0804971c` | Checksum | Sums exactly 4 bytes from the save-struct base into an `s16` (Section 4) |
+| `0x080494cc` | Factory init / serialise | Clears the struct, writes magic, seq = 1, `+0x14` = 100, config defaults (Section 5), stages factory score tables via `0x08030e8c` + `0x0805feb8`, then computes and stores the check word |
+| `0x08030e8c` | Default score builder | Builds 4 tables × 20 entries in the RAM working buffer: score pair = 1 000 000 000 − 50 000 000·i (64-bit), name chars at entry `+8` |
+| `0x08048dd0` | **LoadSave / deserialise** | See chain below |
+| `0x080492e8` | Factory write | Prepares sectors 0–9 (`0x08060898`), builds defaults (`0x080494cc`), writes sector 0 (`0x08060300`, size 0x1000) with up to 3 pre-write attempts |
+| `0x08049644` | **SaveGame / flush** | Increments the 64-bit sequence, recomputes the check word, sector = `(seq−1) % 10` (`0x08060ef8`, a 64-bit modulo helper — not a checksum), `0x0806000c(3,…)`, up to 3× (`0x0806089c` then `0x08060300`) |
+| `0x080498f4` | Save trigger | Copies RAM `+0x6E0` → RAM `+0x72C` (u16), then if a global flag is non-zero calls SaveGame. No static caller in `callgraph.json` — reached via jumptable/state dispatch |
+| `0x08049d50` | Deferred save | If struct byte `+0x11 != 0` and `FUN_0805dbdc()` ≤ a threshold global: stores that value at `+0x14`, clears `+0x11`, calls SaveGame. Also invoked at the end of LoadSave |
+| `0x0803a09c` | Config mirror | After load: if a flag word is 0, installs the default 7 u16s; otherwise copies struct `+0x18..0x24` into a RAM u16 array |
+| `0x08060ef8` | 64-bit modulo | Used only for `(seq−1) % 10` ring-sector selection |
 
-### 3.3 Callers — what was actually traceable
+### 3.3 ALL traced caller chains
 
-Per `ghidra/callgraph.json`, **every one of the 7 flash-driver functions above has either zero recorded callers, or callers that are themselves other flash-driver functions** (`0x0805ff44 ← 0x08060420`; `0x08060134 ← 0x080605b0`). `0x08060420`, `0x080605b0`, `0x08060198`, `0x080602fc`, and `0x080612a0` all show `"callers": []`.
+**How callers were mapped.** Direct `func_0x…`/`FUN_…` call sites in
+`ghidra/decompiled.c` were extracted and cross-checked against
+`ghidra/callgraph.json` (129 nodes). Where Ghidra ends a function with an
+`UNRECOVERED_JUMPTABLE` indirect jump, the callee is reported as
+static/hypothesis rather than verified. RAM-struct mutations are read from
+the assignment statements in each caller's body; file offsets equal struct
+offsets because the whole 0x1000 struct is flushed verbatim.
 
-**How this was mapped:** we queried `ghidra/callgraph.json` for the `callers` array of each of the 7 seed addresses, then cross-referenced every other function body in `ghidra/decompiled.c` (all 129) via `grep` for literal references to these 7 addresses (as `FUN_<addr>` call sites or `func_0x<addr>` symbol references) — none were found outside the seed set itself. We also scanned the higher-level game-logic functions reachable from the only two "root-like" functions in the graph with no callers of their own (`0x08006ef4`, a large boot/init routine, and `0x08029018`/`0x080298a8`, which turned out to be VRAM/BG-tile decompression routines writing to `0x06000000` — graphics, not save-data) and found **no path from them to the flash driver**.
+1. **Boot → Load.** `FUN_08006ef4` (boot/init main) calls `FUN_08048dd0` at
+   `decompiled.c` line 2477, after early hardware init.
+   `FUN_08048dd0` first calls `FUN_08048d98`, which zeroes the RAM save
+   buffer and identifies the chip (`FUN_08060424` → `FUN_0805ff48`).
+2. **Load scan.** `FUN_08048dd0` calls `FUN_0806019c(sector, 0, ram_buf,
+   0x1000)` for sectors 0–9. Per sector it compares the first 8 bytes
+   against `SONIC_PB`, then requires `FUN_0804971c()` to equal the
+   big-endian word at `+0xFFE`. Valid sectors compete on the 64-bit
+   sequence at `+0x08`; the winner is re-read into the RAM struct.
+3. **Load staging (how the loader mutates RAM).** `*(global) = *(struct +
+   0x14)`; byte-copies `+0x30..0x35` (6 B), `+0x36..0x39` (4 B) and
+   `+0x3A..0x49` (16 B) to three RAM arrays; stages the four score tables
+   from struct `+0x22C` to the RAM working table `+0x1E0` via
+   `FUN_0805feb8` (20 entries × 4 tables); copies u16 `+0xCC` → RAM
+   `+0x80`, `+0xCE` → RAM `+0x82`, and one further u16 (hypothesised
+   `+0xD2`) → RAM `+0x6E0`; calls `FUN_0803a09c` (config mirror) and
+   finally `FUN_08049d50` (flush any pending update).
+4. **No valid sector → factory init.** `FUN_08048dd0` calls
+   `FUN_080492e8`, which prepares sectors 0–9, builds the default struct
+   with `FUN_080494cc`, and writes sector 0. (Also reached directly when
+   flash identification in `FUN_08048d98` fails, after a `FUN_080494cc`
+   build in RAM only.)
+5. **Explicit save.** `FUN_080498f4` (jumptable entry, no static caller)
+   mirrors RAM `+0x6E0` → `+0x72C` and, if its global flag is set, calls
+   `FUN_08049644` (SaveGame).
+6. **Deferred save.** `FUN_08049d50` — called from LoadSave and as a
+   standalone jumptable entry — is the only caller besides `0x080498f4`
+   of SaveGame: it writes a freshly computed value (`FUN_0805dbdc()`,
+   semantics untraced) into struct `+0x14`, clears the pending flag
+   `+0x11`, and flushes.
 
-**Conclusion:** the complete game-logic caller chain that decides *when* to save, assembles the in-RAM struct, and invokes `0x08060420`/`0x080605b0` is **not present in the traced 129-function window**. This is a genuine, honestly-reported gap — not an oversight in this analysis. Any claim about "how a caller mutates the in-RAM save struct before flushing" (as the packet's §3 requests) is `UNKNOWN` for this corpus; the only mutation evidence we have is the *result* visible in the two `.sav` snapshots (the sequence counter increment at offset `0x08`), not the code that produced it.
+No other function in the 129-function decompilation writes the save
+struct: a search for the struct-relative offsets `0x22C`/`0x1E0`/`0x6E0`/
+`0x72C` across `ghidra/decompiled.c` returns only the functions above.
 
 ## 4. Magic Signatures & Checksum / Integrity Algorithm
 
-### 4.1 Magic signature
+### 4.1 Magic
 
-- **Bytes:** `53 4F 4E 49 43 5F 50 42` = ASCII `"SONIC_PB"`
-- **Offset:** `0x0000` of each sector (absolute `0x0000` and `0x1000`)
-- **Verified in code:** No — no function was found that writes or compares this literal string (it is presumably written by game logic not present in this trace, or burned once at save-file creation).
-- **Verified in `.sav`:** Yes — present, identical, at the start of every active sector in both capture files.
-- **Confidence:** CONFIRMED_VERIFIED (bytes only; writer function UNKNOWN)
+`SONIC_PB` (hex `53 4F 4E 49 43 5F 50 42`) at sector offset `0x00`, written
+by `FUN_080494cc` (8-byte copy into struct `+0`) and compared byte-by-byte
+(first 8 bytes) by `FUN_08048dd0` for every candidate sector.
+`verified_in_code = true`, `verified_in_sav = true` (present in all three
+valid copies; the PACKET profile's `9SONIC_PB` string is this magic
+preceded by the preceding byte in ROM, not a file signature).
 
-### 4.2 Checksum/integrity algorithm — **NEGATIVE RESULT (no algorithm identified)**
+### 4.2 Checksum — exact algorithm
 
-The only candidate integrity-looking field is the final 2 bytes of each 4096-byte sector (`0x0FFE-0x0FFF` / `0x1FFE-0x1FFF`), which are non-zero (`0x01, 0x39`) in an otherwise all-zero tail region. Python verification against the actual `.sav` bytes:
+Decompiled proof, `FUN_0804971c` (`decompiled.c`
+lines 3616–3632):
 
-```
-$ python3 - <<'EOF'
-import struct, zlib
-data0 = open("saves/cap-00-future-0.sav","rb").read()
-data1 = open("saves/cap-01-future-1.sav","rb").read()
-for label, s in [("cap00 sector0 (gen=1)", data0[0:0x1000]),
-                 ("cap01 sector0 (gen=1, unchanged)", data1[0:0x1000]),
-                 ("cap01 sector1 (gen=2, new)", data1[0x1000:0x2000])]:
-    body = s[:0xffe]
-    tail = struct.unpack_from('<H', s, 0xffe)[0]
-    sum8 = sum(body) & 0xff
-    sum16 = sum(struct.unpack_from('<%dH' % (len(body)//2), body)) & 0xffff
-    xor8 = 0
-    for b in body: xor8 ^= b
-    crc32 = zlib.crc32(body) & 0xffffffff
-    print(f"{label}: stored_tail16_LE=0x{tail:04x} sum8=0x{sum8:02x} sum16=0x{sum16:04x} xor8=0x{xor8:02x} crc32=0x{crc32:08x}")
-EOF
-
-cap00 sector0 (gen=1): stored_tail16_LE=0x3901 sum8=0xc8 sum16=0x69e2 xor8=0x58 crc32=0xe9c164f6
-cap01 sector0 (gen=1, unchanged): stored_tail16_LE=0x3901 sum8=0xc8 sum16=0x69e2 xor8=0x58 crc32=0xe9c164f6
-cap01 sector1 (gen=2, new): stored_tail16_LE=0x3901 sum8=0xc9 sum16=0x69e3 xor8=0x5b crc32=0xd8c6b887
+```c
+short FUN_0804971c(void) {
+  byte *pbVar3 = (byte *)*_DAT_0804973c;   // save-struct base
+  short sVar1 = 0; ushort uVar2 = 0;
+  do { sVar1 = sVar1 + (ushort)*pbVar3; pbVar3 = pbVar3 + 1; uVar2 = uVar2 + 1; }
+  while (uVar2 < 4);
+  return sVar1;
+}
 ```
 
-**Finding:** none of sum8 (low byte), sum16-LE, XOR8, or CRC32 (full or truncated) of the sector body matches the stored trailer value `0x3901` (LE) / `0x0139` (BE) in either generation. Critically, **the trailer bytes are identical across both generations even though the body's only other difference (the sequence counter) did change the body's sum/XOR/CRC** — this is direct, reproducible evidence from the actual bytes that the trailer is **not** a checksum of the sector body under any of the tested formulas. It is most plausibly either (a) a checksum over a narrower, not-yet-identified sub-range that happens to exclude the counter byte, (b) an unrelated small counter/flag field coincidentally sitting at the sector's last 2 bytes, or (c) leftover non-game data. This is reported as `UNKNOWN`, not asserted as a solved checksum.
+- **Formula:** `s = (b[0] + b[1] + b[2] + b[3]) & 0xFFFF` — a plain byte
+  sum over **covered range `[0x000, 0x004)` only**, no seed, no complement,
+  no XOR/CRC.
+- **Storage:** big-endian split by both writers — `FUN_080494cc` and
+  `FUN_08049644` store `(s >> 8)` at one `_DAT`-relative offset and
+  `(s & 0xFF)` at the next; the only location in the samples matching
+  that hi/lo pattern is sector offset **`0xFFE` (hi) / `0xFFF` (lo)**.
+  The loader reconstructs it as `CONCAT11(byte@0xFFE, byte@0xFFF)`.
+- Because `b[0..3]` is the constant `SONI`, the stored value is the
+  constant **`0x0139`** (`0x53+0x4F+0x4E+0x49 = 313`) for every valid save
+  this game can produce. It is a magic-derived check word, not an
+  integrity check over the payload.
 
-**Covered byte range:** N/A (no algorithm confirmed). **Stored offset:** `0x0FFE` (2 bytes, candidate only). **Confidence: UNKNOWN.**
+### 4.3 Python verification against the real `.sav` files
+
+Run in this workspace (`python3`, `struct`); output reproduced verbatim:
+
+```
+cap-00-future-0.sav size 65536 sha256 823781071753ba55
+ sector0 off=0x0000 seq=1 stored@0xFFE=0x0139 sum(b[0:4])=0x0139 match=True full_sum=0xD2C7 full_match=False
+ sector1..9: magic_absent all_ff=True
+cap-01-future-1.sav size 65536 sha256 08eb3c3ba59e36c1
+ sector0 off=0x0000 seq=1 stored@0x0139 sum(b[0:4])=0x0139 match=True full_sum=0xD2C7 full_match=False
+ sector1 off=0x1000 seq=2 stored@0xFFE=0x0139 sum(b[0:4])=0x0139 match=True full_sum=0xD2C8 full_match=False
+ sector2..9: magic_absent all_ff=True
+```
+
+Reproduction snippet:
+
+```python
+import struct
+d = open("saves/cap-01-future-1.sav","rb").read()
+for sec in range(10):
+    b = d[sec*0x1000:(sec+1)*0x1000]
+    if b[:8] == b"SONIC_PB":
+        stored = struct.unpack_from(">H", b, 0xFFE)[0]  # big-endian at 0xFFE
+        print(sec, hex(stored), hex(sum(b[0:4]) & 0xFFFF), stored == (sum(b[0:4]) & 0xFFFF))
+```
+
+The falsification column matters: the full-block sums (`0xD2C7`/`0xD2C8`,
+which even differ between seq 1 and seq 2) do **not** equal the stored
+word, ruling out whole-sector coverage; the 4-byte sum matches on all
+three copies. Confidence: **CONFIRMED_VERIFIED**.
 
 ## 5. Complete Field Map Table
 
-All offsets are relative to the start of each 4096-byte sector (sector 0 = absolute `0x0000`, sector 1 = absolute `0x1000`). Evidence is drawn from `saves/cap-00-future-0.sav`, `saves/cap-01-future-1.sav`, and `saves/hexdump_and_diffs.txt`, cross-checked with Python.
+Offsets are sector-relative (add the sector base `0x0000, 0x1000, …,
+0x9000` for absolute file offsets). “RAM Mirror Addr” is `—` throughout:
+the Ghidra dump leaves the struct base in unresolved `_DAT_` constants,
+so no EWRAM/IWRAM address can be honestly assigned (see Open Questions in
+`save-format.json`). Writers/readers use `FUN_` addresses; `494cc` =
+`FUN_080494cc` (factory init), `49644` = `FUN_08049644` (SaveGame),
+`48dd0` = `FUN_08048dd0` (LoadSave).
 
-| Offset (hex) | Size | Type / Endianness | RAM Mirror Addr | Writers / Callers | Readers | Observed Values in `.sav` | Confidence | How Mapped & Updated |
+| Offset (hex) | Size | Type / Endianness | RAM Mirror Addr | Writers / Callers | Readers | Observed Values in .sav | Confidence | How Mapped & Updated |
 |---|---|---|---|---|---|---|---|---|
-| `0x00` | 8 | ASCII | Unknown (likely `0x02xxxxxx`/`0x03xxxxxx` staging buffer, not identified) | UNKNOWN (no code found) | UNKNOWN | `"SONIC_PB"` in all 4 observed copies | CONFIRMED_VERIFIED (bytes) / UNKNOWN (code) | Direct hexdump of both `.sav` files; identical magic in every active sector |
-| `0x08` | 4 | `u32_le` (generation/sequence counter) | Unknown | UNKNOWN (no code found); **inferred role: incremented by the save-commit routine that is absent from this trace** | UNKNOWN | `0x00000001` (cap-00 sector0; cap-01 sector0) and `0x00000002` (cap-01 sector1) | CONFIRMED_VERIFIED (bytes; value and role inferred from byte-diff) | Byte-diffed `cap-00` sector0 vs `cap-01` sector0 (identical) and `cap-01` sector0 vs sector1 (only this field differs, +1) |
-| `0x0C-0x13` | 8 | bytes, mostly zero | Unknown | UNKNOWN | UNKNOWN | all `0x00` in sample | HYPOTHESIS (reserved/padding) | Observed constant-zero in both samples; no mutation observed, so role cannot be inferred from available data |
-| `0x14` | 4 | `u32_le` | Unknown | UNKNOWN | UNKNOWN | `0x00000064` (= 100 decimal) in all samples | HYPOTHESIS (possibly a default percentage, max-value, or count field) | Constant across both samples; value `100` is suggestive but unconfirmed |
-| `0x18` | 2+2 | two `u16_le` | Unknown | UNKNOWN | UNKNOWN | `0x0008`, `0x0001` | HYPOTHESIS | Constant across both samples |
-| `0x1C` | 2+2 | two `u16_le` | Unknown | UNKNOWN | UNKNOWN | `0x0020`, `0x0001` | HYPOTHESIS | Constant across both samples |
-| `0x20` | 2+2 | two `u16_le` | Unknown | UNKNOWN | UNKNOWN | `0x0200`, `0x0102` | HYPOTHESIS | Constant across both samples |
-| `0x24-0x2B` | 8 | bytes, zero | Unknown | UNKNOWN | UNKNOWN | all `0x00` | HYPOTHESIS (padding) | Constant-zero |
-| `0x2C` | 1+1+1+1 | 4 flag/byte values | Unknown | UNKNOWN | UNKNOWN | `0x01, 0x01, 0x00, 0x01` | HYPOTHESIS (boolean/option flags — options menu, given the multi-language ROM `(En,Ja,Fr,De,Es,It)`) | Constant across both samples |
-| `0x30-0xBF` | 144 | bytes, all zero | Unknown | UNKNOWN | UNKNOWN | all `0x00` | HYPOTHESIS (unused/reserved) | Constant-zero across both samples |
-| `0xCC` | 1+1+1 | 3 byte/u16 values | Unknown | UNKNOWN | UNKNOWN | `0x01, 0x01, 0x01` | HYPOTHESIS (option flags, mirrors `0x2C` cluster) | Constant across both samples |
-| `0xD0-0x21F` | — | bytes, all zero | Unknown | UNKNOWN | UNKNOWN | all `0x00` | HYPOTHESIS (unused/reserved) | Constant-zero |
-| `0x224-0x22F` | 12 | bytes, zero | Unknown | UNKNOWN | UNKNOWN | all `0x00` | HYPOTHESIS | Padding before score table |
-| `0x230-0x36F` | 320 (20 × 16B records) | repeating record: `u32_le` zero, 3-char ASCII name + NUL, `u32_le` zero, `u32_le` score | Unknown | UNKNOWN | UNKNOWN | Default/factory high-score table: `SEG`=1,000,000,000 down to `ROU`=50,000,000 in steps of exactly -50,000,000, 20 entries, names `SON,TAI,KNU,AMY,CLA,ELL,NIG,AMI,BIN,BON,CHU,REA,WIS,CHA,PIA,EGG,RIO,SHA,ROU,SEG` (in that scan order; note the table is listed starting mid-sequence — `SEG` appears at both the table's first visible record AND cyclically as its own highest score) | CONFIRMED_VERIFIED (bytes; structure, exact arithmetic progression, and byte layout proven by direct Python parse) | Parsed every 16-byte record with `struct.unpack_from('<I', data, off+12)` for score and `data[off+4:off+7]` for name; confirmed arithmetic progression (constant -50,000,000 step) across all 19 transitions |
-| `0x370-0x4AF` | 320 | **Exact byte-for-byte duplicate** of `0x230-0x36F` | Unknown | UNKNOWN | UNKNOWN | identical table, same 20 entries/scores | CONFIRMED_VERIFIED (bytes) | Direct byte-range equality check (`data[0x230:0x370] == data[0x370:0x4B0]`) |
-| `0x4B0-0x5EF` | 320 | **Exact byte-for-byte duplicate** of `0x230-0x36F` | Unknown | UNKNOWN | UNKNOWN | identical table, same 20 entries/scores | CONFIRMED_VERIFIED (bytes) | Same equality check extended to third block |
-| `0x5F0-0x72F` | 320 | **Near-duplicate** of `0x230-0x36F`: identical for the first 19 entries, but the 20th entry's score field differs (`0x00000001` instead of `0x3B9ACA00` / 1,000,000,000) | Unknown | UNKNOWN | UNKNOWN | 19 entries identical to the other 3 tables; final `"SEG"` entry's score = `1` | CONFIRMED_VERIFIED (bytes) / HYPOTHESIS (semantic meaning of the divergent last entry — possibly a "plays counter" reusing the same struct slot rather than a 4th genuine high-score table) | Byte-range diff against the canonical 320-byte block isolates the single differing field |
-| `0x730-0x0FFD` | ~2254 | bytes, all zero | Unknown | UNKNOWN | UNKNOWN | all `0x00` | HYPOTHESIS (unused/reserved — likely space budgeted for additional pinball tables, options, or statistics not yet exercised by this capture) | Exhaustive zero-scan of the remaining sector body |
-| `0x0FFE-0x0FFF` | 2 | `bytes` (candidate `u16`) | Unknown | UNKNOWN | UNKNOWN | `0x01, 0x39` constant in all 4 observed sector copies, including across the sequence-counter increment | UNKNOWN (checksum hypothesis actively disproven, see §4.2) | Python checksum verification against all 4 sector copies; no formula matched, and the value's invariance despite body mutation rules out a whole-body checksum |
+| 0x000 | 8 | ascii | — | 0x080494cc | 0x08048dd0 | `SONIC_PB` (all 3 copies) | CONFIRMED_VERIFIED | 8-byte copy by init; loader byte-compare per sector |
+| 0x008 | 8 | u64_le (2×u32_le) | — | 0x080494cc (=1), 0x08049644 (increment) | 0x08048dd0 | 1 (sector 0), 2 (sector 1) | CONFIRMED_VERIFIED | 64-bit increment w/ carry in SaveGame; loader picks max; writer sector=(seq−1)%10 |
+| 0x010 | 1 | u8 | — | 0x080494cc (=0) | — | 0 | CONFIRMED_STATIC | Init store `*(u8*)(+0x10)=0` |
+| 0x011 | 1 | u8 flag | — | 0x080494cc (=0), 0x08049d50 (clear) | 0x08049d50 | 0 | CONFIRMED_STATIC | Pending-update flag: if set, 0x08049d50 writes FUN_0805dbdc() to 0x14, clears it, saves |
+| 0x012 | 2 | bytes | — | 0x080494cc (clear) | — | `00 00` | HYPOTHESIS | Struct padding; zero in all copies |
+| 0x014 | 4 | u32_le | — | 0x080494cc (=100), 0x08049d50 | 0x08048dd0 | 100 | CONFIRMED_STATIC | Default 100; conditionally overwritten by 0x08049d50; loader copies to a RAM global. Meaning unknown |
+| 0x018 | 2 | u16_le | — | 0x080494cc (=8) | 0x0803a09c | 8 | CONFIRMED_STATIC | Config array index 0; mirrored to RAM by 0x0803a09c after load |
+| 0x01A | 2 | u16_le | — | 0x080494cc (=1) | 0x0803a09c | 1 | CONFIRMED_STATIC | Config index 1 |
+| 0x01C | 2 | u16_le | — | 0x080494cc (=0x20) | 0x0803a09c | 32 | CONFIRMED_STATIC | Config index 2 |
+| 0x01E | 2 | u16_le | — | 0x080494cc (=1) | 0x0803a09c | 1 | CONFIRMED_STATIC | Config index 3 |
+| 0x020 | 2 | u16_le | — | 0x080494cc (=0x200) | 0x0803a09c | 512 | CONFIRMED_STATIC | Config index 4 |
+| 0x022 | 2 | u16_le | — | 0x080494cc (=0x100) | 0x0803a09c | 256 | CONFIRMED_STATIC | Config index 5 |
+| 0x024 | 2 | u16_le | — | 0x080494cc (=2) | 0x0803a09c | 2 | CONFIRMED_STATIC | Config index 6 |
+| 0x026 | 10 | bytes | — | 0x080494cc (clear) | — | all 0x00 | HYPOTHESIS | Reserved |
+| 0x030 | 6 | bytes | — | 0x080494cc (`01 01 00 01 00 00`) | 0x08048dd0 | `01 01 00 01 00 00` | CONFIRMED_STATIC | Per-byte defaults in init; loader copies +0x30..0x35 to a RAM array. Per-byte meaning unknown |
+| 0x036 | 4 | bytes | — | 0x080494cc (clear) | 0x08048dd0 | all 0x00 | CONFIRMED_STATIC | Loader copies +0x36..0x39 to a second RAM array |
+| 0x03A | 16 | bytes | — | 0x080494cc (clear) | 0x08048dd0 | all 0x00 | CONFIRMED_STATIC | Loader copies +0x3A..0x49 to a third RAM array |
+| 0x04A | 130 | bytes | — | 0x080494cc (clear) | — | all 0x00 | UNKNOWN | Reserved; no traced reader/writer |
+| 0x0CC | 2 | u16_le | — | 0x080494cc (=1) | 0x08048dd0 | 1 | CONFIRMED_STATIC | Loader copies → RAM struct +0x80 |
+| 0x0CE | 2 | u16_le | — | 0x080494cc (=1) | 0x08048dd0 | 1 | CONFIRMED_STATIC | Loader copies → RAM struct +0x82 |
+| 0x0D0 | 2 | u16_le | — | 0x080494cc (=1) | — | 1 | CONFIRMED_STATIC | Init store only |
+| 0x0D2 | 2 | u16_le | — | 0x080494cc (=0, via unresolved `_DAT` offset) | 0x08048dd0, 0x080498f4 | 0 | HYPOTHESIS | Loader copies this u16 → RAM +0x6E0; 0x080498f4 mirrors RAM +0x6E0 → +0x72C pre-save. 0xD2 is the only free slot in the cluster; exact offset unprovable from `_DAT` stubs |
+| 0x0D4 | 344 | bytes | — | 0x080494cc (clear) | — | all 0x00 | UNKNOWN | Reserved (RAM-side score working table sits at RAM +0x1E0, not here) |
+| 0x22C | 320 | bytes (table 0) | — | 0x08030e8c + 0x080494cc | 0x08048dd0 | 20 entries, factory defaults | CONFIRMED_VERIFIED | Staged RAM +0x1E0 → struct +0x22C by 0x0805feb8; loader stages back |
+| 0x36C | 320 | bytes (table 1) | — | 0x08030e8c + 0x080494cc | 0x08048dd0 | identical to table 0 | CONFIRMED_VERIFIED | Table stride 0x140 |
+| 0x4AC | 320 | bytes (table 2) | — | 0x08030e8c + 0x080494cc | 0x08048dd0 | identical to table 0 | CONFIRMED_VERIFIED | Table stride 0x140 |
+| 0x5EC | 320 | bytes (table 3) | — | 0x08030e8c + 0x080494cc | 0x08048dd0 | identical to table 0 | CONFIRMED_VERIFIED | Table stride 0x140 |
+| 0x22C+entry·0x10 | 16 | entry: u64_le score @+0, char[8] name @+8 | — | 0x08030e8c | score-display code (outside traced set) | e0: 1000000000/`SON`, e1: 950000000/`TAI`, …, e19: 50000000/`SEG` | CONFIRMED_VERIFIED | Entry stride 0x10, 20 entries/table; names SON TAI KNU AMY CLA ELL NIG AMI BIN BON CHU REA WIS CHA PIA EGG RIO SHA ROU SEG (3 letters, NUL-padded); score high word always 0 in samples. All 80 entries parsed and identical across tables/copies |
+| 0x72C | 210 | bytes | — | 0x080494cc (clear) | — | all 0x00 | UNKNOWN | Reserved. (RAM +0x72C is a working-struct offset in 0x080498f4, not this file offset) |
+| 0x7FE | 2048 | bytes | — | 0x080494cc (clear) | — | all 0x00 | UNKNOWN | Zero tail of the 0x1000 sector image |
+| 0xFFE | 2 | u16_be | — | 0x080494cc, 0x08049644 | 0x08048dd0 | `01 39` (0x0139) | CONFIRMED_VERIFIED | Hi byte @0xFFE, lo byte @0xFFF; value = sum of bytes [0,4). See Section 4 |
+
+Field tiling check (performed in Python): the rows above cover
+`0x000–0x1000` exactly once with no gaps or overlaps.
 
 ## 6. Save Fuzzing & Counterfactual Verification Plan
 
-No paired `.ss` emulator save states were provided in this packet (`states/` is empty for this legacy checkpoint cohort), so the following plan is written to be executed once such states exist (per the standing instruction that every `.sav` capture must have paired pre/post `.ss` states going forward), and is deliberately scoped to falsifiable, single-variable mutations.
+No paired `.ss` save states exist in this corpus (`states/` is empty), so
+every test below is a `.sav`-only reload test: mutate a copy of
+`cap-01-future-1.sav` (which has two valid generations), boot the ROM with
+it, and observe (a) which generation's data the game presents, (b) whether
+a new sector appears in the `.sav` after boot/save, and (c) score/config
+screens. **Checksum repair rule (only needed for mutations inside
+`[0x000,0x004)`):** recompute `s = sum(b[0:4]) & 0xFFFF`, write `s>>8` at
+sector+0xFFE and `s&0xFF` at sector+0xFFF. All other mutations below are
+predicted to need **no** repair — that prediction is itself the sharpest
+test of the Section 4 coverage conclusion.
 
-1. **Confirm the sequence-counter semantics (highest confidence target).**
-   - Mutation: load `cap-01-future-1.sav` (sector0 counter=1, sector1 counter=2), then set sector0's counter field (`0x0008`, 4 bytes LE) to `0x00000003`.
-   - Checksum repair: none required (no checksum identified).
-   - Prediction: if our model is correct, the game should treat **sector 0** (now counter=3) as the authoritative copy on next boot, since it is the numerically higher sequence value, even though it is physically the "older" sector slot. If the game instead keeps using sector 1, the "highest counter wins" hypothesis is falsified in favor of a simpler "last-written-physical-slot" rule.
+| # | Mutation (newest sector = sector 1, base 0x1000) | Repair? | Predicted observable |
+|---|---|---|---|
+| 1 | Byte 0x1000: magic `S`→`X` | No | Sector 1 rejected (magic compare); game loads sector 0 (seq 1) — older generation's data appears, no factory reset |
+| 2 | Bytes 0x1FFE–0x1FFF: check word → `00 00` | No | Sector 1 rejected (check-word compare in `FUN_08048dd0`); fallback to sector 0. Proves the check word is consulted |
+| 3 | Sector1 +0x08: seq low u32 2 → 0 (or sector0 seq → 99) | **No** | Selection flips to the sector with the now-largest sequence. If accepted without repair, sequence is proven outside checksum coverage |
+| 4 | Sector1 +0x22C: table-0 entry-0 score 1000000000 → 2000000000 | **No** | **Key test:** edited score visible on the high-score screen after reload. Acceptance falsifies any whole-payload-checksum hypothesis; rejection would falsify Section 4 |
+| 5 | Sector1 +0x234: name `SON`→`XXX` | No | Edited name shown in score table |
+| 6 | Sector1 +0x18: config u16 8 → 9 (one at a time for +0x18..+0x24) | No | Accepted; exactly one option/setting changes on the options screen — identifies each config u16's meaning |
+| 7 | Sector1 +0x14: 100 → 42 | No | Accepted; loader copies it to a RAM global — watch which counter/display changes. Identifies field 0x14 |
+| 8 | Sector1 +0x11: 0 → 1 | No | On boot, `FUN_08049d50` may overwrite +0x14, clear the flag and immediately flush: a **new sector** (sector 2, seq 3) appears in the `.sav` after a single boot with no gameplay save |
+| 9 | Erase sector 1 entirely (fill 0x1000–0x1FFF with `0xFF`) | No | Fallback to sector 0; the next in-game save recreates sector 1 with seq 2 |
+| 10 | Corrupt magic in **both** populated sectors | No | No valid sector → `FUN_080492e8` factory init: sector 0 rewritten with seq 1, field 100, factory score tables; all progress lost. Distinguishes reset-to-default from fallback-to-older |
+| 11 | Crafted sequence wrap: sector0 seq = `0xFFFFFFFF_FFFFFFFF`, sector1 seq = 1 | No | Tests the loader's `(high!=0)||(best_low<seq_low)` comparison edge case; record which sector is chosen and whether the next save wraps to sector 0 |
+| 12 | Fill sectors 2–9 with copies of sector 1 but seq = 3..10 | No (each copy already has a valid check word) | Loader must pick seq 10 (sector 9); next save computes `(11−1)%10 = 0` and overwrites sector 0. Proves the full 10-sector ring beyond the two observed generations |
+| 13 | Truncate/extend the `.sav` (32 KiB / 128 KiB) | No | Media-size handling probe: format only ever addresses sectors 0–9 (0xA000 bytes); observe whether the emulator/Flash layer still loads sectors 0–1 identically |
 
-2. **Confirm magic-signature gating.**
-   - Mutation: corrupt the first byte of `"SONIC_PB"` at offset `0x0000` in **both** sectors (e.g., change `0x53` → `0x00`).
-   - Prediction: if the magic is checked on boot, the game should treat the save as absent/corrupt and fall back to a factory-default boot (matching the `reverted_to_blank_boot` flag semantics referenced in the packet's cold-reload probe). If the game loads anyway, the magic is cosmetic/unused for validation.
+Predictions 3–7 all rest on the verified fact that the check word covers
+only bytes `0,4)`; any unexpected rejection localises the error to that
+conclusion, while acceptance converts the corresponding `CONFIRMED_STATIC`
+field semantics into observed behaviour. Tests 1, 2 and 10 separately pin
+the magic gate, the check-word gate and the factory-reset path.
 
-3. **Confirm the high-score table boundaries (one table per board vs. shared defaults).**
-   - Mutation: change a single score value inside the `0x230-0x36F` block (e.g., set the `"SEG"` entry's score from `1,000,000,000` to `1`) and leave the `0x370-0x4AF` and `0x4B0-0x5EF` duplicate blocks untouched.
-   - Prediction: if each 320-byte block is an independent per-board table, only one board's leaderboard UI should reflect the change; the other two (and the 4th, divergent block) should remain at `1,000,000,000`. If all four boards show the change, the blocks are actually read through a single shared pointer/alias rather than four independent structures.
+## Appendix — Method & Corpus Integrity
 
-4. **Probe the "4th table" anomaly.**
-   - Mutation: toggle the divergent field at `0x0728-0x072B` (currently `0x00000001`) between `0`, `1`, and a large value.
-   - Prediction: if this is a "games played" or "credits" counter rather than a genuine high-score entry, UI elements showing play-count/credits should change proportionally, while no high-score board changes. If a high-score board *does* reflect it, our "4 boards" hypothesis for the triple-duplicated block is wrong and this is actually a real 4th leaderboard whose top entry has simply never been beaten.
-
-5. **Probe the `0x0FFE-0x0FFF` trailer field.**
-   - Mutation: flip each bit of the 2-byte trailer independently (16 single-bit-flip variants) on a sector that is otherwise untouched.
-   - Prediction: given §4.2's negative checksum result, we predict **no observable effect** on gameplay/UI in most variants (supporting "unused/leftover data"). Any observed effect (refusal to load, visual glitch, etc.) would be a significant, surprising finding warranting a full re-investigation of this field as a disguised validation value.
-
-6. **Protocol negative — confirm absence of EEPROM/SRAM behavior.**
-   - Control: attempt to read/write the save region through the EEPROM DMA3 bitstream protocol (`0x0D000000` + `0x040000D4`) instead of the Flash byte-bus protocol (`0x0E000000`).
-   - Prediction: this should fail/produce no effect, since all seed evidence (`FUN_0805ff44`, `FUN_080605b0`, etc.) points exclusively at the Flash command protocol at `0x0E000000`. This is a matched-duration negative control validating that media-type identification (`Flash 512K`) is correct and not a misclassified EEPROM device.
-
-All fuzzing targets above require **no checksum repair step**, since no checksum/CRC algorithm was confirmed to exist in this save format (§4.2).
+- All 129 functions in `ghidra/decompiled.c` and every node/edge of
+  `ghidra/callgraph.json` were enumerated; save-relevant functions were
+  identified via the `0x0E000000` MMIO seeds in
+  `ghidra/save_related_functions.c` and via calls to the Flash driver
+  from the `0x08048xxx–0x08049xxx` orchestration cluster.
+- `.sav` analysis (sizes, SHA-256, sector scan, field parsing, 80 score
+  entries, checksum verification, field-tiling check) was executed in
+  Python in this workspace; decisive output is quoted in Section 4.3.
+- Confidence labels follow the packet: `CONFIRMED_VERIFIED` = code +
+  `.sav` bytes; `CONFIRMED_STATIC` = decompiled code only; `HYPOTHESIS`
+  = reasoned but unproven; `UNKNOWN` = no evidence beyond zero bytes.
+- Machine-readable companion: [save-format.json
+  (`gbakit-save-research/1`, validated with `python3 -m json.tool`).

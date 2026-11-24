@@ -1,6 +1,6 @@
-> **[← Back to Pokemon - FireRed Version](Pokemon-FireRed-Version-BPRE)** · **[Save Data Index](Save-Data)** · Release Key: `BPRE-r1-729041b940afe031` · Confidence: `HIGH`
+> **[← Back to Pokemon - FireRed Version](Pokemon-FireRed-Version)** · **[Save Data Index](Save-Data)** · Release Key: `BPRE-r1-729041b940afe031` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pokemon-firered-version-bpre/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pokemon-firered-version/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Pokemon - FireRed Version (USA, Europe) (Rev 1)
 

@@ -1,17 +1,35 @@
 # Harvest Moon - Friends of Mineral Town
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A4OH-r0-cfe6ec353fce12d8.html)** · **[Save Format Map](Harvest-Moon-Friends-of-Mineral-Town-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A4NE-r0-ca6cebe7211b6f26.html)** · **[Save Format Map](Harvest-Moon-Friends-of-Mineral-Town-Save-map)**
 
-- **Full Release Title:** Harvest Moon - Friends of Mineral Town (Europe)
-- **Game Code / Family:** `A4OH` / `A4O`
-- **Release Key:** `A4OH-r0-cfe6ec353fce12d8`
-- **Engine / SDK Community:** `unclustered`
-- **Battery Save Media:** `None / unknown`
+- **Full Release Title:** Harvest Moon - Friends of Mineral Town (USA)
+- **Game Code / Family:** `A4NE` / `A4N`
+- **Release Key:** `A4NE-r0-ca6cebe7211b6f26`
+- **Engine / SDK Community:** `comm-009`
+- **Battery Save Media:** `SRAM 256K`
 
 ## Battery Save Format
 
 Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Harvest Moon - Friends of Mineral Town Save Map](Harvest-Moon-Friends-of-Mineral-Town-Save-map)**.
 
+- **Sample Save File:** [Download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/harvest-moon-friends-of-mineral-town/harvest-moon-friends-of-mineral-town.sav)
 - **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/harvest-moon-friends-of-mineral-town/save-format.json)
-- **Confidence:** `HIGH`
-- **Mapped Fields:** `6` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
+- **Confidence:** `MEDIUM`
+- **Mapped Fields:** `4` · **Caller Chains:** `3` · **Python-Verified Checksums:** `0`
+
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_V113`
+
+## Communication & Multiplayer Capabilities
+
+- **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot
+- **GameCube Joybus:** Register `REG_JOYCNT` (`0x04000140`) literal at offset `0x0d077c`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x0d0784`
+- **GameCube Joybus:** Register `REG_JOY_RECV` (`0x04000150`) literal at offset `0x0d0a48`
+- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0x0d0904`
+- **GameCube Joybus:** Register `REG_JOY_TRANS` (`0x04000154`) literal at offset `0x0d09c8`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x0d0788`
+- **GameCube Joybus:** Register `REG_JOYSTAT` (`0x04000158`) literal at offset `0x0d07f8`
+- **Single-Cart MultiBoot:** Single-Cartridge MultiBoot (Download Play) client/server handler · Thumb SWI 0x25 (`0xDF25`): `0x6b0c80`, `0x6b5e90`, `0x6bc614`, `0x758a1a`
+- **Protocol Reference Guide:** [Link Cable & Multiplayer Communications](Link-Multiplayer)

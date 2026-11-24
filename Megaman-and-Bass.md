@@ -1,20 +1,21 @@
 # Megaman & Bass
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A6ME-r0-bac48ba865906942.html)** · **[Save Format Map](Megaman-and-Bass-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/A6ME-r0-96342a2c24a7b90d.html)**
 
-- **Full Release Title:** Megaman & Bass (USA)
+- **Full Release Title:** Megaman & Bass (USA) (Virtual Console)
 - **Game Code / Family:** `A6ME` / `A6M`
-- **Release Key:** `A6ME-r0-bac48ba865906942`
+- **Release Key:** `A6ME-r0-96342a2c24a7b90d`
 - **Engine / SDK Community:** `comm-062`
 - **Battery Save Media:** `EEPROM 64K`
 
-## Battery Save Format
+## Screenshots
 
-Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Megaman & Bass Save Map](Megaman-and-Bass-Save-map)**.
+![Live VRAM Tiles](screenshots/A6ME-r0-96342a2c24a7b90d-vram.png)
 
-- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/megaman-and-bass/save-format.json)
-- **Confidence:** `HIGH`
-- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
+## Assets, Graphics & Audio
+
+- **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V122`
+- **Live mGBA VRAM/PRAM Probe (600f):** `671` non-zero tiles · `22` active palettes · VRAM ROM matches: `29/80` · PRAM ROM matches: `0/3`
 
 ## Communication & Multiplayer Capabilities
 

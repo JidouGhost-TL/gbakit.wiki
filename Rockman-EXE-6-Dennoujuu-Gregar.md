@@ -1,10 +1,10 @@
 # Rockman EXE 6 - Dennoujuu Gregar
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BR5J-r0-9b31d762be54ab6f.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BR5J-r0-fa6808a5c63c2cc0.html)**
 
-- **Full Release Title:** Rockman EXE 6 - Dennoujuu Gregar (Japan) (Virtual Console)
+- **Full Release Title:** Rockman EXE 6 - Dennoujuu Gregar (Japan)
 - **Game Code / Family:** `BR5J` / `BR5`
-- **Release Key:** `BR5J-r0-9b31d762be54ab6f`
+- **Release Key:** `BR5J-r0-fa6808a5c63c2cc0`
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `SRAM 256K`
 

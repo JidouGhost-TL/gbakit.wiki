@@ -32,16 +32,16 @@ Across the full 3,377-ROM GBA corpus, `gbakit` supports **10 distinct GBA sound 
 
 | # | Sound Engine | Variants / Features | Corpus Coverage | `gbakit` Export Formats |
 | ---: | --- | --- | --- | --- |
-| 1 | **Nintendo M4A / Sappy** | 6 ARM mixer variants (`Standard`, `PokemonGen3` [4-bit quadratic DPCM + reverse], `Mono`, `EarlyV1Stereo`, `EarlyV1Mono`, `MetroidRd1`) | Dominant GBA SDK engine | MIDI (`.mid`), WAV16, SoundFont 2 (`.sf2`) |
-| 2 | **Shin'en GAX** | `v1.99d` (signed PCM), `v3.01` / `v3.05` (unsigned PCM) | Shin'en & licensed titles | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`gax`) |
-| 3 | **Factor 5 MusyX** | Sample pools, envelopes, macro synth & reverb | Factor 5 / licensed titles | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`musyx`) |
-| 4 | **Krawall** | `EarlyLsr2`, `MidSignedUnpack`, `Standard` | 129 titles | MOD / S3M, WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`krawall`) |
-| 5 | **Konami KCE / RelocBank32** | KCEH + 151 cross-studio 32-byte soundbanks + 5 KCEJ generations | 216 titles | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`konami-kce`) |
-| 6 | **Rareware GBA MIDI Synth** | Custom Rareware sample banks & MIDI sequencer | 18 titles | WAV16, SoundFont 2 (`.sf2`) |
-| 7 | **Logik State GBAModPlay** | v2 / v3 + 4-bit IMA ADPCM | 58 titles | WAV16, SoundFont 2 (`.sf2`) |
-| 8 | **Nintendo R&D1 "Kaede"** | *WarioWare* engine — verbatim `.mid` + PCM8 | 18 titles | Verbatim MIDI (`.mid`), WAV16, SoundFont 2 (`.sf2`) |
-| 9 | **Paragon 5 Tracker** | Compact pattern tracker & sample pool | 16 titles | WAV16, SoundFont 2 (`.sf2`) |
-| 10 | **Southpaw** | Custom GBA sample & sequence driver | 20 titles | WAV16, SoundFont 2 (`.sf2`) |
+| 1 | **Nintendo M4A / Sappy** | 6 ARM mixer variants (`Standard`, `PokemonGen3` [4-bit quadratic DPCM + reverse], `Mono`, `EarlyV1Stereo`, `EarlyV1Mono`, `MetroidRd1`) | ~1,666 ROMs | MIDI (`.mid`), WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`m4a`) |
+| 2 | **Shin'en GAX** | 3 versions: `v1.99d` (signed PCM), `v3.01` / `v3.05` (unsigned PCM) | ~170+ ROMs | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`gax`) |
+| 3 | **Factor 5 MusyX** | Sample pools, envelopes, macro synth & reverb | ~100+ ROMs | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`musyx`) |
+| 4 | **Krawall** | 3 revisions: `EarlyLsr2`, `MidSignedUnpack`, `Standard` | 129 ROMs | MOD / S3M, WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`krawall`) |
+| 5 | **Konami KCE / RelocBank32** | 6 revisions: KCEH + 151 cross-studio 32-byte soundbanks + 5 KCEJ generations | 216 ROMs | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`konami-kce`) |
+| 6 | **Rareware GBA** | 4 ARM revisions incl. Banjo-Pilot `-1` carry bleed | 26 ROMs | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`rare-audio`) |
+| 7 | **Logik State GBAModPlay** | 6 ARM revisions incl. `GBAMOD1.` & high-nibble-first 4-bit IMA ADPCM | 60 ROMs | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`logik-state`) |
+| 8 | **Southpaw GBA** | 5 ARM/Thumb revisions incl. 5-frame echo mixer | 20 ROMs | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`southpaw-audio`) |
+| 9 | **Nintendo R&D1 "Kaede"** | 2 ARM revisions (*WarioWare* 512-byte LUT & *Rhythm Tengoku* 1,024-byte LUT) — verbatim `.mid` + PCM8 | 12 ROMs | Verbatim MIDI (`.mid`), WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`rd1-kaede`) |
+| 10 | **Paragon 5 GBASS** | 2 ARM revisions (GBASS v1 & v2 UNDEFINED-mode + 50% stereo crossfeed) | 17 ROMs | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`paragon5`) |
 
 ### DirectSound WaveData PCM Samples by Community
 

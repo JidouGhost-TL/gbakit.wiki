@@ -1,6 +1,6 @@
-> **[← Back to Megaman Zero 2](Megaman-Zero-2)** · **[Save Data Index](Save-Data)** · Release Key: `A62E-r0-4bb8b71ca8d50b5a` · Confidence: `HIGH`
+> **[← Back to Megaman Zero 2](Megaman-Zero-2-A62E-2)** · **[Save Data Index](Save-Data)** · Release Key: `A62E-r0-4bb8b71ca8d50b5a` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/megaman-zero-2/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/megaman-zero-2-a62e-2/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Megaman Zero 2 (USA)
 

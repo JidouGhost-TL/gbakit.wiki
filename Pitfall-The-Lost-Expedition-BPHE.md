@@ -1,6 +1,6 @@
 # Pitfall - The Lost Expedition
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BPHE-r0-36e5243a4852542b.html)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BPHE-r0-36e5243a4852542b.html)** · **[Save Format Map](Pitfall-The-Lost-Expedition-BPHE-Save-map)**
 
 - **Full Release Title:** Pitfall - The Lost Expedition (USA)
 - **Game Code / Family:** `BPHE` / `BPH`
@@ -11,6 +11,14 @@
 ## Screenshots
 
 ![Boot](screenshots/BPHE-r0-36e5243a4852542b-boot.png) ![Loaded](screenshots/BPHE-r0-36e5243a4852542b-loaded.png)
+
+## Battery Save Format
+
+Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[Pitfall - The Lost Expedition Save Map](Pitfall-The-Lost-Expedition-BPHE-Save-map)**.
+
+- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pitfall-the-lost-expedition-bphe/save-format.json)
+- **Confidence:** `HIGH`
+- **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
 ## Assets, Graphics & Audio
 

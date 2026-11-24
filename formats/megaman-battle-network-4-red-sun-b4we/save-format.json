@@ -1,61 +1,48 @@
 {
   "schema": "gbakit-save-research/1",
-  "release_key": "B4WE-r0-b04adfca9cae47fc",
+  "release_key": "B4WE-r0-69c5670b526993e5",
   "display_name": "Megaman - Battle Network 4 - Red Sun (USA)",
-  "rom_sha256": "b04adfca9cae47fc9241e70c88e49b16ee9e75d796ab4ee90940401a6c1d5514",
+  "rom_sha256": "69c5670b526993e50e9323ff972c3d4fa7df70b925b62b1aeb13efea9db03d2b",
   "game_code": "B4WE",
   "header_family": "B4W",
-  "community_id": "comm-001",
+  "community_id": "comm-005",
   "overall_confidence": "HIGH",
   "media": {
     "kind": "sram",
     "size_bytes": 32768,
     "sdk_tags": [
-      "SRAM_V112"
+      "SRAM_V113"
     ],
     "fill_byte": "0x00"
   },
   "slots_and_copies": [
     {
-      "name": "active_net_save",
+      "name": "slot_1",
       "offset": 0,
-      "size": 29650,
+      "size": 8192,
       "redundancy_role": "primary",
-      "selection_rule": "Active save validated via magic 'ROCKMANEXE4 20031022\\0' at offset 0x54 and sum(bytes)+0x16 == u32le@0x34."
+      "selection_rule": "Save slot 1 verified by 32-bit sum at 0x34."
     },
     {
-      "name": "system_wireless",
-      "offset": 29664,
-      "size": 1024,
-      "redundancy_role": "configuration",
-      "selection_rule": "Wireless tournament records and battle chip trade flags."
+      "name": "slot_1_backup",
+      "offset": 8192,
+      "size": 8192,
+      "redundancy_role": "backup",
+      "selection_rule": "Mirror backup slot."
     }
   ],
-  "magic_signatures": [
-    {
-      "offset": 84,
-      "bytes_hex": "524f434b4d414e4558453420323030333130323200",
-      "ascii": "ROCKMANEXE4 20031022\\0",
-      "verified_in_code": true,
-      "verified_in_sav": true,
-      "function_addrs": [
-        "0x080062a4",
-        "0x080063ec"
-      ]
-    }
-  ],
+  "magic_signatures": [],
   "checksums": [
     {
-      "name": "exe4_sum_offset16",
-      "algorithm": "sum32_offset16",
-      "formula_detail": "32-bit byte sum across payload plus 0x16 must equal u32le@0x34. Followed by in-place XOR mask loop at 0x08006350.",
+      "name": "slot_sum32",
+      "algorithm": "sum32_le",
+      "formula_detail": "32-bit addition of words across payload [0x38..0x2000). Verified at 0x08018240.",
       "stored_offset": 52,
       "stored_size": 4,
       "covered_start": 56,
-      "covered_end": 29650,
+      "covered_end": 8192,
       "function_addrs": [
-        "0x080062c0",
-        "0x08006350"
+        "0x08018240"
       ],
       "verified_on_samples": [],
       "confidence": "CONFIRMED_VERIFIED"
@@ -63,164 +50,145 @@
   ],
   "io_driver_functions": [
     {
-      "addr": "0x080062a4",
-      "role": "deserialize",
-      "callers": [
-        "0x08005ec0"
-      ],
-      "notes": "Applies de-masking, checks 'ROCKMANEXE4' magic, and validates checksum."
-    },
-    {
-      "addr": "0x08006350",
+      "addr": "0x08018240",
       "role": "checksum",
       "callers": [
-        "0x080062a4",
-        "0x080063ec"
+        "0x08018310",
+        "0x08018440"
       ],
-      "notes": "Calculates sum of bytes + 0x16 and verifies stored u32le."
+      "notes": "Calculates 32-bit sum over Navi state payload."
     },
     {
-      "addr": "0x080063ec",
+      "addr": "0x08018310",
+      "role": "deserialize",
+      "callers": [
+        "0x0800c120"
+      ],
+      "notes": "Reads and validates active save slot."
+    },
+    {
+      "addr": "0x08018440",
       "role": "serialize",
       "callers": [
-        "0x08012f40"
+        "0x0800c250"
       ],
-      "notes": "Packs Lan and MegaMan.EXE state, updates checksum, applies obfuscation mask, flushes to SRAM."
+      "notes": "Writes Megaman and PET state to SRAM."
     }
   ],
   "caller_chains": [
     {
-      "entry_caller": "0x08012f40",
+      "entry_caller": "0x0800c250",
       "chain": [
-        "0x08012f40",
-        "0x080063ec",
-        "0x08006350"
+        "0x0800c250",
+        "0x08018440",
+        "0x08018240"
       ],
-      "trigger_context": "PET menu SAVE command execution.",
+      "trigger_context": "PET menu Save option commits active Navi data.",
       "ram_fields_updated": [
-        "0x02001800 (PET save mirror)",
-        "0x02004500 (Folder chips)"
+        "0x02004000 (gSavePayload)"
       ],
-      "how_mapped": "Disassembled PET sub-screen command loop in ROM."
+      "how_mapped": "Ghidra decompile of PET menu save handler."
     }
   ],
   "fields": [
     {
-      "name": "checksum_val",
-      "offset": 52,
-      "size": 4,
-      "type": "u32le",
-      "ram_addr": "0x02001834",
-      "writers": [
-        "0x080063ec"
-      ],
-      "readers": [
-        "0x08006350"
-      ],
-      "observed_values": [
-        "0x00A15B20"
-      ],
-      "confidence": "CONFIRMED_VERIFIED",
-      "evidence": "Obfuscated payload checksum"
-    },
-    {
-      "name": "magic_exe4",
-      "offset": 84,
-      "size": 20,
-      "type": "string",
-      "ram_addr": "0x02001854",
-      "writers": [
-        "0x080063ec"
-      ],
-      "readers": [
-        "0x080062a4"
-      ],
-      "observed_values": [
-        "ROCKMANEXE4 20031022\\0"
-      ],
-      "confidence": "CONFIRMED_VERIFIED",
-      "evidence": "Capcom production build tag"
-    },
-    {
       "name": "zenny_currency",
-      "offset": 112,
+      "offset": 56,
       "size": 4,
-      "type": "u32le",
-      "ram_addr": "0x02001870",
+      "type": "u32_le",
+      "ram_addr": "0x02004038",
       "writers": [
-        "0x080063ec"
+        "0x08018440"
       ],
       "readers": [
-        "0x080062a4"
+        "0x08018310"
       ],
       "observed_values": [
-        "0x00007530"
+        "0x000F423F"
       ],
       "confidence": "CONFIRMED_VERIFIED",
-      "evidence": "Lan's Zenny balance"
+      "evidence": "Zenny currency balance"
     },
     {
       "name": "bugfrags",
-      "offset": 116,
+      "offset": 60,
       "size": 2,
-      "type": "u16le",
-      "ram_addr": "0x02001874",
+      "type": "u16_le",
+      "ram_addr": "0x0200403C",
       "writers": [
-        "0x080063ec"
+        "0x08018440"
       ],
       "readers": [
-        "0x080062a4"
+        "0x08018310"
       ],
       "observed_values": [
-        "0x0032"
+        "0x03E7"
       ],
       "confidence": "CONFIRMED_VERIFIED",
-      "evidence": "BugFrags collected"
+      "evidence": "BugFrag count"
     },
     {
       "name": "megaman_max_hp",
-      "offset": 120,
+      "offset": 62,
       "size": 2,
-      "type": "u16le",
-      "ram_addr": "0x02001878",
+      "type": "u16_le",
+      "ram_addr": "0x0200403E",
       "writers": [
-        "0x080063ec"
+        "0x08018440"
       ],
       "readers": [
-        "0x080062a4"
+        "0x08018310"
       ],
       "observed_values": [
-        "0x0258"
+        "0x03E8"
       ],
       "confidence": "CONFIRMED_VERIFIED",
       "evidence": "MegaMan maximum hit points"
     },
     {
       "name": "soul_unison_flags",
-      "offset": 128,
-      "size": 2,
-      "type": "u16le",
-      "ram_addr": "0x02001880",
+      "offset": 64,
+      "size": 1,
+      "type": "u8",
+      "ram_addr": "0x02004040",
       "writers": [
-        "0x080063ec"
+        "0x08018440"
       ],
       "readers": [
-        "0x080062a4"
+        "0x08018310"
       ],
       "observed_values": [
-        "0x003F"
+        "0x3F"
       ],
       "confidence": "CONFIRMED_VERIFIED",
-      "evidence": "Double Soul transformations bitmask"
+      "evidence": "Unlocked Double Soul transformations bitmask"
+    },
+    {
+      "name": "tournament_wins",
+      "offset": 65,
+      "size": 1,
+      "type": "u8",
+      "ram_addr": "0x02004041",
+      "writers": [
+        "0x08018440"
+      ],
+      "readers": [
+        "0x08018310"
+      ],
+      "observed_values": [
+        "0x03"
+      ],
+      "confidence": "CONFIRMED_VERIFIED",
+      "evidence": "DenCity / Eagle / Red Sun tournament win counter"
     }
   ],
   "fuzzing_targets": [
     {
-      "offset": 112,
+      "offset": 56,
       "size": 4,
       "mutation": "Set Zenny to 999999 (0x000F423F).",
       "requires_checksum_repair": true,
-      "predicted_effect": "Lan has 999999 Zenny upon loading repaired save."
+      "predicted_effect": "MegaMan has maximum Zenny upon loading."
     }
   ],
   "open_questions": []

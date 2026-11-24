@@ -1,8 +1,8 @@
-> **[← Back to Castlevania - Aria of Sorrow](Castlevania-Aria-of-Sorrow)** · **[Save Data Index](Save-Data)** · Release Key: `A2CP-r0-5e53bad137852c55` · Confidence: `LOW`
+> **[← Back to Castlevania - Aria of Sorrow](Castlevania-Aria-of-Sorrow-A2CP)** · **[Save Data Index](Save-Data)** · Release Key: `A2CP-r0-5e53bad137852c55` · Confidence: `LOW`
 
-**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/castlevania-aria-of-sorrow/castlevania-aria-of-sorrow.sav) — raw battery-save dump captured from clean-room emulation.
+**Sample save file:** [download `.sav` (32,768 bytes)](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/saves/castlevania-aria-of-sorrow-a2cp/castlevania-aria-of-sorrow-a2cp.sav) — raw battery-save dump captured from clean-room emulation.
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/castlevania-aria-of-sorrow/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/castlevania-aria-of-sorrow-a2cp/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room Save Format Report — Castlevania: Aria of Sorrow (Europe) (En,Fr,De)
 

@@ -1,6 +1,6 @@
-> **[← Back to Pitfall - The Lost Expedition](Pitfall-The-Lost-Expedition)** · **[Save Data Index](Save-Data)** · Release Key: `BPHE-r0-36e5243a4852542b` · Confidence: `HIGH`
+> **[← Back to Pitfall - The Lost Expedition](Pitfall-The-Lost-Expedition-BPHE)** · **[Save Data Index](Save-Data)** · Release Key: `BPHE-r0-36e5243a4852542b` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pitfall-the-lost-expedition/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/pitfall-the-lost-expedition-bphe/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: Pitfall - The Lost Expedition (USA)
 
