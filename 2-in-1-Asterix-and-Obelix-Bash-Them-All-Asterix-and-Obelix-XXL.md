@@ -42,6 +42,14 @@ gbakit cheat verify B2AP
 - **Scene & Packaging Footprint:** `253` ROM pointer tables (`≥32` entries, `28` `≥200`) · `34` relative `u32` TOCs · `164` OAM metasprite hits · FourCC archives: `GBAMOD30`, `SARC`
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** battery-backed (`EEPROM`)
+- **Password Classification:** Password UI Strings Detected (`password_ui_strings_only`)
+- **Password UI Strings:** `password`, `secret  
+code`, `secret code`, `codice  
+  segreto`, `codice segreto`, `contraseña`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

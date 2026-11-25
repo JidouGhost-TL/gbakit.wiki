@@ -42,6 +42,12 @@ gbakit cheat verify AW3E
 - **Scene & Packaging Footprint:** `10` ROM pointer tables (`≥32` entries, `4` `≥200`) · `159` relative `u32` TOCs · `381` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** battery-backed (`EEPROM`)
+- **Password Classification:** Password UI Strings Detected (`password_ui_strings_only`)
+- **Password UI Strings:** `password`, `contraseña`, `mot de passe`, `passwort`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot

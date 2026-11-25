@@ -38,6 +38,13 @@ gbakit cheat verify ARBE
 - **Scene & Packaging Footprint:** `33` ROM pointer tables (`≥32` entries, `10` `≥200`) · `93` relative `u32` TOCs · `602` OAM metasprite hits · FourCC archives: `TEXT`
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** battery-backed (`EEPROM`)
+- **Password Classification:** Static Password Lookup Table (`static_password_table`)
+- **Static Password Table(s):** `0x3f8c36`
+- **Password UI Strings:** `password`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 🎮 4P Link Cable

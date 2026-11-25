@@ -42,6 +42,16 @@ gbakit cheat verify ASPE
 - **Scene & Packaging Footprint:** `42` ROM pointer tables (`≥32` entries, `1` `≥200`) · `113` relative `u32` TOCs · `520` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** batteryless cartridge (`NONE`)
+- **Password Classification:** Vowel-Free Alphabet Encoded (`vowelfree_alphabet_encoded`)
+- **Detected Vowel-Free Alphabet:** `BCDFGHJKLMNPQRSTVWXYZ0123456789-` @ `0x4b86f0`
+- **Password UI Strings:** `password`
+- **Verified Deep Dive (Vicarious Visions / Activision):** `algorithmic_bitpacked_vowelfree_base32`
+- **Verified Format:** 5-char · 5 bits/char · 25-bit payload
+- **Verified ROM Offsets:** Alphabet @ `0x4b86f0` (`BCDFGHJKLMNPQRSTVWXYZ0123456789-`)
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot

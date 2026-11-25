@@ -34,6 +34,12 @@ gbakit cheat verify AR9E
 - **Scene & Packaging Footprint:** `51` ROM pointer tables (`≥32` entries, `7` `≥200`) · `1` relative `u32` TOCs · `188` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** batteryless cartridge (`NONE`)
+- **Password Classification:** Password UI Strings Detected (`password_ui_strings_only`)
+- **Password UI Strings:** `password`, `wrong password`, `contraseña`, `kennwort`, `mot de passe`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

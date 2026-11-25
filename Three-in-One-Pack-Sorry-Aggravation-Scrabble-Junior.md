@@ -42,6 +42,12 @@ gbakit cheat verify B67E
 - **Scene & Packaging Footprint:** `3` ROM pointer tables (`≥32` entries, `1` `≥200`) · `15` relative `u32` TOCs · `156` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** batteryless cartridge (`NONE`)
+- **Password Classification:** Password UI Strings Detected (`password_ui_strings_only`)
+- **Password UI Strings:** `password`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot

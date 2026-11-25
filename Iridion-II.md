@@ -28,6 +28,16 @@
 - **Sample String Offset:** `0x3ee05`
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** batteryless cartridge (`NONE`)
+- **Password Classification:** Vowel-Free Alphabet Encoded (`vowelfree_alphabet_encoded`)
+- **Detected Vowel-Free Alphabet:** `BCDFGHJKLMNPQRSTVWXYZ0123456789!` @ `0x7dc154`
+- **Password UI Strings:** `invalid password`, `password`, `mot de passe`, `passwort`
+- **Verified Deep Dive (Shin'en Multimedia / Majesco):** `algorithmic_vowelfree_base32_plus_master_code`
+- **Verified Format:** 5 bits/char
+- **Verified ROM Offsets:** Alphabet @ `0x7dc154` (`BCDFGHJKLMNPQRSTVWXYZ0123456789!`) · Master Unlock Code `~4RC8!` @ `0x040c6e`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot

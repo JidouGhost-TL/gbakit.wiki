@@ -24,6 +24,15 @@
 - **Scene & Packaging Footprint:** `128` ROM pointer tables (`≥32` entries, `13` `≥200`) · `0` relative `u32` TOCs · `130` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** batteryless cartridge (`NONE`)
+- **Password Classification:** Vowel-Free Alphabet Encoded (`vowelfree_alphabet_encoded`)
+- **Detected Vowel-Free Alphabet:** `BCDFGHJKLMNPQRSTVWXYZ` @ `0x5daa0`
+- **Password UI Strings:** `enter
+password`, `enter a password`, `enter password`, `invalid
+password`, `password`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot

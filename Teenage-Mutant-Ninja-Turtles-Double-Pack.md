@@ -42,6 +42,13 @@ gbakit cheat verify BT8E
 - **Scene & Packaging Footprint:** `137` ROM pointer tables (`≥32` entries, `43` `≥200`) · `73` relative `u32` TOCs · `342` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** battery-backed (`EEPROM`)
+- **Password Classification:** Static Password Lookup Table (`static_password_table`)
+- **Static Password Table(s):** `0xe0bba4`
+- **Password UI Strings:** `password`, `contraseña`, `mot de passe`, `passwort`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

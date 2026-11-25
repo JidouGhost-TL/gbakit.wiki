@@ -38,6 +38,16 @@ gbakit cheat verify A3QE
 - **Scene & Packaging Footprint:** `24` ROM pointer tables (`≥32` entries, `13` `≥200`) · `95` relative `u32` TOCs · `384` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** batteryless cartridge (`NONE`)
+- **Password Classification:** Static Password Lookup Table (`static_password_table`)
+- **Static Password Table(s):** `0x64970`
+- **Password UI Strings:** `invalid password`, `password`, `contrasea`, `contrasea`, `mot de passe`, `passwort`
+- **Verified Deep Dive (Mobius Entertainment / BAM!):** `static_lookup_table_with_fn_dispatch`
+- **Verified Format:** 6-char · 11 entries (stride 8 B)
+- **Verified ROM Offsets:** String Table @ `0x064970` · Dispatch Table @ `0x0649c8`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

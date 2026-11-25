@@ -33,6 +33,12 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Scene & Packaging Footprint:** `56` ROM pointer tables (`≥32` entries, `8` `≥200`) · `40` relative `u32` TOCs · `171` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** battery-backed (`EEPROM`)
+- **Password Classification:** Candidate Static Password Table (`candidate_static_table_no_ui`)
+- **Static Password Table(s):** `0x157b14` · `0x157b84`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

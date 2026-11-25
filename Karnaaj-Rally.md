@@ -28,6 +28,12 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Scene & Packaging Footprint:** `62` ROM pointer tables (`≥32` entries, `0` `≥200`) · `21` relative `u32` TOCs · `720` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** battery-backed (`FLASH_512K`)
+- **Password Classification:** Vowel-Free Alphabet Encoded (`vowelfree_alphabet_encoded`)
+- **Detected Vowel-Free Alphabet:** `BCDFGHJKLMNPQRSTVWXYZ0123456789?` @ `0x3176c`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot

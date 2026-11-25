@@ -42,6 +42,13 @@ gbakit cheat verify A5WE
 - **Scene & Packaging Footprint:** `15` ROM pointer tables (`≥32` entries, `3` `≥200`) · `7` relative `u32` TOCs · `858` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** batteryless cartridge (`NONE`)
+- **Password Classification:** Vowel-Free Alphabet Encoded (`vowelfree_alphabet_encoded`)
+- **Detected Vowel-Free Alphabet:** `BCDFGHJKLMNPQRSTVWXYZ` @ `0x49bf4`
+- **Password UI Strings:** `enter password`, `password`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot

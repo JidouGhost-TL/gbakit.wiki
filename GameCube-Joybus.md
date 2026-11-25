@@ -85,7 +85,7 @@ GameCube games can boot a GBA without a cartridge inserted using Joybus MultiBoo
 
 | Game Code | Game Title | Release Key | Maker | Multiplayer Capabilities |
 | --- | --- | --- | --- | --- |
-| `BICE` | **Incredibles, The (USA, Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BICE-r0-008e1d141cb76498.html) | `BICE-r0-008e1d141cb76498` | `78` | Joybus · MultiBoot |
+| `BICE` | [Incredibles, The (USA, Europe)](Incredibles-The) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BICE-r0-008e1d141cb76498.html) | `BICE-r0-008e1d141cb76498` | `78` | Joybus · MultiBoot |
 | `BHDJ` | **Hello! Idol Debut - Kids Idol Ikusei Game (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BHDJ-r0-00bb14cd21499c20.html) | `BHDJ-r0-00bb14cd21499c20` | `1Q` | Joybus · MultiBoot |
 | `BNCE` | [Tim Burton's The Nightmare Before Christmas - The Pumpkin King (USA, Europe) (En,Fr,De,Es,It)](Tim-Burtons-The-Nightmare-Before-Christmas-The-Pumpkin-King) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BNCE-r0-01417b3bd73133a9.html) | `BNCE-r0-01417b3bd73133a9` | `4Q` | Joybus · MultiBoot · 4P Link |
 | `BUDJ` | **Konjiki no Gashbell!! Yuujou no Zakeru - Dream Tag Tournament (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BUDJ-r0-0162c1e8ad130d2a.html) | `BUDJ-r0-0162c1e8ad130d2a` | `D9` | Joybus · MultiBoot · 4P Link |

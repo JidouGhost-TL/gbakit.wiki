@@ -34,6 +34,13 @@ gbakit cheat verify AYHE
 - **Scene & Packaging Footprint:** `1,134` ROM pointer tables (`≥32` entries, `59` `≥200`) · `168` relative `u32` TOCs · `206` OAM metasprite hits · FourCC archives: `PACK`, `TEXT`
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** battery-backed (`EEPROM`)
+- **Password Classification:** Static Password Lookup Table (`static_password_table`)
+- **Static Password Table(s):** `0xeef08`
+- **Password UI Strings:** `enter passcode`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot

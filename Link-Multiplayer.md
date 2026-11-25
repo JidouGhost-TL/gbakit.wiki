@@ -380,3 +380,37 @@ gbakit link dissect data/advance-wars-link-verification.json --json
 - **Register Shift Maps:** Reconstructs full 4-node `SIOMULTI0..3` register snapshots for every transfer.
 - **Protocol Classification:** Automatically identifies Pokemon Cable Club, Advance Wars Link, MultiBoot, and standard multi-play protocols.
 - **Checksum Integrity:** Validates additive word checksums and CRC-16 signatures across all packet exchanges.
+
+---
+
+## 12. Live 2-Instance `libmgba` Link-Cable Proof (5,397 `SIOMULTI` Transfers)
+
+Verified end-to-end by booting two synchronized retail GBA instances in headless **`libmgba.so.0.10 (GBACore + GBASIOLockstep)`** over a virtual 2-node SIO lockstep link cable and dissecting every captured `SIOMULTI0..3` exchange with `gbakit link dissect`:
+
+| Title & Code | Link Mode | Valid / Total `SIOMULTI` | Sync Rate | Baud & Shifted Bytes | `gbakit link dissect` |
+| --- | --- | ---: | ---: | ---: | --- |
+| **Mario Kart: Super Circuit** (`AMKE`) | 2-Cartridge Multi-Pak SIO Multi-Play Link (2P Character Select: P1 Yoshi, P2 Wario) | **1,780 / 1,780** | 100.00% | `115,200` bps · `14,240` B | `multi_boot` (OK) |
+| **Advance Wars 2: Black Hole Rising** (`AW2E`) | 2-Cartridge SIO Multi-Play Link Mode (2P Linked Lobby -> Synchronized Map Select) | **807 / 827** | 97.58% | `115,200` bps · `6,616` B | `advance_wars_link` (OK) |
+| **F-Zero: Maximum Velocity** (`AFZE`) | 2-Cartridge MultiPak Link (Entry 2 Lobby: P1 Profile 'A' / P2 Profile 'B') | **2,790 / 2,790** | 100.00% | `115,200` bps · `22,320` B | `standard_multi_play` (OK) |
+
+### Side-by-Side P1 / P2 Link-Cable Screenshots (480×160)
+
+**AMKE (Frame `700`):** 2P Multi-Pak Choose a Game (Red Kart 1 / Green Kart 2)
+
+![AMKE 2P 2P Multi-Pak Choose a Game (Red Kart 1 / Green Kart 2)](images/link-2p/amke_2p_choose_game.png)
+
+**AMKE (Frame `1200`):** 2P Multi-Pak Character Select (P1 Yoshi / P2 Wario)
+
+![AMKE 2P 2P Multi-Pak Character Select (P1 Yoshi / P2 Wario)](images/link-2p/amke_2p_char_select.png)
+
+**AW2E (Frame `1020`):** 2P Link Lobby (P1 1P OK? / P2 2P Confirming entries)
+
+![AW2E 2P 2P Link Lobby (P1 1P OK? / P2 2P Confirming entries)](images/link-2p/aw2e_2p_link_lobby.png)
+
+**AW2E (Frame `1350`):** 2P Synchronized Select Map (Bean Island)
+
+![AW2E 2P 2P Synchronized Select Map (Bean Island)](images/link-2p/aw2e_2p_select_map.png)
+
+**AFZE (Frame `1850`):** 2P MultiPak Link Entry 2 Lobby (P1 A O.K. PRESS START / P2 B O.K.)
+
+![AFZE 2P 2P MultiPak Link Entry 2 Lobby (P1 A O.K. PRESS START / P2 B O.K.)](images/link-2p/afze_2p_multipak_lobby.png)

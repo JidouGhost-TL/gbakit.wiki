@@ -31,6 +31,16 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Scene & Packaging Footprint:** `1,177` ROM pointer tables (`≥32` entries, `430` `≥200`) · `19` relative `u32` TOCs · `254` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** battery-backed (`FLASH_1M`)
+- **Password Classification:** Password UI Strings Detected (`password_ui_strings_only`)
+- **Password UI Strings:** `password`, `wonder mail`
+- **Verified Deep Dive (Chunsoft / Nintendo):** `algorithmic_bitpacked_permuted_checksum`
+- **Verified Format:** 24-char / 54-char · 5 bits/char · 120-bit payload
+- **Checksum / Integrity:** 8-bit positional additive sum: buf[0] = sum(buf[i] + i for i in 1..14) & 0xFF (Thumb @ 0x03D3BE-0x03D3DA)
+- **Verified ROM Offsets:** Alphabet @ `0x0f42d0` (`?67NPR89F0+...STXY45MCHJ-K12!♂3Q♀W`) · Reverse LUT @ `0x0f42f0` · 24-char Perm @ `0x0f4426` · 54-char Perm @ `0x0f43f0` · Checksum Thumb @ `0x03d3be`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot

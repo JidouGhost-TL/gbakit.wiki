@@ -14,7 +14,7 @@ Browse the complete searchable corpus of **3,377 GBA ROMs** (**1,708 header fami
 
 **Browse by topic:** [Getting Started](Getting-Started) · [Modding Showcase](Modding-Showcase) · [Audio Engines](Audio-Engines) (13 engines) · [Debug Menus](Debug-Menus) (82 patches) · [Button-Combo Cheats](Button-Combo-Cheats) (193) · [Non-Retail Cartridges](Non-Retail-Cartridges) (357 ROMs: 32 GBA Video · Kiosk · Factory Test · Aftermarket) · [Cartridge Hardware](Cartridge-Hardware) (78 titles) · [Link & Multiplayer](Link-Multiplayer) (3,082 titles: [Wireless RFU](Wireless-Adapter-RFU) · [Joybus](GameCube-Joybus) · [MultiBoot Museum](MultiBoot-Museum)) · [Save data](Save-Data) (531 games) · [Common data formats](Common-Data-Formats) · [Text & Fonts](Text-and-Fonts) · [Engine & SDK communities](Engine-SDK-Communities) (91) · [Hardware MMIO](Ghidra-Hardware-MMIO) · [Architecture](Architecture)
 
-## Featured Researched Games (912 Titles)
+## Featured Researched Games (916 Titles)
 
 Each game page includes screenshots, header/community metadata, BIOS asset counts, live VRAM/PRAM or DirectSound audio data, and links to detailed save-format maps where reverse-engineered.
 
@@ -185,6 +185,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Daisenryaku for Game Boy Advance](Daisenryaku-for-Game-Boy-Advance) | `ADSJ` | `comm-009` | **Save format** · BIOS assets · **🎮 4P Link** |
 | [Dancing Sword - Senkou](Dancing-Sword-Senkou) | `A9SJ` | `—` | **Save format** · **💾 MultiBoot** · **🎮 Button Cheat** |
 | [Danny Phantom - The Ultimate Enemy](Danny-Phantom-The-Ultimate-Enemy) | `BUEE` | `comm-001` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Dead to Rights](Dead-to-Rights) | `BDEE` | `comm-008` | **DirectSound (1 samples)** · **💾 MultiBoot** |
 | [Defender of the Crown](Defender-of-the-Crown) | `ADHE` | `comm-003` | BIOS assets · **💾 MultiBoot** · **🎮 Button Cheat** |
 | [DemiKids - Light Version](DemiKids-Light-Version) | `AL4E` | `comm-002` | **Save format** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Densetsu no Stafy 2](Densetsu-no-Stafy-2) | `AVFJ` | `—` | **Save format** · **💾 MultiBoot** |
@@ -406,6 +407,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Ice Nine](Ice-Nine) | `AR3E` | `comm-008` | **DirectSound (2 samples)** · **💾 MultiBoot** · **🎮 4P Link** · **🎮 Button Cheat** |
 | [IK+](IK) | `A3KE` | `comm-033` | **VRAM/PRAM probe** |
 | [Incredible Hulk, The](Incredible-Hulk-The) | `AHLE` | `comm-009` | **Save format** · **💾 MultiBoot** · **🎮 4P Link** |
+| [Incredibles, The](Incredibles-The) | `BICE` | `comm-004` | BIOS assets · **📺 Joybus** · **💾 MultiBoot** |
 | [Initial D - Another Stage](Initial-D-Another-Stage) | `AINJ` | `—` | **Save format** |
 | [International Superstar Soccer](International-Superstar-Soccer) | `AISP` | `comm-002` | **Save format** · **💾 MultiBoot** · **🎮 4P Link** · **🎮 Button Cheat** |
 | [Inuyasha - Naraku no Wana! Mayoi no Mori no Shoutaijou](Inuyasha-Naraku-no-Wana-Mayoi-no-Mori-no-Shoutaijou) | `AIYJ` | `comm-039` | **VRAM/PRAM probe** · **💾 MultiBoot** · **🎮 4P Link** |
@@ -674,6 +676,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | Game | Code | Community | What's here |
 | --- | --- | --- | --- |
 | [Pac-Man Collection](Pac-Man-Collection) | `APCE` | `comm-002` | **💾 MultiBoot** · **🎮 Button Cheat** |
+| [Pac-Man World 2](Pac-Man-World-2) | `B2CE` | `comm-017` | BIOS assets · **💾 MultiBoot** |
 | [Payback](Payback) | `BPKP` | `—` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Penny Racers](Penny-Racers) | `AQAP` | `comm-011` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Phalanx](Phalanx) | `APXP` | `comm-035` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** |
@@ -883,6 +886,7 @@ Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i)
 | [Spider-Man - Mysterio's Menace](Spider-Man-Mysterios-Menace) | `ASEE` | `comm-008` | BIOS assets · **💾 MultiBoot** · **🎮 Button Cheat** |
 | [Spider-Man 2](Spider-Man-2) | `BSPE` | `comm-004` | **DirectSound (12 samples)** · BIOS assets · **📺 Joybus** · **💾 MultiBoot** |
 | [Spider-Man 2](Spider-Man-2-BSPI) | `BSPI` | `comm-004` | **DirectSound (12 samples)** · **📺 Joybus** · **💾 MultiBoot** |
+| [SpongeBob SquarePants - SuperSponge](SpongeBob-SquarePants-SuperSponge) | `ASPE` | `comm-044` | BIOS assets · **💾 MultiBoot** · **🎮 Button Cheat** |
 | [SpongeBob SquarePants and Friends - Battle for Volcano Island](SpongeBob-SquarePants-and-Friends-Battle-for-Volcano-Island) | `BNVP` | `comm-003` | **Save file + format** · **Verified checksum** · **💾 MultiBoot** |
 | [Spy Hunter](Spy-Hunter) | `AHNE` | `—` | **Save format** · **📺 Joybus** · **💾 MultiBoot** · **🎮 4P Link** |
 | [Spy Kids Challenger](Spy-Kids-Challenger) | `A2KE` | `—` | **Save format** |

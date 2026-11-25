@@ -19,6 +19,13 @@
 - **Scene & Packaging Footprint:** `38` ROM pointer tables (`≥32` entries, `0` `≥200`) · `42` relative `u32` TOCs · `308` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** battery-backed (`EEPROM`)
+- **Password Classification:** Vowel-Free Alphabet Encoded (`vowelfree_alphabet_encoded`)
+- **Detected Vowel-Free Alphabet:** `BCDFGHJKLMNPQRSTVWXYZ` @ `0xe2be97`
+- **Password UI Strings:** `passcode`
+
 ## Cartridge Hardware & Physical Peripherals
 
 - **Physical Peripherals:** ⏰ Real-Time Clock (RTC), ☀️ Solar Sensor

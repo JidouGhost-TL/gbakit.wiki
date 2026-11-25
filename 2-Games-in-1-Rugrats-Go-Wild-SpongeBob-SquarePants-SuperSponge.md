@@ -42,6 +42,14 @@ gbakit cheat verify BRSP
 - **Scene & Packaging Footprint:** `20` ROM pointer tables (`≥32` entries, `5` `≥200`) · `27` relative `u32` TOCs · `493` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** batteryless cartridge (`NONE`)
+- **Password Classification:** Vowel-Free Alphabet + Static Password Table (`vowelfree_alpha_and_static_table`)
+- **Detected Vowel-Free Alphabet:** `BCDFGHJKLMNPQRSTVWXYZ` @ `0x49bf4`
+- **Static Password Table(s):** `0x41f264`
+- **Password UI Strings:** `enter a password`, `enter password`, `invalid password`, `password`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot

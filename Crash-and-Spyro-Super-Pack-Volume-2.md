@@ -42,6 +42,13 @@ gbakit cheat verify B52P
 - **Scene & Packaging Footprint:** `54` ROM pointer tables (`≥32` entries, `1` `≥200`) · `65` relative `u32` TOCs · `366` OAM metasprite hits · FourCC archives: `GAX2`
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** battery-backed (`EEPROM`)
+- **Password Classification:** Vowel-Free Alphabet Encoded (`vowelfree_alphabet_encoded`)
+- **Detected Vowel-Free Alphabet:** `BCDFGHJKLMNPQRSTVWXYZ0123456789-` @ `0x832629`
+- **Password UI Strings:** `enter code`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

@@ -24,6 +24,12 @@
 - **Scene & Packaging Footprint:** `30` ROM pointer tables (`≥32` entries, `3` `≥200`) · `18` relative `u32` TOCs · `279` OAM metasprite hits · FourCC archives: `PACK`
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** batteryless cartridge (`NONE`)
+- **Password Classification:** Vowel-Free Alphabet Encoded (`vowelfree_alphabet_encoded`)
+- **Detected Vowel-Free Alphabet:** `BCDFGHJKLMNPQRSTVWXYZ0123456789` @ `0x20b3d8`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot

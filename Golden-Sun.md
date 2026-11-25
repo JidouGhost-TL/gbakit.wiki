@@ -39,6 +39,16 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Master Asset Pack:** `0x320000` (974 entries)
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** battery-backed (`FLASH_512K`)
+- **Verified Deep Dive (Camelot / Nintendo):** `multi_tier_bitstream_transfer_base64`
+- **Verified Format:** 6 bits/char · Tiers: Bronze (16c/96b), Silver (61c/366b), Gold (260c/1560b)
+- **Verified Alphabet:** `24 uppercase (no I,O) + 24 lowercase (no l,o) + 8 digits (2-9) + 8 symbols`
+- **Checksum / Integrity:** 16-bit CRC/checksum + XOR obfuscation + row-level verification
+- **Verified ROM Offsets:** AGSE Glyph Grid @ `0x0fb944` · AGFE @ `0x1c35e0`
+- **Storage Note:** No contiguous uncompressed 64-byte ASCII password alphabet exists in AGSE or AGFE; Camelot stores UI/text tables via custom compression and indexed glyph grids.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

@@ -38,6 +38,12 @@ gbakit cheat verify AN8E
 - **Scene & Packaging Footprint:** `82` ROM pointer tables (`≥32` entries, `9` `≥200`) · `5` relative `u32` TOCs · `241` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** battery-backed (`EEPROM`)
+- **Password Classification:** Password UI Strings Detected (`password_ui_strings_only`)
+- **Password UI Strings:** `password`
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot

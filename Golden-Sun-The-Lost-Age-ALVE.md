@@ -22,3 +22,10 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Font & VWF Indicators:** VWF width table: `Yes` · Uncompressed 1bpp font: `Yes` · BIOS SWIs: BitUnPack `0x10`: `4` · LZ77 `0x11/12`: `8` · Huffman `0x13`: `3` · RLE `0x14/15`: `1`
 - **Scene & Packaging Footprint:** `5` ROM pointer tables (`≥32` entries, `2` `≥200`) · `2` relative `u32` TOCs · `207` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
+
+## Password System
+
+- **Save Media:** battery-backed (`EEPROM`)
+- **Password Classification:** Static Password Lookup Table (`static_password_table`)
+- **Static Password Table(s):** `0x79be8`
+- **Password UI Strings:** `invalid password`, `contraseca`, `mot de passe`, `passwort`

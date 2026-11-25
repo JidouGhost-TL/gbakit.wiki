@@ -19,6 +19,11 @@
 - **Scene & Packaging Footprint:** `17` ROM pointer tables (`≥32` entries, `2` `≥200`) · `0` relative `u32` TOCs · `152` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Password System
+
+- **Save Media:** battery-backed (`EEPROM`)
+- **Password Classification:** Password UI Strings Detected (`password_ui_strings_only`)
+
 ## Cartridge Hardware & Physical Peripherals
 
 - **Physical Peripherals:** 🎯 Tilt / Gyro Sensor
