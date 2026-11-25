@@ -1,6 +1,6 @@
 # GBA Save Data (531 Mapped Formats)
 
-Clean-room battery save (`.sav`) reverse-engineering index derived from real `.sav` binaries, paired emulator save states (`.ss`), and trace-guided Ghidra decompilation. Updated 2026-11-25 05:45 UTC.
+Clean-room battery save (`.sav`) reverse-engineering index derived from real `.sav` binaries, paired emulator save states (`.ss`), and trace-guided Ghidra decompilation. Updated 2026-11-25 06:21 UTC.
 
 > **Dynamic mGBA Counterfactual Fuzzing:** **0** independently verified checksum titles fuzzed (360f cold-boot 3-way counterfactual) — **0** enforced checksum rejection on unrepaired 1-bit corruption, **0** accepted & preserved the repaired 1-bit edit, **0** passed the strict 3-way counterfactual, and **0** produced an observable boot-screen visual delta.
 

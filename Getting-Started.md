@@ -146,6 +146,16 @@ gbakit video scan path/to/game.gba [--json]
 gbakit video export path/to/game.gba -o out_video/ [--max-frames <n>]
 ```
 
+### Multi-Process TCP Link-Cable Bridge & SIO Dissector (`gbakit link`)
+Relay live multi-process GBA link-cable sessions over TCP (`GBALINK1` binary protocol: 16-bit Multi-Play, Single-Cartridge MultiBoot `SWI 0x25`, and 8/32-bit Normal SPI) and dissect recorded hardware SIO captures (see **[Link Cable & Multiplayer Communications](Link-Multiplayer)** for live all-mode proof & screenshots):
+```sh
+# Start the multi-process TCP link-cable relay (2–4 emulator clients):
+gbakit link bridge --listen 127.0.0.1:5000 --players 2 --log session.jsonl
+
+# Dissect a recorded SIO link capture (JSONL or JSON) with bus timing & protocol detection:
+gbakit link dissect session.jsonl [--json]
+```
+
 ### Verify, Decode & Repair Battery Saves (`.sav`)
 [`gba-saves`](Architecture) embeds clean-room verified definitions covering **814 / 814 saving families (1,543 saving ROMs = 100%)** (lookup by 4-letter game code or custom JSON file):
 ```sh

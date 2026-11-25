@@ -414,3 +414,41 @@ Verified end-to-end by booting two synchronized retail GBA instances in headless
 **AFZE (Frame `1850`):** 2P MultiPak Link Entry 2 Lobby (P1 A O.K. PRESS START / P2 B O.K.)
 
 ![AFZE 2P 2P MultiPak Link Entry 2 Lobby (P1 A O.K. PRESS START / P2 B O.K.)](images/link-2p/afze_2p_multipak_lobby.png)
+
+---
+
+## 13. Using `gbakit link bridge` (Multi-Process TCP Link-Cable Relay)
+
+`gbakit link bridge` relays real-time GBA Serial I/O across separate OS processes over TCP using the compact `GBALINK1` binary protocol (8-byte `Hello`/`Welcome` handshake + 10B/12B 16-bit Multi-Play frames or 14B/12B 8/32-bit Normal SPI frames), and logs every hardware transfer to JSONL for offline dissection:
+
+```sh
+# 1. Start the TCP link-cable bridge (supports 16-bit Multi-Play, MultiBoot SWI 0x25, and 8/32-bit Normal SPI):
+gbakit link bridge --listen 127.0.0.1:5000 --players 2 --log session.jsonl
+
+# 2. Connect 2–4 emulator clients speaking the GBALINK1 binary protocol (8B Hello/Welcome + 10B/12B Multi-Play or 14B/12B Normal SPI frames).
+
+# 3. Dissect the live hardware SIO capture with gbakit:
+gbakit link dissect session.jsonl [--json]
+```
+
+### Live All-Mode Link-Cable Proof Gallery
+
+| Hardware SIO Mode | Title & Code | Topology | Verified Hardware Metrics | Live Screenshot |
+| --- | --- | --- | --- | --- |
+| **16-bit Multi-Play** | **Mario Kart: Super Circuit** (`AMKE`) | 3 OS processes over TCP (`127.0.0.1`) | **1,788** transfers (100.00% non-`0xFFFF`), `gbakit link dissect`: `multi_boot` | ![AMKE 3-Process TCP Bridge: 2P Character Select (P1 Yoshi / P2 Wario)](images/link-bridge/amke_tcp_bridge_char_select.png) |
+| **16-bit Multi-Play** | **Advance Wars 2: Black Hole Rising** (`AW2E`) | 3 OS processes over TCP (`127.0.0.1`) | **831** transfers (97.23% non-`0xFFFF`), `gbakit link dissect`: `advance_wars_link` | ![AW2E 3-Process TCP Bridge: 2P Synchronized Select Map](images/link-bridge/aw2e_tcp_bridge_select_map.png) |
+| **16-bit Multi-Play** | **F-Zero: Maximum Velocity** (`AFZE`) | 3 OS processes over TCP (`127.0.0.1`) | **2,790** transfers (100.00% non-`0xFFFF`), `gbakit link dissect`: `standard_multi_play` | ![AFZE 3-Process TCP Bridge: 2P MultiPak Entry 2 Lobby](images/link-bridge/afze_tcp_bridge_multipak_lobby.png) |
+| **Single-Cartridge MultiBoot (`SWI 0x25`)** | **Mario Kart: Super Circuit (Single-Pak MultiBoot)** (`AMKE` → cartless P2 EWRAM) | 3 OS processes over TCP (`127.0.0.1`) | **206** transfers, full `192` B header + `0xEA00002E` entry received, dissected as `multi_boot` | ![AMKE Single-Cartridge MultiBoot](images/link-bridge/amke_multiboot_tcp_bridge.png) |
+| **Normal Mode 32-bit SPI** | **2× Pokemon FireRed (Normal 32-bit SPI)** (`BPRE`) | 3 OS processes over TCP (`127.0.0.1`) | **65** `normal_32` full-duplex swaps logged over `GBALINK1` | ![BPRE Normal Mode 32-bit SPI](images/link-bridge/bpre_normal_spi_tcp_bridge.png) |
+| **GameCube JOY Bus (`DOL-011`)** | **Mario Golf: Advance Tour** (`BMGE`) | Live `libmgba.so.0.10` JOY Bus | `JOY_RESET` → `0x0004`, `JOY_TRANS` → `"BMGE"` (`0x45474D42`) | ![BMGE GameCube JOY Bus](images/link-bridge/bmge_joybus_live.png) |
+| **GameCube JOY Bus (`DOL-011`)** | **Pokemon FireRed** (`BPRE`) | Live `libmgba.so.0.10` JOY Bus | `JOY_RESET` → `0x0004`, `JOY_TRANS` → `"AXVE"` (`0x45565841`) | ![BPRE GameCube JOY Bus](images/link-bridge/bpre_joybus_live.png) |
+
+#### Additional Multi-Process TCP Bridge Captures
+
+**AMKE (Frame `700`):** 3-Process TCP Bridge: 2P Choose a Game
+
+![AMKE 3-Process TCP Bridge: 2P Choose a Game](images/link-bridge/amke_tcp_bridge_choose_game.png)
+
+**AW2E (Frame `1020`):** 3-Process TCP Bridge: 2P Link Lobby
+
+![AW2E 3-Process TCP Bridge: 2P Link Lobby](images/link-bridge/aw2e_tcp_bridge_link_lobby.png)
