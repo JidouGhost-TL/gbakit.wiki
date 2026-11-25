@@ -417,21 +417,31 @@ Verified end-to-end by booting two synchronized retail GBA instances in headless
 
 ---
 
-## 13. Using `gbakit link bridge` (Multi-Process TCP Link-Cable Relay)
+## 13. Using `gbakit link bridge` (All 5 GBA Multiplayer Flows Over TCP)
 
-`gbakit link bridge` relays real-time GBA Serial I/O across separate OS processes over TCP using the compact `GBALINK1` binary protocol (8-byte `Hello`/`Welcome` handshake + 10B/12B 16-bit Multi-Play frames or 14B/12B 8/32-bit Normal SPI frames), and logs every hardware transfer to JSONL for offline dissection:
+`gbakit link bridge` relays real-time GBA Serial I/O across separate OS processes over TCP using the compact `GBALINK1` binary protocol (8-byte `Hello`/`Welcome` handshake + 10B/12B 16-bit Multi-Play frames or 14B/12B 8/32-bit Normal SPI / RFU frames), and logs every hardware transfer to JSONL for offline dissection. Together with live `libmgba` GameCube JOY Bus verification, all **5 GBA multiplayer architectures** are proven end-to-end:
+
+1. **16-bit Multi-Play (`SIOMULTI0..3`, 2–4 players):** Deterministic ring exchanges at 115,200 baud (`AMKE`, `AW2E`, `AFZE`).
+2. **Single-Cartridge MultiBoot (`SWI 0x25`):** Host streams 192-byte header + EWRAM guest binary to a cartless P2 console (`AMKE`).
+3. **Normal Mode 8/32-bit SPI (`SIODATA32` / `SIODATA8`):** Full-duplex synchronous master/slave 32-bit word swaps (`BPRE`).
+4. **GameCube JOY Bus (`JOYCNT` / `JOY_RECV` / `JOY_TRANS`, `DOL-011`):** Single-wire 56 kbaud PWM GameCube-to-GBA link (`BMGE`, `BPRE`).
+5. **GBA Wireless Adapter (`AGB-015` / `RFU_Vxxxx`, `--mode rfu`):** Virtual 2.4 GHz RFU baseband hub implementing `Sio32ID` `"NINTENDO"` detection, `0xB0BB8001 <-> 0x8001B0BB` handshake, and the `0x9966_LL_CC` command set (`0x10..=0x3D`) (`BPRE`, `RFU_V1024`).
 
 ```sh
-# 1. Start the TCP link-cable bridge (supports 16-bit Multi-Play, MultiBoot SWI 0x25, and 8/32-bit Normal SPI):
+# 1. Start the TCP link-cable bridge (16-bit Multi-Play, MultiBoot SWI 0x25, and 8/32-bit Normal SPI):
 gbakit link bridge --listen 127.0.0.1:5000 --players 2 --log session.jsonl
 
-# 2. Connect 2–4 emulator clients speaking the GBALINK1 binary protocol (8B Hello/Welcome + 10B/12B Multi-Play or 14B/12B Normal SPI frames).
+# 2. Start the virtual GBA Wireless Adapter (AGB-015 / RFU_Vxxxx) RFU hub:
+gbakit link bridge --mode rfu --listen 127.0.0.1:1989 --players 2 --log rfu.jsonl
 
-# 3. Dissect the live hardware SIO capture with gbakit:
+# 3. Connect 2–4 emulator clients speaking the GBALINK1 binary protocol (8B Hello/Welcome + 10B/12B Multi-Play or 14B/12B Normal SPI / RFU frames).
+
+# 4. Dissect the live hardware SIO or RFU capture with gbakit:
 gbakit link dissect session.jsonl [--json]
+gbakit link dissect rfu.jsonl [--json]
 ```
 
-### Live All-Mode Link-Cable Proof Gallery
+### Live All-Mode Link-Cable & Wireless Proof Gallery (All 5 Flows)
 
 | Hardware SIO Mode | Title & Code | Topology | Verified Hardware Metrics | Live Screenshot |
 | --- | --- | --- | --- | --- |
@@ -442,6 +452,20 @@ gbakit link dissect session.jsonl [--json]
 | **Normal Mode 32-bit SPI** | **2× Pokemon FireRed (Normal 32-bit SPI)** (`BPRE`) | 3 OS processes over TCP (`127.0.0.1`) | **65** `normal_32` full-duplex swaps logged over `GBALINK1` | ![BPRE Normal Mode 32-bit SPI](images/link-bridge/bpre_normal_spi_tcp_bridge.png) |
 | **GameCube JOY Bus (`DOL-011`)** | **Mario Golf: Advance Tour** (`BMGE`) | Live `libmgba.so.0.10` JOY Bus | `JOY_RESET` → `0x0004`, `JOY_TRANS` → `"BMGE"` (`0x45474D42`) | ![BMGE GameCube JOY Bus](images/link-bridge/bmge_joybus_live.png) |
 | **GameCube JOY Bus (`DOL-011`)** | **Pokemon FireRed** (`BPRE`) | Live `libmgba.so.0.10` JOY Bus | `JOY_RESET` → `0x0004`, `JOY_TRANS` → `"AXVE"` (`0x45565841`) | ![BPRE GameCube JOY Bus](images/link-bridge/bpre_joybus_live.png) |
+| **GBA Wireless Adapter (`AGB-015` / `RFU_Vxxxx`, `--mode rfu`)** | **Pokemon FireRed (RFU_V1024)** (`BPRE`) | 3 OS processes over TCP (`127.0.0.1`, `--mode rfu`) | **2,958** SPI words, **16** `0xB0BB8001`↔`0x8001B0BB` handshakes, **351** `0x9966_LL_CC` RFU cmds, `gbakit link dissect`: `pokemon_wireless_union_room` (**367/367** frames, **367/367** valid CRC-16) | ![BPRE Wireless Adapter RFU_V1024 Side-by-Side (Host / Client)](images/link-bridge/rfu_side_by_side.png) |
+
+### Live 3-Process GBA Wireless Adapter (`AGB-015` / `RFU_Vxxxx`, `--mode rfu`) Proof
+
+Verified end-to-end across **3 distinct OS processes** (two headless `libmgba.so.0.10` instances running *Pokemon FireRed (RFU_V1024)* `BPRE` connected over `127.0.0.1` TCP to `gbakit link bridge --mode rfu --listen 127.0.0.1:1989 --players 2 --log rfu.jsonl`):
+
+- **Protocol Handshake & Detection:** `Sio32ID` `"NINTENDO"` adapter detection followed by `0xB0BB8001 <-> 0x8001B0BB` RFU link synchronization (**16** handshakes across **1,750** lockstep frames).
+- **32-Bit RFU Command Set (`0x9966_LL_CC`, `0x10..=0x3D`):** **2,958** SPI words relayed (**1,768** host / **1,190** client) and **351** RFU commands (**215** host / **136** client), including peer discovery (**182** host / **122** client `POLL_SEARCH` hits) and connection negotiation.
+- **`gbakit link dissect` Verification:** Classified as **`pokemon_wireless_union_room`** with **367/367** decoded RFU frames and **367/367** valid CRC-16 checksums.
+- **Observed RFU Opcode Tally:** `RFU_HANDSHAKE`: **16** · `SHUTDOWN`: **6** · `SHUTDOWN_RESP`: **4** · `SYSTEM_RESET`: **2** · `SET_BROADCAST_DATA`: **2** · `CONFIG_STATUS`: **2** · `END_SEARCH`: **2** · `GET_BROADCAST_DATA`: **323** · `START_CONNECT`: **2** · `POLL_CONNECT`: **2** · `END_CONNECT`: **2** · `SEND_DATA_READY`: **2** · `WAIT_HEARTBEAT`: **2**
+
+| Side-by-Side (480×160) | Host (`Slot 0`, 240×160) | Client (`Slot 1`, 240×160) |
+| --- | --- | --- |
+| ![BPRE RFU_V1024 Side-by-Side](images/link-bridge/rfu_side_by_side.png) | ![BPRE RFU_V1024 Host](images/link-bridge/rfu_host.png) | ![BPRE RFU_V1024 Client](images/link-bridge/rfu_client.png) |
 
 #### Additional Multi-Process TCP Bridge Captures
 

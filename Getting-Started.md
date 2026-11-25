@@ -146,14 +146,18 @@ gbakit video scan path/to/game.gba [--json]
 gbakit video export path/to/game.gba -o out_video/ [--max-frames <n>]
 ```
 
-### Multi-Process TCP Link-Cable Bridge & SIO Dissector (`gbakit link`)
-Relay live multi-process GBA link-cable sessions over TCP (`GBALINK1` binary protocol: 16-bit Multi-Play, Single-Cartridge MultiBoot `SWI 0x25`, and 8/32-bit Normal SPI) and dissect recorded hardware SIO captures (see **[Link Cable & Multiplayer Communications](Link-Multiplayer)** for live all-mode proof & screenshots):
+### Multi-Process TCP Link-Cable & Wireless Adapter Bridge (`gbakit link`)
+Relay live multi-process GBA multiplayer sessions over TCP (`GBALINK1` binary protocol: 16-bit Multi-Play `SIOMULTI`, Single-Cartridge MultiBoot `SWI 0x25`, 8/32-bit Normal SPI `SIODATA32`, and Nintendo Wireless Adapter `AGB-015` / `RFU_Vxxxx` via `--mode rfu`) and dissect recorded hardware SIO/RFU captures (see **[Link Cable & Multiplayer Communications](Link-Multiplayer)** for all 5 live hardware proofs & screenshots):
 ```sh
-# Start the multi-process TCP link-cable relay (2–4 emulator clients):
+# Start the multi-process TCP link-cable relay (16-bit Multi-Play, MultiBoot SWI 0x25, 8/32-bit Normal SPI):
 gbakit link bridge --listen 127.0.0.1:5000 --players 2 --log session.jsonl
 
-# Dissect a recorded SIO link capture (JSONL or JSON) with bus timing & protocol detection:
+# Start the virtual GBA Wireless Adapter (AGB-015 / RFU_Vxxxx) RFU hub:
+gbakit link bridge --mode rfu --listen 127.0.0.1:1989 --players 2 --log rfu.jsonl
+
+# Dissect a recorded SIO or RFU link capture (JSONL or JSON) with bus timing, CRC-16 & protocol detection:
 gbakit link dissect session.jsonl [--json]
+gbakit link dissect rfu.jsonl [--json]
 ```
 
 ### Verify, Decode & Repair Battery Saves (`.sav`)
@@ -196,6 +200,6 @@ if let Some(patch) = patches::find_for_rom(&rom_bytes) {
 - **[Debug Menus (82 Verified Micro-Patches)](Debug-Menus):** Complete catalog of all 82 clean-room `.ips` debug / test / sound-test patches across Waves 1–12.
 - **[Button-Combo Cheats (193 Verified Retail Titles)](Button-Combo-Cheats):** Complete catalog of all 193 4-way counterfactually verified button-combo cheats (143 Visual+RAM + 50 RAM) across Waves 1–3.
 - **[Cartridge Hardware & Niche Accessories](Cartridge-Hardware):** 78 physical PCB sensor titles (RTC, Solar, Tilt, Gyro, Rumble) + 343 niche-accessory ROMs (Game Boy Player `libgbp`/DRM, Mobile Adapter GB, Play-Yan/MP3, e-Reader, Battle Chip Gate, Wireless RFU, `SIO_UART`).
-- **[Link Cable & Multiplayer Communications](Link-Multiplayer):** 4-player 16-bit ring network SIO, Single-Cartridge MultiBoot (SWI `0x25`), GameCube Joybus (DOL-011), and Nintendo Wireless Adapter (AGB-015 RFU).
+- **[Link Cable & Multiplayer Communications](Link-Multiplayer):** All 5 GBA multiplayer architectures — 16-bit Multi-Play (`SIOMULTI`, 2–4 players), Single-Cartridge MultiBoot (`SWI 0x25`), Normal Mode 8/32-bit SPI (`SIODATA32`), GameCube Joybus (`DOL-011`), and Nintendo Wireless Adapter (`AGB-015` / `RFU_Vxxxx`, `--mode rfu`) — with live multi-process hardware proofs.
   - **[Nintendo Wireless Adapter (AGB-015 RFU)](Wireless-Adapter-RFU):** RF frame breakdown, 20-command SIO protocol, and catalog of 123 titles.
   - **[GameCube Joybus Protocol (DOL-011)](GameCube-Joybus):** 1-wire 56 kbaud PWM wire timing, command specification, and catalog of 894 titles.

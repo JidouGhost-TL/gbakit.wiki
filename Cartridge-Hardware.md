@@ -314,7 +314,7 @@ Physical figurine/chip readers attached to the GBA Serial Link Port: **40 Capcom
 
 ### F. Wireless Adapter (`AGB-015` / `RFU`) & `SIO_UART` — 123 RFU ROMs + 1 `SIO_UART` Prototype
 
-All **123 Wireless Adapter (`AGB-015`) ROMs** across 52 families embed `RFU-MBOOT` wireless multiboot (see **[Nintendo Wireless Adapter RFU](Wireless-Adapter-RFU)** for full RF frame & command specs). In addition, Rare's *Diddy Kong Pilot (Proto) (2001)* is the **sole `SIO_UART` ROM** in all 3,409 scanned images (`SIO_UART` SDK string at `0x70f1ca`).
+All **123 Wireless Adapter (`AGB-015`) ROMs** across 52 families embed `RFU-MBOOT` wireless multiboot (see **[Nintendo Wireless Adapter RFU](Wireless-Adapter-RFU)** for full RF frame & command specs, and **[Link & Multiplayer](Link-Multiplayer)** for the live 3-process `gbakit link bridge --mode rfu` verification on *Pokémon FireRed* `RFU_V1024`). In addition, Rare's *Diddy Kong Pilot (Proto) (2001)* is the **sole `SIO_UART` ROM** in all 3,409 scanned images (`SIO_UART` SDK string at `0x70f1ca`).
 
 | RFU SDK Version | ROMs | Notable Titles / Notes |
 | --- | ---: | --- |

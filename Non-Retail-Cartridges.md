@@ -252,4 +252,4 @@ Encompasses all **24 reclassified 32 MiB `YJencrypted` / Taiwanese-Russian unlic
 
 The corpus additionally preserves **182 pre-release licensed development builds** (**118 betas**, **62 prototypes**, and **2 debug versions**), indexed in `data/non-retail-corpus-index.json` and searchable in the [Full Corpus Browser](https://jidoughost-tl.github.io/gbakit/).
 
-*Updated 2026-11-25 17:10 UTC*
+*Updated 2026-11-25 22:38 UTC*
