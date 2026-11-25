@@ -34,6 +34,14 @@ gbakit cheat verify BRKE
 - **Scene & Packaging Footprint:** `71` ROM pointer tables (`≥32` entries, `9` `≥200`) · `33` relative `u32` TOCs · `192` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Niche & Rare Accessories
+
+- **Detected Accessories:** **e-Reader Link**, **Battle Chip Gate**, **Wireless Adapter (RFU_V1024)**
+- **e-Reader Link:** Game-side e-Reader Link / Card-e compatible title
+- **Battle Chip Gate:** Capcom Battle / Progress / Beast Chip Gate link-port toy adapter
+- **Wireless Adapter (RFU_V1024):** Nintendo Wireless Adapter (`AGB-015`) SDK `RFU_V1024` + `RFU-MBOOT`
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter

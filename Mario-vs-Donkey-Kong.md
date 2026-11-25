@@ -16,6 +16,12 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `5` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
+## Niche & Rare Accessories
+
+- **Detected Accessories:** **e-Reader Link**
+- **e-Reader Link:** Explicit `e-Reader` string @ `0x076686`
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

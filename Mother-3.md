@@ -36,6 +36,12 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Sample Text Offset:** `0xD2AED0`
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Niche & Rare Accessories
+
+- **Detected Accessories:** **Game Boy Player Enhanced (Logo)**
+- **Game Boy Player Enhanced (Logo):** Official 18 KB GBP boot logo (`rgb555_indigo_palette_32b`) @ `0x0c7de8`
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot

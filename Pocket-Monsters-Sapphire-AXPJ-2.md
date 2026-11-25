@@ -28,6 +28,12 @@
 - **Cartridge GPIO Register:** `0x080000C8` (`GPIO_PORT_CONTROL`) · `2` load references in code
 - **Hardware Reference Guide:** [Cartridge Hardware & Physical Sensors](Cartridge-Hardware)
 
+## Niche & Rare Accessories
+
+- **Detected Accessories:** **e-Reader Link**
+- **e-Reader Link:** Game-side e-Reader Link / Card-e compatible title
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

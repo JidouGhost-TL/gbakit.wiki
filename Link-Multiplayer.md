@@ -220,7 +220,7 @@ The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into t
 | [Golden Sun](Golden-Sun) | `AGSE` | **🎮 4P Link** · **💾 MultiBoot** | Link battle arena duel mode using saved party data. |
 | [Golden Sun: The Lost Age](Golden-Sun-The-Lost-Age) | `AGFE` | **🎮 4P Link** · **💾 MultiBoot** | Serial link cable character transfer and arena battling. |
 | [Sonic Advance](Sonic-Advance) | `ASOE` | **🎮 4P Link** · **💾 MultiBoot** | 4-player competitive race mode and single-cartridge Chao hunt. |
-| [Kirby & The Amazing Mirror](Kirby-and-The-Amazing-Mirror-B8KE) | `B8KE` | **🎮 4P Link** · **💾 MultiBoot** | 4-player cooperative labyrinth exploration and Cell Phone warp summons. |
+| [Kirby & The Amazing Mirror](Kirby-and-The-Amazing-Mirror-B8KE-2) | `B8KE` | **🎮 4P Link** · **💾 MultiBoot** | 4-player cooperative labyrinth exploration and Cell Phone warp summons. |
 | [F-Zero: Maximum Velocity](F-Zero-Maximum-Velocity) | `AFZE` | **🎮 4P Link** · **💾 MultiBoot** | High-speed 4-player futuristic hovercar Grand Prix. |
 
 ### Top Featured GameCube Joybus Titles (DOL-011 Link Cable)
@@ -234,7 +234,7 @@ The AGB-015 Wireless Adapter clips into the GBA cartridge notch and plugs into t
 | [Mario Golf: Advance Tour](Mario-Golf-Advance-Tour-BMGE) | `BMGE` | *Mario Golf: Toadstool Tour* | Transfers custom GBA golfers with gained experience levels into 3D GameCube tournaments. |
 | [Mario Tennis: Power Tour](Mario-Tennis-Power-Tour-BTME) | `BTME` | *Mario Power Tennis* | Transfers customized RPG tennis characters into GameCube tournaments. |
 | [Sonic Advance 3](Sonic-Advance-3-B3SE) | `B3SE` | *Sonic Adventure 2: Battle* | Transfers virtual pet Chao into the GBA Tiny Chao Garden for handheld nurturing. |
-| [Mega Man Zero 3](Megaman-Zero-3-BZ3E) | `BZ3E` | *Mega Man Network Transmission* | Unlocks hidden cyber-elf cards, chip customizers, and battle modifications. |
+| [Mega Man Zero 3](Megaman-Zero-3-BZ3E-2) | `BZ3E` | *Mega Man Network Transmission* | Unlocks hidden cyber-elf cards, chip customizers, and battle modifications. |
 
 ### Top Featured Nintendo Wireless Adapter Titles (AGB-015 RFU)
 

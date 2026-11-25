@@ -112,4 +112,4 @@ gbakit patch create original.gba modified.gba -o out.bps --format bps
 | `BZME` | [Legend of Zelda, The - The Minish Cap](Legend-of-Zelda-The-The-Minish-Cap) | `thumb_imm_scene_override` | `0x08050450` | 15 B | `DOWN` → `DOWN` → `A` | Flagship scene dispatcher override at 0x00055ec0: replace movs r0, #0 with movs r0, #1 to boot directly into game debug startup handler |
 | `U3IE` | [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand-U3IE) | `thumb_branch_override` | `0x081D1C3A` | 15 B | `DOWN` → `A` | Konami solar sensor check bypass at 0x001d1c34: replace beq with b #0x81d1c3a to force sensor check success and boot into RTC time setup |
 
-*Updated 2026-11-25 05:04 UTC*
+*Updated 2026-11-25 05:45 UTC*

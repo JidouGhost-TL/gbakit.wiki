@@ -92,4 +92,4 @@ gbakit text font-dump    path/to/game.gba --offset 0x200000 --count 128 --width 
 gbakit text font-replace path/to/game.gba --offset 0x200000 --image font.png --count 128 --width 8 --height 16 --bpp 2 -o modded.gba
 ```
 
-*Updated 2026-11-25 05:04 UTC*
+*Updated 2026-11-25 05:45 UTC*

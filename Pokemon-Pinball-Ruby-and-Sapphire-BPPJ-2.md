@@ -21,6 +21,12 @@
 - **Game Boy Player Joybus Rumble:** `gamecube_controller_rumble_via_joybus` via `0x04000134 (RCNT 0xC000 Joybus mode)`
 - **Hardware Reference Guide:** [Cartridge Hardware & Physical Sensors](Cartridge-Hardware)
 
+## Niche & Rare Accessories
+
+- **Detected Accessories:** **Game Boy Player Rumble (libgbp)**
+- **Game Boy Player Rumble (libgbp):** SIO `0x04000120` · ACK `0x8002` @ `0x0014d0` · official 18 KB GBP logo @ `0x055914`
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

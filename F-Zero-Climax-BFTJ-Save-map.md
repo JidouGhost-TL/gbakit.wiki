@@ -1,6 +1,6 @@
-> **[← Back to F-Zero - Climax](F-Zero-Climax)** · **[Save Data Index](Save-Data)** · Release Key: `BFTJ-r0-7602b6bc997e4932` · Confidence: `HIGH`
+> **[← Back to F-Zero - Climax](F-Zero-Climax-BFTJ)** · **[Save Data Index](Save-Data)** · Release Key: `BFTJ-r0-7602b6bc997e4932` · Confidence: `HIGH`
 
-**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/f-zero-climax/save-format.json) (`gbakit-save-research/1`).
+**Machine-readable format schema:** [save-format.json](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/f-zero-climax-bftj/save-format.json) (`gbakit-save-research/1`).
 
 # Clean-Room GBA Save Format Reverse-Engineering Report: F-Zero - Climax (Japan) (Virtual Console)
 

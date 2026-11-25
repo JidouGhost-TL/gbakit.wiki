@@ -1,28 +1,12 @@
 # F-Zero - Climax
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BFTJ-r0-7602b6bc997e4932.html)** · **[Save Format Map](F-Zero-Climax-Save-map)**
+> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/titles/BFTJ-r0-80567cd4a90a1691.html)**
 
-- **Full Release Title:** F-Zero - Climax (Japan) (Virtual Console)
+- **Full Release Title:** F-Zero - Climax (Japan)
 - **Game Code / Family:** `BFTJ` / `BFT`
-- **Release Key:** `BFTJ-r0-7602b6bc997e4932`
+- **Release Key:** `BFTJ-r0-80567cd4a90a1691`
 - **Engine / SDK Community:** `comm-011`
-- **Battery Save Media:** `Flash 1M`
-
-## Screenshots
-
-![Boot](screenshots/BFTJ-r0-7602b6bc997e4932-boot.png) ![Loaded](screenshots/BFTJ-r0-7602b6bc997e4932-loaded.png)
-
-## Battery Save Format
-
-Full reverse-engineered layout, caller chains, checksum verification, and fuzzing plan: **[F-Zero - Climax Save Map](F-Zero-Climax-Save-map)**.
-
-- **Format JSON:** [Download `save-format.json`](https://raw.githubusercontent.com/wiki/JidouGhost-TL/gbakit/formats/f-zero-climax/save-format.json)
-- **Confidence:** `HIGH`
-- **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
-
-## Assets, Graphics & Audio
-
-- **BIOS Compression & Tags:** LZ77 (`0x10`): `653` · RLE (`0x30`): `22` · Compressed Pointer Tables: `8` · SDK Save Tags: `FLASH1M_V102`
+- **Battery Save Media:** `None / unknown`
 
 ## Text, Fonts & Scene Data
 
@@ -35,6 +19,12 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **Save Media:** battery-backed (`FLASH_1M`)
 - **Password Classification:** Password UI Strings Detected (`password_ui_strings_only`)
+
+## Niche & Rare Accessories
+
+- **Detected Accessories:** **e-Reader Link**
+- **e-Reader Link:** Game-side e-Reader Link / Card-e compatible title
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
 
 ## Communication & Multiplayer Capabilities
 

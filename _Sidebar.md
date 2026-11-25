@@ -8,7 +8,7 @@
 - **[Debug Menus (82 Patches)](Debug-Menus)**
 - **[Button-Combo Cheats (193)](Button-Combo-Cheats)**
 - **[Non-Retail Cartridges (357 ROMs)](Non-Retail-Cartridges)**
-- **[Cartridge Hardware &amp; Physical Sensors (78)](Cartridge-Hardware)**
+- **[Cartridge Hardware &amp; Niche Accessories (78 + 343)](Cartridge-Hardware)**
 - **[Link Cable &amp; Multiplayer (3082)](Link-Multiplayer)**
   - [Nintendo Wireless Adapter RFU (123)](Wireless-Adapter-RFU)
   - [GameCube Joybus Protocol (894)](GameCube-Joybus)
@@ -21,4 +21,4 @@
 ---
 - **[Full 3,409-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 
-*Updated 2026-11-25 05:04 UTC*
+*Updated 2026-11-25 05:45 UTC*

@@ -1,6 +1,6 @@
 # GBA Save Data (531 Mapped Formats)
 
-Clean-room battery save (`.sav`) reverse-engineering index derived from real `.sav` binaries, paired emulator save states (`.ss`), and trace-guided Ghidra decompilation. Updated 2026-11-25 05:04 UTC.
+Clean-room battery save (`.sav`) reverse-engineering index derived from real `.sav` binaries, paired emulator save states (`.ss`), and trace-guided Ghidra decompilation. Updated 2026-11-25 05:45 UTC.
 
 > **Dynamic mGBA Counterfactual Fuzzing:** **0** independently verified checksum titles fuzzed (360f cold-boot 3-way counterfactual) — **0** enforced checksum rejection on unrepaired 1-bit corruption, **0** accepted & preserved the repaired 1-bit edit, **0** passed the strict 3-way counterfactual, and **0** produced an observable boot-screen visual delta.
 
@@ -136,7 +136,7 @@ Clean-room battery save (`.sav`) reverse-engineering index derived from real `.s
 | [ESPN X-Games Skateboarding](ESPN-X-Games-Skateboarding) | `AXSP` | `comm-004` | `MEDIUM` | 15 | 3 | `sum32@0x8` (unver), `custom@0x0` (unver) | [Save map](ESPN-X-Games-Skateboarding-Save-map) |
 | [Extreme Skate Adventure](Extreme-Skate-Adventure) | `BESE` | `comm-005` | `HIGH` | 3 | 2 | — | [Save map](Extreme-Skate-Adventure-Save-map) |
 | [EZ-Talk - Shokyuu Hen 1](EZ-Talk-Shokyuu-Hen-1) | `A22J` | `comm-011` | `MEDIUM` | 7 | 2 | `unknown@0x28` (unver) | [Save map](EZ-Talk-Shokyuu-Hen-1-Save-map) |
-| [F-Zero - Climax](F-Zero-Climax) | `BFTJ` | `comm-011` | `HIGH` | 4 | 2 | — | [Save map](F-Zero-Climax-Save-map) |
+| [F-Zero - Climax](F-Zero-Climax-BFTJ) | `BFTJ` | `comm-011` | `HIGH` | 4 | 2 | — | [Save map](F-Zero-Climax-BFTJ-Save-map) |
 | [F-Zero - Falcon Densetsu](F-Zero-Falcon-Densetsu) | `BFZJ` | `comm-011` | `MEDIUM` | 19 | 7 | `sum8@0x0` (OK), `sum8@0x8` (OK) | [Save map](F-Zero-Falcon-Densetsu-Save-map) |
 | [F-Zero - Maximum Velocity](F-Zero-Maximum-Velocity) | `AFZE` | `comm-011` | `HIGH` | 4 | 2 | — | [Save map](F-Zero-Maximum-Velocity-Save-map) |
 | [Famicom Mini - Dai-2-ji Super Robot Taisen](Famicom-Mini-Dai-2-ji-Super-Robot-Taisen) | `FSRJ` | `—` | `HIGH` | 4 | 2 | — | [Save map](Famicom-Mini-Dai-2-ji-Super-Robot-Taisen-Save-map) |

@@ -42,6 +42,13 @@ gbakit cheat verify B4BE
 - **Scene & Packaging Footprint:** `61` ROM pointer tables (`≥32` entries, `4` `≥200`) · `21` relative `u32` TOCs · `271` OAM metasprite hits
 - **Guide:** See **[Text & Fonts](Text-and-Fonts)** for GBA VWF, charmap, and `gbakit text` workflows.
 
+## Niche & Rare Accessories
+
+- **Detected Accessories:** **e-Reader Link**, **Battle Chip Gate**
+- **e-Reader Link:** Game-side e-Reader Link / Card-e compatible title
+- **Battle Chip Gate:** Capcom Battle / Progress / Beast Chip Gate link-port toy adapter
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

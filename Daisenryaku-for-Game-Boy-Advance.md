@@ -36,6 +36,12 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Save Media:** battery-backed (`FLASH_512K`)
 - **Password Classification:** Password UI Strings Detected (`password_ui_strings_only`)
 
+## Niche & Rare Accessories
+
+- **Detected Accessories:** **Mobile Adapter GB (CGB-005)**
+- **Mobile Adapter GB (CGB-005):** Mobile System GB HTTP/1.0 + SMTP/POP3 stack
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 🎮 4P Link Cable

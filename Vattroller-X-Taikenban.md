@@ -43,6 +43,12 @@ gbakit cheat verify BRXJ
 - **Save Media:** battery-backed (`SRAM`)
 - **Password Classification:** Password UI Strings Detected (`password_ui_strings_only`)
 
+## Niche & Rare Accessories
+
+- **Detected Accessories:** **Wireless Adapter (RFU_V1026)**
+- **Wireless Adapter (RFU_V1026):** Nintendo Wireless Adapter (`AGB-015`) SDK `RFU_V1026` + `RFU-MBOOT`
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter

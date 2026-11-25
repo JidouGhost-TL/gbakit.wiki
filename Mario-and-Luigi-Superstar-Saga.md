@@ -55,6 +55,12 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Password Classification:** Candidate Static Password Table (`candidate_static_table_no_ui`)
 - **Static Password Table(s):** `0x1e263c` · `0x1e27bc`
 
+## Niche & Rare Accessories
+
+- **Detected Accessories:** **Game Boy Player Rumble (libgbp)**
+- **Game Boy Player Rumble (libgbp):** SIO `0x04000120` · ACK `0x8002` @ `0x01a834` · official 18 KB GBP logo @ `0x1dd7f4`
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

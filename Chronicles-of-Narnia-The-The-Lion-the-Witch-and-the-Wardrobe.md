@@ -29,6 +29,12 @@
 - **Password Classification:** Candidate Static Password Table (`candidate_static_table_no_ui`)
 - **Static Password Table(s):** `0x1aa44d`
 
+## Niche & Rare Accessories
+
+- **Detected Accessories:** **Wireless Adapter (RFU_V1014)**
+- **Wireless Adapter (RFU_V1014):** Nintendo Wireless Adapter (`AGB-015`) SDK `RFU_V1014` + `RFU-MBOOT`
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable, 📡 Wireless Adapter

@@ -17,11 +17,11 @@ The CLI binary is built at `target/release/gbakit`.
 
 ## CLI Quick Reference
 
-### Inspect a GBA ROM Header & SDK Save Tags
+### Inspect a GBA ROM Header, SDK Save Tags & Hardware Accessories
 ```sh
-gbakit inspect path/to/game.gba
+gbakit inspect path/to/game.gba [--json]
 ```
-Prints the 192-byte AGB header (title, game code, maker code, complement checksum status) and all detected Nintendo SDK save media tags (`EEPROM_V`, `SRAM_V`, `FLASH_V`, `FLASH512_V`, `FLASH1M_V`).
+Prints the 192-byte AGB header (title, game code, maker code, complement checksum status), all detected Nintendo SDK save media tags (`EEPROM_V`, `SRAM_V`, `FLASH_V`, `FLASH512_V`, `FLASH1M_V`), and **automatically detects cartridge physical sensors & niche accessories directly from ROM bytes** (RTC, Solar, Tilt, Gyro, Rumble, Game Boy Player `libgbp`/logo, Mobile Adapter GB, Wireless Adapter RFU, e-Reader, Battle Chip Gate, Play-Yan/MP3).
 
 ### Decompress GBA BIOS Streams (`LZ77 0x10`, `RLE 0x30`, `Huffman 0x24/0x28`)
 ```sh
@@ -185,7 +185,7 @@ if let Some(patch) = patches::find_for_rom(&rom_bytes) {
 - **[Audio Engines (13 GBA Sound Engines & Standalone Synth Crates)](Audio-Engines):** Full coverage of M4A/Sappy, Shin'en GAX, Factor 5 MusyX, Krawall, Konami KCE/RelocBank32, Rareware, Logik State GBAModPlay, Southpaw, Nintendo R&D1 "Kaede", Paragon 5, Nintendo EAD SMA, Engine Software (EIRE v2.0), and Cosmigo Sonix.
 - **[Debug Menus (82 Verified Micro-Patches)](Debug-Menus):** Complete catalog of all 82 clean-room `.ips` debug / test / sound-test patches across Waves 1–12.
 - **[Button-Combo Cheats (193 Verified Retail Titles)](Button-Combo-Cheats):** Complete catalog of all 193 4-way counterfactually verified button-combo cheats (143 Visual+RAM + 50 RAM) across Waves 1–3.
-- **[Cartridge Hardware & Physical Sensors](Cartridge-Hardware):** RTC chips, photodiode solar sensors, 2-axis accelerometers, piezoelectric gyros, and cartridge/Joybus rumble motors.
+- **[Cartridge Hardware & Niche Accessories](Cartridge-Hardware):** 78 physical PCB sensor titles (RTC, Solar, Tilt, Gyro, Rumble) + 343 niche-accessory ROMs (Game Boy Player `libgbp`/DRM, Mobile Adapter GB, Play-Yan/MP3, e-Reader, Battle Chip Gate, Wireless RFU, `SIO_UART`).
 - **[Link Cable & Multiplayer Communications](Link-Multiplayer):** 4-player 16-bit ring network SIO, Single-Cartridge MultiBoot (SWI `0x25`), GameCube Joybus (DOL-011), and Nintendo Wireless Adapter (AGB-015 RFU).
   - **[Nintendo Wireless Adapter (AGB-015 RFU)](Wireless-Adapter-RFU):** RF frame breakdown, 20-command SIO protocol, and catalog of 123 titles.
   - **[GameCube Joybus Protocol (DOL-011)](GameCube-Joybus):** 1-wire 56 kbaud PWM wire timing, command specification, and catalog of 894 titles.

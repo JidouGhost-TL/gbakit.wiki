@@ -48,6 +48,12 @@ gbakit cheat verify B3CJ
 - **Password Classification:** Password UI Strings Detected (`password_ui_strings_only`)
 - **Password UI Strings:** `password`
 
+## Niche & Rare Accessories
+
+- **Detected Accessories:** **Game Boy Player Enhanced (Logo)**
+- **Game Boy Player Enhanced (Logo):** Official 18 KB GBP boot logo (`rgb555_indigo_palette_32b`) @ `0xbd58b0`
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

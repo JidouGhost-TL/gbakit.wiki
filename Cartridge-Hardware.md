@@ -1,14 +1,17 @@
 # Cartridge Hardware & Physical Sensors Reference
 
-Comprehensive clean-room reference for physical hardware peripherals integrated directly onto Game Boy Advance cartridge printed circuit boards (PCBs), including Real-Time Clocks (RTC), optical photodiode solar sensors, dual-axis motion accelerometers, piezoelectric gyroscopes, and built-in or Joybus vibration motors.
+Comprehensive clean-room reference for physical hardware peripherals integrated directly onto Game Boy Advance cartridge printed circuit boards (PCBs) — Real-Time Clocks (RTC), optical photodiode solar sensors, dual-axis motion accelerometers, piezoelectric gyroscopes, and built-in or Joybus vibration motors — plus our **3,409-ROM corpus-wide catalog of 343 Niche & Rare Accessory ROMs** (Game Boy Player, Wireless Adapter RFU, e-Reader ecosystem, Link-Port Toy Adapters, Mobile Adapter GB, Play-Yan/MP3, `SIO_UART`, and special utility carts).
+
+> **Automatic Detection in `gbakit`:** Run `gbakit inspect path/to/game.gba [--json]` to automatically detect both cartridge PCB sensors and niche accessories directly from ROM bytes.
 
 ## Hardware Summary
 
-- **Total Hardware Titles Verified:** 78 ROMs (18 header families)
-- **Real-Time Clock (RTC):** 65 titles
-- **Solar Sensor:** 9 titles
-- **Tilt & Gyro Sensors:** 6 titles
-- **Rumble Motors:** 9 titles
+- **Physical PCB Sensor Titles Verified:** 78 ROMs (18 header families)
+  - **Real-Time Clock (RTC):** 65 titles
+  - **Solar Sensor:** 9 titles
+  - **Tilt & Gyro Sensors:** 6 titles
+  - **Rumble Motors:** 9 titles
+- **Niche & Rare Accessory ROMs Verified:** **343 ROMs** across 3,409 scanned ROMs (56 overlap with the 78 PCB sensor titles) — see **[Niche & Rare Accessories (343 ROMs)](#niche--rare-accessories-343-roms)** below.
 
 ---
 
@@ -165,6 +168,164 @@ Used in *WarioWare: Twisted! / Mawaru - Made in Wario* (`RZW`).
 | [Yoshi's Universal Gravitation](Yoshis-Universal-Gravitation) | `KYGP` | `KYG` | 🎯 Tilt / Gyro Sensor | `0x0E008000`, `0x0E008100`, `0x0E008200`, `0x0E008300`, `0x0E008400`, `0x0E008500` | ROHM BU3668K 12-bit accelerometer |
 | [Zoku Bokura no Taiyou - Taiyou Shounen Django](Zoku-Bokura-no-Taiyou-Taiyou-Shounen-Django) | `U32J` | `U32` | ⏰ Real-Time Clock (RTC), ☀️ Solar Sensor | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` · Photodiode ADC on GPIO bit 3 |
 | [Zoku Bokura no Taiyou - Taiyou Shounen Django](Zoku-Bokura-no-Taiyou-Taiyou-Shounen-Django-U32J) | `U32J` | `U32` | ⏰ Real-Time Clock (RTC), ☀️ Solar Sensor | `0x080000C4`, `0x080000C6`, `0x080000C8` | SDK: `SIIRTC_V001` · Photodiode ADC on GPIO bit 3 |
+
+---
+
+## Niche & Rare Accessories (343 ROMs)
+
+Empirical binary survey of all **3,409 unique GBA ROMs** (`data/niche-accessories-index.json`) for rare and niche peripherals beyond the 78 cartridge-PCB sensor titles above (**56 ROMs** overlap both catalogs, such as *Drill Dozer* with both cartridge GPIO rumble and Game Boy Player SIO rumble).
+
+| Accessory Category | ROMs | Unique Families | Primary Binary / Protocol Signature |
+| --- | ---: | ---: | --- |
+| **Game Boy Player (`DOL-017`)** | 87 | 32 | `libgbp` SIO 32-bit rumble SDK (`0x00008002` + `SIODATA32` + `"NINTENDO"` ptr) and/or 18,176-byte RGB555 GBP boot logo |
+| **Wireless Adapter (`AGB-015` / `RFU`)** | 123 | 52 | `RFU_V1014`–`RFU_V1028` SDK tags + `RFU-MBOOT` wireless multiboot |
+| **e-Reader Ecosystem (`PEAJ`/`PSAJ`/`PSAE` + Hooks)** | 119 | 17 | 3 firmware carts (`vpk0`), 13 Netcard protos, 26 `e-Reader` string hooks, 94 e-Reader Link titles |
+| **Link-Port Toy Adapters** | 43 | 9 | 40 Capcom Battle/Progress/Beast Chip Gate + 3 Bandai Legendz Soul Doll Adapter |
+| **Utility, Cheat, TV Tuner, DS-Exp & Dev Carts** | 37 | 7 | 18 cheat devices, 10 factory/dev tools, 4 media/PDA, 3 TV/AV, 1 DS Slot-2, 1 Joy Carry |
+| **Mobile Adapter GB (`CGB-005`)** | 22 | 17 | `gameboy.datacenter.ne.jp/cgb/*`, `application/x-cgb`, `WWW-Authenticate: GB00`, HTTP/1.0 + SMTP/POP3 |
+| **Play-Yan / Play-Yan Micro / Nintendo MP3 Player** | 7 | 5 | `ZMAJ` Play-Yan, `ZMBJ` Play-Yan Micro, `ZMDE` Nintendo MP3 Player, `ZMPJ`/`ZMPE` Kemco MP3, 2 iQue media carts |
+| **SIO UART Peripheral (`SIO_UART`)** | 1 | 1 | Sole corpus ROM with `SIO_UART` SDK string (*Diddy Kong Pilot (Proto) (2001)*) |
+
+### A. Game Boy Player (`DOL-017`) — 87 ROMs / 32 Families
+
+Nintendo's Game Boy Player runs AGB silicon inside a GameCube attachment. Cartridges display the official **18,176-byte RGB555 GBP boot logo**, prompting the GBP FPGA to assert all four D-pad bits simultaneously (`KEYINPUT = 0x030F`). Titles linking **`libgbp`** then perform a 32-bit SIO Normal handshake (`SIODATA32` at `0x04000120`, `"NINTENDO"` bitwise-complement echoes, final ACK `0x00008002`) and drive GameCube controller rumble via `0x40000026` (on) / `0x40000004` (off) / `0x40000015` (hard brake).
+
+- **`libgbp` SIO Rumble (51 ROMs, 14 families):** Includes *Mario & Luigi: Superstar Saga*, *Super Mario Advance 4*, *Pokémon Pinball: Ruby & Sapphire*, *Drill Dozer* (dual Cart GPIO + GBP SIO rumble), *Kirby & The Amazing Mirror*, and **5 Dimps shared-engine titles** (*Sonic Advance 3*, *Dragon Ball: Advanced Adventure*, *One Piece*, *Konjiki no Gashbell!! Dream Tag Tournament*, *Ueki no Housoku*).
+- **GBP Logo-Only Enhancements (32 ROMs, 14 families):** Embed the official GBP boot logo for GBP-tuned palettes/features (*Mother 3*, *Mario Golf: Advance Tour*, *Kingdom Hearts: Chain of Memories*, *Summon Night*, *Hamtaro*, *bit Generations*).
+- **Pokémon GBA Video Anti-Capture DRM (4 ROMs, 4 families):** *Game Boy Advance Video: Pokémon Volumes 1–4* (`MPAE`, `MPBE`, `MPCE`, `MPDE`) embed the GBP boot logo specifically to trigger `KEYINPUT = 0x030F` and **block playback on GameCube** to prevent analog video capture.
+
+| Family | Representative Title | ROMs | Detection Tier | Notes |
+| --- | --- | ---: | --- | --- |
+| `A3U` | [Mother 3](Mother-3) | 2 | GBP Logo-Only | Official 18 KB GBP boot logo / palette enhancement |
+| `A84` | [Hamtaro - Rainbow Rescue](Hamtaro-Rainbow-Rescue) | 3 | GBP Logo-Only | Official 18 KB GBP boot logo / palette enhancement |
+| `A88` | [Mario & Luigi - Superstar Saga](Mario-and-Luigi-Superstar-Saga-A88E) | 7 | `libgbp` SIO Rumble | Official `libgbp` 32-bit SIO rumble |
+| `A9K` | [Slime Morimori Dragon Quest - Shougeki no Shippo Dan](Slime-Morimori-Dragon-Quest-Shougeki-no-Shippo-Dan) | 1 | GBP Logo-Only | Official 18 KB GBP boot logo / palette enhancement |
+| `AX4` | [Super Mario Advance 4 - Super Mario Bros. 3](Super-Mario-Advance-4-Super-Mario-Bros-3-AX4E) | 13 | `libgbp` SIO Rumble | Official `libgbp` 32-bit SIO rumble |
+| `B3C` | [Summon Night - Craft Sword Monogatari - Hajimari no Ishi](Summon-Night-Craft-Sword-Monogatari-Hajimari-no-Ishi) | 1 | GBP Logo-Only | Official 18 KB GBP boot logo / palette enhancement |
+| `B3S` | [Sonic Advance 3](Sonic-Advance-3-B3SE) | 6 | `libgbp` SIO Rumble | Dimps shared-engine `libgbp` linkage |
+| `B4K` | [Shikakui Atama o Maruku Suru. Advance - Kanji, Keisan](Shikakui-Atama-o-Maruku-Suru-Advance-Kanji-Keisan) | 1 | `libgbp` SIO Rumble | Official `libgbp` 32-bit SIO rumble |
+| `B4R` | [Shikakui Atama o Maruku Suru. Advance - Kokugo, Sansuu, Shakai, Rika](Shikakui-Atama-o-Maruku-Suru-Advance-Kokugo-Sansuu-Shakai-Rika) | 1 | `libgbp` SIO Rumble | Official `libgbp` 32-bit SIO rumble |
+| `B85` | [Hamtaro - Ham-Ham Games](Hamtaro-Ham-Ham-Games) | 3 | GBP Logo-Only | Official 18 KB GBP boot logo / palette enhancement |
+| `B88` | [Mario & Luigi - Superstar Saga](Mario-and-Luigi-Superstar-Saga-B88E) | 1 | `libgbp` SIO Rumble | Official `libgbp` 32-bit SIO rumble |
+| `B8C` | [Kingdom Hearts - Chain of Memories](Kingdom-Hearts-Chain-of-Memories) | 3 | GBP Logo-Only | Official 18 KB GBP boot logo / palette enhancement |
+| `B8K` | [Kirby & The Amazing Mirror](Kirby-and-The-Amazing-Mirror-B8KE-2) | 6 | `libgbp` SIO Rumble | Official `libgbp` 32-bit SIO rumble |
+| `BAM` | [Ashita no Joe - Makka ni Moeagare!](Ashita-no-Joe-Makka-ni-Moeagare) | 1 | GBP Logo-Only | Official 18 KB GBP boot logo / palette enhancement |
+| `BAX` | [Animal Yokochou - Doki Doki Shinkyuu Shiken! no Maki](Animal-Yokochou-Doki-Doki-Shinkyuu-Shiken-no-Maki) | 1 | GBP Logo-Only | Official 18 KB GBP boot logo / palette enhancement |
+| `BDV` | [Dragon Ball - Advanced Adventure](Dragon-Ball-Advanced-Adventure) | 5 | `libgbp` SIO Rumble | Dimps shared-engine `libgbp` linkage |
+| `BEJ` | [Erementar Gerad - Tozasareshi Uta](Erementar-Gerad-Tozasareshi-Uta) | 1 | GBP Logo-Only | Official 18 KB GBP boot logo / palette enhancement |
+| `BGN` | [Kidou Senshi Gundam Seed - Tomo to Kimi to Koko de.](Kidou-Senshi-Gundam-Seed-Tomo-to-Kimi-to-Koko-de) | 1 | GBP Logo-Only | Official 18 KB GBP boot logo / palette enhancement |
+| `BMG` | [Mario Golf - Advance Tour](Mario-Golf-Advance-Tour-BMGE) | 11 | GBP Logo-Only | Official 18 KB GBP boot logo / palette enhancement |
+| `BON` | [One Piece](One-Piece) | 1 | `libgbp` SIO Rumble | Dimps shared-engine `libgbp` linkage |
+| `BPP` | [Pokemon Pinball - Ruby & Sapphire](Pokemon-Pinball-Ruby-and-Sapphire) | 4 | `libgbp` SIO Rumble | Official `libgbp` 32-bit SIO rumble |
+| `BSK` | [Summon Night - Swordcraft Story 2](Summon-Night-Swordcraft-Story-2) | 2 | GBP Logo-Only | Official 18 KB GBP boot logo / palette enhancement |
+| `BUD` | [Konjiki no Gashbell!! Yuujou no Zakeru - Dream Tag Tournament](Konjiki-no-Gashbell-Yuujou-no-Zakeru-Dream-Tag-Tournament) | 1 | `libgbp` SIO Rumble | Dimps shared-engine `libgbp` linkage |
+| `BUH` | [Ueki no Housoku - Jingi Sakuretsu! Nouryokusha Battle](Ueki-no-Housoku-Jingi-Sakuretsu-Nouryokusha-Battle) | 1 | `libgbp` SIO Rumble | Dimps shared-engine `libgbp` linkage |
+| `BVA` | [bit Generations - Coloris](bit-Generations-Coloris) | 1 | GBP Logo-Only | Official 18 KB GBP boot logo / palette enhancement |
+| `BVE` | [bit Generations - Orbital](bit-Generations-Orbital) | 1 | GBP Logo-Only | Official 18 KB GBP boot logo / palette enhancement |
+| `MAK` | [Hoshi no Kirby - Kagami no Daimeikyuu](Hoshi-no-Kirby-Kagami-no-Daimeikyuu-MAKO) | 1 | `libgbp` SIO Rumble | Official `libgbp` 32-bit SIO rumble |
+| `MPA` | Game Boy Advance Video - Pokemon - Volume 1: A Hot Water Battle! | 1 | Anti-Capture DRM | Blocks GameCube playback via `KEYINPUT = 0x030F` |
+| `MPB` | Game Boy Advance Video - Pokemon - Volume 2: Playing with Fire! | 1 | Anti-Capture DRM | Blocks GameCube playback via `KEYINPUT = 0x030F` |
+| `MPC` | Game Boy Advance Video - Pokemon - Volume 3: I Choose You! | 1 | Anti-Capture DRM | Blocks GameCube playback via `KEYINPUT = 0x030F` |
+| `MPD` | Game Boy Advance Video - Pokemon - Volume 4: Beach Blank-Out Blastoise | 1 | Anti-Capture DRM | Blocks GameCube playback via `KEYINPUT = 0x030F` |
+| `V49` | [Drill Dozer](Drill-Dozer) | 3 | `libgbp` SIO Rumble | Dual rumble: Cart GPIO + GBP SIO |
+
+### B. Mobile Adapter GB (`CGB-005`) — 22 ROMs / 17 Families
+
+Linked GBA/GBC consoles via the SIO port to Japanese cellular phones on the DION Mobile System GB network. All 22 ROMs embed Nintendo's official HTTP/1.0 + SMTP/POP3 client library (`gameboy.datacenter.ne.jp/cgb/*`, `WWW-Authenticate: GB00`, `Content-Type: application/x-cgb`). Notably, *L'Aigle de Guerre (France)* (`ANPF`, the French localization of *Napoleon*) retains the entire Japanese Mobile System GB stack intact.
+
+| Title | Code | Family | Notes |
+| --- | --- | --- | --- |
+| [Aigle de Guerre, L'](Aigle-de-Guerre-L) | `ANPF` | `ANP` | French localization retaining Japanese Mobile System GB stack |
+| [Daisenryaku for Game Boy Advance](Daisenryaku-for-Game-Boy-Advance) | `ADSJ` | `ADS` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [Doraemon - Midori no Wakusei Dokidoki Daikyuushutsu!](Doraemon-Midori-no-Wakusei-Dokidoki-Daikyuushutsu) | `ADRJ` | `ADR` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [EX Monopoly](EX-Monopoly) | `AMOJ` | `AMO` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [EX Monopoly](EX-Monopoly-AMOJ) | `AMOJ` | `AMO` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [Exciting Bass](Exciting-Bass) | `AMGJ` | `AMG` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [JGTO Kounin Golf Master Mobile - Japan Golf Tour Game](JGTO-Kounin-Golf-Master-Mobile-Japan-Golf-Tour-Game) | `AGMJ` | `AGM` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [Kinniku Banzuke - Kongou-kun no Daibouken!](Kinniku-Banzuke-Kongou-kun-no-Daibouken) | `AK4J` | `AK4` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [Mail de Cute](Mail-de-Cute) | `AMCJ` | `AMC` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [Mario Kart Advance](Mario-Kart-Advance-AMKJ) | `AMKJ` | `AMK` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [Mario Kart Advance](Mario-Kart-Advance) | `AMKJ` | `AMK` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [Mario Kart Advance](Mario-Kart-Advance-AMKJ-2) | `AMKJ` | `AMK` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [Mobile Pro Yakyuu - Kantoku no Saihai](Mobile-Pro-Yakyuu-Kantoku-no-Saihai) | `AMBJ` | `AMB` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [Monster Guardians](Monster-Guardians) | `AMNJ` | `AMN` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [Morita Shougi Advance](Morita-Shougi-Advance) | `AMSJ` | `AMS` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [Napoleon](Napoleon) | `ANPJ` | `ANP` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [Napoleon](Napoleon-ANPJ) | `ANPJ` | `ANP` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [Play Novel - Silent Hill](Play-Novel-Silent-Hill) | `ASHJ` | `ASH` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [Sutakomi - Star Communicator](Sutakomi-Star-Communicator) | `ASKJ` | `ASK` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [Yu-Gi-Oh! Duel Monsters 5 Expert 1](Yu-Gi-Oh-Duel-Monsters-5-Expert-1) | `AY5J` | `AY5` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [Zen-Nihon GT Senshuken](Zen-Nihon-GT-Senshuken) | `AGTJ` | `AGT` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+| [Zero-Tours](Zero-Tours) | `AZTJ` | `AZT` | HTTP/1.0 + SMTP/POP3 (`gameboy.datacenter.ne.jp/cgb/*`) |
+
+### C. Play-Yan / Play-Yan Micro / Nintendo MP3 Player — 7 ROMs / 5 Families
+
+Official Nintendo, Kemco, and iQue SD-card audio/video player cartridges with on-cartridge media DSPs.
+
+| Title | Code | Family | Firmware / Hardware Type |
+| --- | --- | --- | --- |
+| [GBA Jukebox](GBA-Jukebox) | `ZMPE` | `ZMP` | Nintendo MP3 Player (`OXY-006-EUR`) / Kemco SD-MP3 |
+| iQue Reader | `—` | `UNK` | Official iQue China Media Add-on |
+| iQue Video & Audio | `—` | `UNK` | Official iQue China Media Add-on |
+| [Music Recorder MP3](Music-Recorder-MP3) | `ZMPJ` | `ZMP` | Nintendo MP3 Player (`OXY-006-EUR`) / Kemco SD-MP3 |
+| [Nintendo MP3 Player](Nintendo-MP3-Player) | `ZMDE` | `ZMD` | Nintendo MP3 Player (`OXY-006-EUR`) / Kemco SD-MP3 |
+| [Play-Yan](Play-Yan) | `ZMAJ` | `ZMA` | Play-Yan (`AGB-006`) — Nucleus RTOS MP3/MPEG-4 |
+| [Play-Yan Micro](Play-Yan-Micro) | `ZMBJ` | `ZMB` | Play-Yan Micro (`OXY-006`) — `PLAYYANMICRO` INI |
+
+### D. e-Reader Link & Firmware Ecosystem — 119 ROMs / 17 Families
+
+Covers the 3 official e-Reader optical scanner firmware cartridges (`PEAJ`, `PSAJ`, `PSAE` with `vpk0` payloads), 13 *F-Zero: GP Legend* Nintendo Netcard prototypes, 26 explicit `e-Reader`/`Card-e` string hooks, and 94 game-side e-Reader Link retail releases. Decode, encode, and render DotCode strips directly with `gbakit ereader`.
+
+| Family | Representative Title | ROMs | e-Reader Role |
+| --- | --- | ---: | --- |
+| `AX4` | [Super Mario Advance 4 - Super Mario Bros. 3](Super-Mario-Advance-4-Super-Mario-Bros-3-AX4E) | 13 | Game-Side e-Reader Link |
+| `AXP` | [Pokemon - Sapphire Version](Pokemon-Sapphire-Version-AXPE-2) | 14 | Game-Side e-Reader Link |
+| `AXV` | [Pokemon - Ruby Version](Pokemon-Ruby-Version-AXVE) | 15 | Game-Side e-Reader Link |
+| `B4B` | [Megaman - Battle Network 4 - Blue Moon](Megaman-Battle-Network-4-Blue-Moon) | 7 | Game-Side e-Reader Link |
+| `B4W` | [Megaman - Battle Network 4 - Red Sun](Megaman-Battle-Network-4-Red-Sun-B4WE-2) | 7 | Game-Side e-Reader Link |
+| `BFT` | [F-Zero - Climax](F-Zero-Climax-BFTJ) | 2 | Game-Side e-Reader Link |
+| `BFZ` | [F-Zero - GP Legend](F-Zero-GP-Legend-BFZE) | 17 | Nintendo Netcard Proto, Explicit `e-Reader` String Hook |
+| `BM5` | [Mario vs. Donkey Kong](Mario-vs-Donkey-Kong) | 4 | Explicit `e-Reader` String Hook |
+| `BPE` | [Pokemon - Emerald Version](Pokemon-Emerald-Version) | 6 | Game-Side e-Reader Link |
+| `BR5` | [Megaman - Battle Network 6 - Cybeast Gregar](Megaman-Battle-Network-6-Cybeast-Gregar) | 6 | Game-Side e-Reader Link |
+| `BR6` | [Megaman - Battle Network 6 - Cybeast Falzar](Megaman-Battle-Network-6-Cybeast-Falzar-BR6E) | 6 | Game-Side e-Reader Link |
+| `BRB` | [Megaman - Battle Network 5 - Team Protoman](Megaman-Battle-Network-5-Team-Protoman) | 6 | Game-Side e-Reader Link |
+| `BRK` | [Megaman - Battle Network 5 - Team Colonel](Megaman-Battle-Network-5-Team-Colonel-BRKE) | 6 | Game-Side e-Reader Link |
+| `BZ3` | [Megaman Zero 3](Megaman-Zero-3) | 6 | Game-Side e-Reader Link |
+| `MRD` | [Mario vs. Donkey Kong](Mario-vs-Donkey-Kong-MRDK) | 1 | Explicit `e-Reader` String Hook |
+| `PEA` | [Card e-Reader](Card-e-Reader) | 1 | Official e-Reader Firmware (`vpk0`) |
+| `PSA` | [e-Reader](e-Reader) | 2 | Official e-Reader Firmware (`vpk0`), Explicit `e-Reader` String Hook |
+
+### E. Link-Port Toy Adapters — 43 ROMs / 9 Families
+
+Physical figurine/chip readers attached to the GBA Serial Link Port: **40 Capcom Battle / Progress / Beast Chip Gate** ROMs (7 families) and **3 Bandai Legendz Soul Doll Adapter** ROMs (2 families).
+
+| Family | Representative Title | ROMs | Link-Port Toy Adapter |
+| --- | --- | ---: | --- |
+| `B4B` | [Megaman - Battle Network 4 - Blue Moon](Megaman-Battle-Network-4-Blue-Moon) | 7 | Capcom Battle / Progress / Beast Chip Gate |
+| `B4W` | [Megaman - Battle Network 4 - Red Sun](Megaman-Battle-Network-4-Red-Sun-B4WE-2) | 7 | Capcom Battle / Progress / Beast Chip Gate |
+| `BLJ` | [Legendz - Yomigaeru Shiren no Shima](Legendz-Yomigaeru-Shiren-no-Shima) | 2 | Bandai Legendz Soul Doll Adapter |
+| `BLV` | [Legendz - Sign of Nekuromu](Legendz-Sign-of-Nekuromu) | 1 | Bandai Legendz Soul Doll Adapter |
+| `BR4` | [Rockman EXE 4.5 - Real Operation](Rockman-EXE-4-5-Real-Operation) | 2 | Capcom Battle / Progress / Beast Chip Gate |
+| `BR5` | [Megaman - Battle Network 6 - Cybeast Gregar](Megaman-Battle-Network-6-Cybeast-Gregar) | 6 | Capcom Battle / Progress / Beast Chip Gate |
+| `BR6` | [Megaman - Battle Network 6 - Cybeast Falzar](Megaman-Battle-Network-6-Cybeast-Falzar-BR6E) | 6 | Capcom Battle / Progress / Beast Chip Gate |
+| `BRB` | [Megaman - Battle Network 5 - Team Protoman](Megaman-Battle-Network-5-Team-Protoman) | 6 | Capcom Battle / Progress / Beast Chip Gate |
+| `BRK` | [Megaman - Battle Network 5 - Team Colonel](Megaman-Battle-Network-5-Team-Colonel-BRKE) | 6 | Capcom Battle / Progress / Beast Chip Gate |
+
+### F. Wireless Adapter (`AGB-015` / `RFU`) & `SIO_UART` — 123 RFU ROMs + 1 `SIO_UART` Prototype
+
+All **123 Wireless Adapter (`AGB-015`) ROMs** across 52 families embed `RFU-MBOOT` wireless multiboot (see **[Nintendo Wireless Adapter RFU](Wireless-Adapter-RFU)** for full RF frame & command specs). In addition, Rare's *Diddy Kong Pilot (Proto) (2001)* is the **sole `SIO_UART` ROM** in all 3,409 scanned images (`SIO_UART` SDK string at `0x70f1ca`).
+
+| RFU SDK Version | ROMs | Notable Titles / Notes |
+| --- | ---: | --- |
+| `RFU_V1014` | 10 | Earliest third-party RFU SDK (*Digimon Racing*, *LOTR: The Third Age*, *Shrek Super Slam*) |
+| `RFU_V1020` | 5 | Launch Japanese *Pokémon FireRed/LeafGreen* (`BPRJ`/`BPGJ`) |
+| `RFU_V1021` | 23 | Early Nintendo & third-party RFU releases |
+| `RFU_V1023` | 7 | Mid-cycle RFU revision |
+| `RFU_V1024` | 47 | Most widespread RFU SDK (Western *Pokémon FR/LG*, *MMBN6*, *Classic NES Series*) |
+| `RFU_V1026` | 22 | Late Nintendo RFU revision (*Pokémon Emerald*, *Sennen Kazoku*) |
+| `RFU_V1028` | 7 | Final RFU SDK revision (*Mario Tennis: Power Tour*, *Konjiki no Gashbell!! The Card Battle*) |
+| `RFU-MBOOT` only | 2 | *Dragon Ball Z: Buu's Fury* (`BG3E`) & *2-in-1 DBZ* (`BUFE`) — multiboot stub without `RFU_Vxxxx` |
 
 ---
 
