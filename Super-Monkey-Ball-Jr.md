@@ -21,6 +21,17 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `24` · **Caller Chains:** `4` · **Python-Verified Checksums:** `2`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Late-Game Synthesized Save:** [alup_lategame.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/alup_lategame.sav) (`EEPROM 64K (8 KiB)`, `crc16_xmodem`, `gbakit save verify`: OK)
+  - **State Summary:** Set all 25 progress bitfield bytes to 0xFF (unlocking Master Mode, Expert Extra, and Party Games) plus 999,999 high score with verified CRC16-XMODEM.
+
+| Baseline | Late-Game Save |
+| :---: | :---: |
+| ![ALUP Baseline](images/late-game-saves/alup_early_character_stage.png) | ![ALUP Late-Game Save](images/late-game-saves/alup_late_03_stage_gameplay.png) |
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`227` ASCII strings)

@@ -13,6 +13,7 @@
   - [Nintendo Wireless Adapter RFU (123)](Wireless-Adapter-RFU)
   - [GameCube Joybus Protocol (894)](GameCube-Joybus)
 - **[Save Data (531 Mapped)](Save-Data)**
+  - **[Late-Game Saves &amp; Unlocks (Zero-Patch)](Late-Game-Saves)**
 - **[Common Data Formats](Common-Data-Formats)**
 - **[Text &amp; Fonts](Text-and-Fonts)**
 - **[Engine &amp; SDK Communities (91)](Engine-SDK-Communities)**
@@ -21,4 +22,4 @@
 ---
 - **[Full 3,409-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 
-*Updated 2026-11-25 06:21 UTC*
+*Updated 2026-11-25 17:10 UTC*

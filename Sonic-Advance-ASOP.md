@@ -22,6 +22,17 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Mapped Fields:** `14` · **Caller Chains:** `4` · **Python-Verified Checksums:** `1`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Late-Game Synthesized Save:** [asop_lategame.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/asop_lategame.sav) (`Flash 512K (64 KiB)`, `sum32_le_words`, `gbakit save verify`: OK)
+  - **State Summary:** Unlocked all Zones, 7 Chaos Emeralds, Sound Test & Extra Mode flags, and top Time Attack records with verified sum32_le_words checksum.
+
+| Baseline | Late-Game Save |
+| :---: | :---: |
+| ![ASOP Baseline](images/late-game-saves/asop_early_high_speed_run.png) | ![ASOP Late-Game Save](images/late-game-saves/asop_late_03_zone_gameplay.png) |
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`30` ASCII strings · `8` Shift-JIS runs)

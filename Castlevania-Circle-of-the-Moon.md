@@ -17,6 +17,17 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `5` · **Caller Chains:** `3` · **Python-Verified Checksums:** `1`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Late-Game Synthesized Save:** [aame_lategame.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/aame_lategame.sav) (`SRAM (32 KiB)`, `sum8`, `gbakit save verify`: OK)
+  - **State Summary:** Populated Dracula's Castle late-game save slot (DSS cards, map exploration, Nathan Graves progression) with verified sum8 slot checksum.
+
+| Baseline | Late-Game Save |
+| :---: | :---: |
+| ![AAME Baseline](images/late-game-saves/aame_early_title_menu.png) | ![AAME Late-Game Save](images/late-game-saves/aame_late_02_file_select_loaded.png) |
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Custom 16-bit Huffman (`4` Shift-JIS runs · `1` LZ77 ASCII blocks)

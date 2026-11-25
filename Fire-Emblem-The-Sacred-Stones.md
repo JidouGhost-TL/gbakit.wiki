@@ -20,6 +20,19 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `21` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Deep In-Game Late-Stage Warp Save:** [be8e_deep.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/be8e_deep.sav) (`SRAM (32 KiB)`, `sum16_plus_xor16_le (0x0060 over [0x0000..0x0050))`, `persisted_clean=True`, `99.89%` visual diff)
+  - **Reached State:** Eirika/Ephraim/Difficult cleared + Creature Campaign -> Support Conversation unlocked in Extras and Sound Room entered live
+- **Hidden / Post-Game Unlock Save:** [be8e_unlocked.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/be8e_unlocked.sav) (`SRAM (32 KiB)`, `sum16_plus_xor16_le`, `persisted_clean=True`)
+  - **Unlocked Modes:** Support Conversation Viewer in Extras, Sound Room (The Valiant), Creature Campaign / Difficult Mode clear flags
+
+| Baseline (Fresh Save) | Deep In-Game Warp |
+| :---: | :---: |
+| ![BE8E Baseline (Fresh Save)](images/late-game-saves/be8e_baseline.png) | ![BE8E Deep In-Game Warp](images/late-game-saves/be8e_ingame.png) |
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Custom 16-bit Huffman (`11` ASCII strings · `4` Shift-JIS runs)

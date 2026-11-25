@@ -17,6 +17,17 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `19` · **Caller Chains:** `7` · **Python-Verified Checksums:** `6`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Late-Game Synthesized Save:** [bfzj_lategame.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/bfzj_lategame.sav) (`SRAM (32 KiB)`, `sum32_le`, `gbakit save verify`: OK)
+  - **State Summary:** Unlocked Master class, Platinum Cup, Story pilots, and F-Zero machines across 4 verified dual-bank sum32_le checksums.
+
+| Baseline | Late-Game Save |
+| :---: | :---: |
+| ![BFZJ Baseline](images/late-game-saves/bfzj_early_difficulty_select.png) | ![BFZJ Late-Game Save](images/late-game-saves/bfzj_late_02_race_grid.png) |
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`90` ASCII strings)

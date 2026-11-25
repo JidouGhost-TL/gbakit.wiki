@@ -21,6 +21,17 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `20` · **Caller Chains:** `5` · **Python-Verified Checksums:** `1`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Late-Game Synthesized Save:** [a3vp_lategame.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/a3vp_lategame.sav) (`Flash 512K (64 KiB)`, `sum16_be`, `gbakit save verify`: OK)
+  - **State Summary:** Unlocked all pinball boards (Sonic, NiGHTS, Samba de Amigo), maxed Casinopolis counter & leaderboard scores with verified sum16_be checksum.
+
+| Baseline | Late-Game Save |
+| :---: | :---: |
+| ![A3VP Baseline](images/late-game-saves/a3vp_early_pinball_table.png) | ![A3VP Late-Game Save](images/late-game-saves/a3vp_late_03_pinball_mode.png) |
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** LZ77-compressed ASCII (`3` ASCII strings · `200` Shift-JIS runs · `1` LZ77 ASCII blocks)

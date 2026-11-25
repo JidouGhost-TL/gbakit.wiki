@@ -16,6 +16,19 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `9` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Deep In-Game Late-Stage Warp Save:** [ae7e_deep.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/ae7e_deep.sav) (`SRAM (32 KiB)`, `sum16_plus_xor16_le (0x0060 over [0x0000..0x0050))`, `persisted_clean=True`, `17.66%` visual diff)
+  - **Reached State:** Campaign completed + Hector/Hard clear flags -> hidden Extras menu revealed and post-game Sound Room entered live
+- **Hidden / Post-Game Unlock Save:** [ae7e_unlocked.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/ae7e_unlocked.sav) (`SRAM (32 KiB)`, `sum16_plus_xor16_le`, `persisted_clean=True`)
+  - **Unlocked Modes:** Extras Menu (hidden on fresh save), Sound Room, Support Conversation Viewer, Hector Mode / Hard Mode flags
+
+| Baseline (Fresh Save) | Deep In-Game Warp |
+| :---: | :---: |
+| ![AE7E Baseline (Fresh Save)](images/late-game-saves/ae7e_baseline.png) | ![AE7E Deep In-Game Warp](images/late-game-saves/ae7e_ingame.png) |
+
 ## Communication & Multiplayer Capabilities
 
 - **Supported Protocols:** 📺 GameCube Joybus, 💾 Single-Cart MultiBoot, 🎮 4P Link Cable

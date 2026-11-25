@@ -21,6 +21,19 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `19` · **Caller Chains:** `6` · **Python-Verified Checksums:** `1`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Deep In-Game Late-Stage Warp Save:** [azwp_deep.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/azwp_deep.sav) (`SRAM (32 KiB)`, `dual_bank_sum32_le_words (verified by gbakit save verify)`, `persisted_clean=True`, `99.50%` visual diff)
+  - **Reached State:** Full 200+ microgame grid & 999 high scores unlocked -> LIVE unpaused gameplay in secret post-game PYORO minigame (HIGH SCORE 000999)
+- **Late-Game Synthesized Save:** [azwp_lategame.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/azwp_lategame.sav) (`SRAM (32 KiB)`, `sum32_le_words`, `gbakit save verify`: OK)
+  - **State Summary:** Unlocked the full WarioWare character roster, 200+ microgame Grid (0x200 table), bonus minigames, and 999 high scores with verified dual-bank sum32_le_words checksum.
+
+| Baseline (Fresh Save) | Deep In-Game Warp |
+| :---: | :---: |
+| ![AZWP Baseline (Fresh Save)](images/late-game-saves/azwp_baseline.png) | ![AZWP Deep In-Game Warp](images/late-game-saves/azwp_ingame.png) |
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Shift-JIS (uncompressed) (`29` ASCII strings · `200` Shift-JIS runs)

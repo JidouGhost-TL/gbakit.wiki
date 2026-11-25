@@ -22,6 +22,17 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Mapped Fields:** `15` · **Caller Chains:** `4` · **Python-Verified Checksums:** `1`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Late-Game Synthesized Save:** [affe_lategame.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/affe_lategame.sav) (`EEPROM 4K (512 B)`, `sum16_be_neg`, `gbakit save verify`: OK)
+  - **State Summary:** Unlocked Alpha Cody, Alpha Guy, maxed 9,999,999 high-score records and custom leaderboard entries with verified sum16_be_neg checksum.
+
+| Baseline | Late-Game Save |
+| :---: | :---: |
+| ![AFFE Baseline](images/late-game-saves/affe_early_char_select_early.png) | ![AFFE Late-Game Save](images/late-game-saves/affe_late_03_street_brawl.png) |
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`3` ASCII strings · `1` Shift-JIS runs)

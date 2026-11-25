@@ -31,6 +31,19 @@ gbakit cheat verify ASNE
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/ASNE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/ASNE_reaction.png) |
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Deep In-Game Late-Stage Warp Save:** [asoe_deep.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/asoe_deep.sav) (`Flash 512K (64 KiB)`, `sum32_le (0x042C over [0x0000..0x042C))`, `persisted_clean=True`, `93.71%` visual diff)
+  - **Reached State:** All 7 Chaos Emeralds + Extra Zone unlocked -> LIVE Super Sonic gameplay on The Moon Zone (Earth visible in starry sky, 43 rings)
+- **Hidden / Post-Game Unlock Save:** [asoe_unlocked.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/asoe_unlocked.sav) (`Flash 512K (64 KiB)`, `sum32_le`, `persisted_clean=True`)
+  - **Unlocked Modes:** Full Stage Select Menu (Zone 1 Act 1 through X-Zone & The Moon Zone), All 7 Chaos Emeralds (Super Sonic / Extra Zone unlocked), All 4 Characters Cleared
+
+| Baseline (Fresh Save) | Deep In-Game Warp |
+| :---: | :---: |
+| ![ASOE Baseline (Fresh Save)](images/late-game-saves/asoe_baseline.png) | ![ASOE Deep In-Game Warp](images/late-game-saves/asoe_ingame.png) |
+
 ## Assets, Graphics & Audio
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `14` · RLE (`0x30`): `57` · Compressed Pointer Tables: `3` · SDK Save Tags: `FLASH_V126`

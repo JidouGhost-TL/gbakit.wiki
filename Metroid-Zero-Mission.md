@@ -16,6 +16,19 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `5` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Deep In-Game Late-Stage Warp Save:** [bmxe_deep.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/bmxe_deep.sav) (`SRAM (32 KiB)`, `sum32_le_with_complement (0x0000 primary + 0x6D40 backup)`, `persisted_clean=True`, `6.33%` visual diff)
+  - **Reached State:** Unlocked Sound Test, Gallery, Hard Mode & Original NES Metroid -> LIVE playable 1986 NES Metroid in Brinstar
+- **Hidden / Post-Game Unlock Save:** [bmxe_unlocked.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/bmxe_unlocked.sav) (`SRAM (32 KiB)`, `sum32_le_with_complement`, `persisted_clean=True`)
+  - **Unlocked Modes:** Original NES Metroid (1986) playable ROM, Sound Test, Image Gallery (Zero Mission + Fusion), Time Attack & Hard Mode
+
+| Baseline (Fresh Save) | Deep In-Game Warp |
+| :---: | :---: |
+| ![BMXE Baseline (Fresh Save)](images/late-game-saves/bmxe_baseline.png) | ![BMXE Deep In-Game Warp](images/late-game-saves/bmxe_ingame.png) |
+
 ## Assets, Graphics & Audio
 
 - **DirectSound WaveData PCM:** `77` samples (`36` looped, `455.7 KB` PCM)

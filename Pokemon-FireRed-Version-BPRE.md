@@ -16,6 +16,17 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `8` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Deep In-Game Late-Stage Warp Save:** [bpre_deep.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/bpre_deep.sav) (`Flash 1M (128 KiB)`, `gen3_14sector_folded_sum32 (magic 0x08012025, +0xFF6 u16_le)`, `persisted_clean=True`, `1.82%` visual diff)
+  - **Reached State:** CONTINUE shows RED / 99:59 / 8 BADGES -> LIVE in-game Trainer Card displaying all 8 Kanto Gym Badges, 999,999 Pokedollars, 100:00 play time
+
+| Baseline (Fresh Save) | Deep In-Game Warp |
+| :---: | :---: |
+| ![BPRE Baseline (Fresh Save)](images/late-game-saves/bpre_baseline.png) | ![BPRE Deep In-Game Warp](images/late-game-saves/bpre_ingame.png) |
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Game Freak Gen 3 custom 1-byte charmap (base 'A' = 0xBB) (`14` ASCII strings · `41` Shift-JIS runs · `5` LZ77 ASCII blocks)

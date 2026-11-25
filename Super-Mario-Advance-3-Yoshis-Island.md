@@ -16,6 +16,19 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `6` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Deep In-Game Late-Stage Warp Save:** [a3ae_deep.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/a3ae_deep.sav) (`EEPROM 64K (8 KiB)`, `sum16_le_over_rev8_logical_slot (0x0104 + 0x0284)`, `persisted_clean=True`, `31.53%` visual diff)
+  - **Reached State:** Secret starry nighttime title + FILE A: CLEAR + 99 lives -> LIVE playable World 3-EXTRA (More Monkey Madness) gameplay
+- **Hidden / Post-Game Unlock Save:** [a3ae_unlocked.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/a3ae_unlocked.sav) (`EEPROM 64K (8 KiB)` · `eeprom_rev8`, `sum16_le_over_rev8_logical_slot`, `persisted_clean=True`)
+  - **Unlocked Modes:** Secret Star-Crowned Nighttime World 6 Title Screen, All 6 Worlds + Secret & Extra Stages Cleared (100 pts), FILE A: CLEAR Golden Badge
+
+| Baseline (Fresh Save) | Deep In-Game Warp |
+| :---: | :---: |
+| ![A3AE Baseline (Fresh Save)](images/late-game-saves/a3ae_baseline.png) | ![A3AE Deep In-Game Warp](images/late-game-saves/a3ae_ingame.png) |
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text · custom 1-byte charmap (base 'A' = 0xd8) (`4` ASCII strings · `2` Shift-JIS runs)

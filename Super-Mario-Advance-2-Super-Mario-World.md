@@ -35,6 +35,19 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `6` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Deep In-Game Late-Stage Warp Save:** [aa2e_deep.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/aa2e_deep.sav) (`EEPROM 64K (8 KiB)`, `sum16_le_over_rev8_logical_slot (0x0104 + 0x0284)`, `persisted_clean=True`, `25.07%` visual diff)
+  - **Reached State:** 96-exit Post-Game EXTRA mode unlocked -> LIVE Autumn/Fall-palette Dinosaur Land overworld with all paths unlocked
+- **Hidden / Post-Game Unlock Save:** [aa2e_unlocked.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/aa2e_unlocked.sav) (`EEPROM 64K (8 KiB)` · `eeprom_rev8`, `sum16_le_over_rev8_logical_slot`, `persisted_clean=True`)
+  - **Unlocked Modes:** Hidden Post-Game EXTRA Mode (Special World / Fall Palette), Choose a File: `File A ... EXTRA - WORLD 1` golden italic badge
+
+| Baseline (Fresh Save) | Deep In-Game Warp |
+| :---: | :---: |
+| ![AA2E Baseline (Fresh Save)](images/late-game-saves/aa2e_baseline.png) | ![AA2E Deep In-Game Warp](images/late-game-saves/aa2e_ingame.png) |
+
 ## Assets, Graphics & Audio
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `4` · RLE (`0x30`): `0` · Compressed Pointer Tables: `1` · SDK Save Tags: `EEPROM_V122`

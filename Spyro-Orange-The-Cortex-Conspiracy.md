@@ -22,6 +22,17 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Mapped Fields:** `20` · **Caller Chains:** `4` · **Python-Verified Checksums:** `1`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Late-Game Synthesized Save:** [bste_lategame.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/bste_lategame.sav) (`EEPROM 4K (512 B)`, `crc16_xmodem`, `gbakit save verify`: OK)
+  - **State Summary:** Unlocked all Dragon Realms portals, trading card decks, and maxed gem/counter fields with verified CRC16-XMODEM profile checksum.
+
+| Baseline | Late-Game Save |
+| :---: | :---: |
+| ![BSTE Baseline](images/late-game-saves/bste_early_realm_explore.png) | ![BSTE Late-Game Save](images/late-game-saves/bste_late_03_dragon_realms.png) |
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`197` ASCII strings)

@@ -22,6 +22,17 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Mapped Fields:** `14` · **Caller Chains:** `8` · **Python-Verified Checksums:** `2`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Late-Game Synthesized Save:** [bhte_lategame.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/bhte_lategame.sav) (`EEPROM 64K (8 KiB)`, `sum16_be_neg`, `gbakit save verify`: OK)
+  - **State Summary:** Populated global Folio Bruti / Wizard Card collection and progression flags with dual verified sum16_be_neg checksums.
+
+| Baseline | Late-Game Save |
+| :---: | :---: |
+| ![BHTE Baseline](images/late-game-saves/bhte_early_main_menu.png) | ![BHTE Late-Game Save](images/late-game-saves/bhte_late_03_status_menu.png) |
+
 ## Assets, Graphics & Audio
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `1` · RLE (`0x30`): `459` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V124`

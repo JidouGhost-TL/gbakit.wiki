@@ -12,6 +12,17 @@
 
 ![Boot](screenshots/AX4P-r1-c469b85348a18290-boot.png) ![Loaded](screenshots/AX4P-r1-c469b85348a18290-loaded.png)
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Late-Game Synthesized Save:** [ax4p_lategame.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/ax4p_lategame.sav) (`Flash 1M (128 KiB)`, `sum16_le`, `gbakit save verify`: OK)
+  - **State Summary:** Unlocked SMB3 World 1-8 progression flags, e-Reader record array, and maxed header state with verified sum16_le checksum.
+
+| Baseline | Late-Game Save |
+| :---: | :---: |
+| ![AX4P Baseline](images/late-game-saves/ax4p_early_late_action.png) | ![AX4P Late-Game Save](images/late-game-saves/ax4p_late_05_stage_gameplay.png) |
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** LZ77-compressed ASCII (`2` ASCII strings · `1` LZ77 ASCII blocks)

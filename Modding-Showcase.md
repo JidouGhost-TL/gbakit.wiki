@@ -1,6 +1,6 @@
 # `gbakit` Modding Showcase (Live `libmgba.so.0.10` Write-Back Proof)
 
-> **[← Home](Home)** · **[Getting Started](Getting-Started)** · **[Text & Fonts](Text-and-Fonts)** · **[Interactive Modding Showcase ↗](https://jidoughost-tl.github.io/gbakit/modding-showcase.html)**
+> **[← Home](Home)** · **[Getting Started](Getting-Started)** · **[Late-Game Saves & Unlocks](Late-Game-Saves)** · **[Text & Fonts](Text-and-Fonts)** · **[Interactive Modding Showcase ↗](https://jidoughost-tl.github.io/gbakit/modding-showcase.html)**
 
 Every non-destructive ROM write-back pipeline in `gbakit` — **`gbakit gfx replace`**, **`gbakit audio replace`**, **`gbakit text replace`** (charmap & canonical 16-bit Huffman), and **`gbakit font replace`** — is verified end-to-end by modifying unmodified retail GBA ROMs and booting them in headless **`libmgba.so.0.10`**. Each pipeline supports both **capacity-checked in-place replacement** (preserving original offsets with zero pointer changes) and **automatic `0xFF` free-space relocation** with full 32-bit AGB ROM bus (`0x08000000`) pointer patching.
 
@@ -67,4 +67,4 @@ gbakit text replace firered.gba --offset 0x1C582D --table pokemon-gen3-en \
   --text "Modded with gbakit!\nPress A to continue." --allow-relocate -o firered_text_mod.gba --json
 ```
 
-*Updated 2026-11-25 06:21 UTC*
+*Updated 2026-11-25 17:10 UTC*

@@ -21,6 +21,17 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `23` · **Caller Chains:** `6` · **Python-Verified Checksums:** `1`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Late-Game Synthesized Save:** [bd4e_lategame.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/bd4e_lategame.sav) (`EEPROM 4K (512 B)`, `crc16_xmodem`, `gbakit save verify`: OK)
+  - **State Summary:** Set all 56 bytes of world/card/minigame unlock bitsets and maxed Wumpa/gem counters with 3 verified CRC16-XMODEM slot checksums.
+
+| Baseline | Late-Game Save |
+| :---: | :---: |
+| ![BD4E Baseline](images/late-game-saves/bd4e_early_slot_select.png) | ![BD4E Late-Game Save](images/late-game-saves/bd4e_late_03_portal_run.png) |
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`224` ASCII strings · `2` Shift-JIS runs)

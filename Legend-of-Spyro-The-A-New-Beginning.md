@@ -21,6 +21,17 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `36` · **Caller Chains:** `7` · **Python-Verified Checksums:** `2`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Late-Game Synthesized Save:** [b3yp_lategame.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/b3yp_lategame.sav) (`EEPROM 64K (8 KiB)`, `rol32_add_le`, `gbakit save verify`: OK)
+  - **State Summary:** Activated Slot 0 with maxed breath/upgrade stats and progression counters across 4 verified rol32_add_le checksums.
+
+| Baseline | Late-Game Save |
+| :---: | :---: |
+| ![B3YP Baseline](images/late-game-saves/b3yp_early_level_load.png) | ![B3YP Late-Game Save](images/late-game-saves/b3yp_late_04_stage_action.png) |
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`2,572` ASCII strings)

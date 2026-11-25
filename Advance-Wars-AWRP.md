@@ -17,6 +17,17 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `13` · **Caller Chains:** `2` · **Python-Verified Checksums:** `2`
 
+## Late-Game / Unlocked Battery Save
+
+Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching** and booted live in headless `libmgba.so.0.10` — see **[Late-Game Saves & Unlocks Showcase](Late-Game-Saves)**.
+
+- **Late-Game Synthesized Save:** [awrp_lategame.sav](https://jidoughost-tl.github.io/gbakit/assets/saves/late-game/awrp_lategame.sav) (`Flash 512K (64 KiB)`, `sum8_inv`, `gbakit save verify`: OK)
+  - **State Summary:** Maxed session counter, War Room / Battle Map unlock flags, and sparse stride progression table with verified sum8_inv guard checksum.
+
+| Baseline | Late-Game Save |
+| :---: | :---: |
+| ![AWRP Baseline](images/late-game-saves/awrp_early_mode_select.png) | ![AWRP Late-Game Save](images/late-game-saves/awrp_late_04_battlefield.png) |
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`5,305` ASCII strings · `29` Shift-JIS runs · `4` LZ77 ASCII blocks)
