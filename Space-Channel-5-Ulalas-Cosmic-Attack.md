@@ -41,7 +41,7 @@
 | `0x004D34FC` | 250,708 B (244.8 KiB) | `3.945` bits/B | 0 |
 | `0x005CBCDC` | 214,204 B (209.2 KiB) | `3.535` bits/B | 0 |
 
-- **Download Asset Map:** [`A5UE-r0-ea7e406448697ea3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A5UE-r0-ea7e406448697ea3.asset-map.json.gz) (205,986 B (201.2 KiB))
+- **Download Asset Map:** [`A5UE-r0-ea7e406448697ea3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A5UE-r0-ea7e406448697ea3.asset-map.json.gz) (225,107 B (219.8 KiB))
 
 ```sh
 gzip -dk A5UE-r0-ea7e406448697ea3.asset-map.json.gz && gbakit map verify rom.gba A5UE-r0-ea7e406448697ea3.asset-map.json

@@ -55,7 +55,7 @@ gbakit cheat verify BGTE
 | `0x0018D640` | 168,532 B (164.6 KiB) | `6.474` bits/B | 0 |
 | `0x001198EC` | 167,424 B (163.5 KiB) | `6.774` bits/B | 0 |
 
-- **Download Asset Map:** [`BGTE-r0-215c574d5afbda0a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BGTE-r0-215c574d5afbda0a.asset-map.json.gz) (290,535 B (283.7 KiB))
+- **Download Asset Map:** [`BGTE-r0-215c574d5afbda0a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BGTE-r0-215c574d5afbda0a.asset-map.json.gz) (304,760 B (297.6 KiB))
 
 ```sh
 gzip -dk BGTE-r0-215c574d5afbda0a.asset-map.json.gz && gbakit map verify rom.gba BGTE-r0-215c574d5afbda0a.asset-map.json

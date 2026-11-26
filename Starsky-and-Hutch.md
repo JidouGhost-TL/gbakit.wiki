@@ -51,7 +51,7 @@ gbakit cheat verify AYHE
 | `0x00183D28` | 111,072 B (108.5 KiB) | `6.232` bits/B | 0 |
 | `0x00171804` | 36,088 B (35.2 KiB) | `1.739` bits/B | 0 |
 
-- **Download Asset Map:** [`AYHE-r0-751657d72c8c747c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AYHE-r0-751657d72c8c747c.asset-map.json.gz) (54,292 B (53.0 KiB))
+- **Download Asset Map:** [`AYHE-r0-751657d72c8c747c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AYHE-r0-751657d72c8c747c.asset-map.json.gz) (60,698 B (59.3 KiB))
 
 ```sh
 gzip -dk AYHE-r0-751657d72c8c747c.asset-map.json.gz && gbakit map verify rom.gba AYHE-r0-751657d72c8c747c.asset-map.json

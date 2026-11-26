@@ -41,7 +41,7 @@
 | `0x002413B0` | 171,136 B (167.1 KiB) | `7.004` bits/B | 0 |
 | `0x0027AEF4` | 156,128 B (152.5 KiB) | `6.748` bits/B | 0 |
 
-- **Download Asset Map:** [`ALQJ-r0-8ac6d541e56a7901.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ALQJ-r0-8ac6d541e56a7901.asset-map.json.gz) (243,362 B (237.7 KiB))
+- **Download Asset Map:** [`ALQJ-r0-8ac6d541e56a7901.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ALQJ-r0-8ac6d541e56a7901.asset-map.json.gz) (263,343 B (257.2 KiB))
 
 ```sh
 gzip -dk ALQJ-r0-8ac6d541e56a7901.asset-map.json.gz && gbakit map verify rom.gba ALQJ-r0-8ac6d541e56a7901.asset-map.json

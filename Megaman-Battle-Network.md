@@ -32,7 +32,7 @@
 | `0x00156A38` | 171,208 B (167.2 KiB) | `2.349` bits/B | 0 |
 | `0x000B1388` | 135,356 B (132.2 KiB) | `7.449` bits/B | 0 |
 
-- **Download Asset Map:** [`AREE-r0-87bc7257f2f9ed0a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AREE-r0-87bc7257f2f9ed0a.asset-map.json.gz) (174,571 B (170.5 KiB))
+- **Download Asset Map:** [`AREE-r0-87bc7257f2f9ed0a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AREE-r0-87bc7257f2f9ed0a.asset-map.json.gz) (188,214 B (183.8 KiB))
 
 ```sh
 gzip -dk AREE-r0-87bc7257f2f9ed0a.asset-map.json.gz && gbakit map verify rom.gba AREE-r0-87bc7257f2f9ed0a.asset-map.json

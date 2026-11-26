@@ -41,7 +41,7 @@
 | `0x00486520` | 152,736 B (149.2 KiB) | `5.662` bits/B | 0 |
 | `0x000DA6C8` | 147,012 B (143.6 KiB) | `7.410` bits/B | 0 |
 
-- **Download Asset Map:** [`A3GJ-r0-022664285d8dda22.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A3GJ-r0-022664285d8dda22.asset-map.json.gz) (59,258 B (57.9 KiB))
+- **Download Asset Map:** [`A3GJ-r0-022664285d8dda22.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A3GJ-r0-022664285d8dda22.asset-map.json.gz) (63,487 B (62.0 KiB))
 
 ```sh
 gzip -dk A3GJ-r0-022664285d8dda22.asset-map.json.gz && gbakit map verify rom.gba A3GJ-r0-022664285d8dda22.asset-map.json

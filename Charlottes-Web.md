@@ -55,7 +55,7 @@ gbakit cheat verify BCJE
 | `0x003A3020` | 233,440 B (228.0 KiB) | `6.690` bits/B | 0 |
 | `0x0046E020` | 196,100 B (191.5 KiB) | `6.601` bits/B | 0 |
 
-- **Download Asset Map:** [`BCJE-r0-6536f6cd411f99d7.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BCJE-r0-6536f6cd411f99d7.asset-map.json.gz) (215,299 B (210.3 KiB))
+- **Download Asset Map:** [`BCJE-r0-6536f6cd411f99d7.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BCJE-r0-6536f6cd411f99d7.asset-map.json.gz) (234,052 B (228.6 KiB))
 
 ```sh
 gzip -dk BCJE-r0-6536f6cd411f99d7.asset-map.json.gz && gbakit map verify rom.gba BCJE-r0-6536f6cd411f99d7.asset-map.json

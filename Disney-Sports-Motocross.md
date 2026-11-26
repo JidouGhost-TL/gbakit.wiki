@@ -28,15 +28,15 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 588,650 B (574.9 KiB) (3.51%) | 907 |
+| **Identified** | 589,775 B (576.0 KiB) (3.52%) | 912 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 121,312 B (118.5 KiB) (0.72%) | 1 |
-| **Unknown** | 16,067,254 B (15.32 MiB) (95.77%) | 842 |
-| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 1,750 |
-| **Coverage %** | **4.23%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 943 / 1,750 (53.89%) | — |
+| **Unknown** | 16,066,129 B (15.32 MiB) (95.76%) | 847 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 1,760 |
+| **Coverage %** | **4.24%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 943 / 1,760 (53.58%) | — |
 
-- **Top Identified Formats:** `audio.krawall-sample` (5 · 298,791 B (291.8 KiB)) · `gfx.gba-palette` (882 · 184,704 B (180.4 KiB)) · `compress.bios-rle` (1 · 53,902 B (52.6 KiB)) · `compress.bios-lz77` (17 · 49,729 B (48.6 KiB)) · `compress.bios-huffman` (1 · 1,332 B (1.3 KiB)) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `audio.krawall-sample` (5 · 298,791 B (291.8 KiB)) · `gfx.gba-palette` (882 · 184,704 B (180.4 KiB)) · `compress.bios-rle` (1 · 53,902 B (52.6 KiB)) · `compress.bios-lz77` (17 · 49,729 B (48.6 KiB)) · `compress.bios-huffman` (1 · 1,332 B (1.3 KiB)) · `studio.is-asc03` (5 · 1,125 B (1.1 KiB)) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
@@ -48,7 +48,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x005888A8` | 622,884 B (608.3 KiB) | `7.154` bits/B | 0 |
 | `0x00354934` | 571,108 B (557.7 KiB) | `7.408` bits/B | 0 |
 
-- **Download Asset Map:** [`AOME-r0-97a54acad2b7cec3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AOME-r0-97a54acad2b7cec3.asset-map.json.gz) (103,556 B (101.1 KiB))
+- **Download Asset Map:** [`AOME-r0-97a54acad2b7cec3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AOME-r0-97a54acad2b7cec3.asset-map.json.gz) (113,633 B (111.0 KiB))
 
 ```sh
 gzip -dk AOME-r0-97a54acad2b7cec3.asset-map.json.gz && gbakit map verify rom.gba AOME-r0-97a54acad2b7cec3.asset-map.json

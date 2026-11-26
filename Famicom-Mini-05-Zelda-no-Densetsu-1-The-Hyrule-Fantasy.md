@@ -46,7 +46,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x000000C0` | 3,556 B (3.5 KiB) | `6.417` bits/B | 0 |
 | `0x00000F40` | 2,468 B (2.4 KiB) | `5.925` bits/B | 0 |
 
-- **Download Asset Map:** [`FZLE-r0-a03c97b16ba1ba62.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FZLE-r0-a03c97b16ba1ba62.asset-map.json.gz) (2,482 B (2.4 KiB))
+- **Download Asset Map:** [`FZLE-r0-a03c97b16ba1ba62.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FZLE-r0-a03c97b16ba1ba62.asset-map.json.gz) (2,641 B (2.6 KiB))
 
 ```sh
 gzip -dk FZLE-r0-a03c97b16ba1ba62.asset-map.json.gz && gbakit map verify rom.gba FZLE-r0-a03c97b16ba1ba62.asset-map.json

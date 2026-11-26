@@ -59,7 +59,7 @@ gbakit cheat verify BILE
 | `0x002FD358` | 185,552 B (181.2 KiB) | `6.799` bits/B | 0 |
 | `0x0023D9C0` | 170,488 B (166.5 KiB) | `6.563` bits/B | 0 |
 
-- **Download Asset Map:** [`BILE-r0-392489956f8d64f6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BILE-r0-392489956f8d64f6.asset-map.json.gz) (135,396 B (132.2 KiB))
+- **Download Asset Map:** [`BILE-r0-392489956f8d64f6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BILE-r0-392489956f8d64f6.asset-map.json.gz) (147,845 B (144.4 KiB))
 
 ```sh
 gzip -dk BILE-r0-392489956f8d64f6.asset-map.json.gz && gbakit map verify rom.gba BILE-r0-392489956f8d64f6.asset-map.json

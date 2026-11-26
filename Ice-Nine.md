@@ -60,7 +60,7 @@ gbakit cheat verify AR3E
 | `0x00121638` | 374,416 B (365.6 KiB) | `6.954` bits/B | 0 |
 | `0x002080E8` | 343,840 B (335.8 KiB) | `7.700` bits/B | 0 |
 
-- **Download Asset Map:** [`AR3E-r0-5966d11dd20bbd49.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AR3E-r0-5966d11dd20bbd49.asset-map.json.gz) (29,326 B (28.6 KiB))
+- **Download Asset Map:** [`AR3E-r0-5966d11dd20bbd49.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AR3E-r0-5966d11dd20bbd49.asset-map.json.gz) (31,557 B (30.8 KiB))
 
 ```sh
 gzip -dk AR3E-r0-5966d11dd20bbd49.asset-map.json.gz && gbakit map verify rom.gba AR3E-r0-5966d11dd20bbd49.asset-map.json

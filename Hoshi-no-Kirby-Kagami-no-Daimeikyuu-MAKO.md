@@ -40,7 +40,7 @@
 | `0x003908BC` | 458,548 B (447.8 KiB) | `3.791` bits/B | 0 |
 | `0x00551334` | 441,592 B (431.2 KiB) | `4.221` bits/B | 0 |
 
-- **Download Asset Map:** [`MAKO-r0-39bad534da751da0.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/MAKO-r0-39bad534da751da0.asset-map.json.gz) (224,321 B (219.1 KiB))
+- **Download Asset Map:** [`MAKO-r0-39bad534da751da0.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/MAKO-r0-39bad534da751da0.asset-map.json.gz) (263,314 B (257.1 KiB))
 
 ```sh
 gzip -dk MAKO-r0-39bad534da751da0.asset-map.json.gz && gbakit map verify rom.gba MAKO-r0-39bad534da751da0.asset-map.json

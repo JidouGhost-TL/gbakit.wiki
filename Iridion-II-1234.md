@@ -41,7 +41,7 @@
 | `0x00337870` | 409,600 B (400.0 KiB) | `6.085` bits/B | 1 |
 | `0x0039B890` | 409,600 B (400.0 KiB) | `5.309` bits/B | 1 |
 
-- **Download Asset Map:** [`1234-r0-c3e296ed6806f48f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/1234-r0-c3e296ed6806f48f.asset-map.json.gz) (77,308 B (75.5 KiB))
+- **Download Asset Map:** [`1234-r0-c3e296ed6806f48f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/1234-r0-c3e296ed6806f48f.asset-map.json.gz) (84,153 B (82.2 KiB))
 
 ```sh
 gzip -dk 1234-r0-c3e296ed6806f48f.asset-map.json.gz && gbakit map verify rom.gba 1234-r0-c3e296ed6806f48f.asset-map.json

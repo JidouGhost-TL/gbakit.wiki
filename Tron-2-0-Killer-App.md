@@ -46,7 +46,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x00506D20` | 435,936 B (425.7 KiB) | `5.283` bits/B | 0 |
 | `0x00227FF8` | 430,480 B (420.4 KiB) | `5.775` bits/B | 0 |
 
-- **Download Asset Map:** [`BTNE-r0-f6ff155faa1eb321.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BTNE-r0-f6ff155faa1eb321.asset-map.json.gz) (178,562 B (174.4 KiB))
+- **Download Asset Map:** [`BTNE-r0-f6ff155faa1eb321.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BTNE-r0-f6ff155faa1eb321.asset-map.json.gz) (190,938 B (186.5 KiB))
 
 ```sh
 gzip -dk BTNE-r0-f6ff155faa1eb321.asset-map.json.gz && gbakit map verify rom.gba BTNE-r0-f6ff155faa1eb321.asset-map.json

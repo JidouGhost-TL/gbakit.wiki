@@ -40,7 +40,7 @@
 | `0x000B1534` | 136,036 B (132.8 KiB) | `4.061` bits/B | 0 |
 | `0x00290020` | 129,316 B (126.3 KiB) | `7.236` bits/B | 0 |
 
-- **Download Asset Map:** [`B4RJ-r0-81cc3380ac26d5a3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B4RJ-r0-81cc3380ac26d5a3.asset-map.json.gz) (46,867 B (45.8 KiB))
+- **Download Asset Map:** [`B4RJ-r0-81cc3380ac26d5a3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B4RJ-r0-81cc3380ac26d5a3.asset-map.json.gz) (50,719 B (49.5 KiB))
 
 ```sh
 gzip -dk B4RJ-r0-81cc3380ac26d5a3.asset-map.json.gz && gbakit map verify rom.gba B4RJ-r0-81cc3380ac26d5a3.asset-map.json

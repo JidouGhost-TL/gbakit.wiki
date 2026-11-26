@@ -41,7 +41,7 @@
 | `0x001C0A1C` | 128,484 B (125.5 KiB) | `6.132` bits/B | 0 |
 | `0x001A2600` | 121,868 B (119.0 KiB) | `5.997` bits/B | 0 |
 
-- **Download Asset Map:** [`AJYE-r0-c19e54dace0b4619.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AJYE-r0-c19e54dace0b4619.asset-map.json.gz) (44,862 B (43.8 KiB))
+- **Download Asset Map:** [`AJYE-r0-c19e54dace0b4619.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AJYE-r0-c19e54dace0b4619.asset-map.json.gz) (47,940 B (46.8 KiB))
 
 ```sh
 gzip -dk AJYE-r0-c19e54dace0b4619.asset-map.json.gz && gbakit map verify rom.gba AJYE-r0-c19e54dace0b4619.asset-map.json

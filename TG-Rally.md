@@ -26,27 +26,27 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 210,391 B (205.5 KiB) (5.02%) | 361 |
+| **Identified** | 3,434,223 B (3.28 MiB) (81.88%) | 362 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 0 B (0.00%) | 0 |
-| **Unknown** | 3,983,913 B (3.80 MiB) (94.98%) | 332 |
-| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 693 |
-| **Coverage %** | **5.02%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 369 / 693 (53.25%) | — |
+| **Unknown** | 760,081 B (742.3 KiB) (18.12%) | 335 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 697 |
+| **Coverage %** | **81.88%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 222 / 697 (31.85%) | — |
 
-- **Top Identified Formats:** `audio.gax-sample` (34 · 185,119 B (180.8 KiB)) · `gfx.gba-palette` (325 · 24,800 B (24.2 KiB)) · `compress.bios-huffman` (1 · 280 B) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `studio.piff-rbhf` (150 · 3,231,868 B (3.08 MiB)) · `audio.gax-sample` (27 · 184,987 B (180.7 KiB)) · `gfx.gba-palette` (183 · 16,896 B (16.5 KiB)) · `compress.bios-huffman` (1 · 280 B) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
 | Offset | Size | Shannon Entropy | Code Refs |
 | --- | ---: | ---: | ---: |
-| `0x0021BA30` | 540,708 B (528.0 KiB) | `7.513` bits/B | 0 |
-| `0x003937D4` | 444,460 B (434.0 KiB) | `7.993` bits/B | 0 |
-| `0x0029FA74` | 438,824 B (428.5 KiB) | `7.457` bits/B | 0 |
-| `0x00180E18` | 397,160 B (387.9 KiB) | `6.613` bits/B | 0 |
-| `0x001E1DA0` | 215,716 B (210.7 KiB) | `6.551` bits/B | 0 |
+| `0x000652BA` | 161,162 B (157.4 KiB) | `7.004` bits/B | 1 |
+| `0x0009FF6E` | 133,450 B (130.3 KiB) | `7.275` bits/B | 1 |
+| `0x0002483C` | 93,744 B (91.5 KiB) | `6.625` bits/B | 0 |
+| `0x000C4B96` | 73,070 B (71.4 KiB) | `6.806` bits/B | 1 |
+| `0x000000C0` | 65,084 B (63.6 KiB) | `6.732` bits/B | 0 |
 
-- **Download Asset Map:** [`BTGE-r0-1bbb24e62befc3ca.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BTGE-r0-1bbb24e62befc3ca.asset-map.json.gz) (39,049 B (38.1 KiB))
+- **Download Asset Map:** [`BTGE-r0-1bbb24e62befc3ca.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BTGE-r0-1bbb24e62befc3ca.asset-map.json.gz) (40,486 B (39.5 KiB))
 
 ```sh
 gzip -dk BTGE-r0-1bbb24e62befc3ca.asset-map.json.gz && gbakit map verify rom.gba BTGE-r0-1bbb24e62befc3ca.asset-map.json

@@ -40,7 +40,7 @@
 | `0x002126AC` | 52,240 B (51.0 KiB) | `2.914` bits/B | 0 |
 | `0x00149087` | 42,705 B (41.7 KiB) | `5.548` bits/B | 0 |
 
-- **Download Asset Map:** [`BG8J-r0-7b87f76abc1c3727.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BG8J-r0-7b87f76abc1c3727.asset-map.json.gz) (39,917 B (39.0 KiB))
+- **Download Asset Map:** [`BG8J-r0-7b87f76abc1c3727.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BG8J-r0-7b87f76abc1c3727.asset-map.json.gz) (42,984 B (42.0 KiB))
 
 ```sh
 gzip -dk BG8J-r0-7b87f76abc1c3727.asset-map.json.gz && gbakit map verify rom.gba BG8J-r0-7b87f76abc1c3727.asset-map.json

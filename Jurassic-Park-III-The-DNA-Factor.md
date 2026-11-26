@@ -44,7 +44,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x0060E2BC` | 122,848 B (120.0 KiB) | `0.286` bits/B | 0 |
 | `0x00506B10` | 116,468 B (113.7 KiB) | `2.874` bits/B | 0 |
 
-- **Download Asset Map:** [`ADNE-r0-f64ce8312563eea4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ADNE-r0-f64ce8312563eea4.asset-map.json.gz) (112,153 B (109.5 KiB))
+- **Download Asset Map:** [`ADNE-r0-f64ce8312563eea4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ADNE-r0-f64ce8312563eea4.asset-map.json.gz) (119,174 B (116.4 KiB))
 
 ```sh
 gzip -dk ADNE-r0-f64ce8312563eea4.asset-map.json.gz && gbakit map verify rom.gba ADNE-r0-f64ce8312563eea4.asset-map.json

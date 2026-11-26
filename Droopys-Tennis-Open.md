@@ -55,7 +55,7 @@ gbakit cheat verify AD7P
 | `0x0002D82C` | 122,460 B (119.6 KiB) | `6.556` bits/B | 1 |
 | `0x0005DE44` | 71,876 B (70.2 KiB) | `6.792` bits/B | 0 |
 
-- **Download Asset Map:** [`AD7P-r0-0b7a8f7091827ae4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AD7P-r0-0b7a8f7091827ae4.asset-map.json.gz) (118,101 B (115.3 KiB))
+- **Download Asset Map:** [`AD7P-r0-0b7a8f7091827ae4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AD7P-r0-0b7a8f7091827ae4.asset-map.json.gz) (125,858 B (122.9 KiB))
 
 ```sh
 gzip -dk AD7P-r0-0b7a8f7091827ae4.asset-map.json.gz && gbakit map verify rom.gba AD7P-r0-0b7a8f7091827ae4.asset-map.json

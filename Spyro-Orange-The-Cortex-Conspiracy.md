@@ -57,7 +57,7 @@ Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching**
 | `0x000D2CCC` | 105,384 B (102.9 KiB) | `4.118` bits/B | 1 |
 | `0x0002632C` | 40,408 B (39.5 KiB) | `6.674` bits/B | 0 |
 
-- **Download Asset Map:** [`BSTE-r1-974ff2bab4e5d7d2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BSTE-r1-974ff2bab4e5d7d2.asset-map.json.gz) (165,795 B (161.9 KiB))
+- **Download Asset Map:** [`BSTE-r1-974ff2bab4e5d7d2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BSTE-r1-974ff2bab4e5d7d2.asset-map.json.gz) (175,740 B (171.6 KiB))
 
 ```sh
 gzip -dk BSTE-r1-974ff2bab4e5d7d2.asset-map.json.gz && gbakit map verify rom.gba BSTE-r1-974ff2bab4e5d7d2.asset-map.json

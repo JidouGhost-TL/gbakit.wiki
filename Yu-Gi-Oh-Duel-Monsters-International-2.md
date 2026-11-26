@@ -59,7 +59,7 @@ gbakit cheat verify BYIJ
 | `0x0089E7DC` | 434,504 B (424.3 KiB) | `7.603` bits/B | 0 |
 | `0x00838128` | 419,476 B (409.6 KiB) | `7.668` bits/B | 0 |
 
-- **Download Asset Map:** [`BYIJ-r0-93e28eb7f25bcf72.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BYIJ-r0-93e28eb7f25bcf72.asset-map.json.gz) (213,792 B (208.8 KiB))
+- **Download Asset Map:** [`BYIJ-r0-93e28eb7f25bcf72.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BYIJ-r0-93e28eb7f25bcf72.asset-map.json.gz) (228,318 B (223.0 KiB))
 
 ```sh
 gzip -dk BYIJ-r0-93e28eb7f25bcf72.asset-map.json.gz && gbakit map verify rom.gba BYIJ-r0-93e28eb7f25bcf72.asset-map.json

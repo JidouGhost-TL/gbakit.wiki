@@ -51,7 +51,7 @@ gbakit cheat verify A2CE
 | `0x00075988` | 44,696 B (43.6 KiB) | `6.615` bits/B | 0 |
 | `0x00048048` | 44,244 B (43.2 KiB) | `6.716` bits/B | 0 |
 
-- **Download Asset Map:** [`A2CE-r0-910f88d3701e6c9f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2CE-r0-910f88d3701e6c9f.asset-map.json.gz) (195,724 B (191.1 KiB))
+- **Download Asset Map:** [`A2CE-r0-910f88d3701e6c9f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2CE-r0-910f88d3701e6c9f.asset-map.json.gz) (211,284 B (206.3 KiB))
 
 ```sh
 gzip -dk A2CE-r0-910f88d3701e6c9f.asset-map.json.gz && gbakit map verify rom.gba A2CE-r0-910f88d3701e6c9f.asset-map.json

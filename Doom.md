@@ -55,7 +55,7 @@ gbakit cheat verify ADME
 | `0x006005A0` | 261,888 B (255.8 KiB) | `3.727` bits/B | 0 |
 | `0x00520A50` | 222,236 B (217.0 KiB) | `6.433` bits/B | 0 |
 
-- **Download Asset Map:** [`ADME-r0-f5f4f0aac6c1884e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ADME-r0-f5f4f0aac6c1884e.asset-map.json.gz) (47,519 B (46.4 KiB))
+- **Download Asset Map:** [`ADME-r0-f5f4f0aac6c1884e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ADME-r0-f5f4f0aac6c1884e.asset-map.json.gz) (52,465 B (51.2 KiB))
 
 ```sh
 gzip -dk ADME-r0-f5f4f0aac6c1884e.asset-map.json.gz && gbakit map verify rom.gba ADME-r0-f5f4f0aac6c1884e.asset-map.json

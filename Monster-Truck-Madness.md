@@ -28,27 +28,27 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 366,459 B (357.9 KiB) (8.74%) | 260 |
+| **Identified** | 3,222,863 B (3.07 MiB) (76.84%) | 243 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 0 B (0.00%) | 0 |
-| **Unknown** | 3,827,845 B (3.65 MiB) (91.26%) | 233 |
-| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 493 |
-| **Coverage %** | **8.74%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 274 / 493 (55.58%) | — |
+| **Unknown** | 971,441 B (948.7 KiB) (23.16%) | 218 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 461 |
+| **Coverage %** | **76.84%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 160 / 461 (34.71%) | — |
 
-- **Top Identified Formats:** `audio.gax-sample` (29 · 348,579 B (340.4 KiB)) · `gfx.gba-palette` (229 · 17,408 B (17.0 KiB)) · `compress.bios-huffman` (1 · 280 B) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `studio.piff-rbhf` (97 · 2,865,812 B (2.73 MiB)) · `audio.gax-sample` (29 · 348,579 B (340.4 KiB)) · `gfx.gba-palette` (115 · 8,000 B (7.8 KiB)) · `compress.bios-huffman` (1 · 280 B) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
 | Offset | Size | Shannon Entropy | Code Refs |
 | --- | ---: | ---: | ---: |
-| `0x002E0A68` | 688,032 B (671.9 KiB) | `7.543` bits/B | 0 |
-| `0x001B0888` | 587,652 B (573.9 KiB) | `6.165` bits/B | 0 |
 | `0x0009E332` | 402,430 B (393.0 KiB) | `6.436` bits/B | 1 |
-| `0x00170828` | 262,132 B (256.0 KiB) | `5.975` bits/B | 0 |
 | `0x00100750` | 145,016 B (141.6 KiB) | `6.490` bits/B | 0 |
+| `0x000000C0` | 60,400 B (59.0 KiB) | `6.705` bits/B | 1 |
+| `0x00064C92` | 57,498 B (56.2 KiB) | `7.273` bits/B | 1 |
+| `0x0001708C` | 36,564 B (35.7 KiB) | `6.733` bits/B | 0 |
 
-- **Download Asset Map:** [`BMTE-r0-0785bd8b0caf4560.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BMTE-r0-0785bd8b0caf4560.asset-map.json.gz) (28,646 B (28.0 KiB))
+- **Download Asset Map:** [`BMTE-r0-0785bd8b0caf4560.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BMTE-r0-0785bd8b0caf4560.asset-map.json.gz) (27,699 B (27.0 KiB))
 
 ```sh
 gzip -dk BMTE-r0-0785bd8b0caf4560.asset-map.json.gz && gbakit map verify rom.gba BMTE-r0-0785bd8b0caf4560.asset-map.json

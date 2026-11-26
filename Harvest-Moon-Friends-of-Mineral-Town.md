@@ -44,27 +44,27 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 111,184 B (108.6 KiB) (1.33%) | 1,050 |
+| **Identified** | 2,522,037 B (2.41 MiB) (30.07%) | 2,378 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 671,164 B (655.4 KiB) (8.00%) | 1 |
-| **Unknown** | 7,606,260 B (7.25 MiB) (90.67%) | 941 |
-| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,992 |
-| **Coverage %** | **9.33%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 1,095 / 1,992 (54.97%) | — |
+| **Unknown** | 5,195,407 B (4.95 MiB) (61.93%) | 1,843 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 4,222 |
+| **Coverage %** | **38.07%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,424 / 4,222 (57.41%) | — |
 
-- **Top Identified Formats:** `gfx.gba-palette` (1,047 · 100,224 B (97.9 KiB)) · `compress.bios-rle` (1 · 9,080 B (8.9 KiB)) · `audio.m4a-song-table` (1 · 1,688 B (1.6 KiB)) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `studio.riff-scr` (1,328 · 2,410,853 B (2.30 MiB)) · `gfx.gba-palette` (1,047 · 100,224 B (97.9 KiB)) · `compress.bios-rle` (1 · 9,080 B (8.9 KiB)) · `audio.m4a-song-table` (1 · 1,688 B (1.6 KiB)) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
 | Offset | Size | Shannon Entropy | Code Refs |
 | --- | ---: | ---: | ---: |
-| `0x0013B288` | 6,426,556 B (6.13 MiB) | `6.376` bits/B | 8 |
+| `0x004F90CC` | 2,503,032 B (2.39 MiB) | `6.211` bits/B | 1 |
+| `0x0013B288` | 1,510,952 B (1.44 MiB) | `6.674` bits/B | 8 |
 | `0x0011031C` | 174,292 B (170.2 KiB) | `3.777` bits/B | 0 |
 | `0x0005447C` | 143,568 B (140.2 KiB) | `6.820` bits/B | 0 |
 | `0x000D3684` | 52,932 B (51.7 KiB) | `6.618` bits/B | 0 |
-| `0x0007756C` | 47,680 B (46.6 KiB) | `6.744` bits/B | 0 |
 
-- **Download Asset Map:** [`A4NE-r0-ca6cebe7211b6f26.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A4NE-r0-ca6cebe7211b6f26.asset-map.json.gz) (113,992 B (111.3 KiB))
+- **Download Asset Map:** [`A4NE-r0-ca6cebe7211b6f26.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A4NE-r0-ca6cebe7211b6f26.asset-map.json.gz) (211,618 B (206.7 KiB))
 
 ```sh
 gzip -dk A4NE-r0-ca6cebe7211b6f26.asset-map.json.gz && gbakit map verify rom.gba A4NE-r0-ca6cebe7211b6f26.asset-map.json

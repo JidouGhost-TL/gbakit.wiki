@@ -40,7 +40,7 @@
 | `0x003472E8` | 409,600 B (400.0 KiB) | `5.619` bits/B | 1 |
 | `0x006E4E88` | 312,212 B (304.9 KiB) | `6.893` bits/B | 0 |
 
-- **Download Asset Map:** [`AI2E-r0-8f89c1ab8fb52f30.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AI2E-r0-8f89c1ab8fb52f30.asset-map.json.gz) (111,168 B (108.6 KiB))
+- **Download Asset Map:** [`AI2E-r0-8f89c1ab8fb52f30.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AI2E-r0-8f89c1ab8fb52f30.asset-map.json.gz) (120,136 B (117.3 KiB))
 
 ```sh
 gzip -dk AI2E-r0-8f89c1ab8fb52f30.asset-map.json.gz && gbakit map verify rom.gba AI2E-r0-8f89c1ab8fb52f30.asset-map.json

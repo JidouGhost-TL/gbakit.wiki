@@ -51,7 +51,7 @@ gbakit cheat verify BR6E
 | `0x002C7750` | 102,024 B (99.6 KiB) | `6.414` bits/B | 0 |
 | `0x005B86C8` | 85,996 B (84.0 KiB) | `5.709` bits/B | 1 |
 
-- **Download Asset Map:** [`BR6E-r0-a37c1028adb72082.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BR6E-r0-a37c1028adb72082.asset-map.json.gz) (282,914 B (276.3 KiB))
+- **Download Asset Map:** [`BR6E-r0-a37c1028adb72082.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BR6E-r0-a37c1028adb72082.asset-map.json.gz) (306,163 B (299.0 KiB))
 
 ```sh
 gzip -dk BR6E-r0-a37c1028adb72082.asset-map.json.gz && gbakit map verify rom.gba BR6E-r0-a37c1028adb72082.asset-map.json

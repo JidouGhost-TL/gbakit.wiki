@@ -51,7 +51,7 @@ gbakit cheat verify AFEJ
 | `0x003C1E20` | 262,804 B (256.6 KiB) | `6.607` bits/B | 0 |
 | `0x0043A7B0` | 214,644 B (209.6 KiB) | `6.597` bits/B | 0 |
 
-- **Download Asset Map:** [`AFEJ-r0-e62288883544705b.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AFEJ-r0-e62288883544705b.asset-map.json.gz) (256,822 B (250.8 KiB))
+- **Download Asset Map:** [`AFEJ-r0-e62288883544705b.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AFEJ-r0-e62288883544705b.asset-map.json.gz) (281,845 B (275.2 KiB))
 
 ```sh
 gzip -dk AFEJ-r0-e62288883544705b.asset-map.json.gz && gbakit map verify rom.gba AFEJ-r0-e62288883544705b.asset-map.json

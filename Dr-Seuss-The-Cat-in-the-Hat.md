@@ -44,7 +44,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x00255534` | 105,836 B (103.4 KiB) | `4.646` bits/B | 0 |
 | `0x0006C698` | 88,428 B (86.4 KiB) | `5.375` bits/B | 0 |
 
-- **Download Asset Map:** [`AQTE-r0-6259e10489779d8e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AQTE-r0-6259e10489779d8e.asset-map.json.gz) (44,472 B (43.4 KiB))
+- **Download Asset Map:** [`AQTE-r0-6259e10489779d8e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AQTE-r0-6259e10489779d8e.asset-map.json.gz) (47,722 B (46.6 KiB))
 
 ```sh
 gzip -dk AQTE-r0-6259e10489779d8e.asset-map.json.gz && gbakit map verify rom.gba AQTE-r0-6259e10489779d8e.asset-map.json

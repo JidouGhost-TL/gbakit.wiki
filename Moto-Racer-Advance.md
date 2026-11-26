@@ -54,7 +54,7 @@ gbakit cheat verify A9ME
 | `0x00370138` | 215,556 B (210.5 KiB) | `2.548` bits/B | 0 |
 | `0x0017B1C0` | 215,108 B (210.1 KiB) | `7.290` bits/B | 0 |
 
-- **Download Asset Map:** [`A9ME-r0-2d389319f9e4edd6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A9ME-r0-2d389319f9e4edd6.asset-map.json.gz) (13,486 B (13.2 KiB))
+- **Download Asset Map:** [`A9ME-r0-2d389319f9e4edd6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A9ME-r0-2d389319f9e4edd6.asset-map.json.gz) (14,474 B (14.1 KiB))
 
 ```sh
 gzip -dk A9ME-r0-2d389319f9e4edd6.asset-map.json.gz && gbakit map verify rom.gba A9ME-r0-2d389319f9e4edd6.asset-map.json

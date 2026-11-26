@@ -55,7 +55,7 @@ gbakit cheat verify ACAE
 | `0x00161408` | 136,416 B (133.2 KiB) | `6.569` bits/B | 0 |
 | `0x00033D20` | 100,764 B (98.4 KiB) | `6.671` bits/B | 1 |
 
-- **Download Asset Map:** [`AAWE-r0-534e15112a285464.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AAWE-r0-534e15112a285464.asset-map.json.gz) (150,329 B (146.8 KiB))
+- **Download Asset Map:** [`AAWE-r0-534e15112a285464.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AAWE-r0-534e15112a285464.asset-map.json.gz) (173,691 B (169.6 KiB))
 
 ```sh
 gzip -dk AAWE-r0-534e15112a285464.asset-map.json.gz && gbakit map verify rom.gba AAWE-r0-534e15112a285464.asset-map.json

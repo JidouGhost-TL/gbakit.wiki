@@ -60,7 +60,7 @@ gbakit cheat verify ATGE
 | `0x0024A6A4` | 76,592 B (74.8 KiB) | `7.486` bits/B | 1 |
 | `0x00040324` | 65,252 B (63.7 KiB) | `6.510` bits/B | 0 |
 
-- **Download Asset Map:** [`ATGE-r0-1151b7b986881300.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ATGE-r0-1151b7b986881300.asset-map.json.gz) (156,924 B (153.2 KiB))
+- **Download Asset Map:** [`ATGE-r0-1151b7b986881300.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ATGE-r0-1151b7b986881300.asset-map.json.gz) (168,055 B (164.1 KiB))
 
 ```sh
 gzip -dk ATGE-r0-1151b7b986881300.asset-map.json.gz && gbakit map verify rom.gba ATGE-r0-1151b7b986881300.asset-map.json

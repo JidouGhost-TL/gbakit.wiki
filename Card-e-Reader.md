@@ -32,7 +32,7 @@
 | `0x00182814` | 254,100 B (248.1 KiB) | `6.327` bits/B | 0 |
 | `0x00147ED4` | 239,904 B (234.3 KiB) | `6.490` bits/B | 0 |
 
-- **Download Asset Map:** [`PEAJ-r0-4755881082d2b6af.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/PEAJ-r0-4755881082d2b6af.asset-map.json.gz) (29,338 B (28.7 KiB))
+- **Download Asset Map:** [`PEAJ-r0-4755881082d2b6af.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/PEAJ-r0-4755881082d2b6af.asset-map.json.gz) (31,884 B (31.1 KiB))
 
 ```sh
 gzip -dk PEAJ-r0-4755881082d2b6af.asset-map.json.gz && gbakit map verify rom.gba PEAJ-r0-4755881082d2b6af.asset-map.json

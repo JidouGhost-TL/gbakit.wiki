@@ -51,7 +51,7 @@ gbakit cheat verify AZJE
 | `0x00043D3C` | 25,744 B (25.1 KiB) | `6.663` bits/B | 0 |
 | `0x00008020` | 20,504 B (20.0 KiB) | `6.566` bits/B | 0 |
 
-- **Download Asset Map:** [`AZJE-r0-588fd0bb53541a0c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AZJE-r0-588fd0bb53541a0c.asset-map.json.gz) (49,048 B (47.9 KiB))
+- **Download Asset Map:** [`AZJE-r0-588fd0bb53541a0c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AZJE-r0-588fd0bb53541a0c.asset-map.json.gz) (54,403 B (53.1 KiB))
 
 ```sh
 gzip -dk AZJE-r0-588fd0bb53541a0c.asset-map.json.gz && gbakit map verify rom.gba AZJE-r0-588fd0bb53541a0c.asset-map.json

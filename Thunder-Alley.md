@@ -59,7 +59,7 @@ gbakit cheat verify BTHE
 | `0x0015EE20` | 91,096 B (89.0 KiB) | `3.291` bits/B | 0 |
 | `0x000F7E54` | 41,016 B (40.1 KiB) | `1.544` bits/B | 0 |
 
-- **Download Asset Map:** [`BTHE-r0-a36d8b077397c250.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BTHE-r0-a36d8b077397c250.asset-map.json.gz) (57,134 B (55.8 KiB))
+- **Download Asset Map:** [`BTHE-r0-a36d8b077397c250.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BTHE-r0-a36d8b077397c250.asset-map.json.gz) (61,790 B (60.3 KiB))
 
 ```sh
 gzip -dk BTHE-r0-a36d8b077397c250.asset-map.json.gz && gbakit map verify rom.gba BTHE-r0-a36d8b077397c250.asset-map.json

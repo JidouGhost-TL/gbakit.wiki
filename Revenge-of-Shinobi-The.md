@@ -41,7 +41,7 @@
 | `0x002AE30C` | 193,708 B (189.2 KiB) | `7.311` bits/B | 0 |
 | `0x001DDACC` | 161,496 B (157.7 KiB) | `7.387` bits/B | 3 |
 
-- **Download Asset Map:** [`A3RE-r0-f409136893839ced.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A3RE-r0-f409136893839ced.asset-map.json.gz) (181,736 B (177.5 KiB))
+- **Download Asset Map:** [`A3RE-r0-f409136893839ced.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A3RE-r0-f409136893839ced.asset-map.json.gz) (202,175 B (197.4 KiB))
 
 ```sh
 gzip -dk A3RE-r0-f409136893839ced.asset-map.json.gz && gbakit map verify rom.gba A3RE-r0-f409136893839ced.asset-map.json

@@ -48,7 +48,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x00322B20` | 284,780 B (278.1 KiB) | `4.061` bits/B | 0 |
 | `0x00241D28` | 254,712 B (248.7 KiB) | `5.030` bits/B | 0 |
 
-- **Download Asset Map:** [`BMDE-r0-a5a607535a377b55.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BMDE-r0-a5a607535a377b55.asset-map.json.gz) (11,521 B (11.3 KiB))
+- **Download Asset Map:** [`BMDE-r0-a5a607535a377b55.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BMDE-r0-a5a607535a377b55.asset-map.json.gz) (12,479 B (12.2 KiB))
 
 ```sh
 gzip -dk BMDE-r0-a5a607535a377b55.asset-map.json.gz && gbakit map verify rom.gba BMDE-r0-a5a607535a377b55.asset-map.json

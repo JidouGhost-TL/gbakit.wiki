@@ -59,7 +59,7 @@ Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching**
 | `0x001AF5D4` | 96,992 B (94.7 KiB) | `3.780` bits/B | 0 |
 | `0x001990B4` | 91,392 B (89.2 KiB) | `3.449` bits/B | 5 |
 
-- **Download Asset Map:** [`AX4E-r1-53ec98fc672d94e3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AX4E-r1-53ec98fc672d94e3.asset-map.json.gz) (118,691 B (115.9 KiB))
+- **Download Asset Map:** [`AX4E-r1-53ec98fc672d94e3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AX4E-r1-53ec98fc672d94e3.asset-map.json.gz) (129,774 B (126.7 KiB))
 
 ```sh
 gzip -dk AX4E-r1-53ec98fc672d94e3.asset-map.json.gz && gbakit map verify rom.gba AX4E-r1-53ec98fc672d94e3.asset-map.json

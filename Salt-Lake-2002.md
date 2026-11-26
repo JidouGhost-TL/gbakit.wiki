@@ -41,7 +41,7 @@
 | `0x0018EB24` | 139,860 B (136.6 KiB) | `1.560` bits/B | 0 |
 | `0x002C1FBC` | 135,728 B (132.5 KiB) | `2.881` bits/B | 0 |
 
-- **Download Asset Map:** [`AS5E-r0-f78471e44924237a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AS5E-r0-f78471e44924237a.asset-map.json.gz) (94,669 B (92.5 KiB))
+- **Download Asset Map:** [`AS5E-r0-f78471e44924237a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AS5E-r0-f78471e44924237a.asset-map.json.gz) (101,673 B (99.3 KiB))
 
 ```sh
 gzip -dk AS5E-r0-f78471e44924237a.asset-map.json.gz && gbakit map verify rom.gba AS5E-r0-f78471e44924237a.asset-map.json

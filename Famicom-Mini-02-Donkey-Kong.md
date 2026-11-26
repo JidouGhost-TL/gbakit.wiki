@@ -38,7 +38,7 @@
 | `0x000000C0` | 4,064 B (4.0 KiB) | `6.390` bits/B | 1 |
 | `0x00004100` | 1,936 B (1.9 KiB) | `5.940` bits/B | 0 |
 
-- **Download Asset Map:** [`FDKE-r0-eb95e91780768410.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FDKE-r0-eb95e91780768410.asset-map.json.gz) (3,159 B (3.1 KiB))
+- **Download Asset Map:** [`FDKE-r0-eb95e91780768410.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FDKE-r0-eb95e91780768410.asset-map.json.gz) (3,377 B (3.3 KiB))
 
 ```sh
 gzip -dk FDKE-r0-eb95e91780768410.asset-map.json.gz && gbakit map verify rom.gba FDKE-r0-eb95e91780768410.asset-map.json

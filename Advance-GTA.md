@@ -50,7 +50,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x003E0564` | 391,348 B (382.2 KiB) | `6.558` bits/B | 0 |
 | `0x003923F0` | 319,828 B (312.3 KiB) | `6.671` bits/B | 0 |
 
-- **Download Asset Map:** [`AG7J-r1-e17570f50d930158.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AG7J-r1-e17570f50d930158.asset-map.json.gz) (26,402 B (25.8 KiB))
+- **Download Asset Map:** [`AG7J-r1-e17570f50d930158.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AG7J-r1-e17570f50d930158.asset-map.json.gz) (28,726 B (28.1 KiB))
 
 ```sh
 gzip -dk AG7J-r1-e17570f50d930158.asset-map.json.gz && gbakit map verify rom.gba AG7J-r1-e17570f50d930158.asset-map.json

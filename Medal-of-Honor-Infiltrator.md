@@ -59,7 +59,7 @@ gbakit cheat verify BMHE
 | `0x006FD064` | 206,080 B (201.2 KiB) | `3.932` bits/B | 0 |
 | `0x007945C4` | 203,296 B (198.5 KiB) | `2.440` bits/B | 0 |
 
-- **Download Asset Map:** [`BMHE-r0-cb2afd12e286890f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BMHE-r0-cb2afd12e286890f.asset-map.json.gz) (72,648 B (70.9 KiB))
+- **Download Asset Map:** [`BMHE-r0-cb2afd12e286890f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BMHE-r0-cb2afd12e286890f.asset-map.json.gz) (77,554 B (75.7 KiB))
 
 ```sh
 gzip -dk BMHE-r0-cb2afd12e286890f.asset-map.json.gz && gbakit map verify rom.gba BMHE-r0-cb2afd12e286890f.asset-map.json

@@ -40,7 +40,7 @@
 | `0x001E3804` | 393,228 B (384.0 KiB) | `6.859` bits/B | 0 |
 | `0x006A8730` | 347,280 B (339.1 KiB) | `7.058` bits/B | 0 |
 
-- **Download Asset Map:** [`BSKE-r0-e267f052a3f13853.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BSKE-r0-e267f052a3f13853.asset-map.json.gz) (58,391 B (57.0 KiB))
+- **Download Asset Map:** [`BSKE-r0-e267f052a3f13853.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BSKE-r0-e267f052a3f13853.asset-map.json.gz) (63,233 B (61.8 KiB))
 
 ```sh
 gzip -dk BSKE-r0-e267f052a3f13853.asset-map.json.gz && gbakit map verify rom.gba BSKE-r0-e267f052a3f13853.asset-map.json

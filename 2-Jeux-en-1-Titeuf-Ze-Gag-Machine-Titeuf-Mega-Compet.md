@@ -55,7 +55,7 @@ gbakit cheat verify BT5F
 | `0x00460D20` | 453,224 B (442.6 KiB) | `6.101` bits/B | 0 |
 | `0x003A4C20` | 394,956 B (385.7 KiB) | `0.755` bits/B | 0 |
 
-- **Download Asset Map:** [`BT5F-r0-a3c35b4b690aeeb8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BT5F-r0-a3c35b4b690aeeb8.asset-map.json.gz) (62,029 B (60.6 KiB))
+- **Download Asset Map:** [`BT5F-r0-a3c35b4b690aeeb8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BT5F-r0-a3c35b4b690aeeb8.asset-map.json.gz) (67,265 B (65.7 KiB))
 
 ```sh
 gzip -dk BT5F-r0-a3c35b4b690aeeb8.asset-map.json.gz && gbakit map verify rom.gba BT5F-r0-a3c35b4b690aeeb8.asset-map.json

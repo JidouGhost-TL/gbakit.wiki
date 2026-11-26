@@ -59,7 +59,7 @@ gbakit cheat verify BYVE
 | `0x00354520` | 330,488 B (322.7 KiB) | `7.062` bits/B | 0 |
 | `0x00465738` | 330,456 B (322.7 KiB) | `7.066` bits/B | 0 |
 
-- **Download Asset Map:** [`BYVE-r0-b56ff2d3ea4cd1f5.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BYVE-r0-b56ff2d3ea4cd1f5.asset-map.json.gz) (200,981 B (196.3 KiB))
+- **Download Asset Map:** [`BYVE-r0-b56ff2d3ea4cd1f5.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BYVE-r0-b56ff2d3ea4cd1f5.asset-map.json.gz) (221,955 B (216.8 KiB))
 
 ```sh
 gzip -dk BYVE-r0-b56ff2d3ea4cd1f5.asset-map.json.gz && gbakit map verify rom.gba BYVE-r0-b56ff2d3ea4cd1f5.asset-map.json

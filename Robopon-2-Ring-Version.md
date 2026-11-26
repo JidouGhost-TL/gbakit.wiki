@@ -48,7 +48,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x0007BB88` | 253,896 B (247.9 KiB) | `3.687` bits/B | 0 |
 | `0x00150520` | 236,404 B (230.9 KiB) | `4.914` bits/B | 0 |
 
-- **Download Asset Map:** [`ARPE-r0-3311053265f29a9b.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ARPE-r0-3311053265f29a9b.asset-map.json.gz) (59,036 B (57.7 KiB))
+- **Download Asset Map:** [`ARPE-r0-3311053265f29a9b.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ARPE-r0-3311053265f29a9b.asset-map.json.gz) (63,787 B (62.3 KiB))
 
 ```sh
 gzip -dk ARPE-r0-3311053265f29a9b.asset-map.json.gz && gbakit map verify rom.gba ARPE-r0-3311053265f29a9b.asset-map.json

@@ -56,7 +56,7 @@ Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching**
 | `0x00048B20` | 132,612 B (129.5 KiB) | `4.037` bits/B | 0 |
 | `0x00019F24` | 30,616 B (29.9 KiB) | `6.630` bits/B | 0 |
 
-- **Download Asset Map:** [`BD4E-r1-9600098f85758fe3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BD4E-r1-9600098f85758fe3.asset-map.json.gz) (148,935 B (145.4 KiB))
+- **Download Asset Map:** [`BD4E-r1-9600098f85758fe3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BD4E-r1-9600098f85758fe3.asset-map.json.gz) (159,535 B (155.8 KiB))
 
 ```sh
 gzip -dk BD4E-r1-9600098f85758fe3.asset-map.json.gz && gbakit map verify rom.gba BD4E-r1-9600098f85758fe3.asset-map.json

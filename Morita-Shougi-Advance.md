@@ -36,7 +36,7 @@
 | `0x001C4120` | 98,100 B (95.8 KiB) | `7.022` bits/B | 0 |
 | `0x000ED2CC` | 83,000 B (81.1 KiB) | `6.731` bits/B | 0 |
 
-- **Download Asset Map:** [`AMSJ-r0-273b390c92cd1436.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMSJ-r0-273b390c92cd1436.asset-map.json.gz) (22,923 B (22.4 KiB))
+- **Download Asset Map:** [`AMSJ-r0-273b390c92cd1436.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMSJ-r0-273b390c92cd1436.asset-map.json.gz) (24,890 B (24.3 KiB))
 
 ```sh
 gzip -dk AMSJ-r0-273b390c92cd1436.asset-map.json.gz && gbakit map verify rom.gba AMSJ-r0-273b390c92cd1436.asset-map.json

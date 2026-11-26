@@ -55,7 +55,7 @@ gbakit cheat verify ATIJ
 | `0x0026233C` | 76,836 B (75.0 KiB) | `5.936` bits/B | 0 |
 | `0x0005072C` | 66,016 B (64.5 KiB) | `6.038` bits/B | 0 |
 
-- **Download Asset Map:** [`ATIJ-r0-e5bc9daaa8e74f1a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ATIJ-r0-e5bc9daaa8e74f1a.asset-map.json.gz) (73,977 B (72.2 KiB))
+- **Download Asset Map:** [`ATIJ-r0-e5bc9daaa8e74f1a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ATIJ-r0-e5bc9daaa8e74f1a.asset-map.json.gz) (80,329 B (78.4 KiB))
 
 ```sh
 gzip -dk ATIJ-r0-e5bc9daaa8e74f1a.asset-map.json.gz && gbakit map verify rom.gba ATIJ-r0-e5bc9daaa8e74f1a.asset-map.json

@@ -42,7 +42,7 @@
 | `0x00242880` | 241,456 B (235.8 KiB) | `7.306` bits/B | 0 |
 | `0x002E424C` | 196,616 B (192.0 KiB) | `7.265` bits/B | 0 |
 
-- **Download Asset Map:** [`A55P-r0-3707684287e33755.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A55P-r0-3707684287e33755.asset-map.json.gz) (13,907 B (13.6 KiB))
+- **Download Asset Map:** [`A55P-r0-3707684287e33755.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A55P-r0-3707684287e33755.asset-map.json.gz) (15,028 B (14.7 KiB))
 
 ```sh
 gzip -dk A55P-r0-3707684287e33755.asset-map.json.gz && gbakit map verify rom.gba A55P-r0-3707684287e33755.asset-map.json

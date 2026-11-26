@@ -36,7 +36,7 @@
 | `0x0009F3C4` | 86,524 B (84.5 KiB) | `6.531` bits/B | 0 |
 | `0x00290C98` | 76,676 B (74.9 KiB) | `4.275` bits/B | 0 |
 
-- **Download Asset Map:** [`BLVJ-r0-aff1d97032fa2a92.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BLVJ-r0-aff1d97032fa2a92.asset-map.json.gz) (379,499 B (370.6 KiB))
+- **Download Asset Map:** [`BLVJ-r0-aff1d97032fa2a92.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BLVJ-r0-aff1d97032fa2a92.asset-map.json.gz) (413,473 B (403.8 KiB))
 
 ```sh
 gzip -dk BLVJ-r0-aff1d97032fa2a92.asset-map.json.gz && gbakit map verify rom.gba BLVJ-r0-aff1d97032fa2a92.asset-map.json

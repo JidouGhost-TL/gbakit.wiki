@@ -59,7 +59,7 @@ gbakit cheat verify AGLJ
 | `0x0000577C` | 75,088 B (73.3 KiB) | `6.312` bits/B | 0 |
 | `0x003103D8` | 64,552 B (63.0 KiB) | `2.257` bits/B | 0 |
 
-- **Download Asset Map:** [`AGLJ-r0-0d44380a3eed065b.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AGLJ-r0-0d44380a3eed065b.asset-map.json.gz) (247,409 B (241.6 KiB))
+- **Download Asset Map:** [`AGLJ-r0-0d44380a3eed065b.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AGLJ-r0-0d44380a3eed065b.asset-map.json.gz) (264,308 B (258.1 KiB))
 
 ```sh
 gzip -dk AGLJ-r0-0d44380a3eed065b.asset-map.json.gz && gbakit map verify rom.gba AGLJ-r0-0d44380a3eed065b.asset-map.json

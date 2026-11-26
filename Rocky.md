@@ -41,7 +41,7 @@
 | `0x007888A0` | 358,636 B (350.2 KiB) | `7.068` bits/B | 0 |
 | `0x004F1E68` | 337,644 B (329.7 KiB) | `5.300` bits/B | 0 |
 
-- **Download Asset Map:** [`AR8E-r0-d772fa74664726a4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AR8E-r0-d772fa74664726a4.asset-map.json.gz) (37,626 B (36.7 KiB))
+- **Download Asset Map:** [`AR8E-r0-d772fa74664726a4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AR8E-r0-d772fa74664726a4.asset-map.json.gz) (41,820 B (40.8 KiB))
 
 ```sh
 gzip -dk AR8E-r0-d772fa74664726a4.asset-map.json.gz && gbakit map verify rom.gba AR8E-r0-d772fa74664726a4.asset-map.json

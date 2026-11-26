@@ -41,7 +41,7 @@
 | `0x00310200` | 228,864 B (223.5 KiB) | `0.030` bits/B | 0 |
 | `0x00080B0C` | 195,316 B (190.7 KiB) | `5.462` bits/B | 8 |
 
-- **Download Asset Map:** [`ABPE-r0-7a10e01abe25b3c3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ABPE-r0-7a10e01abe25b3c3.asset-map.json.gz) (123,892 B (121.0 KiB))
+- **Download Asset Map:** [`ABPE-r0-7a10e01abe25b3c3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ABPE-r0-7a10e01abe25b3c3.asset-map.json.gz) (135,280 B (132.1 KiB))
 
 ```sh
 gzip -dk ABPE-r0-7a10e01abe25b3c3.asset-map.json.gz && gbakit map verify rom.gba ABPE-r0-7a10e01abe25b3c3.asset-map.json

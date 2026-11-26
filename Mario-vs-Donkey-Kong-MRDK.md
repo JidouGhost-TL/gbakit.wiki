@@ -32,7 +32,7 @@
 | `0x00547D08` | 164,608 B (160.8 KiB) | `1.749` bits/B | 0 |
 | `0x003A6758` | 144,236 B (140.9 KiB) | `1.008` bits/B | 0 |
 
-- **Download Asset Map:** [`MRDK-r0-db4fff90b9f4f87c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/MRDK-r0-db4fff90b9f4f87c.asset-map.json.gz) (223,597 B (218.4 KiB))
+- **Download Asset Map:** [`MRDK-r0-db4fff90b9f4f87c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/MRDK-r0-db4fff90b9f4f87c.asset-map.json.gz) (240,934 B (235.3 KiB))
 
 ```sh
 gzip -dk MRDK-r0-db4fff90b9f4f87c.asset-map.json.gz && gbakit map verify rom.gba MRDK-r0-db4fff90b9f4f87c.asset-map.json

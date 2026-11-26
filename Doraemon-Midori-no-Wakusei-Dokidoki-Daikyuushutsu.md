@@ -40,7 +40,7 @@
 | `0x00361E34` | 265,148 B (258.9 KiB) | `4.772` bits/B | 0 |
 | `0x005DEDC8` | 233,292 B (227.8 KiB) | `7.222` bits/B | 0 |
 
-- **Download Asset Map:** [`ADRJ-r0-06ae24d11a9b69e6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ADRJ-r0-06ae24d11a9b69e6.asset-map.json.gz) (197,854 B (193.2 KiB))
+- **Download Asset Map:** [`ADRJ-r0-06ae24d11a9b69e6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ADRJ-r0-06ae24d11a9b69e6.asset-map.json.gz) (211,904 B (206.9 KiB))
 
 ```sh
 gzip -dk ADRJ-r0-06ae24d11a9b69e6.asset-map.json.gz && gbakit map verify rom.gba ADRJ-r0-06ae24d11a9b69e6.asset-map.json

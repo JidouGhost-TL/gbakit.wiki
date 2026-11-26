@@ -48,7 +48,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x00022808` | 65,052 B (63.5 KiB) | `6.716` bits/B | 0 |
 | `0x00181C2C` | 62,164 B (60.7 KiB) | `3.430` bits/B | 0 |
 
-- **Download Asset Map:** [`AFLP-r0-437cc4baa0819db4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AFLP-r0-437cc4baa0819db4.asset-map.json.gz) (192,070 B (187.6 KiB))
+- **Download Asset Map:** [`AFLP-r0-437cc4baa0819db4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AFLP-r0-437cc4baa0819db4.asset-map.json.gz) (204,428 B (199.6 KiB))
 
 ```sh
 gzip -dk AFLP-r0-437cc4baa0819db4.asset-map.json.gz && gbakit map verify rom.gba AFLP-r0-437cc4baa0819db4.asset-map.json

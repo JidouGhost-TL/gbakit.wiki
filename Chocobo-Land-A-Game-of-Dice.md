@@ -24,15 +24,15 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 1,671,348 B (1.59 MiB) (19.92%) | 1,291 |
+| **Identified** | 1,897,970 B (1.81 MiB) (22.63%) | 1,280 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 204,552 B (199.8 KiB) (2.44%) | 1 |
-| **Unknown** | 6,512,708 B (6.21 MiB) (77.64%) | 1,148 |
-| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,440 |
-| **Coverage %** | **22.36%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 1,319 / 2,440 (54.06%) | — |
+| **Unknown** | 6,286,086 B (5.99 MiB) (74.94%) | 1,137 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,418 |
+| **Coverage %** | **25.06%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,309 / 2,418 (54.14%) | — |
 
-- **Top Identified Formats:** `compress.bios-lz77` (437 · 1,542,684 B (1.47 MiB)) · `gfx.gba-palette` (852 · 125,664 B (122.7 KiB)) · `audio.m4a-song-table` (1 · 2,808 B (2.7 KiB)) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `compress.bios-lz77` (437 · 1,542,684 B (1.47 MiB)) · `studio.is-asc03` (1 · 232,766 B (227.3 KiB)) · `gfx.gba-palette` (840 · 119,520 B (116.7 KiB)) · `audio.m4a-song-table` (1 · 2,808 B (2.7 KiB)) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
@@ -44,7 +44,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x00415C60` | 525,788 B (513.5 KiB) | `6.733` bits/B | 0 |
 | `0x00524B30` | 367,528 B (358.9 KiB) | `6.751` bits/B | 0 |
 
-- **Download Asset Map:** [`A5BJ-r0-cb422870fe58a442.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A5BJ-r0-cb422870fe58a442.asset-map.json.gz) (130,913 B (127.8 KiB))
+- **Download Asset Map:** [`A5BJ-r0-cb422870fe58a442.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A5BJ-r0-cb422870fe58a442.asset-map.json.gz) (139,475 B (136.2 KiB))
 
 ```sh
 gzip -dk A5BJ-r0-cb422870fe58a442.asset-map.json.gz && gbakit map verify rom.gba A5BJ-r0-cb422870fe58a442.asset-map.json

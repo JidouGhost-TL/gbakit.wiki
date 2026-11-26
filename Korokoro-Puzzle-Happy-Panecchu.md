@@ -36,7 +36,7 @@
 | `0x00103230` | 383,576 B (374.6 KiB) | `6.501` bits/B | 0 |
 | `0x001C37AC` | 274,784 B (268.3 KiB) | `6.968` bits/B | 0 |
 
-- **Download Asset Map:** [`KHPJ-r0-ddc4bc2724cffb03.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/KHPJ-r0-ddc4bc2724cffb03.asset-map.json.gz) (47,656 B (46.5 KiB))
+- **Download Asset Map:** [`KHPJ-r0-ddc4bc2724cffb03.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/KHPJ-r0-ddc4bc2724cffb03.asset-map.json.gz) (51,486 B (50.3 KiB))
 
 ```sh
 gzip -dk KHPJ-r0-ddc4bc2724cffb03.asset-map.json.gz && gbakit map verify rom.gba KHPJ-r0-ddc4bc2724cffb03.asset-map.json

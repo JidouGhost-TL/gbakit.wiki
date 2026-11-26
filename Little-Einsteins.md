@@ -41,7 +41,7 @@
 | `0x00320C70` | 147,516 B (144.1 KiB) | `4.813` bits/B | 0 |
 | `0x00220C54` | 134,348 B (131.2 KiB) | `7.387` bits/B | 0 |
 
-- **Download Asset Map:** [`BEIE-r0-b2d41d3f6d9adbe5.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BEIE-r0-b2d41d3f6d9adbe5.asset-map.json.gz) (67,594 B (66.0 KiB))
+- **Download Asset Map:** [`BEIE-r0-b2d41d3f6d9adbe5.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BEIE-r0-b2d41d3f6d9adbe5.asset-map.json.gz) (71,001 B (69.3 KiB))
 
 ```sh
 gzip -dk BEIE-r0-b2d41d3f6d9adbe5.asset-map.json.gz && gbakit map verify rom.gba BEIE-r0-b2d41d3f6d9adbe5.asset-map.json

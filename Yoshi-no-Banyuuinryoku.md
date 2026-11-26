@@ -38,7 +38,7 @@
 | `0x00078270` | 306,752 B (299.6 KiB) | `7.039` bits/B | 0 |
 | `0x0034E4D0` | 162,404 B (158.6 KiB) | `6.750` bits/B | 0 |
 
-- **Download Asset Map:** [`KYGE-r0-0a65d4c44c4cb803.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/KYGE-r0-0a65d4c44c4cb803.asset-map.json.gz) (129,658 B (126.6 KiB))
+- **Download Asset Map:** [`KYGE-r0-0a65d4c44c4cb803.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/KYGE-r0-0a65d4c44c4cb803.asset-map.json.gz) (142,360 B (139.0 KiB))
 
 ```sh
 gzip -dk KYGE-r0-0a65d4c44c4cb803.asset-map.json.gz && gbakit map verify rom.gba KYGE-r0-0a65d4c44c4cb803.asset-map.json

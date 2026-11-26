@@ -42,7 +42,7 @@
 | `0x000EE534` | 179,792 B (175.6 KiB) | `5.729` bits/B | 0 |
 | `0x000B143C` | 122,116 B (119.3 KiB) | `6.735` bits/B | 0 |
 
-- **Download Asset Map:** [`AMTE-r0-a56ce3d7f8f3f4f4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMTE-r0-a56ce3d7f8f3f4f4.asset-map.json.gz) (245,711 B (240.0 KiB))
+- **Download Asset Map:** [`AMTE-r0-a56ce3d7f8f3f4f4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMTE-r0-a56ce3d7f8f3f4f4.asset-map.json.gz) (267,159 B (260.9 KiB))
 
 ```sh
 gzip -dk AMTE-r0-a56ce3d7f8f3f4f4.asset-map.json.gz && gbakit map verify rom.gba AMTE-r0-a56ce3d7f8f3f4f4.asset-map.json

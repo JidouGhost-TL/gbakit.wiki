@@ -42,7 +42,7 @@
 | `0x000B0104` | 197,640 B (193.0 KiB) | `5.312` bits/B | 0 |
 | `0x000694A0` | 148,716 B (145.2 KiB) | `6.842` bits/B | 0 |
 
-- **Download Asset Map:** [`B6FE-r0-04f2430571194a94.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B6FE-r0-04f2430571194a94.asset-map.json.gz) (37,329 B (36.5 KiB))
+- **Download Asset Map:** [`B6FE-r0-04f2430571194a94.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B6FE-r0-04f2430571194a94.asset-map.json.gz) (40,835 B (39.9 KiB))
 
 ```sh
 gzip -dk B6FE-r0-04f2430571194a94.asset-map.json.gz && gbakit map verify rom.gba B6FE-r0-04f2430571194a94.asset-map.json

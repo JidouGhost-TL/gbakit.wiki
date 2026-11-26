@@ -24,15 +24,15 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 152,632 B (149.1 KiB) (3.64%) | 495 |
+| **Identified** | 153,042 B (149.5 KiB) (3.65%) | 497 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 151,384 B (147.8 KiB) (3.61%) | 1 |
-| **Unknown** | 3,890,288 B (3.71 MiB) (92.75%) | 471 |
-| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 967 |
-| **Coverage %** | **7.25%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 505 / 967 (52.22%) | — |
+| **Unknown** | 3,889,878 B (3.71 MiB) (92.74%) | 473 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 971 |
+| **Coverage %** | **7.26%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 505 / 971 (52.01%) | — |
 
-- **Top Identified Formats:** `gfx.gba-palette` (493 · 152,096 B (148.5 KiB)) · `audio.m4a-song-table` (1 · 344 B) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `gfx.gba-palette` (493 · 152,096 B (148.5 KiB)) · `studio.is-asc03` (2 · 410 B) · `audio.m4a-song-table` (1 · 344 B) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
@@ -42,9 +42,9 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x00040528` | 318,740 B (311.3 KiB) | `6.773` bits/B | 0 |
 | `0x00131838` | 261,580 B (255.4 KiB) | `6.691` bits/B | 0 |
 | `0x0021283C` | 171,628 B (167.6 KiB) | `3.156` bits/B | 0 |
-| `0x0032DEA8` | 162,816 B (159.0 KiB) | `4.352` bits/B | 0 |
+| `0x002FEF48` | 149,980 B (146.5 KiB) | `2.553` bits/B | 0 |
 
-- **Download Asset Map:** [`AWXE-r0-db4fd5751f0067c4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AWXE-r0-db4fd5751f0067c4.asset-map.json.gz) (54,593 B (53.3 KiB))
+- **Download Asset Map:** [`AWXE-r0-db4fd5751f0067c4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AWXE-r0-db4fd5751f0067c4.asset-map.json.gz) (58,397 B (57.0 KiB))
 
 ```sh
 gzip -dk AWXE-r0-db4fd5751f0067c4.asset-map.json.gz && gbakit map verify rom.gba AWXE-r0-db4fd5751f0067c4.asset-map.json

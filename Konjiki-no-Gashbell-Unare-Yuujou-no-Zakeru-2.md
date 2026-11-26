@@ -57,7 +57,7 @@ gbakit cheat verify BGYJ
 | `0x00064E88` | 55,840 B (54.5 KiB) | `6.299` bits/B | 0 |
 | `0x00056F34` | 49,056 B (47.9 KiB) | `6.287` bits/B | 0 |
 
-- **Download Asset Map:** [`BGYJ-r1-4b7723375a4268f0.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BGYJ-r1-4b7723375a4268f0.asset-map.json.gz) (326,483 B (318.8 KiB))
+- **Download Asset Map:** [`BGYJ-r1-4b7723375a4268f0.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BGYJ-r1-4b7723375a4268f0.asset-map.json.gz) (380,584 B (371.7 KiB))
 
 ```sh
 gzip -dk BGYJ-r1-4b7723375a4268f0.asset-map.json.gz && gbakit map verify rom.gba BGYJ-r1-4b7723375a4268f0.asset-map.json

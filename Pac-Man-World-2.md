@@ -40,7 +40,7 @@
 | `0x0002D168` | 95,172 B (92.9 KiB) | `5.343` bits/B | 0 |
 | `0x00306720` | 60,756 B (59.3 KiB) | `3.091` bits/B | 0 |
 
-- **Download Asset Map:** [`B2CE-r0-d8879efe1cddb0a4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B2CE-r0-d8879efe1cddb0a4.asset-map.json.gz) (106,875 B (104.4 KiB))
+- **Download Asset Map:** [`B2CE-r0-d8879efe1cddb0a4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B2CE-r0-d8879efe1cddb0a4.asset-map.json.gz) (114,701 B (112.0 KiB))
 
 ```sh
 gzip -dk B2CE-r0-d8879efe1cddb0a4.asset-map.json.gz && gbakit map verify rom.gba B2CE-r0-d8879efe1cddb0a4.asset-map.json

@@ -69,7 +69,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x0020455C` | 44,516 B (43.5 KiB) | `2.000` bits/B | 0 |
 | `0x002E6F50` | 40,940 B (40.0 KiB) | `3.417` bits/B | 0 |
 
-- **Download Asset Map:** [`ATXP-r0-1780c4b6b73ce6e8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ATXP-r0-1780c4b6b73ce6e8.asset-map.json.gz) (118,261 B (115.5 KiB))
+- **Download Asset Map:** [`ATXP-r0-1780c4b6b73ce6e8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ATXP-r0-1780c4b6b73ce6e8.asset-map.json.gz) (125,198 B (122.3 KiB))
 
 ```sh
 gzip -dk ATXP-r0-1780c4b6b73ce6e8.asset-map.json.gz && gbakit map verify rom.gba ATXP-r0-1780c4b6b73ce6e8.asset-map.json

@@ -43,7 +43,7 @@
 | `0x00CC111C` | 382,740 B (373.8 KiB) | `7.152` bits/B | 0 |
 | `0x00D3373C` | 366,428 B (357.8 KiB) | `7.189` bits/B | 0 |
 
-- **Download Asset Map:** [`A8NJ-r1-dd8c6498ffbb7495.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A8NJ-r1-dd8c6498ffbb7495.asset-map.json.gz) (71,362 B (69.7 KiB))
+- **Download Asset Map:** [`A8NJ-r1-dd8c6498ffbb7495.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A8NJ-r1-dd8c6498ffbb7495.asset-map.json.gz) (76,325 B (74.5 KiB))
 
 ```sh
 gzip -dk A8NJ-r1-dd8c6498ffbb7495.asset-map.json.gz && gbakit map verify rom.gba A8NJ-r1-dd8c6498ffbb7495.asset-map.json

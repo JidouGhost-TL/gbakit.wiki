@@ -55,7 +55,7 @@ gbakit cheat verify ADHE
 | `0x002EEAD8` | 151,388 B (147.8 KiB) | `6.288` bits/B | 2 |
 | `0x001B3FE8` | 131,712 B (128.6 KiB) | `0.977` bits/B | 0 |
 
-- **Download Asset Map:** [`ADHE-r0-c4b3748c30e2a9a8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ADHE-r0-c4b3748c30e2a9a8.asset-map.json.gz) (56,405 B (55.1 KiB))
+- **Download Asset Map:** [`ADHE-r0-c4b3748c30e2a9a8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ADHE-r0-c4b3748c30e2a9a8.asset-map.json.gz) (62,444 B (61.0 KiB))
 
 ```sh
 gzip -dk ADHE-r0-c4b3748c30e2a9a8.asset-map.json.gz && gbakit map verify rom.gba ADHE-r0-c4b3748c30e2a9a8.asset-map.json

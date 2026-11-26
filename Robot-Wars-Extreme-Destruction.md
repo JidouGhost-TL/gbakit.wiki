@@ -48,7 +48,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x00370020` | 259,536 B (253.5 KiB) | `7.045` bits/B | 0 |
 | `0x0024FD20` | 197,120 B (192.5 KiB) | `6.697` bits/B | 0 |
 
-- **Download Asset Map:** [`ARSP-r0-a019c481d0158319.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ARSP-r0-a019c481d0158319.asset-map.json.gz) (73,531 B (71.8 KiB))
+- **Download Asset Map:** [`ARSP-r0-a019c481d0158319.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ARSP-r0-a019c481d0158319.asset-map.json.gz) (79,384 B (77.5 KiB))
 
 ```sh
 gzip -dk ARSP-r0-a019c481d0158319.asset-map.json.gz && gbakit map verify rom.gba ARSP-r0-a019c481d0158319.asset-map.json

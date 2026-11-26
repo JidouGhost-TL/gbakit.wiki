@@ -28,15 +28,15 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 243,276 B (237.6 KiB) (5.80%) | 565 |
+| **Identified** | 243,955 B (238.2 KiB) (5.82%) | 568 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 380,564 B (371.6 KiB) (9.07%) | 1 |
-| **Unknown** | 3,570,464 B (3.41 MiB) (85.13%) | 535 |
-| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 1,101 |
-| **Coverage %** | **14.87%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 587 / 1,101 (53.32%) | — |
+| **Unknown** | 3,569,785 B (3.40 MiB) (85.11%) | 538 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 1,107 |
+| **Coverage %** | **14.89%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 587 / 1,107 (53.03%) | — |
 
-- **Top Identified Formats:** `compress.bios-rle` (38 · 171,308 B (167.3 KiB)) · `gfx.gba-palette` (525 · 71,520 B (69.8 KiB)) · `audio.m4a-song-table` (1 · 256 B) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `compress.bios-rle` (38 · 171,308 B (167.3 KiB)) · `gfx.gba-palette` (525 · 71,520 B (69.8 KiB)) · `studio.is-asc03` (3 · 679 B) · `audio.m4a-song-table` (1 · 256 B) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
@@ -48,7 +48,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x00022A4C` | 119,208 B (116.4 KiB) | `7.123` bits/B | 1 |
 | `0x00313732` | 83,114 B (81.2 KiB) | `6.222` bits/B | 0 |
 
-- **Download Asset Map:** [`AH7J-r0-fc54e999abd3a0bb.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AH7J-r0-fc54e999abd3a0bb.asset-map.json.gz) (61,136 B (59.7 KiB))
+- **Download Asset Map:** [`AH7J-r0-fc54e999abd3a0bb.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AH7J-r0-fc54e999abd3a0bb.asset-map.json.gz) (65,776 B (64.2 KiB))
 
 ```sh
 gzip -dk AH7J-r0-fc54e999abd3a0bb.asset-map.json.gz && gbakit map verify rom.gba AH7J-r0-fc54e999abd3a0bb.asset-map.json

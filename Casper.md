@@ -55,7 +55,7 @@ gbakit cheat verify ACSE
 | `0x000A7838` | 350,428 B (342.2 KiB) | `5.423` bits/B | 0 |
 | `0x001E2B2C` | 284,440 B (277.8 KiB) | `3.877` bits/B | 0 |
 
-- **Download Asset Map:** [`ACSE-r0-e2ebcfd920ba8058.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ACSE-r0-e2ebcfd920ba8058.asset-map.json.gz) (18,513 B (18.1 KiB))
+- **Download Asset Map:** [`ACSE-r0-e2ebcfd920ba8058.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ACSE-r0-e2ebcfd920ba8058.asset-map.json.gz) (20,002 B (19.5 KiB))
 
 ```sh
 gzip -dk ACSE-r0-e2ebcfd920ba8058.asset-map.json.gz && gbakit map verify rom.gba ACSE-r0-e2ebcfd920ba8058.asset-map.json

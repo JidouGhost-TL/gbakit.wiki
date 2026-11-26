@@ -55,7 +55,7 @@ gbakit cheat verify AVMJ
 | `0x002800C4` | 194,420 B (189.9 KiB) | `7.266` bits/B | 0 |
 | `0x00222418` | 171,928 B (167.9 KiB) | `6.672` bits/B | 0 |
 
-- **Download Asset Map:** [`AVMJ-r0-22b795f72e06389a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AVMJ-r0-22b795f72e06389a.asset-map.json.gz) (283,692 B (277.0 KiB))
+- **Download Asset Map:** [`AVMJ-r0-22b795f72e06389a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AVMJ-r0-22b795f72e06389a.asset-map.json.gz) (307,960 B (300.7 KiB))
 
 ```sh
 gzip -dk AVMJ-r0-22b795f72e06389a.asset-map.json.gz && gbakit map verify rom.gba AVMJ-r0-22b795f72e06389a.asset-map.json

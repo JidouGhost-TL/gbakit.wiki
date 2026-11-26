@@ -59,7 +59,7 @@ gbakit cheat verify A2OJ
 | `0x0005E334` | 181,344 B (177.1 KiB) | `6.484` bits/B | 0 |
 | `0x001058FC` | 137,672 B (134.4 KiB) | `6.904` bits/B | 0 |
 
-- **Download Asset Map:** [`A2OJ-r0-f6ae7dc77300ff68.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2OJ-r0-f6ae7dc77300ff68.asset-map.json.gz) (110,148 B (107.6 KiB))
+- **Download Asset Map:** [`A2OJ-r0-f6ae7dc77300ff68.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2OJ-r0-f6ae7dc77300ff68.asset-map.json.gz) (116,405 B (113.7 KiB))
 
 ```sh
 gzip -dk A2OJ-r0-f6ae7dc77300ff68.asset-map.json.gz && gbakit map verify rom.gba A2OJ-r0-f6ae7dc77300ff68.asset-map.json

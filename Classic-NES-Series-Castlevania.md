@@ -40,7 +40,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x000035CC` | 120,636 B (117.8 KiB) | `7.663` bits/B | 0 |
 | `0x00000AA0` | 4,300 B (4.2 KiB) | `4.121` bits/B | 0 |
 
-- **Download Asset Map:** [`FADE-r0-9e2b1feed479e904.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FADE-r0-9e2b1feed479e904.asset-map.json.gz) (2,512 B (2.5 KiB))
+- **Download Asset Map:** [`FADE-r0-9e2b1feed479e904.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FADE-r0-9e2b1feed479e904.asset-map.json.gz) (2,671 B (2.6 KiB))
 
 ```sh
 gzip -dk FADE-r0-9e2b1feed479e904.asset-map.json.gz && gbakit map verify rom.gba FADE-r0-9e2b1feed479e904.asset-map.json

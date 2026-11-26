@@ -60,7 +60,7 @@ gbakit cheat verify AP6J
 | `0x004F8358` | 246,420 B (240.6 KiB) | `7.575` bits/B | 1 |
 | `0x0072D3C4` | 236,336 B (230.8 KiB) | `7.754` bits/B | 0 |
 
-- **Download Asset Map:** [`AP6J-r0-5e89bcd1d9a3d58c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AP6J-r0-5e89bcd1d9a3d58c.asset-map.json.gz) (83,211 B (81.3 KiB))
+- **Download Asset Map:** [`AP6J-r0-5e89bcd1d9a3d58c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AP6J-r0-5e89bcd1d9a3d58c.asset-map.json.gz) (90,375 B (88.3 KiB))
 
 ```sh
 gzip -dk AP6J-r0-5e89bcd1d9a3d58c.asset-map.json.gz && gbakit map verify rom.gba AP6J-r0-5e89bcd1d9a3d58c.asset-map.json

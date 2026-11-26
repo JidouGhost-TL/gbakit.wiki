@@ -20,15 +20,15 @@
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 149,858 B (146.3 KiB) (0.89%) | 570 |
+| **Identified** | 197,131 B (192.5 KiB) (1.17%) | 569 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 3,534,308 B (3.37 MiB) (21.07%) | 1 |
-| **Unknown** | 13,093,050 B (12.49 MiB) (78.04%) | 546 |
-| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 1,117 |
-| **Coverage %** | **21.96%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 680 / 1,117 (60.88%) | — |
+| **Unknown** | 13,045,777 B (12.44 MiB) (77.76%) | 545 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 1,115 |
+| **Coverage %** | **22.24%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 679 / 1,115 (60.90%) | — |
 
-- **Top Identified Formats:** `gfx.gba-palette` (567 · 97,344 B (95.1 KiB)) · `compress.bios-huffman` (1 · 51,914 B (50.7 KiB)) · `audio.m4a-song-table` (1 · 408 B) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `gfx.gba-palette` (565 · 96,320 B (94.1 KiB)) · `compress.bios-huffman` (1 · 51,914 B (50.7 KiB)) · `studio.is-asc03` (1 · 48,297 B (47.2 KiB)) · `audio.m4a-song-table` (1 · 408 B) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
@@ -38,9 +38,9 @@
 | `0x001ADD48` | 3,772,688 B (3.60 MiB) | `6.617` bits/B | 0 |
 | `0x00B9D37E` | 1,060,366 B (1.01 MiB) | `6.436` bits/B | 0 |
 | `0x00032728` | 47,920 B (46.8 KiB) | `0.846` bits/B | 0 |
-| `0x00046810` | 47,648 B (46.5 KiB) | `1.342` bits/B | 0 |
+| `0x00014BB0` | 42,844 B (41.8 KiB) | `6.618` bits/B | 0 |
 
-- **Download Asset Map:** [`BVEJ-r0-e83c877144062a91.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BVEJ-r0-e83c877144062a91.asset-map.json.gz) (60,225 B (58.8 KiB))
+- **Download Asset Map:** [`BVEJ-r0-e83c877144062a91.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BVEJ-r0-e83c877144062a91.asset-map.json.gz) (65,623 B (64.1 KiB))
 
 ```sh
 gzip -dk BVEJ-r0-e83c877144062a91.asset-map.json.gz && gbakit map verify rom.gba BVEJ-r0-e83c877144062a91.asset-map.json

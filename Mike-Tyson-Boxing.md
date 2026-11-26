@@ -48,7 +48,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x001B2E30` | 315,856 B (308.5 KiB) | `4.826` bits/B | 0 |
 | `0x000D91F0` | 159,244 B (155.5 KiB) | `6.046` bits/B | 0 |
 
-- **Download Asset Map:** [`AM6E-r0-758f03f068830972.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AM6E-r0-758f03f068830972.asset-map.json.gz) (225,427 B (220.1 KiB))
+- **Download Asset Map:** [`AM6E-r0-758f03f068830972.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AM6E-r0-758f03f068830972.asset-map.json.gz) (237,407 B (231.8 KiB))
 
 ```sh
 gzip -dk AM6E-r0-758f03f068830972.asset-map.json.gz && gbakit map verify rom.gba AM6E-r0-758f03f068830972.asset-map.json

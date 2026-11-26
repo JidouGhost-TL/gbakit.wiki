@@ -59,7 +59,7 @@ gbakit cheat verify AMRE
 | `0x0004522C` | 38,316 B (37.4 KiB) | `4.068` bits/B | 0 |
 | `0x00038FF0` | 33,568 B (32.8 KiB) | `4.447` bits/B | 0 |
 
-- **Download Asset Map:** [`AMRE-r0-564dd72f7c6041d9.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMRE-r0-564dd72f7c6041d9.asset-map.json.gz) (144,718 B (141.3 KiB))
+- **Download Asset Map:** [`AMRE-r0-564dd72f7c6041d9.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMRE-r0-564dd72f7c6041d9.asset-map.json.gz) (151,876 B (148.3 KiB))
 
 ```sh
 gzip -dk AMRE-r0-564dd72f7c6041d9.asset-map.json.gz && gbakit map verify rom.gba AMRE-r0-564dd72f7c6041d9.asset-map.json

@@ -34,7 +34,7 @@
 | `0x0025E39C` | 190,740 B (186.3 KiB) | `6.916` bits/B | 0 |
 | `0x002B8ADC` | 185,624 B (181.3 KiB) | `6.818` bits/B | 0 |
 
-- **Download Asset Map:** [`BGNE-r0-d7952790a4b82b6d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BGNE-r0-d7952790a4b82b6d.asset-map.json.gz) (48,645 B (47.5 KiB))
+- **Download Asset Map:** [`BGNE-r0-d7952790a4b82b6d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BGNE-r0-d7952790a4b82b6d.asset-map.json.gz) (52,142 B (50.9 KiB))
 
 ```sh
 gzip -dk BGNE-r0-d7952790a4b82b6d.asset-map.json.gz && gbakit map verify rom.gba BGNE-r0-d7952790a4b82b6d.asset-map.json

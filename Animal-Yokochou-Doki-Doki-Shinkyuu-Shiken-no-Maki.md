@@ -40,7 +40,7 @@
 | `0x005813FC` | 660,804 B (645.3 KiB) | `6.608` bits/B | 0 |
 | `0x009A3F20` | 647,372 B (632.2 KiB) | `6.980` bits/B | 0 |
 
-- **Download Asset Map:** [`BAXJ-r0-5bc28bab88c47289.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BAXJ-r0-5bc28bab88c47289.asset-map.json.gz) (94,858 B (92.6 KiB))
+- **Download Asset Map:** [`BAXJ-r0-5bc28bab88c47289.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BAXJ-r0-5bc28bab88c47289.asset-map.json.gz) (102,093 B (99.7 KiB))
 
 ```sh
 gzip -dk BAXJ-r0-5bc28bab88c47289.asset-map.json.gz && gbakit map verify rom.gba BAXJ-r0-5bc28bab88c47289.asset-map.json

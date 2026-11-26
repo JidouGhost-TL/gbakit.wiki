@@ -44,7 +44,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x0011092C` | 461,264 B (450.5 KiB) | `6.482` bits/B | 0 |
 | `0x003C0314` | 425,588 B (415.6 KiB) | `6.997` bits/B | 0 |
 
-- **Download Asset Map:** [`AYZE-r0-3a9e63aef6ec813f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AYZE-r0-3a9e63aef6ec813f.asset-map.json.gz) (164,844 B (161.0 KiB))
+- **Download Asset Map:** [`AYZE-r0-3a9e63aef6ec813f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AYZE-r0-3a9e63aef6ec813f.asset-map.json.gz) (176,719 B (172.6 KiB))
 
 ```sh
 gzip -dk AYZE-r0-3a9e63aef6ec813f.asset-map.json.gz && gbakit map verify rom.gba AYZE-r0-3a9e63aef6ec813f.asset-map.json

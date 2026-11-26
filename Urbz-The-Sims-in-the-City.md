@@ -50,7 +50,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x001EB900` | 84,480 B (82.5 KiB) | `7.841` bits/B | 0 |
 | `0x006E10F4` | 76,884 B (75.1 KiB) | `7.610` bits/B | 0 |
 
-- **Download Asset Map:** [`BOCE-r0-60ee5a1720b5a61f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BOCE-r0-60ee5a1720b5a61f.asset-map.json.gz) (383,728 B (374.7 KiB))
+- **Download Asset Map:** [`BOCE-r0-60ee5a1720b5a61f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BOCE-r0-60ee5a1720b5a61f.asset-map.json.gz) (419,846 B (410.0 KiB))
 
 ```sh
 gzip -dk BOCE-r0-60ee5a1720b5a61f.asset-map.json.gz && gbakit map verify rom.gba BOCE-r0-60ee5a1720b5a61f.asset-map.json

@@ -59,7 +59,7 @@ gbakit cheat verify BC2J
 | `0x01130C30` | 2,758,412 B (2.63 MiB) | `6.466` bits/B | 0 |
 | `0x013D287A` | 2,699,278 B (2.57 MiB) | `6.831` bits/B | 0 |
 
-- **Download Asset Map:** [`BC2J-r0-963735044019bd10.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BC2J-r0-963735044019bd10.asset-map.json.gz) (256,268 B (250.3 KiB))
+- **Download Asset Map:** [`BC2J-r0-963735044019bd10.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BC2J-r0-963735044019bd10.asset-map.json.gz) (273,033 B (266.6 KiB))
 
 ```sh
 gzip -dk BC2J-r0-963735044019bd10.asset-map.json.gz && gbakit map verify rom.gba BC2J-r0-963735044019bd10.asset-map.json

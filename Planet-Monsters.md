@@ -55,7 +55,7 @@ gbakit cheat verify APME
 | `0x000B07FC` | 199,452 B (194.8 KiB) | `6.824` bits/B | 0 |
 | `0x00311380` | 197,288 B (192.7 KiB) | `3.879` bits/B | 0 |
 
-- **Download Asset Map:** [`APME-r0-2637b182f8db3bfd.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/APME-r0-2637b182f8db3bfd.asset-map.json.gz) (26,987 B (26.4 KiB))
+- **Download Asset Map:** [`APME-r0-2637b182f8db3bfd.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/APME-r0-2637b182f8db3bfd.asset-map.json.gz) (28,803 B (28.1 KiB))
 
 ```sh
 gzip -dk APME-r0-2637b182f8db3bfd.asset-map.json.gz && gbakit map verify rom.gba APME-r0-2637b182f8db3bfd.asset-map.json

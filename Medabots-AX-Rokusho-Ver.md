@@ -51,7 +51,7 @@ gbakit cheat verify AK9E
 | `0x000A53E0` | 237,608 B (232.0 KiB) | `6.583` bits/B | 0 |
 | `0x00504E9C` | 219,104 B (214.0 KiB) | `2.613` bits/B | 0 |
 
-- **Download Asset Map:** [`AK9E-r0-c1d194d9ffc70306.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AK9E-r0-c1d194d9ffc70306.asset-map.json.gz) (141,728 B (138.4 KiB))
+- **Download Asset Map:** [`AK9E-r0-c1d194d9ffc70306.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AK9E-r0-c1d194d9ffc70306.asset-map.json.gz) (155,356 B (151.7 KiB))
 
 ```sh
 gzip -dk AK9E-r0-c1d194d9ffc70306.asset-map.json.gz && gbakit map verify rom.gba AK9E-r0-c1d194d9ffc70306.asset-map.json

@@ -55,7 +55,7 @@ gbakit cheat verify AALJ
 | `0x00014E50` | 108,700 B (106.2 KiB) | `6.263` bits/B | 0 |
 | `0x000000C0` | 62,292 B (60.8 KiB) | `6.549` bits/B | 0 |
 
-- **Download Asset Map:** [`AALJ-r0-189fac5bc0950488.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AALJ-r0-189fac5bc0950488.asset-map.json.gz) (102,763 B (100.4 KiB))
+- **Download Asset Map:** [`AALJ-r0-189fac5bc0950488.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AALJ-r0-189fac5bc0950488.asset-map.json.gz) (113,513 B (110.9 KiB))
 
 ```sh
 gzip -dk AALJ-r0-189fac5bc0950488.asset-map.json.gz && gbakit map verify rom.gba AALJ-r0-189fac5bc0950488.asset-map.json

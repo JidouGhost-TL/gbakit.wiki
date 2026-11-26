@@ -55,7 +55,7 @@ gbakit cheat verify AKQE
 | `0x00630880` | 260,132 B (254.0 KiB) | `2.995` bits/B | 0 |
 | `0x00230A20` | 242,908 B (237.2 KiB) | `4.061` bits/B | 0 |
 
-- **Download Asset Map:** [`AKQE-r0-594254b0d11ed798.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AKQE-r0-594254b0d11ed798.asset-map.json.gz) (52,487 B (51.3 KiB))
+- **Download Asset Map:** [`AKQE-r0-594254b0d11ed798.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AKQE-r0-594254b0d11ed798.asset-map.json.gz) (57,196 B (55.9 KiB))
 
 ```sh
 gzip -dk AKQE-r0-594254b0d11ed798.asset-map.json.gz && gbakit map verify rom.gba AKQE-r0-594254b0d11ed798.asset-map.json

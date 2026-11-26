@@ -59,7 +59,7 @@ gbakit cheat verify ASGE
 | `0x005642E4` | 310,616 B (303.3 KiB) | `7.155` bits/B | 0 |
 | `0x001BAC87` | 231,769 B (226.3 KiB) | `2.345` bits/B | 0 |
 
-- **Download Asset Map:** [`ASGE-r0-6d6a5a5ec9f4b9df.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ASGE-r0-6d6a5a5ec9f4b9df.asset-map.json.gz) (182,457 B (178.2 KiB))
+- **Download Asset Map:** [`ASGE-r0-6d6a5a5ec9f4b9df.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ASGE-r0-6d6a5a5ec9f4b9df.asset-map.json.gz) (191,575 B (187.1 KiB))
 
 ```sh
 gzip -dk ASGE-r0-6d6a5a5ec9f4b9df.asset-map.json.gz && gbakit map verify rom.gba ASGE-r0-6d6a5a5ec9f4b9df.asset-map.json

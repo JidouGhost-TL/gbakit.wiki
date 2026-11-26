@@ -34,7 +34,7 @@
 | `0x0035DE8C` | 397,756 B (388.4 KiB) | `5.321` bits/B | 0 |
 | `0x0058666C` | 377,136 B (368.3 KiB) | `6.640` bits/B | 0 |
 
-- **Download Asset Map:** [`BMGE-r0-f58b827e5b1d2ccb.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BMGE-r0-f58b827e5b1d2ccb.asset-map.json.gz) (164,265 B (160.4 KiB))
+- **Download Asset Map:** [`BMGE-r0-f58b827e5b1d2ccb.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BMGE-r0-f58b827e5b1d2ccb.asset-map.json.gz) (175,230 B (171.1 KiB))
 
 ```sh
 gzip -dk BMGE-r0-f58b827e5b1d2ccb.asset-map.json.gz && gbakit map verify rom.gba BMGE-r0-f58b827e5b1d2ccb.asset-map.json

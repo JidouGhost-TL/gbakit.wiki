@@ -36,7 +36,7 @@
 | `0x00D603DC` | 442,140 B (431.8 KiB) | `5.648` bits/B | 0 |
 | `0x0046EFDC` | 364,688 B (356.1 KiB) | `7.077` bits/B | 0 |
 
-- **Download Asset Map:** [`U33J-r0-0b170fc99def2ca5.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/U33J-r0-0b170fc99def2ca5.asset-map.json.gz) (162,891 B (159.1 KiB))
+- **Download Asset Map:** [`U33J-r0-0b170fc99def2ca5.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/U33J-r0-0b170fc99def2ca5.asset-map.json.gz) (177,521 B (173.4 KiB))
 
 ```sh
 gzip -dk U33J-r0-0b170fc99def2ca5.asset-map.json.gz && gbakit map verify rom.gba U33J-r0-0b170fc99def2ca5.asset-map.json

@@ -55,7 +55,7 @@ gbakit cheat verify BTZE
 | `0x0004E3AC` | 266,324 B (260.1 KiB) | `2.385` bits/B | 0 |
 | `0x003844DC` | 212,636 B (207.7 KiB) | `6.733` bits/B | 0 |
 
-- **Download Asset Map:** [`BTZE-r0-fd9542217ea2f00c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BTZE-r0-fd9542217ea2f00c.asset-map.json.gz) (28,928 B (28.2 KiB))
+- **Download Asset Map:** [`BTZE-r0-fd9542217ea2f00c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BTZE-r0-fd9542217ea2f00c.asset-map.json.gz) (32,813 B (32.0 KiB))
 
 ```sh
 gzip -dk BTZE-r0-fd9542217ea2f00c.asset-map.json.gz && gbakit map verify rom.gba BTZE-r0-fd9542217ea2f00c.asset-map.json

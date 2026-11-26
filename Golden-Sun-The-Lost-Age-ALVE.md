@@ -42,7 +42,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x0013BB68` | 96,024 B (93.8 KiB) | `4.265` bits/B | 0 |
 | `0x00213284` | 85,420 B (83.4 KiB) | `6.301` bits/B | 0 |
 
-- **Download Asset Map:** [`ALVE-r0-6aac137817828937.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ALVE-r0-6aac137817828937.asset-map.json.gz) (32,035 B (31.3 KiB))
+- **Download Asset Map:** [`ALVE-r0-6aac137817828937.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ALVE-r0-6aac137817828937.asset-map.json.gz) (34,929 B (34.1 KiB))
 
 ```sh
 gzip -dk ALVE-r0-6aac137817828937.asset-map.json.gz && gbakit map verify rom.gba ALVE-r0-6aac137817828937.asset-map.json

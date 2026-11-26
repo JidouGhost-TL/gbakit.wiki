@@ -40,7 +40,7 @@
 | `0x002A6A18` | 190,136 B (185.7 KiB) | `7.217` bits/B | 0 |
 | `0x000D372C` | 169,228 B (165.3 KiB) | `6.553` bits/B | 0 |
 
-- **Download Asset Map:** [`BWPJ-r0-dabc403c52e5ff35.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BWPJ-r0-dabc403c52e5ff35.asset-map.json.gz) (72,319 B (70.6 KiB))
+- **Download Asset Map:** [`BWPJ-r0-dabc403c52e5ff35.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BWPJ-r0-dabc403c52e5ff35.asset-map.json.gz) (78,000 B (76.2 KiB))
 
 ```sh
 gzip -dk BWPJ-r0-dabc403c52e5ff35.asset-map.json.gz && gbakit map verify rom.gba BWPJ-r0-dabc403c52e5ff35.asset-map.json

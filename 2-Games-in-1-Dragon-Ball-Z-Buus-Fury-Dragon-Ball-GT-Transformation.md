@@ -40,7 +40,7 @@
 | `0x006E8D9C` | 262,128 B (256.0 KiB) | `7.706` bits/B | 0 |
 | `0x0030D9F4` | 146,028 B (142.6 KiB) | `6.902` bits/B | 0 |
 
-- **Download Asset Map:** [`BUFE-r0-6ae7ce9bb46c2624.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BUFE-r0-6ae7ce9bb46c2624.asset-map.json.gz) (260,479 B (254.4 KiB))
+- **Download Asset Map:** [`BUFE-r0-6ae7ce9bb46c2624.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BUFE-r0-6ae7ce9bb46c2624.asset-map.json.gz) (277,857 B (271.3 KiB))
 
 ```sh
 gzip -dk BUFE-r0-6ae7ce9bb46c2624.asset-map.json.gz && gbakit map verify rom.gba BUFE-r0-6ae7ce9bb46c2624.asset-map.json

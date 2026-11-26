@@ -48,7 +48,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x009147E4` | 179,944 B (175.7 KiB) | `7.743` bits/B | 0 |
 | `0x0060FF64` | 175,676 B (171.6 KiB) | `7.796` bits/B | 0 |
 
-- **Download Asset Map:** [`BRTE-r0-547fd647fc2a7954.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BRTE-r0-547fd647fc2a7954.asset-map.json.gz) (232,103 B (226.7 KiB))
+- **Download Asset Map:** [`BRTE-r0-547fd647fc2a7954.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BRTE-r0-547fd647fc2a7954.asset-map.json.gz) (256,636 B (250.6 KiB))
 
 ```sh
 gzip -dk BRTE-r0-547fd647fc2a7954.asset-map.json.gz && gbakit map verify rom.gba BRTE-r0-547fd647fc2a7954.asset-map.json

@@ -55,7 +55,7 @@ gbakit cheat verify BDDE
 | `0x00122244` | 129,488 B (126.5 KiB) | `3.660` bits/B | 0 |
 | `0x002B6A78` | 118,264 B (115.5 KiB) | `6.206` bits/B | 8 |
 
-- **Download Asset Map:** [`BDDE-r0-74980ab53400da28.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BDDE-r0-74980ab53400da28.asset-map.json.gz) (82,273 B (80.3 KiB))
+- **Download Asset Map:** [`BDDE-r0-74980ab53400da28.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BDDE-r0-74980ab53400da28.asset-map.json.gz) (89,396 B (87.3 KiB))
 
 ```sh
 gzip -dk BDDE-r0-74980ab53400da28.asset-map.json.gz && gbakit map verify rom.gba BDDE-r0-74980ab53400da28.asset-map.json

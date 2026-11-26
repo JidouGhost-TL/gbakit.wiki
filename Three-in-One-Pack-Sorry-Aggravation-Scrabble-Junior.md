@@ -59,7 +59,7 @@ gbakit cheat verify B67E
 | `0x00210848` | 242,480 B (236.8 KiB) | `6.115` bits/B | 0 |
 | `0x0008021C` | 198,640 B (194.0 KiB) | `2.468` bits/B | 0 |
 
-- **Download Asset Map:** [`B67E-r0-cd55d7088a3d4bb8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B67E-r0-cd55d7088a3d4bb8.asset-map.json.gz) (30,902 B (30.2 KiB))
+- **Download Asset Map:** [`B67E-r0-cd55d7088a3d4bb8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B67E-r0-cd55d7088a3d4bb8.asset-map.json.gz) (33,821 B (33.0 KiB))
 
 ```sh
 gzip -dk B67E-r0-cd55d7088a3d4bb8.asset-map.json.gz && gbakit map verify rom.gba B67E-r0-cd55d7088a3d4bb8.asset-map.json

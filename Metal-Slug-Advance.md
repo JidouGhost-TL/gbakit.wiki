@@ -59,7 +59,7 @@ gbakit cheat verify BSME
 | `0x00026990` | 44,916 B (43.9 KiB) | `6.505` bits/B | 0 |
 | `0x000618A4` | 40,692 B (39.7 KiB) | `6.526` bits/B | 1 |
 
-- **Download Asset Map:** [`BSME-r0-32e9771d05e6b88a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BSME-r0-32e9771d05e6b88a.asset-map.json.gz) (29,260 B (28.6 KiB))
+- **Download Asset Map:** [`BSME-r0-32e9771d05e6b88a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BSME-r0-32e9771d05e6b88a.asset-map.json.gz) (31,787 B (31.0 KiB))
 
 ```sh
 gzip -dk BSME-r0-32e9771d05e6b88a.asset-map.json.gz && gbakit map verify rom.gba BSME-r0-32e9771d05e6b88a.asset-map.json

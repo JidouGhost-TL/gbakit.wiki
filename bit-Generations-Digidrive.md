@@ -40,7 +40,7 @@
 | `0x00806820` | 1,174,580 B (1.12 MiB) | `6.782` bits/B | 0 |
 | `0x002802C8` | 611,996 B (597.7 KiB) | `6.196` bits/B | 0 |
 
-- **Download Asset Map:** [`BVHJ-r0-b1038ab5c1fc7f2a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BVHJ-r0-b1038ab5c1fc7f2a.asset-map.json.gz) (48,997 B (47.8 KiB))
+- **Download Asset Map:** [`BVHJ-r0-b1038ab5c1fc7f2a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BVHJ-r0-b1038ab5c1fc7f2a.asset-map.json.gz) (53,199 B (52.0 KiB))
 
 ```sh
 gzip -dk BVHJ-r0-b1038ab5c1fc7f2a.asset-map.json.gz && gbakit map verify rom.gba BVHJ-r0-b1038ab5c1fc7f2a.asset-map.json

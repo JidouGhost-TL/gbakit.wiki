@@ -44,7 +44,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x00300240` | 315,464 B (308.1 KiB) | `5.884` bits/B | 0 |
 | `0x001C22EC` | 283,628 B (277.0 KiB) | `5.962` bits/B | 0 |
 
-- **Download Asset Map:** [`FFMJ-r0-749c0eb63b713cff.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FFMJ-r0-749c0eb63b713cff.asset-map.json.gz) (6,344 B (6.2 KiB))
+- **Download Asset Map:** [`FFMJ-r0-749c0eb63b713cff.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FFMJ-r0-749c0eb63b713cff.asset-map.json.gz) (7,094 B (6.9 KiB))
 
 ```sh
 gzip -dk FFMJ-r0-749c0eb63b713cff.asset-map.json.gz && gbakit map verify rom.gba FFMJ-r0-749c0eb63b713cff.asset-map.json

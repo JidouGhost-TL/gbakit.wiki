@@ -60,7 +60,7 @@ gbakit cheat verify A2ZJ
 | `0x002158B8` | 305,012 B (297.9 KiB) | `2.520` bits/B | 1 |
 | `0x006410D0` | 195,716 B (191.1 KiB) | `6.596` bits/B | 0 |
 
-- **Download Asset Map:** [`A2ZJ-r0-852cf4b7c03c4590.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2ZJ-r0-852cf4b7c03c4590.asset-map.json.gz) (88,815 B (86.7 KiB))
+- **Download Asset Map:** [`A2ZJ-r0-852cf4b7c03c4590.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2ZJ-r0-852cf4b7c03c4590.asset-map.json.gz) (95,031 B (92.8 KiB))
 
 ```sh
 gzip -dk A2ZJ-r0-852cf4b7c03c4590.asset-map.json.gz && gbakit map verify rom.gba A2ZJ-r0-852cf4b7c03c4590.asset-map.json

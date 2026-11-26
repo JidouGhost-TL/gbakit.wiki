@@ -41,7 +41,7 @@
 | `0x00235688` | 191,348 B (186.9 KiB) | `7.265` bits/B | 0 |
 | `0x001F5024` | 182,260 B (178.0 KiB) | `5.882` bits/B | 0 |
 
-- **Download Asset Map:** [`A9HJ-r0-fb388539b95fdaf6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A9HJ-r0-fb388539b95fdaf6.asset-map.json.gz) (184,195 B (179.9 KiB))
+- **Download Asset Map:** [`A9HJ-r0-fb388539b95fdaf6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A9HJ-r0-fb388539b95fdaf6.asset-map.json.gz) (198,371 B (193.7 KiB))
 
 ```sh
 gzip -dk A9HJ-r0-fb388539b95fdaf6.asset-map.json.gz && gbakit map verify rom.gba A9HJ-r0-fb388539b95fdaf6.asset-map.json

@@ -60,7 +60,7 @@ gbakit cheat verify ACME
 | `0x001BED06` | 106,146 B (103.7 KiB) | `0.395` bits/B | 0 |
 | `0x000122D8` | 55,072 B (53.8 KiB) | `6.548` bits/B | 0 |
 
-- **Download Asset Map:** [`ACME-r0-6fc48562ddfdc329.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ACME-r0-6fc48562ddfdc329.asset-map.json.gz) (149,980 B (146.5 KiB))
+- **Download Asset Map:** [`ACME-r0-6fc48562ddfdc329.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ACME-r0-6fc48562ddfdc329.asset-map.json.gz) (163,443 B (159.6 KiB))
 
 ```sh
 gzip -dk ACME-r0-6fc48562ddfdc329.asset-map.json.gz && gbakit map verify rom.gba ACME-r0-6fc48562ddfdc329.asset-map.json

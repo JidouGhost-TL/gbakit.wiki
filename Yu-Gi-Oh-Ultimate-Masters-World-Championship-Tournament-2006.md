@@ -59,7 +59,7 @@ gbakit cheat verify BY6E
 | `0x006CA204` | 874,732 B (854.2 KiB) | `7.541` bits/B | 0 |
 | `0x00A49220` | 850,188 B (830.3 KiB) | `7.662` bits/B | 0 |
 
-- **Download Asset Map:** [`BY6E-r0-f405c620da05a817.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BY6E-r0-f405c620da05a817.asset-map.json.gz) (314,874 B (307.5 KiB))
+- **Download Asset Map:** [`BY6E-r0-f405c620da05a817.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BY6E-r0-f405c620da05a817.asset-map.json.gz) (338,498 B (330.6 KiB))
 
 ```sh
 gzip -dk BY6E-r0-f405c620da05a817.asset-map.json.gz && gbakit map verify rom.gba BY6E-r0-f405c620da05a817.asset-map.json

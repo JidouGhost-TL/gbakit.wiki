@@ -40,7 +40,7 @@
 | `0x00AB0020` | 589,792 B (576.0 KiB) | `1.680` bits/B | 0 |
 | `0x00380664` | 522,272 B (510.0 KiB) | `4.874` bits/B | 0 |
 
-- **Download Asset Map:** [`B85P-r0-d5fb1e05c2661fa2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B85P-r0-d5fb1e05c2661fa2.asset-map.json.gz) (52,522 B (51.3 KiB))
+- **Download Asset Map:** [`B85P-r0-d5fb1e05c2661fa2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B85P-r0-d5fb1e05c2661fa2.asset-map.json.gz) (57,893 B (56.5 KiB))
 
 ```sh
 gzip -dk B85P-r0-d5fb1e05c2661fa2.asset-map.json.gz && gbakit map verify rom.gba B85P-r0-d5fb1e05c2661fa2.asset-map.json

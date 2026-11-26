@@ -46,7 +46,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x0032D1F8` | 155,760 B (152.1 KiB) | `4.876` bits/B | 0 |
 | `0x00370424` | 155,344 B (151.7 KiB) | `4.795` bits/B | 0 |
 
-- **Download Asset Map:** [`ALOE-r1-58ef7f240d222226.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ALOE-r1-58ef7f240d222226.asset-map.json.gz) (98,060 B (95.8 KiB))
+- **Download Asset Map:** [`ALOE-r1-58ef7f240d222226.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ALOE-r1-58ef7f240d222226.asset-map.json.gz) (106,414 B (103.9 KiB))
 
 ```sh
 gzip -dk ALOE-r1-58ef7f240d222226.asset-map.json.gz && gbakit map verify rom.gba ALOE-r1-58ef7f240d222226.asset-map.json

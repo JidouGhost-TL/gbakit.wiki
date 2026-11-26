@@ -40,7 +40,7 @@
 | `0x0020ED64` | 138,916 B (135.7 KiB) | `7.748` bits/B | 0 |
 | `0x000B11EC` | 80,412 B (78.5 KiB) | `6.261` bits/B | 0 |
 
-- **Download Asset Map:** [`AZTJ-r0-4cb55fff4e7daecb.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AZTJ-r0-4cb55fff4e7daecb.asset-map.json.gz) (226,751 B (221.4 KiB))
+- **Download Asset Map:** [`AZTJ-r0-4cb55fff4e7daecb.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AZTJ-r0-4cb55fff4e7daecb.asset-map.json.gz) (251,273 B (245.4 KiB))
 
 ```sh
 gzip -dk AZTJ-r0-4cb55fff4e7daecb.asset-map.json.gz && gbakit map verify rom.gba AZTJ-r0-4cb55fff4e7daecb.asset-map.json

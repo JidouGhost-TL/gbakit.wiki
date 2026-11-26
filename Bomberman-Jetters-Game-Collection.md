@@ -59,7 +59,7 @@ gbakit cheat verify BOMJ
 | `0x001E2E4C` | 186,836 B (182.5 KiB) | `6.936` bits/B | 0 |
 | `0x000F0A1C` | 183,244 B (178.9 KiB) | `6.580` bits/B | 0 |
 
-- **Download Asset Map:** [`BOMJ-r0-70a0aa8329a5d324.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BOMJ-r0-70a0aa8329a5d324.asset-map.json.gz) (39,644 B (38.7 KiB))
+- **Download Asset Map:** [`BOMJ-r0-70a0aa8329a5d324.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BOMJ-r0-70a0aa8329a5d324.asset-map.json.gz) (43,616 B (42.6 KiB))
 
 ```sh
 gzip -dk BOMJ-r0-70a0aa8329a5d324.asset-map.json.gz && gbakit map verify rom.gba BOMJ-r0-70a0aa8329a5d324.asset-map.json

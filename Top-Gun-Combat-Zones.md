@@ -41,7 +41,7 @@
 | `0x000CF36C` | 122,376 B (119.5 KiB) | `5.755` bits/B | 0 |
 | `0x000B0A24` | 116,824 B (114.1 KiB) | `6.437` bits/B | 0 |
 
-- **Download Asset Map:** [`A2YE-r0-6948b9dedfd4eaf1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2YE-r0-6948b9dedfd4eaf1.asset-map.json.gz) (213,683 B (208.7 KiB))
+- **Download Asset Map:** [`A2YE-r0-6948b9dedfd4eaf1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2YE-r0-6948b9dedfd4eaf1.asset-map.json.gz) (231,442 B (226.0 KiB))
 
 ```sh
 gzip -dk A2YE-r0-6948b9dedfd4eaf1.asset-map.json.gz && gbakit map verify rom.gba A2YE-r0-6948b9dedfd4eaf1.asset-map.json

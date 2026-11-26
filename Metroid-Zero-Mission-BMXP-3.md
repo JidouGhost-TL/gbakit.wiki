@@ -42,7 +42,7 @@
 | `0x001466D0` | 188,904 B (184.5 KiB) | `7.364` bits/B | 0 |
 | `0x007327D4` | 119,520 B (116.7 KiB) | `6.707` bits/B | 0 |
 
-- **Download Asset Map:** [`BMXE-r0-fc94f65380b65b87.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BMXE-r0-fc94f65380b65b87.asset-map.json.gz) (202,732 B (198.0 KiB))
+- **Download Asset Map:** [`BMXE-r0-fc94f65380b65b87.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BMXE-r0-fc94f65380b65b87.asset-map.json.gz) (222,579 B (217.4 KiB))
 
 ```sh
 gzip -dk BMXE-r0-fc94f65380b65b87.asset-map.json.gz && gbakit map verify rom.gba BMXE-r0-fc94f65380b65b87.asset-map.json

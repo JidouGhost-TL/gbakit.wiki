@@ -59,7 +59,7 @@ gbakit cheat verify BRSP
 | `0x005C1D34` | 260,000 B (253.9 KiB) | `4.949` bits/B | 0 |
 | `0x00463F2C` | 198,168 B (193.5 KiB) | `6.095` bits/B | 0 |
 
-- **Download Asset Map:** [`BRSP-r0-e29dfc72286dae6d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BRSP-r0-e29dfc72286dae6d.asset-map.json.gz) (170,164 B (166.2 KiB))
+- **Download Asset Map:** [`BRSP-r0-e29dfc72286dae6d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BRSP-r0-e29dfc72286dae6d.asset-map.json.gz) (182,335 B (178.1 KiB))
 
 ```sh
 gzip -dk BRSP-r0-e29dfc72286dae6d.asset-map.json.gz && gbakit map verify rom.gba BRSP-r0-e29dfc72286dae6d.asset-map.json

@@ -34,7 +34,7 @@
 | `0x001475D8` | 118,504 B (115.7 KiB) | `6.295` bits/B | 0 |
 | `0x000B5DD4` | 113,796 B (111.1 KiB) | `6.691` bits/B | 0 |
 
-- **Download Asset Map:** [`A84E-r0-2e3a8e3962c9d5fb.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A84E-r0-2e3a8e3962c9d5fb.asset-map.json.gz) (316,323 B (308.9 KiB))
+- **Download Asset Map:** [`A84E-r0-2e3a8e3962c9d5fb.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A84E-r0-2e3a8e3962c9d5fb.asset-map.json.gz) (336,515 B (328.6 KiB))
 
 ```sh
 gzip -dk A84E-r0-2e3a8e3962c9d5fb.asset-map.json.gz && gbakit map verify rom.gba A84E-r0-2e3a8e3962c9d5fb.asset-map.json

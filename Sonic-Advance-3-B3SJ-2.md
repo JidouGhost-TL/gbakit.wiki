@@ -34,7 +34,7 @@
 | `0x00B80020` | 427,840 B (417.8 KiB) | `4.049` bits/B | 0 |
 | `0x00D02308` | 386,296 B (377.2 KiB) | `3.960` bits/B | 0 |
 
-- **Download Asset Map:** [`B3SE-r0-f937fa93b97b14b9.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B3SE-r0-f937fa93b97b14b9.asset-map.json.gz) (157,643 B (153.9 KiB))
+- **Download Asset Map:** [`B3SE-r0-f937fa93b97b14b9.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B3SE-r0-f937fa93b97b14b9.asset-map.json.gz) (171,096 B (167.1 KiB))
 
 ```sh
 gzip -dk B3SE-r0-f937fa93b97b14b9.asset-map.json.gz && gbakit map verify rom.gba B3SE-r0-f937fa93b97b14b9.asset-map.json

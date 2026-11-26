@@ -60,7 +60,7 @@ gbakit cheat verify ACIJ
 | `0x006D9ECC` | 486,164 B (474.8 KiB) | `7.920` bits/B | 0 |
 | `0x0044BD50` | 413,964 B (404.3 KiB) | `5.944` bits/B | 0 |
 
-- **Download Asset Map:** [`ACIJ-r0-8d28cc42c7637731.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ACIJ-r0-8d28cc42c7637731.asset-map.json.gz) (42,121 B (41.1 KiB))
+- **Download Asset Map:** [`ACIJ-r0-8d28cc42c7637731.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ACIJ-r0-8d28cc42c7637731.asset-map.json.gz) (46,432 B (45.3 KiB))
 
 ```sh
 gzip -dk ACIJ-r0-8d28cc42c7637731.asset-map.json.gz && gbakit map verify rom.gba ACIJ-r0-8d28cc42c7637731.asset-map.json

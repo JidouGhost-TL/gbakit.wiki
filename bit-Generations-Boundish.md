@@ -21,27 +21,27 @@
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 12,720 B (12.4 KiB) (0.08%) | 89 |
+| **Identified** | 19,270 B (18.8 KiB) (0.11%) | 117 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 14,604,088 B (13.93 MiB) (87.05%) | 1 |
-| **Unknown** | 2,160,408 B (2.06 MiB) (12.88%) | 76 |
-| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 166 |
-| **Coverage %** | **87.12%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 102 / 166 (61.45%) | — |
+| **Unknown** | 2,153,858 B (2.05 MiB) (12.84%) | 104 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 222 |
+| **Coverage %** | **87.16%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 102 / 222 (45.95%) | — |
 
-- **Top Identified Formats:** `gfx.gba-palette` (87 · 11,904 B (11.6 KiB)) · `audio.m4a-song-table` (1 · 624 B) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `gfx.gba-palette` (87 · 11,904 B (11.6 KiB)) · `studio.is-asc03` (28 · 6,550 B (6.4 KiB)) · `audio.m4a-song-table` (1 · 624 B) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
 | Offset | Size | Shannon Entropy | Code Refs |
 | --- | ---: | ---: | ---: |
-| `0x000449F4` | 1,499,872 B (1.43 MiB) | `6.099` bits/B | 1 |
-| `0x001BCD48` | 271,264 B (264.9 KiB) | `3.627` bits/B | 0 |
-| `0x00016E84` | 81,420 B (79.5 KiB) | `6.731` bits/B | 1 |
-| `0x00004B08` | 74,432 B (72.7 KiB) | `6.812` bits/B | 0 |
-| `0x0020313C` | 48,328 B (47.2 KiB) | `4.470` bits/B | 0 |
+| `0x001BCD48` | 264,160 B (258.0 KiB) | `3.545` bits/B | 0 |
+| `0x0007AE48` | 236,400 B (230.9 KiB) | `5.932` bits/B | 0 |
+| `0x000B4AA8` | 228,932 B (223.6 KiB) | `6.419` bits/B | 0 |
+| `0x000FA974` | 224,700 B (219.4 KiB) | `6.409` bits/B | 0 |
+| `0x000449F4` | 222,052 B (216.8 KiB) | `6.183` bits/B | 1 |
 
-- **Download Asset Map:** [`BVDJ-r0-f37ee29693a3c4da.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BVDJ-r0-f37ee29693a3c4da.asset-map.json.gz) (10,756 B (10.5 KiB))
+- **Download Asset Map:** [`BVDJ-r0-f37ee29693a3c4da.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BVDJ-r0-f37ee29693a3c4da.asset-map.json.gz) (14,716 B (14.4 KiB))
 
 ```sh
 gzip -dk BVDJ-r0-f37ee29693a3c4da.asset-map.json.gz && gbakit map verify rom.gba BVDJ-r0-f37ee29693a3c4da.asset-map.json

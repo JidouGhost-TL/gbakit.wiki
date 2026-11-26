@@ -51,7 +51,7 @@ gbakit cheat verify AR9E
 | `0x0033E020` | 205,396 B (200.6 KiB) | `7.092` bits/B | 0 |
 | `0x002A0284` | 202,900 B (198.1 KiB) | `6.893` bits/B | 0 |
 
-- **Download Asset Map:** [`AR9E-r0-e0deda4906e0b9da.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AR9E-r0-e0deda4906e0b9da.asset-map.json.gz) (125,169 B (122.2 KiB))
+- **Download Asset Map:** [`AR9E-r0-e0deda4906e0b9da.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AR9E-r0-e0deda4906e0b9da.asset-map.json.gz) (135,024 B (131.9 KiB))
 
 ```sh
 gzip -dk AR9E-r0-e0deda4906e0b9da.asset-map.json.gz && gbakit map verify rom.gba AR9E-r0-e0deda4906e0b9da.asset-map.json

@@ -41,7 +41,7 @@
 | `0x000ED70C` | 139,780 B (136.5 KiB) | `6.797` bits/B | 0 |
 | `0x0077F0B8` | 111,380 B (108.8 KiB) | `0.187` bits/B | 0 |
 
-- **Download Asset Map:** [`AOHJ-r0-c075e7b12184a5ce.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AOHJ-r0-c075e7b12184a5ce.asset-map.json.gz) (150,399 B (146.9 KiB))
+- **Download Asset Map:** [`AOHJ-r0-c075e7b12184a5ce.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AOHJ-r0-c075e7b12184a5ce.asset-map.json.gz) (162,047 B (158.2 KiB))
 
 ```sh
 gzip -dk AOHJ-r0-c075e7b12184a5ce.asset-map.json.gz && gbakit map verify rom.gba AOHJ-r0-c075e7b12184a5ce.asset-map.json

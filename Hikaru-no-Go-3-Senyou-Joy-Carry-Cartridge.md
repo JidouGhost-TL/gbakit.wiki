@@ -35,7 +35,7 @@
 | `0x000000C0` | 1,660 B (1.6 KiB) | `6.034` bits/B | 0 |
 | `0x0000075C` | 1,400 B (1.4 KiB) | `5.488` bits/B | 0 |
 
-- **Download Asset Map:** [`GHTJ-r0-f7e8e9811cec8d58.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/GHTJ-r0-f7e8e9811cec8d58.asset-map.json.gz) (822 B)
+- **Download Asset Map:** [`GHTJ-r0-f7e8e9811cec8d58.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/GHTJ-r0-f7e8e9811cec8d58.asset-map.json.gz) (952 B)
 
 ```sh
 gzip -dk GHTJ-r0-f7e8e9811cec8d58.asset-map.json.gz && gbakit map verify rom.gba GHTJ-r0-f7e8e9811cec8d58.asset-map.json

@@ -59,7 +59,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x000E1338` | 392,648 B (383.4 KiB) | `7.275` bits/B | 0 |
 | `0x003DD710` | 300,588 B (293.5 KiB) | `7.303` bits/B | 0 |
 
-- **Download Asset Map:** [`ATHE-r0-2b499d56f17ffe89.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ATHE-r0-2b499d56f17ffe89.asset-map.json.gz) (102,138 B (99.7 KiB))
+- **Download Asset Map:** [`ATHE-r0-2b499d56f17ffe89.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ATHE-r0-2b499d56f17ffe89.asset-map.json.gz) (109,306 B (106.7 KiB))
 
 ```sh
 gzip -dk ATHE-r0-2b499d56f17ffe89.asset-map.json.gz && gbakit map verify rom.gba ATHE-r0-2b499d56f17ffe89.asset-map.json

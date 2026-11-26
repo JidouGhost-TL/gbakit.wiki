@@ -30,27 +30,27 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 684,272 B (668.2 KiB) (8.16%) | 258 |
+| **Identified** | 753,014 B (735.4 KiB) (8.98%) | 2,181 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 1,858,360 B (1.77 MiB) (22.15%) | 1 |
-| **Unknown** | 5,845,976 B (5.58 MiB) (69.69%) | 247 |
-| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 506 |
-| **Coverage %** | **30.31%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 279 / 506 (55.14%) | — |
+| **Unknown** | 5,777,234 B (5.51 MiB) (68.87%) | 788 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,970 |
+| **Coverage %** | **31.13%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 296 / 2,970 (9.97%) | — |
 
-- **Top Identified Formats:** `rom.multiboot` (5 · 645,776 B (630.6 KiB)) · `gfx.gba-palette` (252 · 38,304 B (37.4 KiB)) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `studio.plt-engine` (1,911 · 706,010 B (689.5 KiB)) · `gfx.gba-palette` (268 · 38,816 B (37.9 KiB)) · `rom.multiboot` (1 · 7,996 B (7.8 KiB)) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
 | Offset | Size | Shannon Entropy | Code Refs |
 | --- | ---: | ---: | ---: |
-| `0x004F0108` | 997,628 B (974.2 KiB) | `6.861` bits/B | 0 |
-| `0x00210960` | 652,716 B (637.4 KiB) | `4.136` bits/B | 0 |
-| `0x001359D8` | 560,156 B (547.0 KiB) | `5.685` bits/B | 0 |
-| `0x0038AD04` | 357,820 B (349.4 KiB) | `3.974` bits/B | 0 |
-| `0x002AFF2C` | 327,892 B (320.2 KiB) | `4.599` bits/B | 0 |
+| `0x00116100` | 501,896 B (490.1 KiB) | `6.159` bits/B | 0 |
+| `0x0038AD04` | 357,028 B (348.7 KiB) | `3.971` bits/B | 0 |
+| `0x002C4348` | 244,920 B (239.2 KiB) | `4.808` bits/B | 0 |
+| `0x00356174` | 215,440 B (210.4 KiB) | `4.612` bits/B | 0 |
+| `0x003E2412` | 132,970 B (129.9 KiB) | `3.526` bits/B | 0 |
 
-- **Download Asset Map:** [`ABRE-r0-5d9a18f14392d823.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ABRE-r0-5d9a18f14392d823.asset-map.json.gz) (30,876 B (30.2 KiB))
+- **Download Asset Map:** [`ABRE-r0-5d9a18f14392d823.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ABRE-r0-5d9a18f14392d823.asset-map.json.gz) (138,970 B (135.7 KiB))
 
 ```sh
 gzip -dk ABRE-r0-5d9a18f14392d823.asset-map.json.gz && gbakit map verify rom.gba ABRE-r0-5d9a18f14392d823.asset-map.json

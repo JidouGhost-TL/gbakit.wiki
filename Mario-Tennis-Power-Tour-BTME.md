@@ -38,7 +38,7 @@
 | `0x00D8F140` | 613,844 B (599.5 KiB) | `7.897` bits/B | 0 |
 | `0x00F41628` | 461,160 B (450.4 KiB) | `7.668` bits/B | 0 |
 
-- **Download Asset Map:** [`BTME-r0-bffa41f7ca1bd0c2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BTME-r0-bffa41f7ca1bd0c2.asset-map.json.gz) (132,168 B (129.1 KiB))
+- **Download Asset Map:** [`BTME-r0-bffa41f7ca1bd0c2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BTME-r0-bffa41f7ca1bd0c2.asset-map.json.gz) (141,130 B (137.8 KiB))
 
 ```sh
 gzip -dk BTME-r0-bffa41f7ca1bd0c2.asset-map.json.gz && gbakit map verify rom.gba BTME-r0-bffa41f7ca1bd0c2.asset-map.json

@@ -59,7 +59,7 @@ gbakit cheat verify BT8E
 | `0x00036CAC` | 78,372 B (76.5 KiB) | `6.626` bits/B | 0 |
 | `0x002333C8` | 53,312 B (52.1 KiB) | `3.954` bits/B | 0 |
 
-- **Download Asset Map:** [`BT8E-r0-05267b1bdce75047.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BT8E-r0-05267b1bdce75047.asset-map.json.gz) (334,825 B (327.0 KiB))
+- **Download Asset Map:** [`BT8E-r0-05267b1bdce75047.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BT8E-r0-05267b1bdce75047.asset-map.json.gz) (358,132 B (349.7 KiB))
 
 ```sh
 gzip -dk BT8E-r0-05267b1bdce75047.asset-map.json.gz && gbakit map verify rom.gba BT8E-r0-05267b1bdce75047.asset-map.json

@@ -40,7 +40,7 @@
 | `0x00672220` | 191,980 B (187.5 KiB) | `7.135` bits/B | 0 |
 | `0x006EA870` | 143,760 B (140.4 KiB) | `6.936` bits/B | 0 |
 
-- **Download Asset Map:** [`AGMJ-r0-c2453e16a0e610f0.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AGMJ-r0-c2453e16a0e610f0.asset-map.json.gz) (259,604 B (253.5 KiB))
+- **Download Asset Map:** [`AGMJ-r0-c2453e16a0e610f0.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AGMJ-r0-c2453e16a0e610f0.asset-map.json.gz) (280,286 B (273.7 KiB))
 
 ```sh
 gzip -dk AGMJ-r0-c2453e16a0e610f0.asset-map.json.gz && gbakit map verify rom.gba AGMJ-r0-c2453e16a0e610f0.asset-map.json

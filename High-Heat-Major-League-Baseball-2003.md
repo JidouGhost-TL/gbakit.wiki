@@ -41,7 +41,7 @@
 | `0x00318694` | 288,988 B (282.2 KiB) | `3.843` bits/B | 0 |
 | `0x0011F590` | 231,984 B (226.5 KiB) | `7.964` bits/B | 0 |
 
-- **Download Asset Map:** [`AHHE-r0-bfaaefa6369572b3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AHHE-r0-bfaaefa6369572b3.asset-map.json.gz) (51,240 B (50.0 KiB))
+- **Download Asset Map:** [`AHHE-r0-bfaaefa6369572b3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AHHE-r0-bfaaefa6369572b3.asset-map.json.gz) (54,828 B (53.5 KiB))
 
 ```sh
 gzip -dk AHHE-r0-bfaaefa6369572b3.asset-map.json.gz && gbakit map verify rom.gba AHHE-r0-bfaaefa6369572b3.asset-map.json

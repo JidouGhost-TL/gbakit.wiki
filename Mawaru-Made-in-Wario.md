@@ -38,7 +38,7 @@
 | `0x002C3C90` | 410,728 B (401.1 KiB) | `7.465` bits/B | 0 |
 | `0x005C7F70` | 271,032 B (264.7 KiB) | `7.494` bits/B | 0 |
 
-- **Download Asset Map:** [`RZWE-r0-ee1f05e0dde1ca1c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/RZWE-r0-ee1f05e0dde1ca1c.asset-map.json.gz) (188,815 B (184.4 KiB))
+- **Download Asset Map:** [`RZWE-r0-ee1f05e0dde1ca1c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/RZWE-r0-ee1f05e0dde1ca1c.asset-map.json.gz) (206,698 B (201.9 KiB))
 
 ```sh
 gzip -dk RZWE-r0-ee1f05e0dde1ca1c.asset-map.json.gz && gbakit map verify rom.gba RZWE-r0-ee1f05e0dde1ca1c.asset-map.json

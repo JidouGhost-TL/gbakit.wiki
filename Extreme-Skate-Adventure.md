@@ -40,7 +40,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x0027011C` | 177,640 B (173.5 KiB) | `6.908` bits/B | 0 |
 | `0x003B532C` | 173,792 B (169.7 KiB) | `4.614` bits/B | 0 |
 
-- **Download Asset Map:** [`BESE-r1-da101d63777c3fcd.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BESE-r1-da101d63777c3fcd.asset-map.json.gz) (128,061 B (125.1 KiB))
+- **Download Asset Map:** [`BESE-r1-da101d63777c3fcd.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BESE-r1-da101d63777c3fcd.asset-map.json.gz) (137,268 B (134.1 KiB))
 
 ```sh
 gzip -dk BESE-r1-da101d63777c3fcd.asset-map.json.gz && gbakit map verify rom.gba BESE-r1-da101d63777c3fcd.asset-map.json

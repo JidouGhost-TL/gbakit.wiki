@@ -61,7 +61,7 @@ gbakit cheat verify B4WE
 | `0x00323A48` | 157,572 B (153.9 KiB) | `7.039` bits/B | 0 |
 | `0x00639520` | 135,904 B (132.7 KiB) | `5.966` bits/B | 0 |
 
-- **Download Asset Map:** [`B4WE-r0-b04adfca9cae47fc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B4WE-r0-b04adfca9cae47fc.asset-map.json.gz) (241,856 B (236.2 KiB))
+- **Download Asset Map:** [`B4WE-r0-b04adfca9cae47fc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B4WE-r0-b04adfca9cae47fc.asset-map.json.gz) (262,272 B (256.1 KiB))
 
 ```sh
 gzip -dk B4WE-r0-b04adfca9cae47fc.asset-map.json.gz && gbakit map verify rom.gba B4WE-r0-b04adfca9cae47fc.asset-map.json

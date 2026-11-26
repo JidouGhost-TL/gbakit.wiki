@@ -41,7 +41,7 @@
 | `0x00043C68` | 50,468 B (49.3 KiB) | `6.540` bits/B | 0 |
 | `0x00035F60` | 41,188 B (40.2 KiB) | `6.266` bits/B | 0 |
 
-- **Download Asset Map:** [`ACCE-r0-663c9549c4de6c16.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ACCE-r0-663c9549c4de6c16.asset-map.json.gz) (126,617 B (123.6 KiB))
+- **Download Asset Map:** [`ACCE-r0-663c9549c4de6c16.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ACCE-r0-663c9549c4de6c16.asset-map.json.gz) (136,779 B (133.6 KiB))
 
 ```sh
 gzip -dk ACCE-r0-663c9549c4de6c16.asset-map.json.gz && gbakit map verify rom.gba ACCE-r0-663c9549c4de6c16.asset-map.json

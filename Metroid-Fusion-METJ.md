@@ -41,7 +41,7 @@
 | `0x00103420` | 276,480 B (270.0 KiB) | `4.350` bits/B | 0 |
 | `0x000AA80C` | 148,044 B (144.6 KiB) | `6.768` bits/B | 8 |
 
-- **Download Asset Map:** [`METJ-r0-0404cd42585d2e27.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/METJ-r0-0404cd42585d2e27.asset-map.json.gz) (242,814 B (237.1 KiB))
+- **Download Asset Map:** [`METJ-r0-0404cd42585d2e27.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/METJ-r0-0404cd42585d2e27.asset-map.json.gz) (264,209 B (258.0 KiB))
 
 ```sh
 gzip -dk METJ-r0-0404cd42585d2e27.asset-map.json.gz && gbakit map verify rom.gba METJ-r0-0404cd42585d2e27.asset-map.json

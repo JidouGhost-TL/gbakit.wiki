@@ -59,7 +59,7 @@ gbakit cheat verify ATEE
 | `0x0024338C` | 133,196 B (130.1 KiB) | `6.339` bits/B | 8 |
 | `0x000C25E4` | 113,880 B (111.2 KiB) | `2.841` bits/B | 0 |
 
-- **Download Asset Map:** [`ATEE-r0-0186a981dab18657.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ATEE-r0-0186a981dab18657.asset-map.json.gz) (39,513 B (38.6 KiB))
+- **Download Asset Map:** [`ATEE-r0-0186a981dab18657.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ATEE-r0-0186a981dab18657.asset-map.json.gz) (43,611 B (42.6 KiB))
 
 ```sh
 gzip -dk ATEE-r0-0186a981dab18657.asset-map.json.gz && gbakit map verify rom.gba ATEE-r0-0186a981dab18657.asset-map.json

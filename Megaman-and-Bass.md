@@ -59,7 +59,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x004487C8` | 342,152 B (334.1 KiB) | `6.853` bits/B | 0 |
 | `0x003BBB24` | 284,188 B (277.5 KiB) | `7.214` bits/B | 0 |
 
-- **Download Asset Map:** [`A6ME-r0-bac48ba865906942.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A6ME-r0-bac48ba865906942.asset-map.json.gz) (97,571 B (95.3 KiB))
+- **Download Asset Map:** [`A6ME-r0-bac48ba865906942.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A6ME-r0-bac48ba865906942.asset-map.json.gz) (103,573 B (101.1 KiB))
 
 ```sh
 gzip -dk A6ME-r0-bac48ba865906942.asset-map.json.gz && gbakit map verify rom.gba A6ME-r0-bac48ba865906942.asset-map.json

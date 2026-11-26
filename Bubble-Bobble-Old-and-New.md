@@ -41,7 +41,7 @@
 | `0x00033AC0` | 129,824 B (126.8 KiB) | `1.919` bits/B | 0 |
 | `0x0035C1B8` | 127,636 B (124.6 KiB) | `0.039` bits/B | 0 |
 
-- **Download Asset Map:** [`A2BJ-r0-8b06a5ce76fe280c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2BJ-r0-8b06a5ce76fe280c.asset-map.json.gz) (53,127 B (51.9 KiB))
+- **Download Asset Map:** [`A2BJ-r0-8b06a5ce76fe280c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2BJ-r0-8b06a5ce76fe280c.asset-map.json.gz) (57,499 B (56.2 KiB))
 
 ```sh
 gzip -dk A2BJ-r0-8b06a5ce76fe280c.asset-map.json.gz && gbakit map verify rom.gba A2BJ-r0-8b06a5ce76fe280c.asset-map.json

@@ -59,7 +59,7 @@ gbakit cheat verify BY7E
 | `0x00886918` | 368,104 B (359.5 KiB) | `7.569` bits/B | 0 |
 | `0x006D0AD8` | 338,992 B (331.0 KiB) | `7.525` bits/B | 0 |
 
-- **Download Asset Map:** [`BY7E-r0-321ac103afa7c647.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BY7E-r0-321ac103afa7c647.asset-map.json.gz) (310,548 B (303.3 KiB))
+- **Download Asset Map:** [`BY7E-r0-321ac103afa7c647.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BY7E-r0-321ac103afa7c647.asset-map.json.gz) (329,976 B (322.2 KiB))
 
 ```sh
 gzip -dk BY7E-r0-321ac103afa7c647.asset-map.json.gz && gbakit map verify rom.gba BY7E-r0-321ac103afa7c647.asset-map.json

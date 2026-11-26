@@ -12,27 +12,27 @@
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 106,624 B (104.1 KiB) (1.27%) | 1,107 |
+| **Identified** | 106,850 B (104.3 KiB) (1.27%) | 1,108 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 932,156 B (910.3 KiB) (11.11%) | 1 |
-| **Unknown** | 7,349,828 B (7.01 MiB) (87.62%) | 1,006 |
-| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,114 |
-| **Coverage %** | **12.38%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 1,158 / 2,114 (54.78%) | — |
+| **Unknown** | 7,349,602 B (7.01 MiB) (87.61%) | 1,007 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,116 |
+| **Coverage %** | **12.39%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,158 / 2,116 (54.73%) | — |
 
-- **Top Identified Formats:** `gfx.gba-palette` (1,106 · 106,432 B (103.9 KiB)) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `gfx.gba-palette` (1,106 · 106,432 B (103.9 KiB)) · `studio.is-asc03` (1 · 226 B) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
 | Offset | Size | Shannon Entropy | Code Refs |
 | --- | ---: | ---: | ---: |
-| `0x001DCAD0` | 5,503,988 B (5.25 MiB) | `6.844` bits/B | 2 |
+| `0x0025DB92` | 4,975,410 B (4.74 MiB) | `6.825` bits/B | 0 |
+| `0x001DCAD0` | 528,352 B (516.0 KiB) | `5.823` bits/B | 2 |
 | `0x00085220` | 312,788 B (305.5 KiB) | `6.484` bits/B | 0 |
 | `0x00125D10` | 244,736 B (239.0 KiB) | `6.558` bits/B | 0 |
 | `0x00050724` | 103,752 B (101.3 KiB) | `6.506` bits/B | 0 |
-| `0x00188FA0` | 97,604 B (95.3 KiB) | `5.472` bits/B | 0 |
 
-- **Download Asset Map:** [`B88E-r0-479c3eafa77a16e3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B88E-r0-479c3eafa77a16e3.asset-map.json.gz) (119,148 B (116.4 KiB))
+- **Download Asset Map:** [`B88E-r0-479c3eafa77a16e3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B88E-r0-479c3eafa77a16e3.asset-map.json.gz) (126,881 B (123.9 KiB))
 
 ```sh
 gzip -dk B88E-r0-479c3eafa77a16e3.asset-map.json.gz && gbakit map verify rom.gba B88E-r0-479c3eafa77a16e3.asset-map.json

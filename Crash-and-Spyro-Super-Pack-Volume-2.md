@@ -59,7 +59,7 @@ gbakit cheat verify B52P
 | `0x000479AC` | 34,388 B (33.6 KiB) | `6.620` bits/B | 0 |
 | `0x00027D4C` | 27,964 B (27.3 KiB) | `6.630` bits/B | 1 |
 
-- **Download Asset Map:** [`B52P-r0-12a513e4098c816a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B52P-r0-12a513e4098c816a.asset-map.json.gz) (9,493 B (9.3 KiB))
+- **Download Asset Map:** [`B52P-r0-12a513e4098c816a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B52P-r0-12a513e4098c816a.asset-map.json.gz) (10,492 B (10.2 KiB))
 
 ```sh
 gzip -dk B52P-r0-12a513e4098c816a.asset-map.json.gz && gbakit map verify rom.gba B52P-r0-12a513e4098c816a.asset-map.json

@@ -59,7 +59,7 @@ gbakit cheat verify ACEE
 | `0x0026EF2C` | 295,624 B (288.7 KiB) | `6.934` bits/B | 7 |
 | `0x0043CB10` | 246,784 B (241.0 KiB) | `4.277` bits/B | 0 |
 
-- **Download Asset Map:** [`ACQE-r0-6be639d1db218ca2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ACQE-r0-6be639d1db218ca2.asset-map.json.gz) (114,387 B (111.7 KiB))
+- **Download Asset Map:** [`ACQE-r0-6be639d1db218ca2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ACQE-r0-6be639d1db218ca2.asset-map.json.gz) (122,588 B (119.7 KiB))
 
 ```sh
 gzip -dk ACQE-r0-6be639d1db218ca2.asset-map.json.gz && gbakit map verify rom.gba ACQE-r0-6be639d1db218ca2.asset-map.json

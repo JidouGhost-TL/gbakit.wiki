@@ -54,7 +54,7 @@ Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching**
 | `0x001685D4` | 141,128 B (137.8 KiB) | `6.683` bits/B | 0 |
 | `0x00213D48` | 123,552 B (120.7 KiB) | `7.050` bits/B | 0 |
 
-- **Download Asset Map:** [`AWRE-r1-4dd4bd22441f29b2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AWRE-r1-4dd4bd22441f29b2.asset-map.json.gz) (229,274 B (223.9 KiB))
+- **Download Asset Map:** [`AWRE-r1-4dd4bd22441f29b2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AWRE-r1-4dd4bd22441f29b2.asset-map.json.gz) (250,548 B (244.7 KiB))
 
 ```sh
 gzip -dk AWRE-r1-4dd4bd22441f29b2.asset-map.json.gz && gbakit map verify rom.gba AWRE-r1-4dd4bd22441f29b2.asset-map.json

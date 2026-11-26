@@ -59,7 +59,7 @@ gbakit cheat verify BITJ
 | `0x006C1360` | 197,292 B (192.7 KiB) | `7.043` bits/B | 0 |
 | `0x0022C634` | 195,744 B (191.2 KiB) | `3.810` bits/B | 0 |
 
-- **Download Asset Map:** [`BITJ-r0-8f2fbdaa5dbad71f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BITJ-r0-8f2fbdaa5dbad71f.asset-map.json.gz) (166,431 B (162.5 KiB))
+- **Download Asset Map:** [`BITJ-r0-8f2fbdaa5dbad71f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BITJ-r0-8f2fbdaa5dbad71f.asset-map.json.gz) (176,185 B (172.1 KiB))
 
 ```sh
 gzip -dk BITJ-r0-8f2fbdaa5dbad71f.asset-map.json.gz && gbakit map verify rom.gba BITJ-r0-8f2fbdaa5dbad71f.asset-map.json

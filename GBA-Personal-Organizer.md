@@ -36,7 +36,7 @@
 | `0x00025174` | 11,488 B (11.2 KiB) | `3.863` bits/B | 0 |
 | `0x0004609C` | 10,736 B (10.5 KiB) | `6.183` bits/B | 0 |
 
-- **Download Asset Map:** [`PDA1-r0-93f58bb9bf0f74d9.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/PDA1-r0-93f58bb9bf0f74d9.asset-map.json.gz) (18,584 B (18.1 KiB))
+- **Download Asset Map:** [`PDA1-r0-93f58bb9bf0f74d9.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/PDA1-r0-93f58bb9bf0f74d9.asset-map.json.gz) (20,587 B (20.1 KiB))
 
 ```sh
 gzip -dk PDA1-r0-93f58bb9bf0f74d9.asset-map.json.gz && gbakit map verify rom.gba PDA1-r0-93f58bb9bf0f74d9.asset-map.json

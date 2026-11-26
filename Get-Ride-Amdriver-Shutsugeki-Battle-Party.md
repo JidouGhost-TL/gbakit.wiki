@@ -59,7 +59,7 @@ gbakit cheat verify BGPJ
 | `0x0070BD30` | 334,076 B (326.2 KiB) | `7.342` bits/B | 0 |
 | `0x008F253C` | 320,840 B (313.3 KiB) | `6.588` bits/B | 0 |
 
-- **Download Asset Map:** [`BGPJ-r0-c16d7c1b85f2f309.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BGPJ-r0-c16d7c1b85f2f309.asset-map.json.gz) (164,129 B (160.3 KiB))
+- **Download Asset Map:** [`BGPJ-r0-c16d7c1b85f2f309.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BGPJ-r0-c16d7c1b85f2f309.asset-map.json.gz) (176,655 B (172.5 KiB))
 
 ```sh
 gzip -dk BGPJ-r0-c16d7c1b85f2f309.asset-map.json.gz && gbakit map verify rom.gba BGPJ-r0-c16d7c1b85f2f309.asset-map.json

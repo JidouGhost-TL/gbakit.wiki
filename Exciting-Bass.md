@@ -38,7 +38,7 @@
 | `0x00141B34` | 195,812 B (191.2 KiB) | `7.452` bits/B | 0 |
 | `0x0002AEA8` | 151,900 B (148.3 KiB) | `6.006` bits/B | 0 |
 
-- **Download Asset Map:** [`AMGE-r0-a4eba4cb9d757029.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMGE-r0-a4eba4cb9d757029.asset-map.json.gz) (49,098 B (47.9 KiB))
+- **Download Asset Map:** [`AMGE-r0-a4eba4cb9d757029.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMGE-r0-a4eba4cb9d757029.asset-map.json.gz) (52,807 B (51.6 KiB))
 
 ```sh
 gzip -dk AMGE-r0-a4eba4cb9d757029.asset-map.json.gz && gbakit map verify rom.gba AMGE-r0-a4eba4cb9d757029.asset-map.json

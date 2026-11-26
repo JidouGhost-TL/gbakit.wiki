@@ -51,7 +51,7 @@ gbakit cheat verify AZIE
 | `0x005DDB00` | 599,296 B (585.2 KiB) | `7.818` bits/B | 0 |
 | `0x003E02A8` | 538,016 B (525.4 KiB) | `7.920` bits/B | 0 |
 
-- **Download Asset Map:** [`AZUE-r0-9b2170fc6b440a7c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AZUE-r0-9b2170fc6b440a7c.asset-map.json.gz) (94,281 B (92.1 KiB))
+- **Download Asset Map:** [`AZUE-r0-9b2170fc6b440a7c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AZUE-r0-9b2170fc6b440a7c.asset-map.json.gz) (101,431 B (99.1 KiB))
 
 ```sh
 gzip -dk AZUE-r0-9b2170fc6b440a7c.asset-map.json.gz && gbakit map verify rom.gba AZUE-r0-9b2170fc6b440a7c.asset-map.json

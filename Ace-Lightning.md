@@ -48,7 +48,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x00112ADC` | 165,156 B (161.3 KiB) | `4.914` bits/B | 0 |
 | `0x001F3B20` | 125,152 B (122.2 KiB) | `7.054` bits/B | 0 |
 
-- **Download Asset Map:** [`ALXP-r0-ed65e2d655c61691.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ALXP-r0-ed65e2d655c61691.asset-map.json.gz) (32,503 B (31.7 KiB))
+- **Download Asset Map:** [`ALXP-r0-ed65e2d655c61691.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ALXP-r0-ed65e2d655c61691.asset-map.json.gz) (34,647 B (33.8 KiB))
 
 ```sh
 gzip -dk ALXP-r0-ed65e2d655c61691.asset-map.json.gz && gbakit map verify rom.gba ALXP-r0-ed65e2d655c61691.asset-map.json

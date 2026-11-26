@@ -61,7 +61,7 @@ gbakit cheat verify BFDJ
 | `0x001F090C` | 157,660 B (154.0 KiB) | `7.531` bits/B | 0 |
 | `0x00383860` | 138,084 B (134.8 KiB) | `5.137` bits/B | 0 |
 
-- **Download Asset Map:** [`BFDJ-r2-d100ab6aeb688b46.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BFDJ-r2-d100ab6aeb688b46.asset-map.json.gz) (165,167 B (161.3 KiB))
+- **Download Asset Map:** [`BFDJ-r2-d100ab6aeb688b46.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BFDJ-r2-d100ab6aeb688b46.asset-map.json.gz) (179,039 B (174.8 KiB))
 
 ```sh
 gzip -dk BFDJ-r2-d100ab6aeb688b46.asset-map.json.gz && gbakit map verify rom.gba BFDJ-r2-d100ab6aeb688b46.asset-map.json

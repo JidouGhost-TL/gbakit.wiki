@@ -55,7 +55,7 @@ gbakit cheat verify B2VE
 | `0x00335DC8` | 229,376 B (224.0 KiB) | `5.558` bits/B | 1 |
 | `0x0009357C` | 183,680 B (179.4 KiB) | `4.566` bits/B | 0 |
 
-- **Download Asset Map:** [`B2VE-r0-9ecbd9309c159671.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B2VE-r0-9ecbd9309c159671.asset-map.json.gz) (53,694 B (52.4 KiB))
+- **Download Asset Map:** [`B2VE-r0-9ecbd9309c159671.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B2VE-r0-9ecbd9309c159671.asset-map.json.gz) (58,016 B (56.7 KiB))
 
 ```sh
 gzip -dk B2VE-r0-9ecbd9309c159671.asset-map.json.gz && gbakit map verify rom.gba B2VE-r0-9ecbd9309c159671.asset-map.json

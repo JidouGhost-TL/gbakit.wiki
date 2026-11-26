@@ -41,7 +41,7 @@
 | `0x0038985C` | 272,836 B (266.4 KiB) | `6.469` bits/B | 0 |
 | `0x002FE200` | 270,060 B (263.7 KiB) | `6.352` bits/B | 0 |
 
-- **Download Asset Map:** [`BDEE-r0-fac1c69f9ca26615.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BDEE-r0-fac1c69f9ca26615.asset-map.json.gz) (15,969 B (15.6 KiB))
+- **Download Asset Map:** [`BDEE-r0-fac1c69f9ca26615.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BDEE-r0-fac1c69f9ca26615.asset-map.json.gz) (17,485 B (17.1 KiB))
 
 ```sh
 gzip -dk BDEE-r0-fac1c69f9ca26615.asset-map.json.gz && gbakit map verify rom.gba BDEE-r0-fac1c69f9ca26615.asset-map.json

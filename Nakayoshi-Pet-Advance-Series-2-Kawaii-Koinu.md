@@ -28,15 +28,15 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 194,892 B (190.3 KiB) (4.65%) | 265 |
+| **Identified** | 203,354 B (198.6 KiB) (4.85%) | 302 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 227,312 B (222.0 KiB) (5.42%) | 1 |
-| **Unknown** | 3,772,100 B (3.60 MiB) (89.93%) | 261 |
-| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 527 |
-| **Coverage %** | **10.07%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 281 / 527 (53.32%) | — |
+| **Unknown** | 3,763,638 B (3.59 MiB) (89.73%) | 298 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 601 |
+| **Coverage %** | **10.27%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 281 / 601 (46.76%) | — |
 
-- **Top Identified Formats:** `compress.bios-rle` (34 · 154,844 B (151.2 KiB)) · `gfx.gba-palette` (229 · 39,488 B (38.6 KiB)) · `audio.m4a-song-table` (1 · 368 B) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `compress.bios-rle` (34 · 154,844 B (151.2 KiB)) · `gfx.gba-palette` (229 · 39,488 B (38.6 KiB)) · `studio.is-asc03` (37 · 8,462 B (8.3 KiB)) · `audio.m4a-song-table` (1 · 368 B) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
@@ -48,7 +48,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x000D1338` | 131,444 B (128.4 KiB) | `7.119` bits/B | 0 |
 | `0x0004021C` | 131,300 B (128.2 KiB) | `7.345` bits/B | 0 |
 
-- **Download Asset Map:** [`AI7J-r0-f55495208f82a349.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AI7J-r0-f55495208f82a349.asset-map.json.gz) (31,806 B (31.1 KiB))
+- **Download Asset Map:** [`AI7J-r0-f55495208f82a349.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AI7J-r0-f55495208f82a349.asset-map.json.gz) (37,364 B (36.5 KiB))
 
 ```sh
 gzip -dk AI7J-r0-f55495208f82a349.asset-map.json.gz && gbakit map verify rom.gba AI7J-r0-f55495208f82a349.asset-map.json

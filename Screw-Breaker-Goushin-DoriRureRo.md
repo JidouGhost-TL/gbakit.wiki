@@ -38,7 +38,7 @@
 | `0x002D7A44` | 83,292 B (81.3 KiB) | `2.460` bits/B | 0 |
 | `0x00288020` | 66,616 B (65.1 KiB) | `2.382` bits/B | 0 |
 
-- **Download Asset Map:** [`V49E-r0-95b8a2b69103dcbc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/V49E-r0-95b8a2b69103dcbc.asset-map.json.gz) (173,533 B (169.5 KiB))
+- **Download Asset Map:** [`V49E-r0-95b8a2b69103dcbc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/V49E-r0-95b8a2b69103dcbc.asset-map.json.gz) (188,074 B (183.7 KiB))
 
 ```sh
 gzip -dk V49E-r0-95b8a2b69103dcbc.asset-map.json.gz && gbakit map verify rom.gba V49E-r0-95b8a2b69103dcbc.asset-map.json

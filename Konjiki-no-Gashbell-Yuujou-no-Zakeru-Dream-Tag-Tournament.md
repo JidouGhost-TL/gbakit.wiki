@@ -40,7 +40,7 @@
 | `0x00490400` | 393,680 B (384.5 KiB) | `3.446` bits/B | 0 |
 | `0x00D7D588` | 389,596 B (380.5 KiB) | `6.483` bits/B | 0 |
 
-- **Download Asset Map:** [`BUDJ-r0-0162c1e8ad130d2a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BUDJ-r0-0162c1e8ad130d2a.asset-map.json.gz) (191,836 B (187.3 KiB))
+- **Download Asset Map:** [`BUDJ-r0-0162c1e8ad130d2a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BUDJ-r0-0162c1e8ad130d2a.asset-map.json.gz) (206,749 B (201.9 KiB))
 
 ```sh
 gzip -dk BUDJ-r0-0162c1e8ad130d2a.asset-map.json.gz && gbakit map verify rom.gba BUDJ-r0-0162c1e8ad130d2a.asset-map.json

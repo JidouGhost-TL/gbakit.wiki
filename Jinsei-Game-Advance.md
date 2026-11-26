@@ -51,7 +51,7 @@ gbakit cheat verify AZGJ
 | `0x00062140` | 52,908 B (51.7 KiB) | `3.535` bits/B | 0 |
 | `0x0017FC98` | 52,192 B (51.0 KiB) | `4.730` bits/B | 0 |
 
-- **Download Asset Map:** [`AZGJ-r0-8b27ff7d24b71a02.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AZGJ-r0-8b27ff7d24b71a02.asset-map.json.gz) (361,340 B (352.9 KiB))
+- **Download Asset Map:** [`AZGJ-r0-8b27ff7d24b71a02.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AZGJ-r0-8b27ff7d24b71a02.asset-map.json.gz) (385,324 B (376.3 KiB))
 
 ```sh
 gzip -dk AZGJ-r0-8b27ff7d24b71a02.asset-map.json.gz && gbakit map verify rom.gba AZGJ-r0-8b27ff7d24b71a02.asset-map.json

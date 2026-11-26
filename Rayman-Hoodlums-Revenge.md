@@ -48,7 +48,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x004F16E4` | 219,336 B (214.2 KiB) | `7.313` bits/B | 0 |
 | `0x0045019C` | 198,268 B (193.6 KiB) | `7.904` bits/B | 1 |
 
-- **Download Asset Map:** [`BRYE-r0-fe9184c36995ae11.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BRYE-r0-fe9184c36995ae11.asset-map.json.gz) (137,845 B (134.6 KiB))
+- **Download Asset Map:** [`BRYE-r0-fe9184c36995ae11.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BRYE-r0-fe9184c36995ae11.asset-map.json.gz) (147,662 B (144.2 KiB))
 
 ```sh
 gzip -dk BRYE-r0-fe9184c36995ae11.asset-map.json.gz && gbakit map verify rom.gba BRYE-r0-fe9184c36995ae11.asset-map.json

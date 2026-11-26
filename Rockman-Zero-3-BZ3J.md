@@ -34,7 +34,7 @@
 | `0x000E6AD4` | 35,272 B (34.4 KiB) | `6.638` bits/B | 0 |
 | `0x000F7264` | 29,672 B (29.0 KiB) | `6.767` bits/B | 0 |
 
-- **Download Asset Map:** [`BZ3E-r0-067f420fbd4aabc1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BZ3E-r0-067f420fbd4aabc1.asset-map.json.gz) (36,509 B (35.7 KiB))
+- **Download Asset Map:** [`BZ3E-r0-067f420fbd4aabc1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BZ3E-r0-067f420fbd4aabc1.asset-map.json.gz) (39,138 B (38.2 KiB))
 
 ```sh
 gzip -dk BZ3E-r0-067f420fbd4aabc1.asset-map.json.gz && gbakit map verify rom.gba BZ3E-r0-067f420fbd4aabc1.asset-map.json

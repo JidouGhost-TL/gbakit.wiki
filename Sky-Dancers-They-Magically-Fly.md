@@ -59,7 +59,7 @@ gbakit cheat verify B4DE
 | `0x000A7F00` | 138,552 B (135.3 KiB) | `4.906` bits/B | 0 |
 | `0x002CBA44` | 106,744 B (104.2 KiB) | `6.401` bits/B | 0 |
 
-- **Download Asset Map:** [`B4DE-r0-1c3991741b04750e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B4DE-r0-1c3991741b04750e.asset-map.json.gz) (29,394 B (28.7 KiB))
+- **Download Asset Map:** [`B4DE-r0-1c3991741b04750e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B4DE-r0-1c3991741b04750e.asset-map.json.gz) (32,412 B (31.7 KiB))
 
 ```sh
 gzip -dk B4DE-r0-1c3991741b04750e.asset-map.json.gz && gbakit map verify rom.gba B4DE-r0-1c3991741b04750e.asset-map.json

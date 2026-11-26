@@ -48,7 +48,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x00046F80` | 45,208 B (44.1 KiB) | `6.582` bits/B | 0 |
 | `0x00007D20` | 44,296 B (43.3 KiB) | `6.617` bits/B | 0 |
 
-- **Download Asset Map:** [`B4OE-r0-d906e0765118135c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B4OE-r0-d906e0765118135c.asset-map.json.gz) (117,416 B (114.7 KiB))
+- **Download Asset Map:** [`B4OE-r0-d906e0765118135c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B4OE-r0-d906e0765118135c.asset-map.json.gz) (124,518 B (121.6 KiB))
 
 ```sh
 gzip -dk B4OE-r0-d906e0765118135c.asset-map.json.gz && gbakit map verify rom.gba B4OE-r0-d906e0765118135c.asset-map.json

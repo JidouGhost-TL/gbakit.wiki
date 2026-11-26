@@ -59,7 +59,7 @@ gbakit cheat verify BW5E
 | `0x006B3DA0` | 478,496 B (467.3 KiB) | `2.463` bits/B | 0 |
 | `0x0091E73C` | 413,940 B (404.2 KiB) | `2.792` bits/B | 0 |
 
-- **Download Asset Map:** [`BW5E-r0-ec51663053a8b8df.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BW5E-r0-ec51663053a8b8df.asset-map.json.gz) (192,901 B (188.4 KiB))
+- **Download Asset Map:** [`BW5E-r0-ec51663053a8b8df.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BW5E-r0-ec51663053a8b8df.asset-map.json.gz) (211,359 B (206.4 KiB))
 
 ```sh
 gzip -dk BW5E-r0-ec51663053a8b8df.asset-map.json.gz && gbakit map verify rom.gba BW5E-r0-ec51663053a8b8df.asset-map.json

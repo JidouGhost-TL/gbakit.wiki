@@ -55,7 +55,7 @@ gbakit cheat verify ADEJ
 | `0x000B1338` | 73,736 B (72.0 KiB) | `6.594` bits/B | 0 |
 | `0x00040624` | 64,476 B (63.0 KiB) | `6.659` bits/B | 0 |
 
-- **Download Asset Map:** [`ADEJ-r0-9b3935d8729fe469.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ADEJ-r0-9b3935d8729fe469.asset-map.json.gz) (96,824 B (94.6 KiB))
+- **Download Asset Map:** [`ADEJ-r0-9b3935d8729fe469.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ADEJ-r0-9b3935d8729fe469.asset-map.json.gz) (103,301 B (100.9 KiB))
 
 ```sh
 gzip -dk ADEJ-r0-9b3935d8729fe469.asset-map.json.gz && gbakit map verify rom.gba ADEJ-r0-9b3935d8729fe469.asset-map.json

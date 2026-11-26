@@ -55,7 +55,7 @@ gbakit cheat verify ACHE
 | `0x001A7844` | 155,240 B (151.6 KiB) | `7.057` bits/B | 8 |
 | `0x00300108` | 139,308 B (136.0 KiB) | `7.626` bits/B | 0 |
 
-- **Download Asset Map:** [`ACHE-r0-85e0a40de22783ba.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ACHE-r0-85e0a40de22783ba.asset-map.json.gz) (232,267 B (226.8 KiB))
+- **Download Asset Map:** [`ACHE-r0-85e0a40de22783ba.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ACHE-r0-85e0a40de22783ba.asset-map.json.gz) (255,383 B (249.4 KiB))
 
 ```sh
 gzip -dk ACHE-r0-85e0a40de22783ba.asset-map.json.gz && gbakit map verify rom.gba ACHE-r0-85e0a40de22783ba.asset-map.json

@@ -38,7 +38,7 @@
 | `0x00395588` | 371,972 B (363.3 KiB) | `6.740` bits/B | 0 |
 | `0x00250E30` | 368,832 B (360.2 KiB) | `7.388` bits/B | 0 |
 
-- **Download Asset Map:** [`U3IE-r0-aad4eaf0b3ab9f80.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/U3IE-r0-aad4eaf0b3ab9f80.asset-map.json.gz) (76,595 B (74.8 KiB))
+- **Download Asset Map:** [`U3IE-r0-aad4eaf0b3ab9f80.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/U3IE-r0-aad4eaf0b3ab9f80.asset-map.json.gz) (83,047 B (81.1 KiB))
 
 ```sh
 gzip -dk U3IE-r0-aad4eaf0b3ab9f80.asset-map.json.gz && gbakit map verify rom.gba U3IE-r0-aad4eaf0b3ab9f80.asset-map.json

@@ -39,27 +39,27 @@ gbakit cheat verify BPSJ
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 19,016 B (18.6 KiB) (0.45%) | 90 |
+| **Identified** | 151,194 B (147.7 KiB) (3.60%) | 562 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 430,136 B (420.1 KiB) (10.26%) | 1 |
-| **Unknown** | 3,745,152 B (3.57 MiB) (89.29%) | 85 |
-| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 176 |
-| **Coverage %** | **10.71%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 94 / 176 (53.41%) | — |
+| **Unknown** | 3,612,974 B (3.45 MiB) (86.14%) | 474 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 1,037 |
+| **Coverage %** | **13.86%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 89 / 1,037 (8.58%) | — |
 
-- **Top Identified Formats:** `gfx.gba-palette` (87 · 11,904 B (11.6 KiB)) · `rom.multiboot` (1 · 6,208 B (6.1 KiB)) · `audio.m4a-song-table` (1 · 712 B) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `studio.plt-engine` (477 · 132,338 B (129.2 KiB)) · `gfx.gba-palette` (82 · 11,744 B (11.5 KiB)) · `rom.multiboot` (1 · 6,208 B (6.1 KiB)) · `audio.m4a-song-table` (1 · 712 B) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
 | Offset | Size | Shannon Entropy | Code Refs |
 | --- | ---: | ---: | ---: |
 | `0x00030C7C` | 414,400 B (404.7 KiB) | `6.575` bits/B | 0 |
-| `0x002A310C` | 399,136 B (389.8 KiB) | `4.300` bits/B | 0 |
-| `0x0033EF84` | 360,516 B (352.1 KiB) | `6.979` bits/B | 0 |
 | `0x000F254C` | 324,292 B (316.7 KiB) | `7.627` bits/B | 0 |
-| `0x0030484C` | 239,384 B (233.8 KiB) | `5.489` bits/B | 0 |
+| `0x00141830` | 105,252 B (102.8 KiB) | `7.632` bits/B | 0 |
+| `0x000149E4` | 69,412 B (67.8 KiB) | `6.510` bits/B | 0 |
+| `0x000D1210` | 63,348 B (61.9 KiB) | `3.363` bits/B | 0 |
 
-- **Download Asset Map:** [`BPSJ-r0-9a677452e232f7e8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BPSJ-r0-9a677452e232f7e8.asset-map.json.gz) (11,387 B (11.1 KiB))
+- **Download Asset Map:** [`BPSJ-r0-9a677452e232f7e8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BPSJ-r0-9a677452e232f7e8.asset-map.json.gz) (48,176 B (47.0 KiB))
 
 ```sh
 gzip -dk BPSJ-r0-9a677452e232f7e8.asset-map.json.gz && gbakit map verify rom.gba BPSJ-r0-9a677452e232f7e8.asset-map.json

@@ -36,7 +36,7 @@
 | `0x0057DAB8` | 330,084 B (322.3 KiB) | `7.552` bits/B | 0 |
 | `0x00163A34` | 245,424 B (239.7 KiB) | `5.165` bits/B | 0 |
 
-- **Download Asset Map:** [`AXPE-r2-02ca41513580a8b7.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AXPE-r2-02ca41513580a8b7.asset-map.json.gz) (226,428 B (221.1 KiB))
+- **Download Asset Map:** [`AXPE-r2-02ca41513580a8b7.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AXPE-r2-02ca41513580a8b7.asset-map.json.gz) (244,412 B (238.7 KiB))
 
 ```sh
 gzip -dk AXPE-r2-02ca41513580a8b7.asset-map.json.gz && gbakit map verify rom.gba AXPE-r2-02ca41513580a8b7.asset-map.json

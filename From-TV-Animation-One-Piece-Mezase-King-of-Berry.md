@@ -47,7 +47,7 @@ gbakit cheat verify AUSJ
 | `0x0074CCA8` | 116,728 B (114.0 KiB) | `6.176` bits/B | 0 |
 | `0x00730B74` | 71,296 B (69.6 KiB) | `6.782` bits/B | 8 |
 
-- **Download Asset Map:** [`AUSJ-r0-a26fb2c5622fb567.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AUSJ-r0-a26fb2c5622fb567.asset-map.json.gz) (331,211 B (323.4 KiB))
+- **Download Asset Map:** [`AUSJ-r0-a26fb2c5622fb567.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AUSJ-r0-a26fb2c5622fb567.asset-map.json.gz) (366,758 B (358.2 KiB))
 
 ```sh
 gzip -dk AUSJ-r0-a26fb2c5622fb567.asset-map.json.gz && gbakit map verify rom.gba AUSJ-r0-a26fb2c5622fb567.asset-map.json

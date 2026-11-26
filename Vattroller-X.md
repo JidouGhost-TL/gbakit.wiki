@@ -47,7 +47,7 @@ gbakit cheat verify BRXJ
 | `0x00027890` | 35,180 B (34.4 KiB) | `6.528` bits/B | 0 |
 | `0x000379F0` | 31,476 B (30.7 KiB) | `6.538` bits/B | 4 |
 
-- **Download Asset Map:** [`BRXJ-r0-f70d8207bee9d0b0.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BRXJ-r0-f70d8207bee9d0b0.asset-map.json.gz) (13,583 B (13.3 KiB))
+- **Download Asset Map:** [`BRXJ-r0-f70d8207bee9d0b0.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BRXJ-r0-f70d8207bee9d0b0.asset-map.json.gz) (15,148 B (14.8 KiB))
 
 ```sh
 gzip -dk BRXJ-r0-f70d8207bee9d0b0.asset-map.json.gz && gbakit map verify rom.gba BRXJ-r0-f70d8207bee9d0b0.asset-map.json

@@ -55,7 +55,7 @@ gbakit cheat verify BKOJ
 | `0x0014AF78` | 68,296 B (66.7 KiB) | `6.650` bits/B | 8 |
 | `0x0015BA60` | 59,132 B (57.7 KiB) | `6.824` bits/B | 0 |
 
-- **Download Asset Map:** [`BKOJ-r0-a5f5189acb2e7ea5.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BKOJ-r0-a5f5189acb2e7ea5.asset-map.json.gz) (125,981 B (123.0 KiB))
+- **Download Asset Map:** [`BKOJ-r0-a5f5189acb2e7ea5.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BKOJ-r0-a5f5189acb2e7ea5.asset-map.json.gz) (136,907 B (133.7 KiB))
 
 ```sh
 gzip -dk BKOJ-r0-a5f5189acb2e7ea5.asset-map.json.gz && gbakit map verify rom.gba BKOJ-r0-a5f5189acb2e7ea5.asset-map.json

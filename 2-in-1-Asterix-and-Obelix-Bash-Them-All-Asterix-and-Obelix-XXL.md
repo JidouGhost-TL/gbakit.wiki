@@ -59,7 +59,7 @@ gbakit cheat verify B2AP
 | `0x0029E314` | 137,060 B (133.8 KiB) | `3.563` bits/B | 0 |
 | `0x002487F0` | 120,856 B (118.0 KiB) | `3.704` bits/B | 0 |
 
-- **Download Asset Map:** [`B2AP-r0-c953d372c151d147.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B2AP-r0-c953d372c151d147.asset-map.json.gz) (150,705 B (147.2 KiB))
+- **Download Asset Map:** [`B2AP-r0-c953d372c151d147.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B2AP-r0-c953d372c151d147.asset-map.json.gz) (161,211 B (157.4 KiB))
 
 ```sh
 gzip -dk B2AP-r0-c953d372c151d147.asset-map.json.gz && gbakit map verify rom.gba B2AP-r0-c953d372c151d147.asset-map.json

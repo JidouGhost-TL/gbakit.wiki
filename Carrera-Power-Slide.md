@@ -50,7 +50,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x00242224` | 187,868 B (183.5 KiB) | `5.687` bits/B | 0 |
 | `0x0016D460` | 135,564 B (132.4 KiB) | `5.121` bits/B | 0 |
 
-- **Download Asset Map:** [`AEDP-r0-02fe39fba2efb64f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AEDP-r0-02fe39fba2efb64f.asset-map.json.gz) (24,816 B (24.2 KiB))
+- **Download Asset Map:** [`AEDP-r0-02fe39fba2efb64f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AEDP-r0-02fe39fba2efb64f.asset-map.json.gz) (26,923 B (26.3 KiB))
 
 ```sh
 gzip -dk AEDP-r0-02fe39fba2efb64f.asset-map.json.gz && gbakit map verify rom.gba AEDP-r0-02fe39fba2efb64f.asset-map.json

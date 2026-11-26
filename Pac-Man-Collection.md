@@ -51,7 +51,7 @@ gbakit cheat verify APCE
 | `0x00152778` | 188,432 B (184.0 KiB) | `6.956` bits/B | 0 |
 | `0x0020A9C8` | 120,632 B (117.8 KiB) | `7.555` bits/B | 0 |
 
-- **Download Asset Map:** [`APCE-r0-87eb602a50fc80f2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/APCE-r0-87eb602a50fc80f2.asset-map.json.gz) (49,416 B (48.3 KiB))
+- **Download Asset Map:** [`APCE-r0-87eb602a50fc80f2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/APCE-r0-87eb602a50fc80f2.asset-map.json.gz) (53,520 B (52.3 KiB))
 
 ```sh
 gzip -dk APCE-r0-87eb602a50fc80f2.asset-map.json.gz && gbakit map verify rom.gba APCE-r0-87eb602a50fc80f2.asset-map.json

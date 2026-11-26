@@ -36,7 +36,7 @@
 | `0x000062FC` | 29,488 B (28.8 KiB) | `7.418` bits/B | 0 |
 | `0x00001164` | 6,796 B (6.6 KiB) | `6.070` bits/B | 0 |
 
-- **Download Asset Map:** [`FMBJ-r0-06438689da8fca36.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FMBJ-r0-06438689da8fca36.asset-map.json.gz) (2,555 B (2.5 KiB))
+- **Download Asset Map:** [`FMBJ-r0-06438689da8fca36.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FMBJ-r0-06438689da8fca36.asset-map.json.gz) (2,733 B (2.7 KiB))
 
 ```sh
 gzip -dk FMBJ-r0-06438689da8fca36.asset-map.json.gz && gbakit map verify rom.gba FMBJ-r0-06438689da8fca36.asset-map.json

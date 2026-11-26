@@ -40,7 +40,7 @@
 | `0x00656228` | 187,640 B (183.2 KiB) | `5.893` bits/B | 0 |
 | `0x002C7750` | 102,024 B (99.6 KiB) | `6.414` bits/B | 0 |
 
-- **Download Asset Map:** [`BR5E-r0-572e113eeb53bb29.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BR5E-r0-572e113eeb53bb29.asset-map.json.gz) (283,800 B (277.1 KiB))
+- **Download Asset Map:** [`BR5E-r0-572e113eeb53bb29.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BR5E-r0-572e113eeb53bb29.asset-map.json.gz) (306,615 B (299.4 KiB))
 
 ```sh
 gzip -dk BR5E-r0-572e113eeb53bb29.asset-map.json.gz && gbakit map verify rom.gba BR5E-r0-572e113eeb53bb29.asset-map.json

@@ -41,7 +41,7 @@
 | `0x001D7A0C` | 167,428 B (163.5 KiB) | `7.402` bits/B | 0 |
 | `0x0009051C` | 129,792 B (126.8 KiB) | `7.098` bits/B | 0 |
 
-- **Download Asset Map:** [`ACKE-r0-7c817528d9848c03.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ACKE-r0-7c817528d9848c03.asset-map.json.gz) (113,907 B (111.2 KiB))
+- **Download Asset Map:** [`ACKE-r0-7c817528d9848c03.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ACKE-r0-7c817528d9848c03.asset-map.json.gz) (121,758 B (118.9 KiB))
 
 ```sh
 gzip -dk ACKE-r0-7c817528d9848c03.asset-map.json.gz && gbakit map verify rom.gba ACKE-r0-7c817528d9848c03.asset-map.json

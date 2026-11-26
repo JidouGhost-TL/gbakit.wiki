@@ -42,7 +42,7 @@
 | `0x001B290A` | 251,722 B (245.8 KiB) | `4.297` bits/B | 0 |
 | `0x0057D7B4` | 237,320 B (231.8 KiB) | `4.525` bits/B | 0 |
 
-- **Download Asset Map:** [`ASBJ-r1-6ee314d92d946a47.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ASBJ-r1-6ee314d92d946a47.asset-map.json.gz) (50,216 B (49.0 KiB))
+- **Download Asset Map:** [`ASBJ-r1-6ee314d92d946a47.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ASBJ-r1-6ee314d92d946a47.asset-map.json.gz) (53,489 B (52.2 KiB))
 
 ```sh
 gzip -dk ASBJ-r1-6ee314d92d946a47.asset-map.json.gz && gbakit map verify rom.gba ASBJ-r1-6ee314d92d946a47.asset-map.json

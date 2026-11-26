@@ -47,7 +47,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x001F172C` | 90,324 B (88.2 KiB) | `5.403` bits/B | 0 |
 | `0x00384114` | 83,712 B (81.8 KiB) | `6.014` bits/B | 0 |
 
-- **Download Asset Map:** [`BRAE-r0-2f300e80a3974937.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BRAE-r0-2f300e80a3974937.asset-map.json.gz) (144,918 B (141.5 KiB))
+- **Download Asset Map:** [`BRAE-r0-2f300e80a3974937.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BRAE-r0-2f300e80a3974937.asset-map.json.gz) (153,825 B (150.2 KiB))
 
 ```sh
 gzip -dk BRAE-r0-2f300e80a3974937.asset-map.json.gz && gbakit map verify rom.gba BRAE-r0-2f300e80a3974937.asset-map.json

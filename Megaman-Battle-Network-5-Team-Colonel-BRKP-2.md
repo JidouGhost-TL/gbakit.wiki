@@ -34,7 +34,7 @@
 | `0x006888A8` | 162,084 B (158.3 KiB) | `5.841` bits/B | 0 |
 | `0x00157BFC` | 135,316 B (132.1 KiB) | `6.508` bits/B | 0 |
 
-- **Download Asset Map:** [`BRKE-r0-d4b7aefc3918c9f8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BRKE-r0-d4b7aefc3918c9f8.asset-map.json.gz) (266,138 B (259.9 KiB))
+- **Download Asset Map:** [`BRKE-r0-d4b7aefc3918c9f8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BRKE-r0-d4b7aefc3918c9f8.asset-map.json.gz) (287,189 B (280.5 KiB))
 
 ```sh
 gzip -dk BRKE-r0-d4b7aefc3918c9f8.asset-map.json.gz && gbakit map verify rom.gba BRKE-r0-d4b7aefc3918c9f8.asset-map.json

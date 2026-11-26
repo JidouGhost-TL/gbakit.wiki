@@ -41,7 +41,7 @@
 | `0x000A0F34` | 193,340 B (188.8 KiB) | `7.036` bits/B | 0 |
 | `0x0019809C` | 164,576 B (160.7 KiB) | `7.274` bits/B | 0 |
 
-- **Download Asset Map:** [`AAKE-r0-eaa3e8311569f86a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AAKE-r0-eaa3e8311569f86a.asset-map.json.gz) (27,474 B (26.8 KiB))
+- **Download Asset Map:** [`AAKE-r0-eaa3e8311569f86a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AAKE-r0-eaa3e8311569f86a.asset-map.json.gz) (30,926 B (30.2 KiB))
 
 ```sh
 gzip -dk AAKE-r0-eaa3e8311569f86a.asset-map.json.gz && gbakit map verify rom.gba AAKE-r0-eaa3e8311569f86a.asset-map.json

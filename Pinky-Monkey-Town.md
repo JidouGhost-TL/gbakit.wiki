@@ -51,7 +51,7 @@ gbakit cheat verify APNJ
 | `0x0015191F` | 62,977 B (61.5 KiB) | `6.347` bits/B | 0 |
 | `0x000A0618` | 55,040 B (53.8 KiB) | `2.370` bits/B | 0 |
 
-- **Download Asset Map:** [`APNJ-r0-d8b60a1934e34dcc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/APNJ-r0-d8b60a1934e34dcc.asset-map.json.gz) (75,821 B (74.0 KiB))
+- **Download Asset Map:** [`APNJ-r0-d8b60a1934e34dcc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/APNJ-r0-d8b60a1934e34dcc.asset-map.json.gz) (82,117 B (80.2 KiB))
 
 ```sh
 gzip -dk APNJ-r0-d8b60a1934e34dcc.asset-map.json.gz && gbakit map verify rom.gba APNJ-r0-d8b60a1934e34dcc.asset-map.json

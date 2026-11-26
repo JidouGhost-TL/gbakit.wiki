@@ -46,7 +46,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x00368BC0` | 108,728 B (106.2 KiB) | `7.490` bits/B | 0 |
 | `0x002A818C` | 101,968 B (99.6 KiB) | `4.344` bits/B | 0 |
 
-- **Download Asset Map:** [`ANXE-r0-e5c18739cbe0f509.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ANXE-r0-e5c18739cbe0f509.asset-map.json.gz) (221,006 B (215.8 KiB))
+- **Download Asset Map:** [`ANXE-r0-e5c18739cbe0f509.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ANXE-r0-e5c18739cbe0f509.asset-map.json.gz) (239,229 B (233.6 KiB))
 
 ```sh
 gzip -dk ANXE-r0-e5c18739cbe0f509.asset-map.json.gz && gbakit map verify rom.gba ANXE-r0-e5c18739cbe0f509.asset-map.json

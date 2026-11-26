@@ -67,7 +67,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x0019C110` | 61,952 B (60.5 KiB) | `4.536` bits/B | 1 |
 | `0x000D2B60` | 57,008 B (55.7 KiB) | `3.801` bits/B | 0 |
 
-- **Download Asset Map:** [`AISP-r0-388cecb5acc74c65.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AISP-r0-388cecb5acc74c65.asset-map.json.gz) (112,548 B (109.9 KiB))
+- **Download Asset Map:** [`AISP-r0-388cecb5acc74c65.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AISP-r0-388cecb5acc74c65.asset-map.json.gz) (121,610 B (118.8 KiB))
 
 ```sh
 gzip -dk AISP-r0-388cecb5acc74c65.asset-map.json.gz && gbakit map verify rom.gba AISP-r0-388cecb5acc74c65.asset-map.json

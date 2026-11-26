@@ -59,7 +59,7 @@ gbakit cheat verify BNSE
 | `0x000EEAAC` | 625,092 B (610.4 KiB) | `6.041` bits/B | 0 |
 | `0x0005C8E8` | 409,376 B (399.8 KiB) | `6.916` bits/B | 0 |
 
-- **Download Asset Map:** [`BNSE-r0-53817aec76a623dc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BNSE-r0-53817aec76a623dc.asset-map.json.gz) (64,402 B (62.9 KiB))
+- **Download Asset Map:** [`BNSE-r0-53817aec76a623dc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BNSE-r0-53817aec76a623dc.asset-map.json.gz) (70,128 B (68.5 KiB))
 
 ```sh
 gzip -dk BNSE-r0-53817aec76a623dc.asset-map.json.gz && gbakit map verify rom.gba BNSE-r0-53817aec76a623dc.asset-map.json

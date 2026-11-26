@@ -48,7 +48,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x00111A40` | 588,460 B (574.7 KiB) | `6.327` bits/B | 0 |
 | `0x001A150C` | 422,036 B (412.1 KiB) | `6.607` bits/B | 0 |
 
-- **Download Asset Map:** [`BPFP-r0-55b59083c9d4e858.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BPFP-r0-55b59083c9d4e858.asset-map.json.gz) (96,584 B (94.3 KiB))
+- **Download Asset Map:** [`BPFP-r0-55b59083c9d4e858.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BPFP-r0-55b59083c9d4e858.asset-map.json.gz) (106,673 B (104.2 KiB))
 
 ```sh
 gzip -dk BPFP-r0-55b59083c9d4e858.asset-map.json.gz && gbakit map verify rom.gba BPFP-r0-55b59083c9d4e858.asset-map.json

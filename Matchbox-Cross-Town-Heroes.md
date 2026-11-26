@@ -59,7 +59,7 @@ gbakit cheat verify ARQE
 | `0x002517B4` | 86,412 B (84.4 KiB) | `0.969` bits/B | 1 |
 | `0x002B3FBC` | 86,412 B (84.4 KiB) | `0.406` bits/B | 1 |
 
-- **Download Asset Map:** [`ARQE-r0-21ec9e1cce05932b.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ARQE-r0-21ec9e1cce05932b.asset-map.json.gz) (202,950 B (198.2 KiB))
+- **Download Asset Map:** [`ARQE-r0-21ec9e1cce05932b.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ARQE-r0-21ec9e1cce05932b.asset-map.json.gz) (217,749 B (212.6 KiB))
 
 ```sh
 gzip -dk ARQE-r0-21ec9e1cce05932b.asset-map.json.gz && gbakit map verify rom.gba ARQE-r0-21ec9e1cce05932b.asset-map.json

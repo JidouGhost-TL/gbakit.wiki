@@ -55,7 +55,7 @@ gbakit cheat verify B3OE
 | `0x001C293C` | 127,408 B (124.4 KiB) | `6.242` bits/B | 0 |
 | `0x00101FE8` | 125,720 B (122.8 KiB) | `3.835` bits/B | 0 |
 
-- **Download Asset Map:** [`B3OE-r0-0c15414d8df2c220.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B3OE-r0-0c15414d8df2c220.asset-map.json.gz) (24,412 B (23.8 KiB))
+- **Download Asset Map:** [`B3OE-r0-0c15414d8df2c220.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B3OE-r0-0c15414d8df2c220.asset-map.json.gz) (26,373 B (25.8 KiB))
 
 ```sh
 gzip -dk B3OE-r0-0c15414d8df2c220.asset-map.json.gz && gbakit map verify rom.gba B3OE-r0-0c15414d8df2c220.asset-map.json

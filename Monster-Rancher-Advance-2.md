@@ -41,7 +41,7 @@
 | `0x00036A94` | 68,572 B (67.0 KiB) | `6.480` bits/B | 0 |
 | `0x0005733C` | 45,832 B (44.8 KiB) | `6.479` bits/B | 1 |
 
-- **Download Asset Map:** [`A2QE-r0-05778f76f57b6ab8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2QE-r0-05778f76f57b6ab8.asset-map.json.gz) (214,844 B (209.8 KiB))
+- **Download Asset Map:** [`A2QE-r0-05778f76f57b6ab8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2QE-r0-05778f76f57b6ab8.asset-map.json.gz) (231,907 B (226.5 KiB))
 
 ```sh
 gzip -dk A2QE-r0-05778f76f57b6ab8.asset-map.json.gz && gbakit map verify rom.gba A2QE-r0-05778f76f57b6ab8.asset-map.json

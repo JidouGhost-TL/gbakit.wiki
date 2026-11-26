@@ -59,7 +59,7 @@ gbakit cheat verify BG9E
 | `0x000D42E8` | 115,212 B (112.5 KiB) | `5.709` bits/B | 0 |
 | `0x000C0B24` | 79,780 B (77.9 KiB) | `3.989` bits/B | 0 |
 
-- **Download Asset Map:** [`BG9E-r0-3a13accb9e4f3a33.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BG9E-r0-3a13accb9e4f3a33.asset-map.json.gz) (180,073 B (175.9 KiB))
+- **Download Asset Map:** [`BG9E-r0-3a13accb9e4f3a33.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BG9E-r0-3a13accb9e4f3a33.asset-map.json.gz) (195,949 B (191.4 KiB))
 
 ```sh
 gzip -dk BG9E-r0-3a13accb9e4f3a33.asset-map.json.gz && gbakit map verify rom.gba BG9E-r0-3a13accb9e4f3a33.asset-map.json

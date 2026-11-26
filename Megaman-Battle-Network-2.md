@@ -53,7 +53,7 @@ gbakit cheat verify AE2E
 | `0x004FB7E0` | 108,552 B (106.0 KiB) | `5.085` bits/B | 0 |
 | `0x000F6B24` | 104,552 B (102.1 KiB) | `6.449` bits/B | 8 |
 
-- **Download Asset Map:** [`AE2E-r0-075a077baa4e1810.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AE2E-r0-075a077baa4e1810.asset-map.json.gz) (234,913 B (229.4 KiB))
+- **Download Asset Map:** [`AE2E-r0-075a077baa4e1810.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AE2E-r0-075a077baa4e1810.asset-map.json.gz) (253,214 B (247.3 KiB))
 
 ```sh
 gzip -dk AE2E-r0-075a077baa4e1810.asset-map.json.gz && gbakit map verify rom.gba AE2E-r0-075a077baa4e1810.asset-map.json

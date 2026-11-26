@@ -60,7 +60,7 @@ Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching**
 | `0x001C5F14` | 356,916 B (348.6 KiB) | `7.219` bits/B | 0 |
 | `0x00124DA0` | 241,516 B (235.9 KiB) | `6.949` bits/B | 0 |
 
-- **Download Asset Map:** [`AZWE-r0-c09be39a09b37f6a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AZWE-r0-c09be39a09b37f6a.asset-map.json.gz) (170,749 B (166.7 KiB))
+- **Download Asset Map:** [`AZWE-r0-c09be39a09b37f6a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AZWE-r0-c09be39a09b37f6a.asset-map.json.gz) (187,287 B (182.9 KiB))
 
 ```sh
 gzip -dk AZWE-r0-c09be39a09b37f6a.asset-map.json.gz && gbakit map verify rom.gba AZWE-r0-c09be39a09b37f6a.asset-map.json

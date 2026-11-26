@@ -47,7 +47,7 @@ gbakit cheat verify AGIJ
 | `0x001C163C` | 282,052 B (275.4 KiB) | `7.109` bits/B | 0 |
 | `0x000C1340` | 213,360 B (208.4 KiB) | `6.678` bits/B | 0 |
 
-- **Download Asset Map:** [`AGIJ-r0-d10775b9c3bff7a4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AGIJ-r0-d10775b9c3bff7a4.asset-map.json.gz) (228,734 B (223.4 KiB))
+- **Download Asset Map:** [`AGIJ-r0-d10775b9c3bff7a4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AGIJ-r0-d10775b9c3bff7a4.asset-map.json.gz) (249,423 B (243.6 KiB))
 
 ```sh
 gzip -dk AGIJ-r0-d10775b9c3bff7a4.asset-map.json.gz && gbakit map verify rom.gba AGIJ-r0-d10775b9c3bff7a4.asset-map.json

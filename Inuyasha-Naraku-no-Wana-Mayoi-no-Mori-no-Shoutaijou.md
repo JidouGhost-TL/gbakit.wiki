@@ -41,7 +41,7 @@
 | `0x0045F35C` | 525,196 B (512.9 KiB) | `7.591` bits/B | 0 |
 | `0x001495E8` | 521,164 B (508.9 KiB) | `7.396` bits/B | 0 |
 
-- **Download Asset Map:** [`AIYJ-r0-7a9406267b39082d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AIYJ-r0-7a9406267b39082d.asset-map.json.gz) (31,700 B (31.0 KiB))
+- **Download Asset Map:** [`AIYJ-r0-7a9406267b39082d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AIYJ-r0-7a9406267b39082d.asset-map.json.gz) (34,216 B (33.4 KiB))
 
 ```sh
 gzip -dk AIYJ-r0-7a9406267b39082d.asset-map.json.gz && gbakit map verify rom.gba AIYJ-r0-7a9406267b39082d.asset-map.json

@@ -41,7 +41,7 @@
 | `0x00375D34` | 174,540 B (170.4 KiB) | `6.349` bits/B | 0 |
 | `0x0026E420` | 172,068 B (168.0 KiB) | `6.107` bits/B | 0 |
 
-- **Download Asset Map:** [`A2PJ-r0-e011849d801f7592.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2PJ-r0-e011849d801f7592.asset-map.json.gz) (58,549 B (57.2 KiB))
+- **Download Asset Map:** [`A2PJ-r0-e011849d801f7592.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2PJ-r0-e011849d801f7592.asset-map.json.gz) (63,827 B (62.3 KiB))
 
 ```sh
 gzip -dk A2PJ-r0-e011849d801f7592.asset-map.json.gz && gbakit map verify rom.gba A2PJ-r0-e011849d801f7592.asset-map.json

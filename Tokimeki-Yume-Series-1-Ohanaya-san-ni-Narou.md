@@ -59,7 +59,7 @@ gbakit cheat verify AF7J
 | `0x00249470` | 164,260 B (160.4 KiB) | `6.949` bits/B | 0 |
 | `0x0035E09C` | 144,484 B (141.1 KiB) | `7.118` bits/B | 0 |
 
-- **Download Asset Map:** [`AF7J-r0-86ac0d657d7b526d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AF7J-r0-86ac0d657d7b526d.asset-map.json.gz) (80,459 B (78.6 KiB))
+- **Download Asset Map:** [`AF7J-r0-86ac0d657d7b526d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AF7J-r0-86ac0d657d7b526d.asset-map.json.gz) (88,779 B (86.7 KiB))
 
 ```sh
 gzip -dk AF7J-r0-86ac0d657d7b526d.asset-map.json.gz && gbakit map verify rom.gba AF7J-r0-86ac0d657d7b526d.asset-map.json

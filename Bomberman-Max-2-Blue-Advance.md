@@ -41,7 +41,7 @@
 | `0x0030358C` | 128,888 B (125.9 KiB) | `3.701` bits/B | 0 |
 | `0x001EEA58` | 128,204 B (125.2 KiB) | `2.175` bits/B | 0 |
 
-- **Download Asset Map:** [`AMHE-r0-e7ab828cda726d11.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMHE-r0-e7ab828cda726d11.asset-map.json.gz) (144,100 B (140.7 KiB))
+- **Download Asset Map:** [`AMHE-r0-e7ab828cda726d11.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMHE-r0-e7ab828cda726d11.asset-map.json.gz) (158,264 B (154.6 KiB))
 
 ```sh
 gzip -dk AMHE-r0-e7ab828cda726d11.asset-map.json.gz && gbakit map verify rom.gba AMHE-r0-e7ab828cda726d11.asset-map.json

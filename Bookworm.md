@@ -41,7 +41,7 @@
 | `0x00262628` | 173,980 B (169.9 KiB) | `7.016` bits/B | 0 |
 | `0x0023B750` | 159,416 B (155.7 KiB) | `6.846` bits/B | 0 |
 
-- **Download Asset Map:** [`BKWE-r0-3a0ab3e7ff4d9e2c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BKWE-r0-3a0ab3e7ff4d9e2c.asset-map.json.gz) (38,790 B (37.9 KiB))
+- **Download Asset Map:** [`BKWE-r0-3a0ab3e7ff4d9e2c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BKWE-r0-3a0ab3e7ff4d9e2c.asset-map.json.gz) (42,475 B (41.5 KiB))
 
 ```sh
 gzip -dk BKWE-r0-3a0ab3e7ff4d9e2c.asset-map.json.gz && gbakit map verify rom.gba BKWE-r0-3a0ab3e7ff4d9e2c.asset-map.json

@@ -59,7 +59,7 @@ gbakit cheat verify B3CJ
 | `0x017A0948` | 397,120 B (387.8 KiB) | `7.262` bits/B | 0 |
 | `0x008C7CFC` | 353,004 B (344.7 KiB) | `7.113` bits/B | 0 |
 
-- **Download Asset Map:** [`B3CJ-r0-39bc4cf448106aa4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B3CJ-r0-39bc4cf448106aa4.asset-map.json.gz) (200,313 B (195.6 KiB))
+- **Download Asset Map:** [`B3CJ-r0-39bc4cf448106aa4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B3CJ-r0-39bc4cf448106aa4.asset-map.json.gz) (216,137 B (211.1 KiB))
 
 ```sh
 gzip -dk B3CJ-r0-39bc4cf448106aa4.asset-map.json.gz && gbakit map verify rom.gba B3CJ-r0-39bc4cf448106aa4.asset-map.json

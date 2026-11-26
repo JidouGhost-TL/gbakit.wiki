@@ -40,7 +40,7 @@
 | `0x000BD224` | 390,152 B (381.0 KiB) | `3.020` bits/B | 0 |
 | `0x00302248` | 290,204 B (283.4 KiB) | `4.227` bits/B | 0 |
 
-- **Download Asset Map:** [`BONE-r0-d62a5f4099ca5b2f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BONE-r0-d62a5f4099ca5b2f.asset-map.json.gz) (116,395 B (113.7 KiB))
+- **Download Asset Map:** [`BONE-r0-d62a5f4099ca5b2f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BONE-r0-d62a5f4099ca5b2f.asset-map.json.gz) (125,475 B (122.5 KiB))
 
 ```sh
 gzip -dk BONE-r0-d62a5f4099ca5b2f.asset-map.json.gz && gbakit map verify rom.gba BONE-r0-d62a5f4099ca5b2f.asset-map.json

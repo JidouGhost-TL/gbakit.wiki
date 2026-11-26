@@ -59,7 +59,7 @@ gbakit cheat verify BGBJ
 | `0x005009BC` | 237,868 B (232.3 KiB) | `2.826` bits/B | 0 |
 | `0x0003AC70` | 220,564 B (215.4 KiB) | `6.769` bits/B | 1 |
 
-- **Download Asset Map:** [`BGBJ-r0-117dcbbe7b7f0f0d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BGBJ-r0-117dcbbe7b7f0f0d.asset-map.json.gz) (141,499 B (138.2 KiB))
+- **Download Asset Map:** [`BGBJ-r0-117dcbbe7b7f0f0d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BGBJ-r0-117dcbbe7b7f0f0d.asset-map.json.gz) (151,182 B (147.6 KiB))
 
 ```sh
 gzip -dk BGBJ-r0-117dcbbe7b7f0f0d.asset-map.json.gz && gbakit map verify rom.gba BGBJ-r0-117dcbbe7b7f0f0d.asset-map.json

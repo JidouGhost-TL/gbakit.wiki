@@ -59,7 +59,7 @@ gbakit cheat verify APZP
 | `0x001A0610` | 134,148 B (131.0 KiB) | `4.084` bits/B | 0 |
 | `0x001E1528` | 124,880 B (122.0 KiB) | `5.074` bits/B | 0 |
 
-- **Download Asset Map:** [`APZP-r0-db2bfae97c982583.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/APZP-r0-db2bfae97c982583.asset-map.json.gz) (151,468 B (147.9 KiB))
+- **Download Asset Map:** [`APZP-r0-db2bfae97c982583.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/APZP-r0-db2bfae97c982583.asset-map.json.gz) (161,445 B (157.7 KiB))
 
 ```sh
 gzip -dk APZP-r0-db2bfae97c982583.asset-map.json.gz && gbakit map verify rom.gba APZP-r0-db2bfae97c982583.asset-map.json

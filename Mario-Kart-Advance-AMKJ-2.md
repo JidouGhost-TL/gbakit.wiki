@@ -34,7 +34,7 @@
 | `0x00103130` | 231,400 B (226.0 KiB) | `6.557` bits/B | 8 |
 | `0x00142BA0` | 204,244 B (199.5 KiB) | `6.739` bits/B | 0 |
 
-- **Download Asset Map:** [`AMKE-r0-aadc8b9f3c947ff6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMKE-r0-aadc8b9f3c947ff6.asset-map.json.gz) (87,206 B (85.2 KiB))
+- **Download Asset Map:** [`AMKE-r0-aadc8b9f3c947ff6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMKE-r0-aadc8b9f3c947ff6.asset-map.json.gz) (96,333 B (94.1 KiB))
 
 ```sh
 gzip -dk AMKE-r0-aadc8b9f3c947ff6.asset-map.json.gz && gbakit map verify rom.gba AMKE-r0-aadc8b9f3c947ff6.asset-map.json

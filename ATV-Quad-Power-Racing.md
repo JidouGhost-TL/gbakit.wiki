@@ -21,27 +21,27 @@
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 2,289,316 B (2.18 MiB) (54.58%) | 99 |
+| **Identified** | 3,666,124 B (3.50 MiB) (87.41%) | 74 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 0 B (0.00%) | 0 |
-| **Unknown** | 1,904,988 B (1.82 MiB) (45.42%) | 96 |
-| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 195 |
-| **Coverage %** | **54.58%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 101 / 195 (51.79%) | — |
+| **Unknown** | 528,180 B (515.8 KiB) (12.59%) | 71 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 145 |
+| **Coverage %** | **87.41%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 39 / 145 (26.90%) | — |
 
-- **Top Identified Formats:** `audio.m4a-wavedata` (1 · 2,279,036 B (2.17 MiB)) · `gfx.gba-palette` (96 · 8,352 B (8.2 KiB)) · `audio.m4a-song-table` (1 · 1,736 B (1.7 KiB)) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `audio.m4a-wavedata` (1 · 2,279,036 B (2.17 MiB)) · `studio.piff-rbhf` (36 · 1,381,640 B (1.32 MiB)) · `gfx.gba-palette` (35 · 3,520 B (3.4 KiB)) · `audio.m4a-song-table` (1 · 1,736 B (1.7 KiB)) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
 | Offset | Size | Shannon Entropy | Code Refs |
 | --- | ---: | ---: | ---: |
-| `0x000B2650` | 224,092 B (218.8 KiB) | `6.333` bits/B | 0 |
-| `0x0017FF00` | 188,544 B (184.1 KiB) | `5.448` bits/B | 0 |
-| `0x00020114` | 130,016 B (127.0 KiB) | `7.010` bits/B | 0 |
-| `0x00091018` | 76,628 B (74.8 KiB) | `7.369` bits/B | 0 |
-| `0x00060520` | 74,792 B (73.0 KiB) | `6.124` bits/B | 0 |
+| `0x001C3224` | 54,204 B (52.9 KiB) | `6.653` bits/B | 0 |
+| `0x001565C8` | 46,004 B (44.9 KiB) | `7.231` bits/B | 0 |
+| `0x0012DF1C` | 45,256 B (44.2 KiB) | `6.653` bits/B | 0 |
+| `0x000E9414` | 44,856 B (43.8 KiB) | `3.375` bits/B | 0 |
+| `0x0013B178` | 44,132 B (43.1 KiB) | `4.759` bits/B | 0 |
 
-- **Download Asset Map:** [`AQRE-r0-38a4591cb8d1234e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AQRE-r0-38a4591cb8d1234e.asset-map.json.gz) (12,289 B (12.0 KiB))
+- **Download Asset Map:** [`AQRE-r0-38a4591cb8d1234e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AQRE-r0-38a4591cb8d1234e.asset-map.json.gz) (9,818 B (9.6 KiB))
 
 ```sh
 gzip -dk AQRE-r0-38a4591cb8d1234e.asset-map.json.gz && gbakit map verify rom.gba AQRE-r0-38a4591cb8d1234e.asset-map.json

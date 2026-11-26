@@ -38,7 +38,7 @@
 | `0x00055268` | 44,472 B (43.4 KiB) | `7.998` bits/B | 0 |
 | `0x00006218` | 11,720 B (11.4 KiB) | `3.108` bits/B | 0 |
 
-- **Download Asset Map:** [`FXVE-r0-604fd742a0c19ef0.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FXVE-r0-604fd742a0c19ef0.asset-map.json.gz) (3,976 B (3.9 KiB))
+- **Download Asset Map:** [`FXVE-r0-604fd742a0c19ef0.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FXVE-r0-604fd742a0c19ef0.asset-map.json.gz) (4,243 B (4.1 KiB))
 
 ```sh
 gzip -dk FXVE-r0-604fd742a0c19ef0.asset-map.json.gz && gbakit map verify rom.gba FXVE-r0-604fd742a0c19ef0.asset-map.json

@@ -53,7 +53,7 @@ Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching**
 | `0x00379B49` | 253,987 B (248.0 KiB) | `6.401` bits/B | 0 |
 | `0x005B4A30` | 90,080 B (88.0 KiB) | `5.904` bits/B | 0 |
 
-- **Download Asset Map:** [`AE7E-r0-f1200d19771b366b.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AE7E-r0-f1200d19771b366b.asset-map.json.gz) (255,224 B (249.2 KiB))
+- **Download Asset Map:** [`AE7E-r0-f1200d19771b366b.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AE7E-r0-f1200d19771b366b.asset-map.json.gz) (280,130 B (273.6 KiB))
 
 ```sh
 gzip -dk AE7E-r0-f1200d19771b366b.asset-map.json.gz && gbakit map verify rom.gba AE7E-r0-f1200d19771b366b.asset-map.json

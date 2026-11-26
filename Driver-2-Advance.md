@@ -49,7 +49,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x006BEDF8` | 328,460 B (320.8 KiB) | `5.826` bits/B | 0 |
 | `0x003C8DC0` | 230,040 B (224.6 KiB) | `3.289` bits/B | 0 |
 
-- **Download Asset Map:** [`ADUE-r0-016a292a2d2faf4d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ADUE-r0-016a292a2d2faf4d.asset-map.json.gz) (148,156 B (144.7 KiB))
+- **Download Asset Map:** [`ADUE-r0-016a292a2d2faf4d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ADUE-r0-016a292a2d2faf4d.asset-map.json.gz) (160,776 B (157.0 KiB))
 
 ```sh
 gzip -dk ADUE-r0-016a292a2d2faf4d.asset-map.json.gz && gbakit map verify rom.gba ADUE-r0-016a292a2d2faf4d.asset-map.json

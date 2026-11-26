@@ -40,7 +40,7 @@
 | `0x00971CF0` | 334,388 B (326.6 KiB) | `7.958` bits/B | 0 |
 | `0x00847004` | 331,228 B (323.5 KiB) | `7.959` bits/B | 0 |
 
-- **Download Asset Map:** [`B2WE-r0-33f3b74cebf9b157.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B2WE-r0-33f3b74cebf9b157.asset-map.json.gz) (327,151 B (319.5 KiB))
+- **Download Asset Map:** [`B2WE-r0-33f3b74cebf9b157.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B2WE-r0-33f3b74cebf9b157.asset-map.json.gz) (347,365 B (339.2 KiB))
 
 ```sh
 gzip -dk B2WE-r0-33f3b74cebf9b157.asset-map.json.gz && gbakit map verify rom.gba B2WE-r0-33f3b74cebf9b157.asset-map.json

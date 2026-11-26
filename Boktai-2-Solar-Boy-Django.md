@@ -36,7 +36,7 @@
 | `0x004FDB60` | 679,336 B (663.4 KiB) | `7.239` bits/B | 0 |
 | `0x00CDCD00` | 651,004 B (635.7 KiB) | `6.632` bits/B | 0 |
 
-- **Download Asset Map:** [`U32E-r0-b51b6c667f4ff78f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/U32E-r0-b51b6c667f4ff78f.asset-map.json.gz) (116,369 B (113.6 KiB))
+- **Download Asset Map:** [`U32E-r0-b51b6c667f4ff78f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/U32E-r0-b51b6c667f4ff78f.asset-map.json.gz) (125,756 B (122.8 KiB))
 
 ```sh
 gzip -dk U32E-r0-b51b6c667f4ff78f.asset-map.json.gz && gbakit map verify rom.gba U32E-r0-b51b6c667f4ff78f.asset-map.json

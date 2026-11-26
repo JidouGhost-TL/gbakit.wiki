@@ -36,7 +36,7 @@
 | `0x000F0024` | 128,080 B (125.1 KiB) | `7.037` bits/B | 0 |
 | `0x002D6D78` | 104,152 B (101.7 KiB) | `4.239` bits/B | 0 |
 
-- **Download Asset Map:** [`BR4J-r0-588a77da006fb0dc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BR4J-r0-588a77da006fb0dc.asset-map.json.gz) (261,140 B (255.0 KiB))
+- **Download Asset Map:** [`BR4J-r0-588a77da006fb0dc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BR4J-r0-588a77da006fb0dc.asset-map.json.gz) (283,917 B (277.3 KiB))
 
 ```sh
 gzip -dk BR4J-r0-588a77da006fb0dc.asset-map.json.gz && gbakit map verify rom.gba BR4J-r0-588a77da006fb0dc.asset-map.json

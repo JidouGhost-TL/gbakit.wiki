@@ -57,7 +57,7 @@ gbakit cheat verify B66E
 | `0x0020A7E0` | 326,200 B (318.6 KiB) | `6.196` bits/B | 0 |
 | `0x002CA728` | 221,128 B (215.9 KiB) | `7.644` bits/B | 0 |
 
-- **Download Asset Map:** [`B66E-r1-5b7d27e6fa58fc84.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B66E-r1-5b7d27e6fa58fc84.asset-map.json.gz) (23,233 B (22.7 KiB))
+- **Download Asset Map:** [`B66E-r1-5b7d27e6fa58fc84.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B66E-r1-5b7d27e6fa58fc84.asset-map.json.gz) (25,497 B (24.9 KiB))
 
 ```sh
 gzip -dk B66E-r1-5b7d27e6fa58fc84.asset-map.json.gz && gbakit map verify rom.gba B66E-r1-5b7d27e6fa58fc84.asset-map.json

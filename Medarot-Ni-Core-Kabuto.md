@@ -43,7 +43,7 @@
 | `0x003680F0` | 264,608 B (258.4 KiB) | `6.646` bits/B | 0 |
 | `0x00458C4C` | 225,000 B (219.7 KiB) | `7.252` bits/B | 2 |
 
-- **Download Asset Map:** [`A5KJ-r1-5cee1802871d73e1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A5KJ-r1-5cee1802871d73e1.asset-map.json.gz) (261,385 B (255.3 KiB))
+- **Download Asset Map:** [`A5KJ-r1-5cee1802871d73e1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A5KJ-r1-5cee1802871d73e1.asset-map.json.gz) (282,885 B (276.3 KiB))
 
 ```sh
 gzip -dk A5KJ-r1-5cee1802871d73e1.asset-map.json.gz && gbakit map verify rom.gba A5KJ-r1-5cee1802871d73e1.asset-map.json

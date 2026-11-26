@@ -59,7 +59,7 @@ gbakit cheat verify AVPP
 | `0x00120400` | 331,540 B (323.8 KiB) | `4.527` bits/B | 0 |
 | `0x001C272C` | 319,732 B (312.2 KiB) | `4.520` bits/B | 0 |
 
-- **Download Asset Map:** [`AVPP-r0-d71817446f40cf52.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AVPP-r0-d71817446f40cf52.asset-map.json.gz) (27,346 B (26.7 KiB))
+- **Download Asset Map:** [`AVPP-r0-d71817446f40cf52.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AVPP-r0-d71817446f40cf52.asset-map.json.gz) (29,278 B (28.6 KiB))
 
 ```sh
 gzip -dk AVPP-r0-d71817446f40cf52.asset-map.json.gz && gbakit map verify rom.gba AVPP-r0-d71817446f40cf52.asset-map.json

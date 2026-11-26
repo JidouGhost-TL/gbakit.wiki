@@ -59,7 +59,7 @@ gbakit cheat verify AW3E
 | `0x004A0144` | 241,432 B (235.8 KiB) | `7.499` bits/B | 0 |
 | `0x000386E0` | 227,096 B (221.8 KiB) | `2.232` bits/B | 0 |
 
-- **Download Asset Map:** [`AWOE-r0-b7d5fdbffd307e76.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AWOE-r0-b7d5fdbffd307e76.asset-map.json.gz) (113,158 B (110.5 KiB))
+- **Download Asset Map:** [`AWOE-r0-b7d5fdbffd307e76.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AWOE-r0-b7d5fdbffd307e76.asset-map.json.gz) (119,136 B (116.3 KiB))
 
 ```sh
 gzip -dk AWOE-r0-b7d5fdbffd307e76.asset-map.json.gz && gbakit map verify rom.gba AWOE-r0-b7d5fdbffd307e76.asset-map.json

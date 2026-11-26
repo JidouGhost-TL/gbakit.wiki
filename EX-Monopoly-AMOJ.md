@@ -32,7 +32,7 @@
 | `0x002B7378` | 206,616 B (201.8 KiB) | `6.682` bits/B | 0 |
 | `0x00285428` | 200,956 B (196.2 KiB) | `7.682` bits/B | 0 |
 
-- **Download Asset Map:** [`AMOJ-r1-a12637951daa55b6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMOJ-r1-a12637951daa55b6.asset-map.json.gz) (40,257 B (39.3 KiB))
+- **Download Asset Map:** [`AMOJ-r1-a12637951daa55b6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMOJ-r1-a12637951daa55b6.asset-map.json.gz) (43,988 B (43.0 KiB))
 
 ```sh
 gzip -dk AMOJ-r1-a12637951daa55b6.asset-map.json.gz && gbakit map verify rom.gba AMOJ-r1-a12637951daa55b6.asset-map.json

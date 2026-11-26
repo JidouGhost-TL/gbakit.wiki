@@ -59,7 +59,7 @@ gbakit cheat verify ALGE
 | `0x003D02E0` | 261,608 B (255.5 KiB) | `7.011` bits/B | 0 |
 | `0x00221D40` | 216,372 B (211.3 KiB) | `6.907` bits/B | 0 |
 
-- **Download Asset Map:** [`ALGE-r0-3ba9919e26704b0f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ALGE-r0-3ba9919e26704b0f.asset-map.json.gz) (163,062 B (159.2 KiB))
+- **Download Asset Map:** [`ALGE-r0-3ba9919e26704b0f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ALGE-r0-3ba9919e26704b0f.asset-map.json.gz) (173,819 B (169.7 KiB))
 
 ```sh
 gzip -dk ALGE-r0-3ba9919e26704b0f.asset-map.json.gz && gbakit map verify rom.gba ALGE-r0-3ba9919e26704b0f.asset-map.json

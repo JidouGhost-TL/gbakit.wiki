@@ -39,27 +39,27 @@ gbakit cheat verify BDMJ
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 35,912 B (35.1 KiB) (0.43%) | 296 |
+| **Identified** | 891,422 B (870.5 KiB) (10.63%) | 1,446 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 293,200 B (286.3 KiB) (3.50%) | 1 |
-| **Unknown** | 8,059,496 B (7.69 MiB) (96.08%) | 230 |
-| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 527 |
-| **Coverage %** | **3.92%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 305 / 527 (57.87%) | — |
+| **Unknown** | 7,203,986 B (6.87 MiB) (85.88%) | 1,012 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,459 |
+| **Coverage %** | **14.12%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 283 / 2,459 (11.51%) | — |
 
-- **Top Identified Formats:** `gfx.gba-palette` (293 · 28,576 B (27.9 KiB)) · `rom.multiboot` (1 · 6,208 B (6.1 KiB)) · `audio.m4a-song-table` (1 · 936 B) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `studio.plt-engine` (1,172 · 863,414 B (843.2 KiB)) · `gfx.gba-palette` (271 · 20,672 B (20.2 KiB)) · `rom.multiboot` (1 · 6,208 B (6.1 KiB)) · `audio.m4a-song-table` (1 · 936 B) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
 | Offset | Size | Shannon Entropy | Code Refs |
 | --- | ---: | ---: | ---: |
-| `0x00690448` | 721,956 B (705.0 KiB) | `6.951` bits/B | 1 |
-| `0x00580634` | 589,228 B (575.4 KiB) | `5.910` bits/B | 0 |
-| `0x0032CB24` | 483,860 B (472.5 KiB) | `5.679` bits/B | 0 |
+| `0x0032CB24` | 466,448 B (455.5 KiB) | `5.684` bits/B | 0 |
 | `0x001AF2CC` | 349,752 B (341.6 KiB) | `6.496` bits/B | 0 |
-| `0x005309CC` | 325,172 B (317.6 KiB) | `5.872` bits/B | 0 |
+| `0x00142838` | 292,180 B (285.3 KiB) | `7.093` bits/B | 0 |
+| `0x00300840` | 180,932 B (176.7 KiB) | `5.224` bits/B | 0 |
+| `0x000D0E30` | 140,760 B (137.5 KiB) | `7.456` bits/B | 0 |
 
-- **Download Asset Map:** [`BDMJ-r0-1402fab850ff3cc0.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BDMJ-r0-1402fab850ff3cc0.asset-map.json.gz) (31,388 B (30.7 KiB))
+- **Download Asset Map:** [`BDMJ-r0-1402fab850ff3cc0.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BDMJ-r0-1402fab850ff3cc0.asset-map.json.gz) (117,327 B (114.6 KiB))
 
 ```sh
 gzip -dk BDMJ-r0-1402fab850ff3cc0.asset-map.json.gz && gbakit map verify rom.gba BDMJ-r0-1402fab850ff3cc0.asset-map.json

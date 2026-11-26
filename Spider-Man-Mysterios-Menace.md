@@ -59,7 +59,7 @@ gbakit cheat verify ASPE
 | `0x0040107C` | 337,304 B (329.4 KiB) | `7.588` bits/B | 0 |
 | `0x006E9BF4` | 219,200 B (214.1 KiB) | `3.322` bits/B | 0 |
 
-- **Download Asset Map:** [`ASEE-r0-009d1f54f5c25b88.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ASEE-r0-009d1f54f5c25b88.asset-map.json.gz) (113,936 B (111.3 KiB))
+- **Download Asset Map:** [`ASEE-r0-009d1f54f5c25b88.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ASEE-r0-009d1f54f5c25b88.asset-map.json.gz) (122,657 B (119.8 KiB))
 
 ```sh
 gzip -dk ASEE-r0-009d1f54f5c25b88.asset-map.json.gz && gbakit map verify rom.gba ASEE-r0-009d1f54f5c25b88.asset-map.json

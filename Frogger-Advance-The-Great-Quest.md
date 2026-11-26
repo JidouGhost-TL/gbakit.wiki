@@ -59,7 +59,7 @@ gbakit cheat verify AFQE
 | `0x005E007C` | 204,620 B (199.8 KiB) | `6.535` bits/B | 0 |
 | `0x001B323C` | 183,752 B (179.4 KiB) | `4.395` bits/B | 0 |
 
-- **Download Asset Map:** [`AFQE-r0-6fae7c351e2733f1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AFQE-r0-6fae7c351e2733f1.asset-map.json.gz) (104,016 B (101.6 KiB))
+- **Download Asset Map:** [`AFQE-r0-6fae7c351e2733f1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AFQE-r0-6fae7c351e2733f1.asset-map.json.gz) (112,266 B (109.6 KiB))
 
 ```sh
 gzip -dk AFQE-r0-6fae7c351e2733f1.asset-map.json.gz && gbakit map verify rom.gba AFQE-r0-6fae7c351e2733f1.asset-map.json

@@ -59,7 +59,7 @@ gbakit cheat verify A6DE
 | `0x00051FFC` | 50,612 B (49.4 KiB) | `6.553` bits/B | 0 |
 | `0x00013888` | 42,316 B (41.3 KiB) | `6.565` bits/B | 0 |
 
-- **Download Asset Map:** [`A6DE-r0-cb7ee4c90be3dd79.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A6DE-r0-cb7ee4c90be3dd79.asset-map.json.gz) (172,467 B (168.4 KiB))
+- **Download Asset Map:** [`A6DE-r0-cb7ee4c90be3dd79.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A6DE-r0-cb7ee4c90be3dd79.asset-map.json.gz) (184,286 B (180.0 KiB))
 
 ```sh
 gzip -dk A6DE-r0-cb7ee4c90be3dd79.asset-map.json.gz && gbakit map verify rom.gba A6DE-r0-cb7ee4c90be3dd79.asset-map.json

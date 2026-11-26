@@ -36,7 +36,7 @@
 | `0x000E1B10` | 93,024 B (90.8 KiB) | `6.000` bits/B | 0 |
 | `0x006C9739` | 58,795 B (57.4 KiB) | `4.844` bits/B | 0 |
 
-- **Download Asset Map:** [`BKEJ-r0-d01b486ec175fd37.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BKEJ-r0-d01b486ec175fd37.asset-map.json.gz) (209,709 B (204.8 KiB))
+- **Download Asset Map:** [`BKEJ-r0-d01b486ec175fd37.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BKEJ-r0-d01b486ec175fd37.asset-map.json.gz) (225,061 B (219.8 KiB))
 
 ```sh
 gzip -dk BKEJ-r0-d01b486ec175fd37.asset-map.json.gz && gbakit map verify rom.gba BKEJ-r0-d01b486ec175fd37.asset-map.json

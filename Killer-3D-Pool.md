@@ -59,7 +59,7 @@ gbakit cheat verify B3LE
 | `0x002D3E28` | 262,144 B (256.0 KiB) | `4.736` bits/B | 1 |
 | `0x0005FE24` | 169,700 B (165.7 KiB) | `5.993` bits/B | 0 |
 
-- **Download Asset Map:** [`B3LE-r0-735870bba14766a5.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B3LE-r0-735870bba14766a5.asset-map.json.gz) (21,654 B (21.1 KiB))
+- **Download Asset Map:** [`B3LE-r0-735870bba14766a5.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B3LE-r0-735870bba14766a5.asset-map.json.gz) (23,849 B (23.3 KiB))
 
 ```sh
 gzip -dk B3LE-r0-735870bba14766a5.asset-map.json.gz && gbakit map verify rom.gba B3LE-r0-735870bba14766a5.asset-map.json

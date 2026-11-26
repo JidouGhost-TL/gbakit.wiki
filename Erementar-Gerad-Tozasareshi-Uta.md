@@ -40,7 +40,7 @@
 | `0x004B7B34` | 224,416 B (219.2 KiB) | `6.240` bits/B | 0 |
 | `0x005362E0` | 216,500 B (211.4 KiB) | `6.665` bits/B | 0 |
 
-- **Download Asset Map:** [`BEJJ-r0-ef105d3415e5ce07.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BEJJ-r0-ef105d3415e5ce07.asset-map.json.gz) (104,822 B (102.4 KiB))
+- **Download Asset Map:** [`BEJJ-r0-ef105d3415e5ce07.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BEJJ-r0-ef105d3415e5ce07.asset-map.json.gz) (113,480 B (110.8 KiB))
 
 ```sh
 gzip -dk BEJJ-r0-ef105d3415e5ce07.asset-map.json.gz && gbakit map verify rom.gba BEJJ-r0-ef105d3415e5ce07.asset-map.json

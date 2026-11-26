@@ -41,7 +41,7 @@
 | `0x002BB2B7` | 235,937 B (230.4 KiB) | `5.113` bits/B | 0 |
 | `0x00780730` | 164,752 B (160.9 KiB) | `2.694` bits/B | 0 |
 
-- **Download Asset Map:** [`AKTJ-r0-6f3d81ae707aa797.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AKTJ-r0-6f3d81ae707aa797.asset-map.json.gz) (149,815 B (146.3 KiB))
+- **Download Asset Map:** [`AKTJ-r0-6f3d81ae707aa797.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AKTJ-r0-6f3d81ae707aa797.asset-map.json.gz) (160,938 B (157.2 KiB))
 
 ```sh
 gzip -dk AKTJ-r0-6f3d81ae707aa797.asset-map.json.gz && gbakit map verify rom.gba AKTJ-r0-6f3d81ae707aa797.asset-map.json

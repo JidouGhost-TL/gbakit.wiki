@@ -41,7 +41,7 @@
 | `0x001844E8` | 52,512 B (51.3 KiB) | `3.724` bits/B | 0 |
 | `0x000B320C` | 47,192 B (46.1 KiB) | `6.081` bits/B | 0 |
 
-- **Download Asset Map:** [`AW4E-r0-3a30e249c70c540d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AW4E-r0-3a30e249c70c540d.asset-map.json.gz) (140,974 B (137.7 KiB))
+- **Download Asset Map:** [`AW4E-r0-3a30e249c70c540d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AW4E-r0-3a30e249c70c540d.asset-map.json.gz) (153,815 B (150.2 KiB))
 
 ```sh
 gzip -dk AW4E-r0-3a30e249c70c540d.asset-map.json.gz && gbakit map verify rom.gba AW4E-r0-3a30e249c70c540d.asset-map.json

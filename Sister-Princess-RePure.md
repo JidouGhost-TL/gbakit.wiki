@@ -28,15 +28,15 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 518,369 B (506.2 KiB) (6.18%) | 872 |
+| **Identified** | 520,999 B (508.8 KiB) (6.21%) | 881 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 850,444 B (830.5 KiB) (10.14%) | 1 |
-| **Unknown** | 7,019,795 B (6.69 MiB) (83.68%) | 847 |
-| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,720 |
-| **Coverage %** | **16.32%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 915 / 1,720 (53.20%) | — |
+| **Unknown** | 7,017,165 B (6.69 MiB) (83.65%) | 855 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,737 |
+| **Coverage %** | **16.35%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 916 / 1,737 (52.73%) | — |
 
-- **Top Identified Formats:** `compress.bios-lz77` (86 · 452,787 B (442.2 KiB)) · `gfx.gba-palette` (783 · 38,976 B (38.1 KiB)) · `compress.bios-huffman` (1 · 24,718 B (24.1 KiB)) · `audio.m4a-song-table` (1 · 1,696 B (1.7 KiB)) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `compress.bios-lz77` (86 · 452,787 B (442.2 KiB)) · `gfx.gba-palette` (782 · 38,944 B (38.0 KiB)) · `compress.bios-huffman` (1 · 24,718 B (24.1 KiB)) · `studio.is-asc03` (10 · 2,662 B (2.6 KiB)) · `audio.m4a-song-table` (1 · 1,696 B (1.7 KiB)) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
@@ -48,7 +48,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x006907DC` | 190,800 B (186.3 KiB) | `5.728` bits/B | 1 |
 | `0x000ECAB0` | 105,852 B (103.4 KiB) | `5.762` bits/B | 0 |
 
-- **Download Asset Map:** [`A4PJ-r0-99489142a45d4287.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A4PJ-r0-99489142a45d4287.asset-map.json.gz) (102,367 B (100.0 KiB))
+- **Download Asset Map:** [`A4PJ-r0-99489142a45d4287.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A4PJ-r0-99489142a45d4287.asset-map.json.gz) (110,450 B (107.9 KiB))
 
 ```sh
 gzip -dk A4PJ-r0-99489142a45d4287.asset-map.json.gz && gbakit map verify rom.gba A4PJ-r0-99489142a45d4287.asset-map.json

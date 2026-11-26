@@ -16,15 +16,15 @@
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 4,416 B (4.3 KiB) (0.11%) | 43 |
+| **Identified** | 4,645 B (4.5 KiB) (0.11%) | 44 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 3,410,164 B (3.25 MiB) (81.30%) | 1 |
-| **Unknown** | 779,724 B (761.4 KiB) (18.59%) | 36 |
-| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 80 |
-| **Coverage %** | **81.41%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 49 / 80 (61.25%) | — |
+| **Unknown** | 779,495 B (761.2 KiB) (18.58%) | 37 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 82 |
+| **Coverage %** | **81.42%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 49 / 82 (59.76%) | — |
 
-- **Top Identified Formats:** `gfx.gba-palette` (42 · 4,224 B (4.1 KiB)) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `gfx.gba-palette` (42 · 4,224 B (4.1 KiB)) · `studio.is-asc03` (1 · 229 B) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
@@ -36,7 +36,7 @@
 | `0x000516C4` | 65,532 B (64.0 KiB) | `1.068` bits/B | 0 |
 | `0x00006DB0` | 57,812 B (56.5 KiB) | `6.107` bits/B | 0 |
 
-- **Download Asset Map:** [`JPAJ-r0-90c3dccecbea1e7f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/JPAJ-r0-90c3dccecbea1e7f.asset-map.json.gz) (5,378 B (5.3 KiB))
+- **Download Asset Map:** [`JPAJ-r0-90c3dccecbea1e7f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/JPAJ-r0-90c3dccecbea1e7f.asset-map.json.gz) (6,113 B (6.0 KiB))
 
 ```sh
 gzip -dk JPAJ-r0-90c3dccecbea1e7f.asset-map.json.gz && gbakit map verify rom.gba JPAJ-r0-90c3dccecbea1e7f.asset-map.json

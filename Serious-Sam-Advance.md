@@ -41,7 +41,7 @@
 | `0x00201180` | 194,160 B (189.6 KiB) | `6.055` bits/B | 0 |
 | `0x0012243C` | 164,000 B (160.2 KiB) | `6.201` bits/B | 0 |
 
-- **Download Asset Map:** [`AENE-r0-e35b4ec9b8df2631.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AENE-r0-e35b4ec9b8df2631.asset-map.json.gz) (71,726 B (70.0 KiB))
+- **Download Asset Map:** [`AENE-r0-e35b4ec9b8df2631.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AENE-r0-e35b4ec9b8df2631.asset-map.json.gz) (76,435 B (74.6 KiB))
 
 ```sh
 gzip -dk AENE-r0-e35b4ec9b8df2631.asset-map.json.gz && gbakit map verify rom.gba AENE-r0-e35b4ec9b8df2631.asset-map.json

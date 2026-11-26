@@ -35,7 +35,7 @@
 | `0x00070020` | 69,616 B (68.0 KiB) | `6.926` bits/B | 0 |
 | `0x00081030` | 63,448 B (62.0 KiB) | `7.427` bits/B | 0 |
 
-- **Download Asset Map:** [`ZMAJ-r0-dafc062def38af51.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ZMAJ-r0-dafc062def38af51.asset-map.json.gz) (1,073 B (1.0 KiB))
+- **Download Asset Map:** [`ZMAJ-r0-dafc062def38af51.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ZMAJ-r0-dafc062def38af51.asset-map.json.gz) (1,301 B (1.3 KiB))
 
 ```sh
 gzip -dk ZMAJ-r0-dafc062def38af51.asset-map.json.gz && gbakit map verify rom.gba ZMAJ-r0-dafc062def38af51.asset-map.json

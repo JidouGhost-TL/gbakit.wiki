@@ -36,7 +36,7 @@
 | `0x00665864` | 208,788 B (203.9 KiB) | `6.971` bits/B | 0 |
 | `0x006D0C20` | 203,372 B (198.6 KiB) | `7.326` bits/B | 0 |
 
-- **Download Asset Map:** [`AMCJ-r0-4e7ff8c32e0da82c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMCJ-r0-4e7ff8c32e0da82c.asset-map.json.gz) (89,454 B (87.4 KiB))
+- **Download Asset Map:** [`AMCJ-r0-4e7ff8c32e0da82c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMCJ-r0-4e7ff8c32e0da82c.asset-map.json.gz) (95,561 B (93.3 KiB))
 
 ```sh
 gzip -dk AMCJ-r0-4e7ff8c32e0da82c.asset-map.json.gz && gbakit map verify rom.gba AMCJ-r0-4e7ff8c32e0da82c.asset-map.json

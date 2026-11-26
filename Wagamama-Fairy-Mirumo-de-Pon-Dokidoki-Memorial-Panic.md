@@ -40,7 +40,7 @@
 | `0x00D5387C` | 267,052 B (260.8 KiB) | `7.835` bits/B | 0 |
 | `0x013C5958` | 245,052 B (239.3 KiB) | `7.359` bits/B | 0 |
 
-- **Download Asset Map:** [`BMIJ-r0-2af73b87af007ba1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BMIJ-r0-2af73b87af007ba1.asset-map.json.gz) (256,478 B (250.5 KiB))
+- **Download Asset Map:** [`BMIJ-r0-2af73b87af007ba1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BMIJ-r0-2af73b87af007ba1.asset-map.json.gz) (278,390 B (271.9 KiB))
 
 ```sh
 gzip -dk BMIJ-r0-2af73b87af007ba1.asset-map.json.gz && gbakit map verify rom.gba BMIJ-r0-2af73b87af007ba1.asset-map.json

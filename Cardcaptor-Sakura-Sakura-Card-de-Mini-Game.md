@@ -59,7 +59,7 @@ gbakit cheat verify BK3J
 | `0x00038848` | 9,316 B (9.1 KiB) | `1.788` bits/B | 0 |
 | `0x0003ACCC` | 3,640 B (3.6 KiB) | `1.254` bits/B | 0 |
 
-- **Download Asset Map:** [`BK3J-r0-82f8f7aec276d481.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BK3J-r0-82f8f7aec276d481.asset-map.json.gz) (4,323 B (4.2 KiB))
+- **Download Asset Map:** [`BK3J-r0-82f8f7aec276d481.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BK3J-r0-82f8f7aec276d481.asset-map.json.gz) (4,922 B (4.8 KiB))
 
 ```sh
 gzip -dk BK3J-r0-82f8f7aec276d481.asset-map.json.gz && gbakit map verify rom.gba BK3J-r0-82f8f7aec276d481.asset-map.json

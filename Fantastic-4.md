@@ -37,7 +37,7 @@
 | `0x00E6D4F0` | 332,032 B (324.2 KiB) | `6.083` bits/B | 0 |
 | `0x00CD1A10` | 326,596 B (318.9 KiB) | `6.514` bits/B | 0 |
 
-- **Download Asset Map:** [`BF4E-r0-25fc394e58eb4ae1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BF4E-r0-25fc394e58eb4ae1.asset-map.json.gz) (103,093 B (100.7 KiB))
+- **Download Asset Map:** [`BF4E-r0-25fc394e58eb4ae1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BF4E-r0-25fc394e58eb4ae1.asset-map.json.gz) (112,909 B (110.3 KiB))
 
 ```sh
 gzip -dk BF4E-r0-25fc394e58eb4ae1.asset-map.json.gz && gbakit map verify rom.gba BF4E-r0-25fc394e58eb4ae1.asset-map.json

@@ -60,7 +60,7 @@ gbakit cheat verify ASHE
 | `0x0010BF24` | 87,024 B (85.0 KiB) | `7.219` bits/B | 0 |
 | `0x00025234` | 80,212 B (78.3 KiB) | `6.484` bits/B | 0 |
 
-- **Download Asset Map:** [`AH4E-r0-e716bce02239bfc8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AH4E-r0-e716bce02239bfc8.asset-map.json.gz) (103,083 B (100.7 KiB))
+- **Download Asset Map:** [`AH4E-r0-e716bce02239bfc8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AH4E-r0-e716bce02239bfc8.asset-map.json.gz) (110,306 B (107.7 KiB))
 
 ```sh
 gzip -dk AH4E-r0-e716bce02239bfc8.asset-map.json.gz && gbakit map verify rom.gba AH4E-r0-e716bce02239bfc8.asset-map.json

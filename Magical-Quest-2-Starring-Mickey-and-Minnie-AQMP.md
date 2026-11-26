@@ -27,15 +27,15 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 39,582 B (38.7 KiB) (0.94%) | 364 |
+| **Identified** | 43,520 B (42.5 KiB) (1.04%) | 383 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 112,092 B (109.5 KiB) (2.67%) | 1 |
-| **Unknown** | 4,042,630 B (3.86 MiB) (96.38%) | 320 |
-| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 685 |
-| **Coverage %** | **3.62%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 383 / 685 (55.91%) | — |
+| **Unknown** | 4,038,692 B (3.85 MiB) (96.29%) | 333 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 717 |
+| **Coverage %** | **3.71%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 390 / 717 (54.39%) | — |
 
-- **Top Identified Formats:** `gfx.gba-palette` (361 · 31,232 B (30.5 KiB)) · `compress.bios-huffman` (1 · 5,886 B (5.7 KiB)) · `audio.m4a-song-table` (1 · 2,272 B (2.2 KiB)) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `gfx.gba-palette` (360 · 30,720 B (30.0 KiB)) · `compress.bios-huffman` (1 · 5,886 B (5.7 KiB)) · `studio.is-asc03` (20 · 4,450 B (4.3 KiB)) · `audio.m4a-song-table` (1 · 2,272 B (2.2 KiB)) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
@@ -47,7 +47,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x003A846C` | 239,592 B (234.0 KiB) | `6.807` bits/B | 0 |
 | `0x001D0FD0` | 155,552 B (151.9 KiB) | `6.206` bits/B | 0 |
 
-- **Download Asset Map:** [`AQME-r0-31e35fbd67edbbf1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AQME-r0-31e35fbd67edbbf1.asset-map.json.gz) (41,418 B (40.4 KiB))
+- **Download Asset Map:** [`AQME-r0-31e35fbd67edbbf1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AQME-r0-31e35fbd67edbbf1.asset-map.json.gz) (46,306 B (45.2 KiB))
 
 ```sh
 gzip -dk AQME-r0-31e35fbd67edbbf1.asset-map.json.gz && gbakit map verify rom.gba AQME-r0-31e35fbd67edbbf1.asset-map.json

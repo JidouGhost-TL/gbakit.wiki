@@ -38,7 +38,7 @@
 | `0x00034360` | 112,780 B (110.1 KiB) | `6.602` bits/B | 0 |
 | `0x00508780` | 94,456 B (92.2 KiB) | `2.846` bits/B | 0 |
 
-- **Download Asset Map:** [`BSPE-r0-8643634f8923cb30.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BSPE-r0-8643634f8923cb30.asset-map.json.gz) (291,471 B (284.6 KiB))
+- **Download Asset Map:** [`BSPE-r0-8643634f8923cb30.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BSPE-r0-8643634f8923cb30.asset-map.json.gz) (306,716 B (299.5 KiB))
 
 ```sh
 gzip -dk BSPE-r0-8643634f8923cb30.asset-map.json.gz && gbakit map verify rom.gba BSPE-r0-8643634f8923cb30.asset-map.json

@@ -59,7 +59,7 @@ gbakit cheat verify BRBE
 | `0x00157B14` | 135,316 B (132.1 KiB) | `6.510` bits/B | 0 |
 | `0x002B7750` | 113,588 B (110.9 KiB) | `6.602` bits/B | 0 |
 
-- **Download Asset Map:** [`BRBE-r0-b35f5890f54784c9.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BRBE-r0-b35f5890f54784c9.asset-map.json.gz) (259,991 B (253.9 KiB))
+- **Download Asset Map:** [`BRBE-r0-b35f5890f54784c9.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BRBE-r0-b35f5890f54784c9.asset-map.json.gz) (280,387 B (273.8 KiB))
 
 ```sh
 gzip -dk BRBE-r0-b35f5890f54784c9.asset-map.json.gz && gbakit map verify rom.gba BRBE-r0-b35f5890f54784c9.asset-map.json

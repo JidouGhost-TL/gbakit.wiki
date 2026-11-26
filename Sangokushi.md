@@ -55,7 +55,7 @@ gbakit cheat verify ASXJ
 | `0x0017FC28` | 189,356 B (184.9 KiB) | `6.963` bits/B | 0 |
 | `0x0049955C` | 183,760 B (179.5 KiB) | `7.460` bits/B | 0 |
 
-- **Download Asset Map:** [`ASXJ-r0-6cbbb79a51d6b886.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ASXJ-r0-6cbbb79a51d6b886.asset-map.json.gz) (115,292 B (112.6 KiB))
+- **Download Asset Map:** [`ASXJ-r0-6cbbb79a51d6b886.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ASXJ-r0-6cbbb79a51d6b886.asset-map.json.gz) (123,493 B (120.6 KiB))
 
 ```sh
 gzip -dk ASXJ-r0-6cbbb79a51d6b886.asset-map.json.gz && gbakit map verify rom.gba ASXJ-r0-6cbbb79a51d6b886.asset-map.json

@@ -41,27 +41,27 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 110,840 B (108.2 KiB) (0.66%) | 1,082 |
+| **Identified** | 2,901,104 B (2.77 MiB) (17.29%) | 2,497 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 6,448,952 B (6.15 MiB) (38.44%) | 1 |
-| **Unknown** | 10,217,424 B (9.74 MiB) (60.90%) | 1,006 |
-| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 2,089 |
-| **Coverage %** | **39.10%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 1,123 / 2,089 (53.76%) | — |
+| **Unknown** | 7,427,160 B (7.08 MiB) (44.27%) | 1,793 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 4,291 |
+| **Coverage %** | **55.73%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,539 / 4,291 (59.17%) | — |
 
-- **Top Identified Formats:** `gfx.gba-palette` (1,080 · 108,960 B (106.4 KiB)) · `audio.m4a-song-table` (1 · 1,688 B (1.6 KiB)) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `studio.riff-scr` (1,415 · 2,790,264 B (2.66 MiB)) · `gfx.gba-palette` (1,080 · 108,960 B (106.4 KiB)) · `audio.m4a-song-table` (1 · 1,688 B (1.6 KiB)) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
 | Offset | Size | Shannon Entropy | Code Refs |
 | --- | ---: | ---: | ---: |
-| `0x0014568C` | 8,995,388 B (8.58 MiB) | `6.747` bits/B | 8 |
+| `0x0014568C` | 6,012,936 B (5.73 MiB) | `6.972` bits/B | 8 |
+| `0x009AB014` | 190,644 B (186.2 KiB) | `5.787` bits/B | 1 |
 | `0x0011CA5C` | 165,272 B (161.4 KiB) | `3.567` bits/B | 0 |
 | `0x000D0020` | 67,812 B (66.2 KiB) | `6.721` bits/B | 0 |
 | `0x00081100` | 64,588 B (63.1 KiB) | `6.724` bits/B | 0 |
-| `0x00062494` | 47,164 B (46.1 KiB) | `6.664` bits/B | 0 |
 
-- **Download Asset Map:** [`BFGE-r0-e754155f92b4809d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BFGE-r0-e754155f92b4809d.asset-map.json.gz) (119,370 B (116.6 KiB))
+- **Download Asset Map:** [`BFGE-r0-e754155f92b4809d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BFGE-r0-e754155f92b4809d.asset-map.json.gz) (221,247 B (216.1 KiB))
 
 ```sh
 gzip -dk BFGE-r0-e754155f92b4809d.asset-map.json.gz && gbakit map verify rom.gba BFGE-r0-e754155f92b4809d.asset-map.json

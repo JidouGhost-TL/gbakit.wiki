@@ -57,7 +57,7 @@ gbakit cheat verify ARNJ
 | `0x006CDD2C` | 221,908 B (216.7 KiB) | `6.982` bits/B | 0 |
 | `0x000A2C4C` | 216,048 B (211.0 KiB) | `5.361` bits/B | 0 |
 
-- **Download Asset Map:** [`ARNJ-r1-7d82a3da02e205b5.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ARNJ-r1-7d82a3da02e205b5.asset-map.json.gz) (184,701 B (180.4 KiB))
+- **Download Asset Map:** [`ARNJ-r1-7d82a3da02e205b5.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ARNJ-r1-7d82a3da02e205b5.asset-map.json.gz) (196,254 B (191.7 KiB))
 
 ```sh
 gzip -dk ARNJ-r1-7d82a3da02e205b5.asset-map.json.gz && gbakit map verify rom.gba ARNJ-r1-7d82a3da02e205b5.asset-map.json

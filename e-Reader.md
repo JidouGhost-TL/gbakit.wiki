@@ -32,7 +32,7 @@
 | `0x00619B5C` | 418,980 B (409.2 KiB) | `3.835` bits/B | 0 |
 | `0x00421C5C` | 404,420 B (394.9 KiB) | `3.894` bits/B | 0 |
 
-- **Download Asset Map:** [`PSAE-r0-72bf37f887e896ad.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/PSAE-r0-72bf37f887e896ad.asset-map.json.gz) (23,754 B (23.2 KiB))
+- **Download Asset Map:** [`PSAE-r0-72bf37f887e896ad.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/PSAE-r0-72bf37f887e896ad.asset-map.json.gz) (26,098 B (25.5 KiB))
 
 ```sh
 gzip -dk PSAE-r0-72bf37f887e896ad.asset-map.json.gz && gbakit map verify rom.gba PSAE-r0-72bf37f887e896ad.asset-map.json

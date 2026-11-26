@@ -50,7 +50,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x00491928` | 152,792 B (149.2 KiB) | `4.233` bits/B | 0 |
 | `0x000E52D0` | 122,840 B (120.0 KiB) | `6.867` bits/B | 0 |
 
-- **Download Asset Map:** [`AZ8E-r1-f962afeedbce54a6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AZ8E-r1-f962afeedbce54a6.asset-map.json.gz) (143,936 B (140.6 KiB))
+- **Download Asset Map:** [`AZ8E-r1-f962afeedbce54a6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AZ8E-r1-f962afeedbce54a6.asset-map.json.gz) (153,587 B (150.0 KiB))
 
 ```sh
 gzip -dk AZ8E-r1-f962afeedbce54a6.asset-map.json.gz && gbakit map verify rom.gba AZ8E-r1-f962afeedbce54a6.asset-map.json

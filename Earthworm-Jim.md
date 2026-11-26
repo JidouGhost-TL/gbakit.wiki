@@ -59,7 +59,7 @@ gbakit cheat verify AEJE
 | `0x00191080` | 179,712 B (175.5 KiB) | `0.964` bits/B | 0 |
 | `0x00530820` | 158,644 B (154.9 KiB) | `2.811` bits/B | 0 |
 
-- **Download Asset Map:** [`AEJE-r0-1821cbb636e60d69.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AEJE-r0-1821cbb636e60d69.asset-map.json.gz) (68,563 B (67.0 KiB))
+- **Download Asset Map:** [`AEJE-r0-1821cbb636e60d69.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AEJE-r0-1821cbb636e60d69.asset-map.json.gz) (76,405 B (74.6 KiB))
 
 ```sh
 gzip -dk AEJE-r0-1821cbb636e60d69.asset-map.json.gz && gbakit map verify rom.gba AEJE-r0-1821cbb636e60d69.asset-map.json

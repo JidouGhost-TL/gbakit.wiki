@@ -20,15 +20,15 @@
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 65,664 B (64.1 KiB) (0.39%) | 286 |
+| **Identified** | 90,881 B (88.8 KiB) (0.54%) | 287 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 2,514,060 B (2.40 MiB) (14.98%) | 1 |
-| **Unknown** | 14,197,492 B (13.54 MiB) (84.62%) | 205 |
-| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 492 |
-| **Coverage %** | **15.38%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 300 / 492 (60.98%) | — |
+| **Unknown** | 14,172,275 B (13.52 MiB) (84.47%) | 206 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 494 |
+| **Coverage %** | **15.53%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 301 / 494 (60.93%) | — |
 
-- **Top Identified Formats:** `gfx.gba-palette` (284 · 64,288 B (62.8 KiB)) · `audio.m4a-song-table` (1 · 1,184 B (1.2 KiB)) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `gfx.gba-palette` (284 · 64,288 B (62.8 KiB)) · `studio.is-asc03` (1 · 25,217 B (24.6 KiB)) · `audio.m4a-song-table` (1 · 1,184 B (1.2 KiB)) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
@@ -40,7 +40,7 @@
 | `0x0077FA40` | 1,510,996 B (1.44 MiB) | `5.864` bits/B | 0 |
 | `0x00694330` | 964,080 B (941.5 KiB) | `6.152` bits/B | 0 |
 
-- **Download Asset Map:** [`BVAJ-r0-c19ad6c97f3a43c2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BVAJ-r0-c19ad6c97f3a43c2.asset-map.json.gz) (29,371 B (28.7 KiB))
+- **Download Asset Map:** [`BVAJ-r0-c19ad6c97f3a43c2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BVAJ-r0-c19ad6c97f3a43c2.asset-map.json.gz) (32,526 B (31.8 KiB))
 
 ```sh
 gzip -dk BVAJ-r0-c19ad6c97f3a43c2.asset-map.json.gz && gbakit map verify rom.gba BVAJ-r0-c19ad6c97f3a43c2.asset-map.json

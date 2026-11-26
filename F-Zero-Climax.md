@@ -32,7 +32,7 @@
 | `0x0099BBDC` | 410,872 B (401.2 KiB) | `5.177` bits/B | 0 |
 | `0x00893BFC` | 364,480 B (355.9 KiB) | `5.303` bits/B | 0 |
 
-- **Download Asset Map:** [`BFTJ-r0-80567cd4a90a1691.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BFTJ-r0-80567cd4a90a1691.asset-map.json.gz) (276,840 B (270.4 KiB))
+- **Download Asset Map:** [`BFTJ-r0-80567cd4a90a1691.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BFTJ-r0-80567cd4a90a1691.asset-map.json.gz) (297,465 B (290.5 KiB))
 
 ```sh
 gzip -dk BFTJ-r0-80567cd4a90a1691.asset-map.json.gz && gbakit map verify rom.gba BFTJ-r0-80567cd4a90a1691.asset-map.json

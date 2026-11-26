@@ -34,7 +34,7 @@
 | `0x00495950` | 519,364 B (507.2 KiB) | `7.584` bits/B | 0 |
 | `0x005A5D44` | 516,272 B (504.2 KiB) | `7.640` bits/B | 0 |
 
-- **Download Asset Map:** [`AY5E-r0-1085ec7471106d15.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AY5E-r0-1085ec7471106d15.asset-map.json.gz) (81,593 B (79.7 KiB))
+- **Download Asset Map:** [`AY5E-r0-1085ec7471106d15.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AY5E-r0-1085ec7471106d15.asset-map.json.gz) (87,115 B (85.1 KiB))
 
 ```sh
 gzip -dk AY5E-r0-1085ec7471106d15.asset-map.json.gz && gbakit map verify rom.gba AY5E-r0-1085ec7471106d15.asset-map.json

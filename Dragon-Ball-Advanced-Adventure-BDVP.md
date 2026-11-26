@@ -38,7 +38,7 @@
 | `0x006C18F8` | 518,612 B (506.5 KiB) | `4.634` bits/B | 0 |
 | `0x0044E9D0` | 471,152 B (460.1 KiB) | `4.065` bits/B | 0 |
 
-- **Download Asset Map:** [`BDVE-r0-89a13559f76cf708.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BDVE-r0-89a13559f76cf708.asset-map.json.gz) (169,043 B (165.1 KiB))
+- **Download Asset Map:** [`BDVE-r0-89a13559f76cf708.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BDVE-r0-89a13559f76cf708.asset-map.json.gz) (184,134 B (179.8 KiB))
 
 ```sh
 gzip -dk BDVE-r0-89a13559f76cf708.asset-map.json.gz && gbakit map verify rom.gba BDVE-r0-89a13559f76cf708.asset-map.json

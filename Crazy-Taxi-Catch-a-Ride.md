@@ -41,7 +41,7 @@
 | `0x005B1E80` | 320,000 B (312.5 KiB) | `6.439` bits/B | 0 |
 | `0x00101020` | 281,616 B (275.0 KiB) | `2.985` bits/B | 0 |
 
-- **Download Asset Map:** [`A3CE-r0-39996ec9c561f68e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A3CE-r0-39996ec9c561f68e.asset-map.json.gz) (111,756 B (109.1 KiB))
+- **Download Asset Map:** [`A3CE-r0-39996ec9c561f68e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A3CE-r0-39996ec9c561f68e.asset-map.json.gz) (118,287 B (115.5 KiB))
 
 ```sh
 gzip -dk A3CE-r0-39996ec9c561f68e.asset-map.json.gz && gbakit map verify rom.gba A3CE-r0-39996ec9c561f68e.asset-map.json

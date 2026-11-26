@@ -41,7 +41,7 @@
 | `0x004AEAF4` | 230,792 B (225.4 KiB) | `4.612` bits/B | 0 |
 | `0x00398024` | 214,952 B (209.9 KiB) | `3.680` bits/B | 0 |
 
-- **Download Asset Map:** [`AGXE-r0-4874e061e34556f9.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AGXE-r0-4874e061e34556f9.asset-map.json.gz) (284,612 B (277.9 KiB))
+- **Download Asset Map:** [`AGXE-r0-4874e061e34556f9.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AGXE-r0-4874e061e34556f9.asset-map.json.gz) (301,503 B (294.4 KiB))
 
 ```sh
 gzip -dk AGXE-r0-4874e061e34556f9.asset-map.json.gz && gbakit map verify rom.gba AGXE-r0-4874e061e34556f9.asset-map.json

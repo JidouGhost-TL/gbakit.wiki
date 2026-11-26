@@ -59,7 +59,7 @@ gbakit cheat verify BW8P
 | `0x00C18330` | 654,532 B (639.2 KiB) | `2.990` bits/B | 0 |
 | `0x00D62344` | 611,396 B (597.1 KiB) | `6.264` bits/B | 0 |
 
-- **Download Asset Map:** [`BW8P-r0-8a934c3a58f9483f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BW8P-r0-8a934c3a58f9483f.asset-map.json.gz) (156,079 B (152.4 KiB))
+- **Download Asset Map:** [`BW8P-r0-8a934c3a58f9483f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BW8P-r0-8a934c3a58f9483f.asset-map.json.gz) (170,949 B (166.9 KiB))
 
 ```sh
 gzip -dk BW8P-r0-8a934c3a58f9483f.asset-map.json.gz && gbakit map verify rom.gba BW8P-r0-8a934c3a58f9483f.asset-map.json

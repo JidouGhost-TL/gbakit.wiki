@@ -49,7 +49,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x001FDAD0` | 533,808 B (521.3 KiB) | `0.412` bits/B | 0 |
 | `0x00494028` | 443,420 B (433.0 KiB) | `5.911` bits/B | 0 |
 
-- **Download Asset Map:** [`RARE-r0-08c9b79d4a16ade4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/RARE-r0-08c9b79d4a16ade4.asset-map.json.gz) (105,678 B (103.2 KiB))
+- **Download Asset Map:** [`RARE-r0-08c9b79d4a16ade4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/RARE-r0-08c9b79d4a16ade4.asset-map.json.gz) (115,359 B (112.7 KiB))
 
 ```sh
 gzip -dk RARE-r0-08c9b79d4a16ade4.asset-map.json.gz && gbakit map verify rom.gba RARE-r0-08c9b79d4a16ade4.asset-map.json

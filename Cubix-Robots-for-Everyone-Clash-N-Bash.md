@@ -41,7 +41,7 @@
 | `0x0073EBD8` | 158,096 B (154.4 KiB) | `6.230` bits/B | 0 |
 | `0x007C0CE0` | 144,260 B (140.9 KiB) | `7.802` bits/B | 0 |
 
-- **Download Asset Map:** [`ACXE-r0-fb5a1df23b68730d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ACXE-r0-fb5a1df23b68730d.asset-map.json.gz) (163,808 B (160.0 KiB))
+- **Download Asset Map:** [`ACXE-r0-fb5a1df23b68730d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ACXE-r0-fb5a1df23b68730d.asset-map.json.gz) (173,748 B (169.7 KiB))
 
 ```sh
 gzip -dk ACXE-r0-fb5a1df23b68730d.asset-map.json.gz && gbakit map verify rom.gba ACXE-r0-fb5a1df23b68730d.asset-map.json

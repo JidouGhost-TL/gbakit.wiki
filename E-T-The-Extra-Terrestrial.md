@@ -36,15 +36,15 @@ gbakit cheat verify AETE
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 77,440 B (75.6 KiB) (1.85%) | 330 |
+| **Identified** | 802,454 B (783.6 KiB) (19.13%) | 331 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 105,992 B (103.5 KiB) (2.53%) | 1 |
-| **Unknown** | 4,010,872 B (3.83 MiB) (95.63%) | 283 |
-| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 614 |
-| **Coverage %** | **4.37%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 332 / 614 (54.07%) | — |
+| **Unknown** | 3,285,858 B (3.13 MiB) (78.34%) | 239 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 571 |
+| **Coverage %** | **21.66%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 333 / 571 (58.32%) | — |
 
-- **Top Identified Formats:** `gfx.gba-palette` (329 · 77,248 B (75.4 KiB)) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `studio.riff-scr` (66 · 727,094 B (710.1 KiB)) · `gfx.gba-palette` (264 · 75,168 B (73.4 KiB)) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
@@ -56,7 +56,7 @@ gbakit cheat verify AETE
 | `0x0012C1D8` | 192,312 B (187.8 KiB) | `6.565` bits/B | 0 |
 | `0x00100820` | 166,296 B (162.4 KiB) | `3.524` bits/B | 0 |
 
-- **Download Asset Map:** [`AETE-r0-c8617e08bf188f2f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AETE-r0-c8617e08bf188f2f.asset-map.json.gz) (36,979 B (36.1 KiB))
+- **Download Asset Map:** [`AETE-r0-c8617e08bf188f2f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AETE-r0-c8617e08bf188f2f.asset-map.json.gz) (37,243 B (36.4 KiB))
 
 ```sh
 gzip -dk AETE-r0-c8617e08bf188f2f.asset-map.json.gz && gbakit map verify rom.gba AETE-r0-c8617e08bf188f2f.asset-map.json

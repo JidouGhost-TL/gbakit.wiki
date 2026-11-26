@@ -51,7 +51,7 @@ gbakit cheat verify A3XE
 | `0x00290AD0` | 117,412 B (114.7 KiB) | `7.065` bits/B | 0 |
 | `0x00240428` | 113,008 B (110.4 KiB) | `5.313` bits/B | 0 |
 
-- **Download Asset Map:** [`A3XE-r0-8c6767788f99dc9e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A3XE-r0-8c6767788f99dc9e.asset-map.json.gz) (242,873 B (237.2 KiB))
+- **Download Asset Map:** [`A3XE-r0-8c6767788f99dc9e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A3XE-r0-8c6767788f99dc9e.asset-map.json.gz) (262,484 B (256.3 KiB))
 
 ```sh
 gzip -dk A3XE-r0-8c6767788f99dc9e.asset-map.json.gz && gbakit map verify rom.gba A3XE-r0-8c6767788f99dc9e.asset-map.json

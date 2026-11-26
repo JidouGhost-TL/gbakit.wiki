@@ -55,7 +55,7 @@ gbakit cheat verify AN8E
 | `0x00268B90` | 250,596 B (244.7 KiB) | `7.791` bits/B | 0 |
 | `0x00325A70` | 224,672 B (219.4 KiB) | `7.912` bits/B | 0 |
 
-- **Download Asset Map:** [`AN8E-r0-9df35c5abfadf2d1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AN8E-r0-9df35c5abfadf2d1.asset-map.json.gz) (251,646 B (245.7 KiB))
+- **Download Asset Map:** [`AN8E-r0-9df35c5abfadf2d1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AN8E-r0-9df35c5abfadf2d1.asset-map.json.gz) (268,463 B (262.2 KiB))
 
 ```sh
 gzip -dk AN8E-r0-9df35c5abfadf2d1.asset-map.json.gz && gbakit map verify rom.gba AN8E-r0-9df35c5abfadf2d1.asset-map.json

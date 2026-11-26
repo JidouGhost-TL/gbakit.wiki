@@ -40,7 +40,7 @@
 | `0x0035AE38` | 169,472 B (165.5 KiB) | `6.718` bits/B | 0 |
 | `0x0023C6F0` | 159,124 B (155.4 KiB) | `7.617` bits/B | 1 |
 
-- **Download Asset Map:** [`BICE-r0-008e1d141cb76498.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BICE-r0-008e1d141cb76498.asset-map.json.gz) (248,304 B (242.5 KiB))
+- **Download Asset Map:** [`BICE-r0-008e1d141cb76498.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BICE-r0-008e1d141cb76498.asset-map.json.gz) (262,284 B (256.1 KiB))
 
 ```sh
 gzip -dk BICE-r0-008e1d141cb76498.asset-map.json.gz && gbakit map verify rom.gba BICE-r0-008e1d141cb76498.asset-map.json

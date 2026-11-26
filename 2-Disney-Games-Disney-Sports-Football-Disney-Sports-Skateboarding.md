@@ -59,7 +59,7 @@ gbakit cheat verify BFBP
 | `0x00002BD4` | 340 B | `6.946` bits/B | 0 |
 | `0x000000C0` | 316 B | `5.177` bits/B | 2 |
 
-- **Download Asset Map:** [`BFBP-r0-f97c95207d412842.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BFBP-r0-f97c95207d412842.asset-map.json.gz) (1,640 B (1.6 KiB))
+- **Download Asset Map:** [`BFBP-r0-f97c95207d412842.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BFBP-r0-f97c95207d412842.asset-map.json.gz) (1,910 B (1.9 KiB))
 
 ```sh
 gzip -dk BFBP-r0-f97c95207d412842.asset-map.json.gz && gbakit map verify rom.gba BFBP-r0-f97c95207d412842.asset-map.json

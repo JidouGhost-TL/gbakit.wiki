@@ -42,7 +42,7 @@
 | `0x00348120` | 294,376 B (287.5 KiB) | `4.740` bits/B | 0 |
 | `0x0014AEAC` | 282,652 B (276.0 KiB) | `7.194` bits/B | 0 |
 
-- **Download Asset Map:** [`BKME-r0-40c5d612a3e499b4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BKME-r0-40c5d612a3e499b4.asset-map.json.gz) (44,644 B (43.6 KiB))
+- **Download Asset Map:** [`BKME-r0-40c5d612a3e499b4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BKME-r0-40c5d612a3e499b4.asset-map.json.gz) (48,424 B (47.3 KiB))
 
 ```sh
 gzip -dk BKME-r0-40c5d612a3e499b4.asset-map.json.gz && gbakit map verify rom.gba BKME-r0-40c5d612a3e499b4.asset-map.json

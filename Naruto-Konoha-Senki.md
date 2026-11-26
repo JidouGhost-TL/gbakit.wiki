@@ -43,7 +43,7 @@
 | `0x0046608C` | 114,236 B (111.6 KiB) | `6.712` bits/B | 8 |
 | `0x00084890` | 74,564 B (72.8 KiB) | `6.694` bits/B | 0 |
 
-- **Download Asset Map:** [`AUEJ-r1-83c92bed39f710bc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AUEJ-r1-83c92bed39f710bc.asset-map.json.gz) (130,480 B (127.4 KiB))
+- **Download Asset Map:** [`AUEJ-r1-83c92bed39f710bc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AUEJ-r1-83c92bed39f710bc.asset-map.json.gz) (143,059 B (139.7 KiB))
 
 ```sh
 gzip -dk AUEJ-r1-83c92bed39f710bc.asset-map.json.gz && gbakit map verify rom.gba AUEJ-r1-83c92bed39f710bc.asset-map.json

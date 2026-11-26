@@ -41,7 +41,7 @@
 | `0x00380020` | 535,540 B (523.0 KiB) | `2.747` bits/B | 0 |
 | `0x00678F20` | 462,568 B (451.7 KiB) | `4.404` bits/B | 0 |
 
-- **Download Asset Map:** [`A2NE-r0-f2b7a3329401a027.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2NE-r0-f2b7a3329401a027.asset-map.json.gz) (144,519 B (141.1 KiB))
+- **Download Asset Map:** [`A2NE-r0-f2b7a3329401a027.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2NE-r0-f2b7a3329401a027.asset-map.json.gz) (155,491 B (151.8 KiB))
 
 ```sh
 gzip -dk A2NE-r0-f2b7a3329401a027.asset-map.json.gz && gbakit map verify rom.gba A2NE-r0-f2b7a3329401a027.asset-map.json

@@ -41,7 +41,7 @@
 | `0x000A1840` | 126,920 B (123.9 KiB) | `4.768` bits/B | 0 |
 | `0x00105420` | 77,552 B (75.7 KiB) | `5.553` bits/B | 0 |
 
-- **Download Asset Map:** [`B4TE-r0-b41e30193a241a20.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B4TE-r0-b41e30193a241a20.asset-map.json.gz) (76,563 B (74.8 KiB))
+- **Download Asset Map:** [`B4TE-r0-b41e30193a241a20.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B4TE-r0-b41e30193a241a20.asset-map.json.gz) (82,204 B (80.3 KiB))
 
 ```sh
 gzip -dk B4TE-r0-b41e30193a241a20.asset-map.json.gz && gbakit map verify rom.gba B4TE-r0-b41e30193a241a20.asset-map.json

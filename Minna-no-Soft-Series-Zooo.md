@@ -42,7 +42,7 @@
 | `0x00009E50` | 27,824 B (27.2 KiB) | `6.534` bits/B | 0 |
 | `0x000217B0` | 23,436 B (22.9 KiB) | `6.630` bits/B | 0 |
 
-- **Download Asset Map:** [`BMZP-r0-a63b6ee26bd341c3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BMZP-r0-a63b6ee26bd341c3.asset-map.json.gz) (236,285 B (230.7 KiB))
+- **Download Asset Map:** [`BMZP-r0-a63b6ee26bd341c3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BMZP-r0-a63b6ee26bd341c3.asset-map.json.gz) (255,790 B (249.8 KiB))
 
 ```sh
 gzip -dk BMZP-r0-a63b6ee26bd341c3.asset-map.json.gz && gbakit map verify rom.gba BMZP-r0-a63b6ee26bd341c3.asset-map.json

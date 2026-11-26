@@ -59,7 +59,7 @@ gbakit cheat verify A5WE
 | `0x001C7CF4` | 50,380 B (49.2 KiB) | `1.530` bits/B | 0 |
 | `0x001D41E0` | 48,684 B (47.5 KiB) | `6.661` bits/B | 0 |
 
-- **Download Asset Map:** [`A5WE-r0-b78de165e88a1824.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A5WE-r0-b78de165e88a1824.asset-map.json.gz) (151,274 B (147.7 KiB))
+- **Download Asset Map:** [`A5WE-r0-b78de165e88a1824.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A5WE-r0-b78de165e88a1824.asset-map.json.gz) (161,256 B (157.5 KiB))
 
 ```sh
 gzip -dk A5WE-r0-b78de165e88a1824.asset-map.json.gz && gbakit map verify rom.gba A5WE-r0-b78de165e88a1824.asset-map.json

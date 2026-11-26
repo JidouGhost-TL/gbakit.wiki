@@ -40,7 +40,7 @@
 | `0x00202AD4` | 131,964 B (128.9 KiB) | `6.127` bits/B | 0 |
 | `0x001E283D` | 122,883 B (120.0 KiB) | `6.206` bits/B | 0 |
 
-- **Download Asset Map:** [`BDJJ-r0-634a839098212d85.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BDJJ-r0-634a839098212d85.asset-map.json.gz) (201,437 B (196.7 KiB))
+- **Download Asset Map:** [`BDJJ-r0-634a839098212d85.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BDJJ-r0-634a839098212d85.asset-map.json.gz) (215,275 B (210.2 KiB))
 
 ```sh
 gzip -dk BDJJ-r0-634a839098212d85.asset-map.json.gz && gbakit map verify rom.gba BDJJ-r0-634a839098212d85.asset-map.json

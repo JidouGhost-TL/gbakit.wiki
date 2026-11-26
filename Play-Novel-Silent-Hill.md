@@ -40,7 +40,7 @@
 | `0x001934E0` | 70,360 B (68.7 KiB) | `7.645` bits/B | 0 |
 | `0x000F0724` | 55,284 B (54.0 KiB) | `6.345` bits/B | 0 |
 
-- **Download Asset Map:** [`ASHJ-r0-3beab851017b0c95.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ASHJ-r0-3beab851017b0c95.asset-map.json.gz) (24,402 B (23.8 KiB))
+- **Download Asset Map:** [`ASHJ-r0-3beab851017b0c95.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ASHJ-r0-3beab851017b0c95.asset-map.json.gz) (26,458 B (25.8 KiB))
 
 ```sh
 gzip -dk ASHJ-r0-3beab851017b0c95.asset-map.json.gz && gbakit map verify rom.gba ASHJ-r0-3beab851017b0c95.asset-map.json

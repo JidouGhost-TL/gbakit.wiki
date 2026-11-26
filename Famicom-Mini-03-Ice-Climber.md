@@ -38,7 +38,7 @@
 | `0x000000C0` | 4,044 B (3.9 KiB) | `6.398` bits/B | 0 |
 | `0x000040EC` | 1,936 B (1.9 KiB) | `5.925` bits/B | 0 |
 
-- **Download Asset Map:** [`FICE-r0-2f68937c830fe192.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FICE-r0-2f68937c830fe192.asset-map.json.gz) (3,144 B (3.1 KiB))
+- **Download Asset Map:** [`FICE-r0-2f68937c830fe192.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FICE-r0-2f68937c830fe192.asset-map.json.gz) (3,353 B (3.3 KiB))
 
 ```sh
 gzip -dk FICE-r0-2f68937c830fe192.asset-map.json.gz && gbakit map verify rom.gba FICE-r0-2f68937c830fe192.asset-map.json

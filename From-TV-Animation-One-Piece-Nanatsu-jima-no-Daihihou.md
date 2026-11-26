@@ -55,7 +55,7 @@ gbakit cheat verify AO7J
 | `0x002A1F50` | 279,992 B (273.4 KiB) | `7.256` bits/B | 0 |
 | `0x00604060` | 272,492 B (266.1 KiB) | `6.832` bits/B | 0 |
 
-- **Download Asset Map:** [`AO7J-r0-277abf0f3145430f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AO7J-r0-277abf0f3145430f.asset-map.json.gz) (77,452 B (75.6 KiB))
+- **Download Asset Map:** [`AO7J-r0-277abf0f3145430f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AO7J-r0-277abf0f3145430f.asset-map.json.gz) (83,197 B (81.2 KiB))
 
 ```sh
 gzip -dk AO7J-r0-277abf0f3145430f.asset-map.json.gz && gbakit map verify rom.gba AO7J-r0-277abf0f3145430f.asset-map.json

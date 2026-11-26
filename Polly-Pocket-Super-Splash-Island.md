@@ -41,7 +41,7 @@
 | `0x00253F84` | 297,292 B (290.3 KiB) | `4.506` bits/B | 0 |
 | `0x001A98A8` | 144,168 B (140.8 KiB) | `2.476` bits/B | 0 |
 
-- **Download Asset Map:** [`AOTE-r0-2416b2c3aa5c3c1a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AOTE-r0-2416b2c3aa5c3c1a.asset-map.json.gz) (40,655 B (39.7 KiB))
+- **Download Asset Map:** [`AOTE-r0-2416b2c3aa5c3c1a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AOTE-r0-2416b2c3aa5c3c1a.asset-map.json.gz) (44,239 B (43.2 KiB))
 
 ```sh
 gzip -dk AOTE-r0-2416b2c3aa5c3c1a.asset-map.json.gz && gbakit map verify rom.gba AOTE-r0-2416b2c3aa5c3c1a.asset-map.json

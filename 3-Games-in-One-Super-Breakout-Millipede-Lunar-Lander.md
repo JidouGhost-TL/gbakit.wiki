@@ -55,7 +55,7 @@ gbakit cheat verify B62E
 | `0x001CCB60` | 210,080 B (205.2 KiB) | `0.815` bits/B | 0 |
 | `0x0019B92C` | 162,872 B (159.1 KiB) | `6.045` bits/B | 0 |
 
-- **Download Asset Map:** [`B62E-r0-c0ffe65ffa6c612c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B62E-r0-c0ffe65ffa6c612c.asset-map.json.gz) (17,427 B (17.0 KiB))
+- **Download Asset Map:** [`B62E-r0-c0ffe65ffa6c612c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B62E-r0-c0ffe65ffa6c612c.asset-map.json.gz) (19,159 B (18.7 KiB))
 
 ```sh
 gzip -dk B62E-r0-c0ffe65ffa6c612c.asset-map.json.gz && gbakit map verify rom.gba B62E-r0-c0ffe65ffa6c612c.asset-map.json

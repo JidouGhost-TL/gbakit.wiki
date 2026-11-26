@@ -55,7 +55,7 @@ gbakit cheat verify AFBE
 | `0x004CD8AC` | 112,052 B (109.4 KiB) | `3.802` bits/B | 0 |
 | `0x0058B8A0` | 104,868 B (102.4 KiB) | `0.554` bits/B | 0 |
 
-- **Download Asset Map:** [`AFBE-r0-91cbe813cb96506e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AFBE-r0-91cbe813cb96506e.asset-map.json.gz) (169,985 B (166.0 KiB))
+- **Download Asset Map:** [`AFBE-r0-91cbe813cb96506e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AFBE-r0-91cbe813cb96506e.asset-map.json.gz) (181,018 B (176.8 KiB))
 
 ```sh
 gzip -dk AFBE-r0-91cbe813cb96506e.asset-map.json.gz && gbakit map verify rom.gba AFBE-r0-91cbe813cb96506e.asset-map.json

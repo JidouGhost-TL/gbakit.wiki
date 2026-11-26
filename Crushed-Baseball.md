@@ -40,7 +40,7 @@
 | `0x0003D980` | 69,756 B (68.1 KiB) | `6.795` bits/B | 0 |
 | `0x000A3408` | 67,384 B (65.8 KiB) | `7.559` bits/B | 0 |
 
-- **Download Asset Map:** [`BCBE-r0-57f111358648bfda.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BCBE-r0-57f111358648bfda.asset-map.json.gz) (101,610 B (99.2 KiB))
+- **Download Asset Map:** [`BCBE-r0-57f111358648bfda.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BCBE-r0-57f111358648bfda.asset-map.json.gz) (109,389 B (106.8 KiB))
 
 ```sh
 gzip -dk BCBE-r0-57f111358648bfda.asset-map.json.gz && gbakit map verify rom.gba BCBE-r0-57f111358648bfda.asset-map.json

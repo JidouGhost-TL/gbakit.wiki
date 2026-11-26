@@ -48,7 +48,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x0023BFF0` | 361,820 B (353.3 KiB) | `7.439` bits/B | 0 |
 | `0x000A0818` | 253,880 B (247.9 KiB) | `6.570` bits/B | 0 |
 
-- **Download Asset Map:** [`AT8P-r0-1b1a341e910ed6b8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AT8P-r0-1b1a341e910ed6b8.asset-map.json.gz) (30,031 B (29.3 KiB))
+- **Download Asset Map:** [`AT8P-r0-1b1a341e910ed6b8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AT8P-r0-1b1a341e910ed6b8.asset-map.json.gz) (32,873 B (32.1 KiB))
 
 ```sh
 gzip -dk AT8P-r0-1b1a341e910ed6b8.asset-map.json.gz && gbakit map verify rom.gba AT8P-r0-1b1a341e910ed6b8.asset-map.json

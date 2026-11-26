@@ -36,7 +36,7 @@
 | `0x00089F28` | 109,032 B (106.5 KiB) | `6.785` bits/B | 0 |
 | `0x000000C0` | 39,744 B (38.8 KiB) | `6.587` bits/B | 1 |
 
-- **Download Asset Map:** [`ZMBJ-r0-4a46655eda7ba75e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ZMBJ-r0-4a46655eda7ba75e.asset-map.json.gz) (1,448 B (1.4 KiB))
+- **Download Asset Map:** [`ZMBJ-r0-4a46655eda7ba75e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ZMBJ-r0-4a46655eda7ba75e.asset-map.json.gz) (1,687 B (1.6 KiB))
 
 ```sh
 gzip -dk ZMBJ-r0-4a46655eda7ba75e.asset-map.json.gz && gbakit map verify rom.gba ZMBJ-r0-4a46655eda7ba75e.asset-map.json

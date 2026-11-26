@@ -41,7 +41,7 @@
 | `0x00283E6C` | 243,568 B (237.9 KiB) | `6.473` bits/B | 0 |
 | `0x003C01A0` | 233,040 B (227.6 KiB) | `6.285` bits/B | 0 |
 
-- **Download Asset Map:** [`B26E-r0-754ec69e3e638569.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B26E-r0-754ec69e3e638569.asset-map.json.gz) (113,796 B (111.1 KiB))
+- **Download Asset Map:** [`B26E-r0-754ec69e3e638569.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B26E-r0-754ec69e3e638569.asset-map.json.gz) (121,857 B (119.0 KiB))
 
 ```sh
 gzip -dk B26E-r0-754ec69e3e638569.asset-map.json.gz && gbakit map verify rom.gba B26E-r0-754ec69e3e638569.asset-map.json

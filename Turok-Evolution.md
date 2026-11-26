@@ -59,7 +59,7 @@ gbakit cheat verify AT4E
 | `0x005E354C` | 117,428 B (114.7 KiB) | `3.674` bits/B | 0 |
 | `0x00118430` | 103,132 B (100.7 KiB) | `3.076` bits/B | 0 |
 
-- **Download Asset Map:** [`AT4E-r0-34108df5039a2989.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AT4E-r0-34108df5039a2989.asset-map.json.gz) (141,236 B (137.9 KiB))
+- **Download Asset Map:** [`AT4E-r0-34108df5039a2989.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AT4E-r0-34108df5039a2989.asset-map.json.gz) (153,386 B (149.8 KiB))
 
 ```sh
 gzip -dk AT4E-r0-34108df5039a2989.asset-map.json.gz && gbakit map verify rom.gba AT4E-r0-34108df5039a2989.asset-map.json

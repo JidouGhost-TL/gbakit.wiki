@@ -59,7 +59,7 @@ gbakit cheat verify BYOP
 | `0x0057D960` | 470,448 B (459.4 KiB) | `7.541` bits/B | 0 |
 | `0x00641154` | 402,740 B (393.3 KiB) | `7.554` bits/B | 0 |
 
-- **Download Asset Map:** [`BYOP-r0-a8d26ade772b03c5.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BYOP-r0-a8d26ade772b03c5.asset-map.json.gz) (308,912 B (301.7 KiB))
+- **Download Asset Map:** [`BYOP-r0-a8d26ade772b03c5.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BYOP-r0-a8d26ade772b03c5.asset-map.json.gz) (327,969 B (320.3 KiB))
 
 ```sh
 gzip -dk BYOP-r0-a8d26ade772b03c5.asset-map.json.gz && gbakit map verify rom.gba BYOP-r0-a8d26ade772b03c5.asset-map.json

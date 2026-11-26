@@ -41,7 +41,7 @@
 | `0x0030FA20` | 279,060 B (272.5 KiB) | `7.062` bits/B | 0 |
 | `0x001B3A08` | 259,884 B (253.8 KiB) | `5.329` bits/B | 0 |
 
-- **Download Asset Map:** [`A3BE-r0-0522cf52b51982ed.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A3BE-r0-0522cf52b51982ed.asset-map.json.gz) (84,942 B (83.0 KiB))
+- **Download Asset Map:** [`A3BE-r0-0522cf52b51982ed.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A3BE-r0-0522cf52b51982ed.asset-map.json.gz) (90,604 B (88.5 KiB))
 
 ```sh
 gzip -dk A3BE-r0-0522cf52b51982ed.asset-map.json.gz && gbakit map verify rom.gba A3BE-r0-0522cf52b51982ed.asset-map.json

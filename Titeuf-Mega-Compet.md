@@ -55,7 +55,7 @@ gbakit cheat verify BTCF
 | `0x002E074C` | 247,700 B (241.9 KiB) | `0.988` bits/B | 0 |
 | `0x0038EFF0` | 141,952 B (138.6 KiB) | `7.995` bits/B | 0 |
 
-- **Download Asset Map:** [`BTCF-r0-96e79ebf8237368f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BTCF-r0-96e79ebf8237368f.asset-map.json.gz) (22,125 B (21.6 KiB))
+- **Download Asset Map:** [`BTCF-r0-96e79ebf8237368f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BTCF-r0-96e79ebf8237368f.asset-map.json.gz) (24,068 B (23.5 KiB))
 
 ```sh
 gzip -dk BTCF-r0-96e79ebf8237368f.asset-map.json.gz && gbakit map verify rom.gba BTCF-r0-96e79ebf8237368f.asset-map.json

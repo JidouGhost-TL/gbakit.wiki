@@ -47,7 +47,7 @@ gbakit cheat verify AGHJ
 | `0x0056E020` | 344,544 B (336.5 KiB) | `3.187` bits/B | 0 |
 | `0x002E3830` | 279,708 B (273.2 KiB) | `6.582` bits/B | 0 |
 
-- **Download Asset Map:** [`AGHJ-r0-bb44a1b4c6fbd35e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AGHJ-r0-bb44a1b4c6fbd35e.asset-map.json.gz) (227,629 B (222.3 KiB))
+- **Download Asset Map:** [`AGHJ-r0-bb44a1b4c6fbd35e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AGHJ-r0-bb44a1b4c6fbd35e.asset-map.json.gz) (248,336 B (242.5 KiB))
 
 ```sh
 gzip -dk AGHJ-r0-bb44a1b4c6fbd35e.asset-map.json.gz && gbakit map verify rom.gba AGHJ-r0-bb44a1b4c6fbd35e.asset-map.json

@@ -47,7 +47,7 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 | `0x00628DD0` | 307,452 B (300.2 KiB) | `1.034` bits/B | 0 |
 | `0x005BE754` | 307,232 B (300.0 KiB) | `0.966` bits/B | 0 |
 
-- **Download Asset Map:** [`BHBE-r0-ddf1b7ddfe58f724.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BHBE-r0-ddf1b7ddfe58f724.asset-map.json.gz) (50,300 B (49.1 KiB))
+- **Download Asset Map:** [`BHBE-r0-ddf1b7ddfe58f724.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BHBE-r0-ddf1b7ddfe58f724.asset-map.json.gz) (54,689 B (53.4 KiB))
 
 ```sh
 gzip -dk BHBE-r0-ddf1b7ddfe58f724.asset-map.json.gz && gbakit map verify rom.gba BHBE-r0-ddf1b7ddfe58f724.asset-map.json

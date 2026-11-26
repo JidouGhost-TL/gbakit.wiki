@@ -61,7 +61,7 @@ gbakit cheat verify ANPJ
 | `0x00056154` | 41,384 B (40.4 KiB) | `6.529` bits/B | 0 |
 | `0x00036068` | 41,372 B (40.4 KiB) | `6.448` bits/B | 0 |
 
-- **Download Asset Map:** [`ANPJ-r0-fd230c3d7f85b3b1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ANPJ-r0-fd230c3d7f85b3b1.asset-map.json.gz) (40,897 B (39.9 KiB))
+- **Download Asset Map:** [`ANPJ-r0-fd230c3d7f85b3b1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ANPJ-r0-fd230c3d7f85b3b1.asset-map.json.gz) (44,526 B (43.5 KiB))
 
 ```sh
 gzip -dk ANPJ-r0-fd230c3d7f85b3b1.asset-map.json.gz && gbakit map verify rom.gba ANPJ-r0-fd230c3d7f85b3b1.asset-map.json

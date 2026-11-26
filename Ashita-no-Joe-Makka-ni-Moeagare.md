@@ -36,7 +36,7 @@
 | `0x00B52218` | 304,144 B (297.0 KiB) | `1.180` bits/B | 0 |
 | `0x003C0020` | 266,544 B (260.3 KiB) | `5.009` bits/B | 0 |
 
-- **Download Asset Map:** [`BAMJ-r0-bf9a622dfbaef8cc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BAMJ-r0-bf9a622dfbaef8cc.asset-map.json.gz) (244,978 B (239.2 KiB))
+- **Download Asset Map:** [`BAMJ-r0-bf9a622dfbaef8cc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BAMJ-r0-bf9a622dfbaef8cc.asset-map.json.gz) (268,596 B (262.3 KiB))
 
 ```sh
 gzip -dk BAMJ-r0-bf9a622dfbaef8cc.asset-map.json.gz && gbakit map verify rom.gba BAMJ-r0-bf9a622dfbaef8cc.asset-map.json

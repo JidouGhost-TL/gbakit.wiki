@@ -60,7 +60,7 @@ gbakit cheat verify ADPJ
 | `0x000A4ABC` | 490,608 B (479.1 KiB) | `5.713` bits/B | 0 |
 | `0x00261500` | 338,196 B (330.3 KiB) | `2.309` bits/B | 0 |
 
-- **Download Asset Map:** [`ADPJ-r0-0b346b4e13f1f649.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ADPJ-r0-0b346b4e13f1f649.asset-map.json.gz) (32,317 B (31.6 KiB))
+- **Download Asset Map:** [`ADPJ-r0-0b346b4e13f1f649.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ADPJ-r0-0b346b4e13f1f649.asset-map.json.gz) (34,638 B (33.8 KiB))
 
 ```sh
 gzip -dk ADPJ-r0-0b346b4e13f1f649.asset-map.json.gz && gbakit map verify rom.gba ADPJ-r0-0b346b4e13f1f649.asset-map.json

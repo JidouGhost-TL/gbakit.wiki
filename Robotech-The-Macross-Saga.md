@@ -55,7 +55,7 @@ gbakit cheat verify ARBE
 | `0x00494028` | 164,908 B (161.0 KiB) | `2.096` bits/B | 0 |
 | `0x0029C228` | 162,520 B (158.7 KiB) | `6.251` bits/B | 0 |
 
-- **Download Asset Map:** [`ARBE-r0-07e2ac34326977a7.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ARBE-r0-07e2ac34326977a7.asset-map.json.gz) (117,100 B (114.4 KiB))
+- **Download Asset Map:** [`ARBE-r0-07e2ac34326977a7.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ARBE-r0-07e2ac34326977a7.asset-map.json.gz) (126,077 B (123.1 KiB))
 
 ```sh
 gzip -dk ARBE-r0-07e2ac34326977a7.asset-map.json.gz && gbakit map verify rom.gba ARBE-r0-07e2ac34326977a7.asset-map.json

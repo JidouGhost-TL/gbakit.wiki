@@ -39,27 +39,27 @@ gbakit cheat verify A6SJ
 
 | Metric | Value | Entries |
 | --- | ---: | ---: |
-| **Identified** | 39,008 B (38.1 KiB) (0.47%) | 704 |
+| **Identified** | 2,817,672 B (2.69 MiB) (33.59%) | 3,724 |
 | **Mapped** | 0 B (0.00%) | 0 |
 | **Opaque** | 6,860 B (6.7 KiB) (0.08%) | 1 |
-| **Unknown** | 8,342,740 B (7.96 MiB) (99.45%) | 680 |
-| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,385 |
-| **Coverage %** | **0.55%** (`gbakit map verify`: PASS) | — |
-| **Entries w/ Code Refs** | 732 / 1,385 (52.85%) | — |
+| **Unknown** | 5,564,076 B (5.31 MiB) (66.33%) | 2,381 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 6,106 |
+| **Coverage %** | **33.67%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 712 / 6,106 (11.66%) | — |
 
-- **Top Identified Formats:** `gfx.gba-palette` (703 · 38,816 B (37.9 KiB)) · `gba.rom-header` (1 · 192 B)
+- **Top Identified Formats:** `studio.plt-engine` (3,041 · 2,781,736 B (2.65 MiB)) · `gfx.gba-palette` (682 · 35,744 B (34.9 KiB)) · `gba.rom-header` (1 · 192 B)
 
 ### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
 
 | Offset | Size | Shannon Entropy | Code Refs |
 | --- | ---: | ---: | ---: |
 | `0x00710710` | 973,780 B (951.0 KiB) | `7.171` bits/B | 0 |
-| `0x00480834` | 917,532 B (896.0 KiB) | `6.449` bits/B | 0 |
-| `0x006301EC` | 823,188 B (803.9 KiB) | `7.179` bits/B | 0 |
-| `0x00352120` | 590,128 B (576.3 KiB) | `6.222` bits/B | 0 |
-| `0x002D0FE4` | 522,320 B (510.1 KiB) | `7.039` bits/B | 0 |
+| `0x00150A14` | 455,928 B (445.2 KiB) | `6.300` bits/B | 0 |
+| `0x00120DBC` | 192,820 B (188.3 KiB) | `5.712` bits/B | 0 |
+| `0x001C0020` | 134,432 B (131.3 KiB) | `7.142` bits/B | 0 |
+| `0x00248E04` | 94,104 B (91.9 KiB) | `7.344` bits/B | 0 |
 
-- **Download Asset Map:** [`A6SJ-r0-12b706b637a6504c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A6SJ-r0-12b706b637a6504c.asset-map.json.gz) (81,525 B (79.6 KiB))
+- **Download Asset Map:** [`A6SJ-r0-12b706b637a6504c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A6SJ-r0-12b706b637a6504c.asset-map.json.gz) (350,510 B (342.3 KiB))
 
 ```sh
 gzip -dk A6SJ-r0-12b706b637a6504c.asset-map.json.gz && gbakit map verify rom.gba A6SJ-r0-12b706b637a6504c.asset-map.json

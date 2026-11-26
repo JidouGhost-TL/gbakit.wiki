@@ -59,7 +59,7 @@ Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching**
 | `0x00766694` | 276,276 B (269.8 KiB) | `7.409` bits/B | 0 |
 | `0x00242444` | 269,108 B (262.8 KiB) | `2.275` bits/B | 0 |
 
-- **Download Asset Map:** [`ASOE-r0-afc29e3325baf68a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ASOE-r0-afc29e3325baf68a.asset-map.json.gz) (65,867 B (64.3 KiB))
+- **Download Asset Map:** [`ASOE-r0-afc29e3325baf68a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ASOE-r0-afc29e3325baf68a.asset-map.json.gz) (71,813 B (70.1 KiB))
 
 ```sh
 gzip -dk ASOE-r0-afc29e3325baf68a.asset-map.json.gz && gbakit map verify rom.gba ASOE-r0-afc29e3325baf68a.asset-map.json

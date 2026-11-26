@@ -40,7 +40,7 @@
 | `0x004502A8` | 236,068 B (230.5 KiB) | `2.302` bits/B | 0 |
 | `0x001E59A8` | 228,796 B (223.4 KiB) | `3.303` bits/B | 0 |
 
-- **Download Asset Map:** [`BUHJ-r0-0a37fe75815512cd.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BUHJ-r0-0a37fe75815512cd.asset-map.json.gz) (82,617 B (80.7 KiB))
+- **Download Asset Map:** [`BUHJ-r0-0a37fe75815512cd.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BUHJ-r0-0a37fe75815512cd.asset-map.json.gz) (90,937 B (88.8 KiB))
 
 ```sh
 gzip -dk BUHJ-r0-0a37fe75815512cd.asset-map.json.gz && gbakit map verify rom.gba BUHJ-r0-0a37fe75815512cd.asset-map.json

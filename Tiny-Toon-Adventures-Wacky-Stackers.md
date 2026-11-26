@@ -59,7 +59,7 @@ gbakit cheat verify AWSE
 | `0x0014274C` | 59,588 B (58.2 KiB) | `1.934` bits/B | 0 |
 | `0x002A9F4C` | 59,520 B (58.1 KiB) | `4.015` bits/B | 0 |
 
-- **Download Asset Map:** [`AWSE-r0-f8d9603ab28d4f9f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AWSE-r0-f8d9603ab28d4f9f.asset-map.json.gz) (34,944 B (34.1 KiB))
+- **Download Asset Map:** [`AWSE-r0-f8d9603ab28d4f9f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AWSE-r0-f8d9603ab28d4f9f.asset-map.json.gz) (37,115 B (36.2 KiB))
 
 ```sh
 gzip -dk AWSE-r0-f8d9603ab28d4f9f.asset-map.json.gz && gbakit map verify rom.gba AWSE-r0-f8d9603ab28d4f9f.asset-map.json

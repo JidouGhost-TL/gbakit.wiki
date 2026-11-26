@@ -55,7 +55,7 @@ gbakit cheat verify BYGE
 | `0x00BAA728` | 72,600 B (70.9 KiB) | `5.822` bits/B | 0 |
 | `0x00B87EA8` | 65,024 B (63.5 KiB) | `5.894` bits/B | 0 |
 
-- **Download Asset Map:** [`BYGE-r0-0c2f606986c84d58.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BYGE-r0-0c2f606986c84d58.asset-map.json.gz) (320,237 B (312.7 KiB))
+- **Download Asset Map:** [`BYGE-r0-0c2f606986c84d58.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BYGE-r0-0c2f606986c84d58.asset-map.json.gz) (345,205 B (337.1 KiB))
 
 ```sh
 gzip -dk BYGE-r0-0c2f606986c84d58.asset-map.json.gz && gbakit map verify rom.gba BYGE-r0-0c2f606986c84d58.asset-map.json
