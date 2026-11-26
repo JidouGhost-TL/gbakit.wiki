@@ -21,5 +21,6 @@
 
 ---
 - **[Full 3,409-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
+- **[Community Discord ↗](https://discord.gg/khwxFSVNrS)**
 
 *Updated 2026-11-26 19:29 UTC*

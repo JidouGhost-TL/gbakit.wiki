@@ -203,3 +203,7 @@ if let Some(patch) = patches::find_for_rom(&rom_bytes) {
 - **[Link Cable & Multiplayer Communications](Link-Multiplayer):** All 5 GBA multiplayer architectures — 16-bit Multi-Play (`SIOMULTI`, 2–4 players), Single-Cartridge MultiBoot (`SWI 0x25`), Normal Mode 8/32-bit SPI (`SIODATA32`), GameCube Joybus (`DOL-011`), and Nintendo Wireless Adapter (`AGB-015` / `RFU_Vxxxx`, `--mode rfu`) — with live multi-process hardware proofs.
   - **[Nintendo Wireless Adapter (AGB-015 RFU)](Wireless-Adapter-RFU):** RF frame breakdown, 20-command SIO protocol, and catalog of 123 titles.
   - **[GameCube Joybus Protocol (DOL-011)](GameCube-Joybus):** 1-wire 56 kbaud PWM wire timing, command specification, and catalog of 894 titles.
+
+## Community & Support
+
+Come discuss the wonders of GBA RE, modding, etc. — also the best way to report issues or bugs, or ask for help on your own project: **https://discord.gg/khwxFSVNrS**

@@ -6,6 +6,10 @@ Welcome to the wiki for [gbakit](https://github.com/JidouGhost-TL/gbakit), a cle
 
 [gbakit](Getting-Started) inspects GBA cartridge headers and SDK tags, decodes/encodes all GBA BIOS compression formats (`LZ77`, `RLE`, `Huffman 4/8-bit`, `BitUnPack`, `Diff8`/`Diff16`), renders PPU graphics (`4bpp`/`8bpp` tiles, OAM sprites, text BGs, Mode 3/4, bitmap fonts), parses DirectSound & `m4a` audio, and verifies/repairs GBA battery saves (`.sav`). Start with **[Getting Started](Getting-Started)** and **[Architecture](Architecture)**.
 
+## Community & Support
+
+Come discuss the wonders of GBA RE, modding, etc. — also the best way to report issues or bugs, or ask for help on your own project: **https://discord.gg/khwxFSVNrS**
+
 ## Full Corpus Browser (3,377 ROMs & 3,485 Screenshots)
 
 Browse the complete searchable corpus of **3,377 GBA ROMs** (**1,708 header families**, **3,485 bounded screenshots**, **91 live VRAM tile sheets**, and **3,036 trace-guided Ghidra analyses**) in the interactive web browser:
