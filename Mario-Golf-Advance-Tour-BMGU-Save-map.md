@@ -67,7 +67,7 @@ All findings below are derived exclusively from this workspace: `saves/cap-00-fu
 |---|---|---|
 | `0x08017ea0` | **Slot-ID → SRAM-offset lookup.** Linear-scans a ROM table terminated by byte `0x63` (99), matching the low byte of the caller's slot ID; returns a pointer whose `+2` halfword is the byte offset to add to the SRAM base. | Found by tracing both the reader (`0x08017ec4`) and writer (`0x08017fc0`) callees in `ghidra/callgraph.json` back to a common dependency. |
 | `0x08017ec4` | **Block deserializer / reader.** Resolves offset via `0x08017ea0`, reads the 4-byte header via `0x0801e218`, rejects if decoded size is `0` or `>= 0x1200`, reads the payload, recomputes the sum16 checksum over it, and compares against the stored checksum (returns an error code on mismatch, non-zero slot-not-found, or over-length). | Entire function body read in `ghidra/save_related_functions.c`; variable-by-variable trace confirms the checksum compare `if ((uVar7 & 0xffff) == uStack_24 >> 0x10)`. |
-| `0x08017fc0` | **Block serializer / writer.** Resolves offset via `0x08017ea0`, bounds-checks the free space in the slot's region, computes the sum16 checksum over the caller-supplied payload, packs `size | (checksum << 16)` into a 4-byte header, and writes header then payload via `0x0801e350`. | Same file; checksum accumulation loop confirmed structurally identical (mod-0x10000 running sum) to the reader's. |
+| `0x08017fc0` | **Block serializer / writer.** Resolves offset via `0x08017ea0`, bounds-checks the free space in the slot's region, computes the sum16 checksum over the caller-supplied payload, packs 'size | (checksum << 16)` into a 4-byte header, and writes header then payload via `0x0801e350'. · Same file; checksum accumulation loop confirmed structurally identical (mod-0x10000 running sum) to the reader's. |
 
 ### All traced callers and how they mutate save state
 
@@ -181,7 +181,7 @@ This is the strongest result in this report: the algorithm derived purely from s
 | `0x0002` | 2 | u16_le | — | `0x08017fc0` | `0x08017ec4` | `0x5CCB` | CONFIRMED_VERIFIED | sum16 of bytes `0x0004-0x00DF`; Python-verified. |
 | `0x0004` | 16 | ascii | — | `0x080181c8` | `0x080181c8` | `"MarioGolfGBABUD\0"` | CONFIRMED_VERIFIED | Format signature; 16-byte compare loop in decompiled source + literal match in `.sav`. |
 | `0x0014`-`0x00DF` | 204 | bytes | — | `0x080181c8` (zero-init) | — | all `0x00` | UNKNOWN | Remainder of slot-0 payload; no traced writer sets any byte here beyond the first 16. |
-| `0x00E0`-`0x0EFF` | 3616 | bytes | — | — | — | all `0x00` | UNKNOWN | Gap between slot 0x00 and slot 0x41; could be unused padding, the `|0x100` mirror region, or additional unobserved slots. |
+| `0x00E0`-`0x0EFF` | 3616 | bytes | — | — | — | all `0x00` | UNKNOWN | Gap between slot 0x00 and slot 0x41; could be unused padding, the ' · 0x100' mirror region, or additional unobserved slots. |
 | `0x0F00` | 2 | u16_le | — | `0x08017fc0` | `0x08017ec4` | `0x04D8` (1240) | CONFIRMED_VERIFIED | Matches literal `0x4d8` buffer size in `0x080181c8`. |
 | `0x0F02` | 2 | u16_le | — | `0x08017fc0` | `0x08017ec4` | `0x19B4` | CONFIRMED_VERIFIED | sum16 of bytes `0x0F04-0x13DB`; Python-verified. |
 | `0x0F04`-`0x0FD3` | 212 | bytes | — | — | — | all `0x00` | UNKNOWN | Leading zero region of slot-0x41 payload. |

@@ -215,7 +215,7 @@ Offsets are within one `0x5A0` block (add slot base `slot * 0x1680` and copy bas
 | `0x4FC–0x50B` | 16 | bytes | null | `0x08008fe8` | — | all `0x00` | HYPOTHESIS | Zero gap |
 | `0x50C` | 2 | u16_le | null (+0x20) | not isolated | `0x0800917c` | `2` | HYPOTHESIS | Nonzero in bytes only |
 | `0x50E–0x53F` | 0x32 | bytes | null | `0x08008fe8` | `0x08008e98` (adjacent `+0x540` mask) | all `0x00` | HYPOTHESIS | Zero gap |
-| `0x540` | 2 | u16_le (low byte used) | null (+0x54 from sub-struct; block `+0x540`) | `0x08008e98` | `0x08008b08` | `2` | CONFIRMED_STATIC | `FUN_08008e98`: byte `+0x540` `&= 0xF3; |= 2`, called from init; byte is `0x02` |
+| `0x540` | 2 | u16_le (low byte used) | null (+0x54 from sub-struct; block `+0x540`) | `0x08008e98` | `0x08008b08` | `2` | CONFIRMED_STATIC | `FUN_08008e98`: byte `+0x540` '&= 0xF3; · = 2`, called from init; byte is `0x02' |
 | `0x542–0x543` | 2 | bytes | null | `0x08008fe8` | — | `0x00` | HYPOTHESIS | Zero gap |
 | `0x544` | 4 | u32_le | null (+0x58) | `0x08008fe8` | `0x0800917c` | `1000` | CONFIRMED_STATIC | Init `*(u32*)(puVar1+0x2C /*u16-indexed*/)=1000` ⇒ `0x4EC+0x58=0x544` |
 | `0x548–0x549` | 2 | bytes | null | `0x08008fe8` | — | `0x00` | HYPOTHESIS | Zero gap |
@@ -227,7 +227,7 @@ Offsets are within one `0x5A0` block (add slot base `slot * 0x1680` and copy bas
 | `0x55E` | 2 | u16_le | null (+0x72) | `0x08008fe8` | `0x0800917c` | `1` | CONFIRMED_STATIC | Init `puVar1[0x39]=1` ⇒ `0x4EC+0x72=0x55E` |
 | `0x560–0x569` | 10 | bytes | null | `0x08008fe8` | — | all `0x00` | HYPOTHESIS | Zero gap |
 | `0x56A` | 2 | u16_le (byte `0x56B` set) | null (+0x7E) | not isolated | `0x0800917c` | `0x0100` (byte `0x56B=0x01`) | HYPOTHESIS | Nonzero byte in bytes only |
-| `0x56C–0x589` | 30 | bytes | null | `0x08008fe8` | — | all `0x00` | HYPOTHESIS | Init has `|= 2` writes at tail DAT offsets `+0xA3/+0xAD`; final bytes here are `0`, so those writes target other offsets or were later cleared — discrepancy noted in §6/open questions |
+| `0x56C–0x589` | 30 | bytes | null | `0x08008fe8` | — | all `0x00` | HYPOTHESIS | Init has ' · = 2` writes at tail DAT offsets `+0xA3/+0xAD`; final bytes here are `0', so those writes target other offsets or were later cleared — discrepancy noted in §6/open questions |
 | `0x58A` | 1 | u8 | null (+0x9E) | `0x08008fe8` (claimed) | — | `0x00` | HYPOTHESIS | Init `*(u8*)(puVar1+0x4F /*u16-indexed*/)=0xFF` would land here but byte is `0x00` — discrepancy, see above |
 | `0x58B` | 1 | u8 | null (+0x9F) | `0x08008fe8` | — | `0xFF` | CONFIRMED_STATIC | Init `*(u8*)((int)puVar1+0x9F)=0xFF` ⇒ `0x4EC+0x9F=0x58B` |
 | `0x58C–0x58D` | 2 | bytes | null | `0x08008fe8` | — | `0x00` | HYPOTHESIS | Zero gap |

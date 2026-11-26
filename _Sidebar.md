@@ -5,7 +5,7 @@
 - **[Modding Showcase (`libmgba` Proof)](Modding-Showcase)**
 - **[Architecture (`gbakit` + `formatkit`)](Architecture)**
 - **[Audio Engines (13 Engines)](Audio-Engines)**
-- **[Debug Menus (85 Patches)](Debug-Menus)**
+- **[Debug Menus (88 Patches)](Debug-Menus)**
 - **[Button-Combo Cheats (193)](Button-Combo-Cheats)**
 - **[Non-Retail Cartridges (357 ROMs)](Non-Retail-Cartridges)**
 - **[Cartridge Hardware &amp; Niche Accessories (78 + 343)](Cartridge-Hardware)**
@@ -22,4 +22,4 @@
 ---
 - **[Full 3,409-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 
-*Updated 2026-11-26 16:55 UTC*
+*Updated 2026-11-26 19:29 UTC*

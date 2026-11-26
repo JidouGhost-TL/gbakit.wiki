@@ -56,7 +56,7 @@ gbakit assets export rom.gba --asset-map FDKE-r0-eb95e91780768410.asset-map.json
 
 - **Detected Accessories:** **Wireless Adapter (RFU_V1021)**
 - **Wireless Adapter (RFU_V1021):** Nintendo Wireless Adapter (`AGB-015`) SDK `RFU_V1021` + `RFU-MBOOT`
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
 
 ## Communication & Multiplayer Capabilities
 

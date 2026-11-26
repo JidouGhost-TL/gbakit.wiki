@@ -58,7 +58,7 @@ gbakit assets export rom.gba --asset-map ADRJ-r0-06ae24d11a9b69e6.asset-map.json
 
 - **Detected Accessories:** **Mobile Adapter GB (CGB-005)**
 - **Mobile Adapter GB (CGB-005):** Mobile System GB HTTP/1.0 + SMTP/POP3 stack
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
 
 ## Communication & Multiplayer Capabilities
 

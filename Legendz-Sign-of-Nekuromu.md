@@ -63,7 +63,7 @@ gbakit assets export rom.gba --asset-map BLVJ-r0-aff1d97032fa2a92.asset-map.json
 
 - **Detected Accessories:** **Soul Doll Adapter**
 - **Soul Doll Adapter:** Bandai Legendz Soul Doll Adapter link-port figurine reader
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
 
 ## Communication & Multiplayer Capabilities
 

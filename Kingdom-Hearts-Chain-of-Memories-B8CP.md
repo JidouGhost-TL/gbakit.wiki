@@ -52,7 +52,7 @@ gbakit assets export rom.gba --asset-map B8CE-r0-6f6e7b61bb7b6ef7.asset-map.json
 
 - **Detected Accessories:** **Game Boy Player Enhanced (Logo)**
 - **Game Boy Player Enhanced (Logo):** Official 18 KB GBP boot logo (`rgb555_indigo_palette_32b`) @ `0x120244`
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
 
 ## Communication & Multiplayer Capabilities
 

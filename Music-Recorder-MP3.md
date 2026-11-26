@@ -52,4 +52,4 @@ gbakit assets export rom.gba --asset-map ZMPE-r0-a749cf04771966c3.asset-map.json
 
 - **Detected Accessories:** **Play-Yan / MP3 Player**
 - **Play-Yan / MP3 Player:** Official Nintendo / Kemco SD-card MP3 audio player cartridge
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.

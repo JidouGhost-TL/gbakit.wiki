@@ -43,7 +43,7 @@ gbakit assets export rom.gba --asset-map MRDK-r0-db4fff90b9f4f87c.asset-map.json
 
 - **Detected Accessories:** **e-Reader Link**
 - **e-Reader Link:** Explicit `e-Reader` string @ `0x07280e`
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
 
 ## Communication & Multiplayer Capabilities
 

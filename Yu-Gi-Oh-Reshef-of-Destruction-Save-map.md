@@ -33,7 +33,7 @@ All SRAM access in the corpus funnels through one verified-write primitive; grep
 
 | Function | Role | Evidence |
 |---|---|---|
-| `FUN_080587a0` (0x080587a0) | Byte-copy loop; sets WAITCNT bits (`| 3`) before copying — the SRAM byte-write loop | decompiled.c |
+| `FUN_080587a0` (0x080587a0) | Byte-copy loop; sets WAITCNT bits (' | 3') before copying — the SRAM byte-write loop · decompiled.c |
 | `FUN_080588c4` (0x080588c4) | Verified SRAM write: copy src→SRAM, memcmp-verify via `FUN_0805aac4`, retry up to 3 times, return verify status | called with `0xE000000` destinations |
 | `FUN_08058754` (0x08058754) | BIOS SWI 0x0B (CpuSet) RAM memcpy — used for all RAM-side struct copies, never for SRAM | `software_interrupt(0xb)` |
 | `FUN_0800b194` (0x0800b194) | Reader/validator: reads 15 bytes and compares against the expected magic string; returns 1 on match | length `0xf` matches magic |

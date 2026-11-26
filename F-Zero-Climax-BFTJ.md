@@ -73,7 +73,7 @@ gbakit assets export rom.gba --asset-map BFTJ-r0-80567cd4a90a1691.asset-map.json
 
 - **Detected Accessories:** **e-Reader Link**
 - **e-Reader Link:** Game-side e-Reader Link / Card-e compatible title
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
 
 ## Communication & Multiplayer Capabilities
 

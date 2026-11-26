@@ -63,7 +63,7 @@ gbakit assets export rom.gba --asset-map BR4J-r0-588a77da006fb0dc.asset-map.json
 
 - **Detected Accessories:** **Battle Chip Gate**
 - **Battle Chip Gate:** Capcom Battle / Progress / Beast Chip Gate link-port toy adapter
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
 
 ## Communication & Multiplayer Capabilities
 

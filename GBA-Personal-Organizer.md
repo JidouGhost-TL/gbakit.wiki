@@ -60,4 +60,4 @@ gbakit assets export rom.gba --asset-map PDA1-r0-93f58bb9bf0f74d9.asset-map.json
 
 - **Detected Accessories:** **Media / PDA Cartridge**
 - **Media / PDA Cartridge:** Unlicensed CF media player or PDA cartridge
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.

@@ -1,15 +1,15 @@
-# Verified GBA Debug Menu Micro-Patches (85 Titles)
+# Verified GBA Debug Menu Micro-Patches (88 Titles)
 
 > **[← Home](Home)** · **[Getting Started](Getting-Started)** · **[Architecture](Architecture)** · **[Interactive Debug Gallery ↗](https://jidoughost-tl.github.io/gbakit/debug-menus.html)**
 
-`gba-patches` embeds **85 clean-room verified `.ips` debug / test / sound-test micro-patches** (Waves 1–13), each 14–45 bytes total, reverse-engineered strictly from static analysis and verified live in headless mGBA with real controller input.
+`gba-patches` embeds **88 clean-room verified `.ips` debug / test / sound-test micro-patches** (Waves 1–14), each 14–45 bytes total, reverse-engineered strictly from static analysis and verified live in headless mGBA with real controller input.
 
 ---
 
 ## 1. CLI Usage (`gbakit patch`)
 
 ```sh
-# List all 85 embedded verified debug-menu micro-patches:
+# List all 88 embedded verified debug-menu micro-patches:
 gbakit patch list-debug-menus [--json]
 
 # Auto-detect ROM by AGB header and apply its embedded debug-menu micro-patch:
@@ -25,7 +25,7 @@ gbakit patch create original.gba modified.gba -o out.bps --format bps
 
 ---
 
-## 2. Complete Catalog of All 85 Verified Debug Menu Patches (Waves 1–13)
+## 2. Complete Catalog of All 88 Verified Debug Menu Patches (Waves 1–14)
 
 | Code | Game Title | Hook Type | Target Handler | IPS Size | Activation Input | Description |
 | --- | --- | --- | --- | ---: | --- | --- |
@@ -71,6 +71,7 @@ gbakit patch create original.gba modified.gba -o out.bps --format bps
 | `ANNJ` | Gekitou Densetsu Noah - Dream Management | `thumb_branch_override` | `0x0803356C` | 17 B | `DOWN` → `DOWN` | Thumb branch at 0x08035c12 redirecting boot task initialization to Hudson Soft Sound Test developer menu (0x0803356C) |
 | `AO3E` | Terminator 3 - Rise of the Machines | `menu_handler_swap` | `0x080078B4` | 33 B | `DOWN` → `DOWN` → `A` | Bypass intro sequence guard at 0x0074f4 (beq -> nop) and swap menu[0] update/draw pointers at 0x0074cc/0x0074d0 to menu[5] SOUND TEST (0x080078b5 / 0x08007e99) |
 | `AOIE` | [Shrek - Reekin' Havoc](Shrek-Reekin-Havoc) | `task_constructor_ptr_redirect` | `0x08013AA4` | 17 B | `DOWN` → `DOWN` → `A` | Replace boot task callback literal at 0x08000d30 (0x08012c89 -> 0x08013aa5) with Stage Select task constructor |
+| `AORJ` | Oriental Blue - Ao no Tengai | `thumb_bl_redirect` | `0x08074FEC` | 42 B | `DOWN` → `DOWN` → `A` | Redirect boot thread BL at 0x08000b92 to FUN_08074fec (5-entry AGB Sample DEBUG MENU), NOP debug-text guard at 0x0807517e, and NOP AgbMain DISPCNT/PRAM overrides at 0x0807361a/0x08073626 |
 | `AP6J` | [Pinobee & Phoebee](Pinobee-and-Phoebee) | `thumb_branch_override` | `0x0804B5A8` | 17 B | `DOWN` → `DOWN` → `A` | Redirect boot scene creator call at 0x080044b2 (bl 0x08004780 -> bl 0x0804b5a8) to launch PINOBEE2 DEBUG MENU |
 | `APNJ` | [Pinky Monkey Town](Pinky-Monkey-Town) | `thumb_flag_check_bypass` | `0x08000158` | 22 B | `DOWN` → `DOWN` → `A` | Bypass intro wait at 0x00012a (beq -> b) and 0xA5 developer flag guard at 0x000156 (bne -> nop) to boot directly into DEBUG MODE |
 | `ASMJ` | Saibara Rieko no Dendou Mahjong | `pointer_literal_override` | `0x0800279C` | 17 B | `DOWN` → `DOWN` → `A` | Patch boot task constructor pointer literal at 0x080004a4 to point to AGB TEST MENU launcher (0x0800279C) |
@@ -81,6 +82,7 @@ gbakit patch create original.gba modified.gba -o out.bps --format bps
 | `AX4E` | [Super Mario Advance 4 - Super Mario Bros. 3](Super-Mario-Advance-4-Super-Mario-Bros-3) | `thumb_imm_mode_override` | `0x08003888` | 15 B | `RIGHT` → `A` | Nintendo main mode dispatcher override at 0x08000708: replace ldrb r0, [r0] with movs r0, #1 to boot directly into Mode 1 stage selector / world map handler, bypassing title/intro |
 | `AXSE` | ESPN X-Games Skateboarding | `jump_table_slot_swap` | `0x080173CC` | 15 B | `DOWN` → `DOWN` → `A` | Redirect main state jump-table slot 2 at 0x00053c (0x08000598 -> 0x080005d4) to boot directly into state 4 Developer Character/Trick Test mode (0x080173cc) |
 | `AZLE` | [Legend of Zelda, The - A Link to the Past & Four Swords](Legend-of-Zelda-The-A-Link-to-the-Past-and-Four-Swords) | `thumb_imm_scene_override` | `0x080310B5` | 15 B | `DOWN` → `A` | Capcom/Nintendo scene dispatcher override at 0x0000b1be: replace ldrb r0, [r0] with movs r0, #3 to boot into Mode 3 Game Select / Mode Selection screen |
+| `AZQE` | Treasure Planet | `state_table_redirect` | `0x0801C3E4` | 29 B | `START` → `DOWN` → `A` | Redirect 16-byte game-state table[0] at 0x080ea2e8 to unreachable state[3] (0x080ea318) to boot into hidden 3-tier Theme Select -> Level Select -> Room Select debug menu (FUN_0801c3e4) |
 | `AZWE` | WarioWare, Inc. - Mega Microgame$! | `thumb_imm_scene_override` | `0x08016D88` | 15 B | `DOWN` → `A` | Nintendo R&D1 mode dispatcher override at 0x0000032a: replace ldrsh r0, [r5, r1] with movs r0, #6 to boot into Mode 6 Developer Debug / Test Menu |
 | `B24E` | [Pokemon Mystery Dungeon - Red Rescue Team](Pokemon-Mystery-Dungeon-Red-Rescue-Team) | `thumb_imm_scene_override` | `0x0803A200` | 29 B | `DOWN` → `DOWN` → `A` | Skip health-and-safety/intro loops (0x080003d2, 0x080004d8) and set initial MainMenu state at 0x08035796 (movs r2,#1 -> movs r2,#16) to boot developer Debug Mode menu (0x0803a200) |
 | `B6JJ` | [Super Robot Taisen J](Super-Robot-Taisen-J) | `thumb_imm_scene_override` | `0x080098B8` | 15 B | `DOWN` → `DOWN` → `A` | Patch scene dispatcher at 0x0800718c (ldr r0,[r4] -> movs r0,#49) to select jump-table index 48 (DEBUG MAIN PAGE at 0x080098b9) |
@@ -110,9 +112,10 @@ gbakit patch create original.gba modified.gba -o out.bps --format bps
 | `BUTJ` | Ultra Keibitai - Monster Attack | `thumb_imm_scene_override` | `0x08006bf0` | 15 B | `DOWN` → `DOWN` → `A` | Patch scene dispatcher at 0x08006bce (ldr r0,[r4] -> movs r0,#48) to select AGB SYSTEM DEBUG MENU |
 | `BWXJ` | Wanko Mix Chiwanko World | `scene_descriptor_table_override` | `0x08006368` | 29 B | `DOWN` → `DOWN` → `A` | Patch scene table at 0x082B5098 (slot 10 [LOGO]) with slot 0 debug menu descriptor [DEBUG MENU] (16 bytes) |
 | `BXKE` | [Castlevania Double Pack](Castlevania-Double-Pack) | `embedded_rom_jump_table_override` | `0x088365B0` | 24 B | `DOWN` → `DOWN` → `A` | Redirect Double Pack boot entry at 0x0001c8 to Aria of Sorrow (0x08800000) and swap Aria jump-table slot 0 at 0x800464 (0x088004b8 -> 0x0880051e) to boot directly into Aria of Sorrow Test/Boss-Rush stage mode (0x088365b0) |
+| `BYUE` | Yggdra Union - We'll Never Fight Alone | `mode_table_redirect` | `0x08005C04` | 25 B | `START` → `DOWN` → `RIGHT` | Redirect 12-byte main mode-table triplet at 0x080ad76c to unreachable Debug Test Mode triplet at 0x080ad8c8 (FUN_08005c04/FUN_08005e68/FUN_08006d28) for live Character/BGM/Effect/Event debug tester |
 | `BZ3E` | [Megaman Zero 3](Megaman-Zero-3) | `thumb_imm_scene_override` | `0x080EBA1D` | 15 B | `DOWN` → `A` | Capcom task scene selector override at 0x000eb3e2: replace ldrb r0, [r4, #4] with movs r0, #4 to dispatch Scene 4 In-Game Action / Stage Runner |
 | `BZ4E` | [Final Fantasy IV Advance](Final-Fantasy-IV-Advance) | `task_descriptor_override` | `0x0805DA25` | 15 B | `DOWN` → `DOWN` → `A` | Matrix/TOSE task descriptor pointer override at 0x00001a58: redirect initial scene descriptor to 0x086db2fc for debug room / sound test scene |
 | `BZME` | [Legend of Zelda, The - The Minish Cap](Legend-of-Zelda-The-The-Minish-Cap) | `thumb_imm_scene_override` | `0x08050450` | 15 B | `DOWN` → `DOWN` → `A` | Flagship scene dispatcher override at 0x00055ec0: replace movs r0, #0 with movs r0, #1 to boot directly into game debug startup handler |
 | `U3IE` | [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand-U3IE) | `thumb_branch_override` | `0x081D1C3A` | 15 B | `DOWN` → `A` | Konami solar sensor check bypass at 0x001d1c34: replace beq with b #0x81d1c3a to force sensor check success and boot into RTC time setup |
 
-*Updated 2026-11-26 16:55 UTC*
+*Updated 2026-11-26 19:29 UTC*

@@ -54,4 +54,4 @@ gbakit assets export rom.gba --asset-map ZMBJ-r0-4a46655eda7ba75e.asset-map.json
 
 - **Detected Accessories:** **Play-Yan Micro (OXY-006)**
 - **Play-Yan Micro (OXY-006):** Official Nintendo Play-Yan Micro cartridge firmware (`PLAYYANMICRO`)
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.

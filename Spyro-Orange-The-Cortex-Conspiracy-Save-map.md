@@ -76,7 +76,7 @@ Redundancy and selection rules:
 
 | Function | Role | Evidence |
 |---|---|---|
-| `0x0803b020` | DMA3 transfer engine: programs DMA source/destination/count (count `| 0x80000000` = enable) via pointer globals, busy-waits on the DMA busy bit, restores interrupt state | ghidra/save_related_functions.c:9; callees of both EEPROM routines per callgraph |
+| `0x0803b020` | DMA3 transfer engine: programs DMA source/destination/count (count ' | 0x80000000' = enable) via pointer globals, busy-waits on the DMA busy bit, restores interrupt state · ghidra/save_related_functions.c:9; callees of both EEPROM routines per callgraph |
 | `0x0803b0a0` | EEPROM **read** one block: serialises the block address MSB-first into a stack bit array (one u16 per bit), DMA-writes address+start bits to `0x0D000000`, DMA-reads `0x44` halfwords back, reassembles 4×u16 MSB-first into the caller's buffer | Seed file lines 40–91; literal `0xd000000` at lines 68–69 |
 | `0x0803b164` | EEPROM **write** one block: expands the 4 data u16s and the address into a stack bit array (data sent as serial bitstream), DMA-writes `addr_bits + 0x43` halfwords to `0x0D000000`, then polls the EEPROM busy line (`uRam0d000000 & 1`) with a timer-based timeout (threshold `0x88`) | Seed file lines 98–181; literal `0xd000000` at line 144 |
 | `0x0803b150` | Write wrapper: `FUN_0803b164(addr, buf, wait=1)` | decompiled.c:9084 |

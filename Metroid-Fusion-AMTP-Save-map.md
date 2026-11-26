@@ -44,7 +44,7 @@ What remains open (HYPOTHESIS / UNKNOWN):
 | Header redundancy | 2 byte-identical 32-byte copies, at `0x0000` and `0x7100` | Verified in Python: `data[0:0x20] == data[0x7100:0x7120]` is `True` for both samples. |
 | Mutable record geometry | One 128-byte block (`0x7040–0x70BF`) physically located **between** the two header copies | Observed directly; not asserted from code, since no traced writer could be matched to this exact offset (see §3–4). |
 | Generation / sequence counters | None observed | The only non-blank, non-header bytes found are the ASCII tag block; no monotonic counter field identified in either sample. |
-| Selection rule | Unknown | No boot-time code in the traced set reads offset `0x0000` vs `0x7100` and chooses between them; `FUN_0807ef28` validates **three** 128-byte candidate slots via `FUN_0807f078(0|1|2)`, but none of those candidate slot base addresses could be statically resolved to `0x7040`/`0x0000`/`0x7100` (see §3). |
+| Selection rule | Unknown | No boot-time code in the traced set reads offset `0x0000` vs `0x7100` and chooses between them; `FUN_0807ef28` validates **three** 128-byte candidate slots via 'FUN_0807f078(0 · 1 · 2)`, but none of those candidate slot base addresses could be statically resolved to `0x7040`/`0x0000`/`0x7100' (see §3). |
 
 **Working geometry hypothesis (not proven):** the two identical 32-byte blocks at `0x0000` and `0x7100` behave as a start/end "bracket" pair framing one logical ~28.4 KB record (common anti-corruption idiom: either copy can be used to locate/validate the record even if the payload between them is damaged). This is **consistent with**, but not proven by, the evidence — we have no code that reads both copies and compares them.
 

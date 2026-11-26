@@ -50,7 +50,7 @@ gbakit assets export rom.gba --asset-map TCHK-r48-a5dac843f942d397.asset-map.jso
 
 - **Detected Accessories:** **Factory / Dev Hardware Tool**
 - **Factory / Dev Hardware Tool:** Nintendo factory aging, parallel interface, or developer test cartridge
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
 
 ## Communication & Multiplayer Capabilities
 

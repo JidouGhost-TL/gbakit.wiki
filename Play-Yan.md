@@ -53,4 +53,4 @@ gbakit assets export rom.gba --asset-map ZMAJ-r0-dafc062def38af51.asset-map.json
 
 - **Detected Accessories:** **Play-Yan (AGB-006)**
 - **Play-Yan (AGB-006):** Official Nintendo SD-card MP3/MPEG-4 player cartridge firmware (Nucleus RTOS)
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.

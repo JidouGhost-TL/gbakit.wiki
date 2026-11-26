@@ -58,7 +58,7 @@ gbakit assets export rom.gba --asset-map BPPE-r0-1a2bbb845456873d.asset-map.json
 
 - **Detected Accessories:** **Game Boy Player Rumble (libgbp)**
 - **Game Boy Player Rumble (libgbp):** SIO `0x04000120` · ACK `0x8002` @ `0x0014d0` · official 18 KB GBP logo @ `0x055bc4`
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
 
 ## Communication & Multiplayer Capabilities
 

@@ -302,7 +302,7 @@ test of the Section 4 coverage conclusion.
 | 8 | Sector1 +0x11: 0 → 1 | No | On boot, `FUN_08049d50` may overwrite +0x14, clear the flag and immediately flush: a **new sector** (sector 2, seq 3) appears in the `.sav` after a single boot with no gameplay save |
 | 9 | Erase sector 1 entirely (fill 0x1000–0x1FFF with `0xFF`) | No | Fallback to sector 0; the next in-game save recreates sector 1 with seq 2 |
 | 10 | Corrupt magic in **both** populated sectors | No | No valid sector → `FUN_080492e8` factory init: sector 0 rewritten with seq 1, field 100, factory score tables; all progress lost. Distinguishes reset-to-default from fallback-to-older |
-| 11 | Crafted sequence wrap: sector0 seq = `0xFFFFFFFF_FFFFFFFF`, sector1 seq = 1 | No | Tests the loader's `(high!=0)||(best_low<seq_low)` comparison edge case; record which sector is chosen and whether the next save wraps to sector 0 |
+| 11 | Crafted sequence wrap: sector0 seq = `0xFFFFFFFF_FFFFFFFF`, sector1 seq = 1 | No | Tests the loader's '(high!=0) ·  · (best_low<seq_low)' comparison edge case; record which sector is chosen and whether the next save wraps to sector 0 |
 | 12 | Fill sectors 2–9 with copies of sector 1 but seq = 3..10 | No (each copy already has a valid check word) | Loader must pick seq 10 (sector 9); next save computes `(11−1)%10 = 0` and overwrites sector 0. Proves the full 10-sector ring beyond the two observed generations |
 | 13 | Truncate/extend the `.sav` (32 KiB / 128 KiB) | No | Media-size handling probe: format only ever addresses sectors 0–9 (0xA000 bytes); observe whether the emulator/Flash layer still loads sectors 0–1 identically |
 

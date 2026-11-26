@@ -11,7 +11,7 @@ Comprehensive clean-room reference for physical hardware peripherals integrated 
   - **Solar Sensor:** 9 titles
   - **Tilt & Gyro Sensors:** 6 titles
   - **Rumble Motors:** 9 titles
-- **Niche & Rare Accessory ROMs Verified:** **343 ROMs** across 3,409 scanned ROMs (56 overlap with the 78 PCB sensor titles) — see **[Niche & Rare Accessories (343 ROMs)](#niche--rare-accessories-343-roms)** below.
+- **Niche & Rare Accessory ROMs Verified:** **343 ROMs** across 3,409 scanned ROMs (56 overlap with the 78 PCB sensor titles) — see **[Niche and Rare Accessories (343 ROMs)](#niche-and-rare-accessories-343-roms)** below.
 
 ---
 
@@ -171,7 +171,7 @@ Used in *WarioWare: Twisted! / Mawaru - Made in Wario* (`RZW`).
 
 ---
 
-## Niche & Rare Accessories (343 ROMs)
+## Niche and Rare Accessories (343 ROMs)
 
 Empirical binary survey of all **3,409 unique GBA ROMs** (`data/niche-accessories-index.json`) for rare and niche peripherals beyond the 78 cartridge-PCB sensor titles above (**56 ROMs** overlap both catalogs, such as *Drill Dozer* with both cartridge GPIO rumble and Game Boy Player SIO rumble).
 

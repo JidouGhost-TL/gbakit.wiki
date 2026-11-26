@@ -341,7 +341,7 @@ GameCube games can boot a GBA without a cartridge inserted using Joybus MultiBoo
 | `BRNJ` | **Licca-chan no Oshare Nikki (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BRNJ-r0-4c6e8dd251882fc0.html) | `BRNJ-r0-4c6e8dd251882fc0` | `99` | Joybus · MultiBoot · 4P Link |
 | `AZTJ` | [Zero-Tours (Japan)](Zero-Tours) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AZTJ-r0-4cb55fff4e7daecb.html) | `AZTJ-r0-4cb55fff4e7daecb` | `AG` | Joybus · MultiBoot · 4P Link |
 | `ADZE` | [Dragon Ball Z - Collectible Card Game (USA)](Dragon-Ball-Z-Collectible-Card-Game) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ADZE-r0-4cd9ad352ead5b83.html) | `ADZE-r0-4cd9ad352ead5b83` | `70` | Joybus · MultiBoot |
-| `????` | **4d2b8f32ac00452b** | `` | `01` | Joybus · 4P Link |
+| `????` | **4d2b8f32ac00452b** | — | `01` | Joybus · 4P Link |
 | `A7KJ` | [Hoshi no Kirby - Yume no Izumi Deluxe (Japan)](Hoshi-no-Kirby-Yume-no-Izumi-Deluxe) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A7KJ-r0-4d306911d2d7bad5.html) | `A7KJ-r0-4d306911d2d7bad5` | `01` | Joybus · MultiBoot · 4P Link |
 | `AGRJ` | **JGTO Kounin Golf Master - Japan Golf Tour Game (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AGRJ-r0-4d5ac437c3f79687.html) | `AGRJ-r0-4d5ac437c3f79687` | `A4` | Joybus · MultiBoot · 4P Link |
 | `B8KJ` | [Hoshi no Kirby - Kagami no Daimeikyuu (Japan) (Rev 1)](Hoshi-no-Kirby-Kagami-no-Daimeikyuu-B8KJ) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B8KJ-r1-4d8bae4e34032f9b.html) | `B8KJ-r1-4d8bae4e34032f9b` | `01` | Joybus · MultiBoot · 4P Link |
@@ -466,14 +466,14 @@ GameCube games can boot a GBA without a cartridge inserted using Joybus MultiBoo
 | `BICD` | **Unglaublichen, Die (Germany)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BICD-r0-6e3443b2169005fa.html) | `BICD-r0-6e3443b2169005fa` | `78` | Joybus · MultiBoot |
 | `B8PJ` | [Power Pro Kun Pocket 1, 2 (Japan)](Power-Pro-Kun-Pocket-1-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B8PJ-r0-6e5830a7c3855462.html) | `B8PJ-r0-6e5830a7c3855462` | `CM` | Joybus · MultiBoot · 4P Link |
 | `ALFE` | [Dragon Ball Z - The Legacy of Goku II (USA)](Dragon-Ball-Z-The-Legacy-of-Goku-II) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ALFE-r0-6e6c370c339ec917.html) | `ALFE-r0-6e6c370c339ec917` | `70` | Joybus · MultiBoot |
-| `????` | **6e9f623a069b4cb8** | `` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
+| `????` | **6e9f623a069b4cb8** | — | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `ADDJ` | [Diadroids World - Evil Teikoku no Yabou (Japan)](Diadroids-World-Evil-Teikoku-no-Yabou) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ADDJ-r0-6f11248fe4946628.html) | `ADDJ-r0-6f11248fe4946628` | `E5` | Joybus |
 | `AE7Y` | **Fire Emblem (Europe) (En,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AE7Y-r0-6f2c30823ab02373.html) | `AE7Y-r0-6f2c30823ab02373` | `01` | Joybus · MultiBoot · 4P Link |
 | `AKTJ` | [Hello Kitty Collection - Miracle Fashion Maker (Japan)](Hello-Kitty-Collection-Miracle-Fashion-Maker) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AKTJ-r0-6f3d81ae707aa797.html) | `AKTJ-r0-6f3d81ae707aa797` | `9C` | Joybus · MultiBoot |
 | `AOBP` | **Asterix & Obelix - Bash Them All! (Europe) (En,Fr,De,Es,It,Nl)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AOBP-r0-6f54ab6ca7f23349.html) | `AOBP-r0-6f54ab6ca7f23349` | `70` | Joybus · MultiBoot · 4P Link |
 | `AQ3E` | **SpongeBob SquarePants - Revenge of the Flying Dutchman (USA, Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AQ3E-r0-6f5b328b9a2fe157.html) | `AQ3E-r0-6f5b328b9a2fe157` | `78` | Joybus · MultiBoot |
 | `B8CE` | [Kingdom Hearts - Chain of Memories (USA)](Kingdom-Hearts-Chain-of-Memories) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B8CE-r0-6f6e7b61bb7b6ef7.html) | `B8CE-r0-6f6e7b61bb7b6ef7` | `GD` | Joybus · MultiBoot · 4P Link |
-| `????` | **701e354e60f3cf4d** | `` | `01` | Joybus |
+| `????` | **701e354e60f3cf4d** | — | `01` | Joybus |
 | `BM3J` | [Mickey to Donald no Magical Quest 3 (Japan)](Mickey-to-Donald-no-Magical-Quest-3) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BM3J-r0-706d6fa533812525.html) | `BM3J-r0-706d6fa533812525` | `08` | Joybus · MultiBoot · 4P Link |
 | `BOMJ` | [Bomberman Jetters - Game Collection (Japan)](Bomberman-Jetters-Game-Collection) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BOMJ-r0-70a0aa8329a5d324.html) | `BOMJ-r0-70a0aa8329a5d324` | `18` | Joybus · MultiBoot · 4P Link |
 | `AZWJ` | **Made in Wario (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AZWJ-r0-70af07c2518ca0d9.html) | `AZWJ-r0-70af07c2518ca0d9` | `01` | Joybus · MultiBoot |
@@ -527,7 +527,7 @@ GameCube games can boot a GBA without a cartridge inserted using Joybus MultiBoo
 | `AE7J` | **Fire Emblem - Rekka no Ken (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AE7J-r0-7ec691a7411864ab.html) | `AE7J-r0-7ec691a7411864ab` | `01` | Joybus · MultiBoot · 4P Link |
 | `AGFI` | **Golden Sun - L'Era Perduta (Italy)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AGFI-r0-7f3fbb2ee3e49378.html) | `AGFI-r0-7f3fbb2ee3e49378` | `01` | Joybus · MultiBoot · 4P Link |
 | `BSIE` | **Shrek 2 - Beg for Mercy (USA, Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSIE-r0-7fe009a208fbe46c.html) | `BSIE-r0-7fe009a208fbe46c` | `52` | Joybus · MultiBoot |
-| `????` | **7fe61b1db212c99f** | `` | `01` | Joybus · 4P Link |
+| `????` | **7fe61b1db212c99f** | — | `01` | Joybus · 4P Link |
 | `BJ2E` | **High School Musical - Livin' the Dream (USA) (Beta)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BJ2E-r0-8000a7c8d1437fa3.html) | `BJ2E-r0-8000a7c8d1437fa3` | `ES` | Joybus · MultiBoot |
 | `BE8P` | **Fire Emblem - The Sacred Stones (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BE8P-r0-80f94bf10da412e6.html) | `BE8P-r0-80f94bf10da412e6` | `01` | Joybus · MultiBoot · 4P Link |
 | `BQ7P` | [Monster House (Europe)](Monster-House) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BQ7P-r0-8110f704ea9727f4.html) | `BQ7P-r0-8110f704ea9727f4` | `78` | Joybus · MultiBoot · 4P Link |
@@ -550,7 +550,7 @@ GameCube games can boot a GBA without a cartridge inserted using Joybus MultiBoo
 | `AMHP` | [Bomberman Max 2 - Blue Advance (Europe) (En,Fr,De)](Bomberman-Max-2-Blue-Advance-AMHP) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AMHP-r0-84c73c0d0f0c68fe.html) | `AMHP-r0-84c73c0d0f0c68fe` | `7D` | Joybus · MultiBoot · 4P Link |
 | `BUXD` | [Bibi und Tina - Ferien auf dem Martinshof (Germany) (Rev 1)](Bibi-und-Tina-Ferien-auf-dem-Martinshof) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BUXD-r1-84def3d5152667cc.html) | `BUXD-r1-84def3d5152667cc` | `7K` | Joybus · 4P Link |
 | `BMXE` | [Metroid - Zero Mission (USA) (Beta)](Metroid-Zero-Mission-BMXE-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMXE-r0-852b842ff6268285.html) | `BMXE-r0-852b842ff6268285` | `01` | Joybus · MultiBoot · 4P Link |
-| `` | **85d79c92bb4a1da9** | `` | `` | Joybus · MultiBoot · 4P Link · UART |
+| `` | **85d79c92bb4a1da9** | — | `` | Joybus · MultiBoot · 4P Link · UART |
 | `BSPE` | [Spider-Man 2 (USA, Europe)](Spider-Man-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BSPE-r0-8643634f8923cb30.html) | `BSPE-r0-8643634f8923cb30` | `52` | Joybus · MultiBoot |
 | `BJUX` | **Tak and the Power of Juju (Europe) (Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BJUX-r0-8657ddf732f6261a.html) | `BJUX-r0-8657ddf732f6261a` | `78` | Joybus · MultiBoot |
 | `B25Y` | **Scooby-Doo! - Unmasked (Europe) (Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B25Y-r0-86ce5bb453af3c1b.html) | `B25Y-r0-86ce5bb453af3c1b` | `78` | Joybus · MultiBoot · 4P Link |
@@ -575,7 +575,7 @@ GameCube games can boot a GBA without a cartridge inserted using Joybus MultiBoo
 | `BWBS` | **2 Games in 1 - Disney Princesas + Hermano Oso (Spain) (Es+En,Fr,De,Es,It,Nl,Sv,Da)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BWBS-r0-8f8cdce43e7ad347.html) | `BWBS-r0-8f8cdce43e7ad347` | `78` | Joybus · MultiBoot |
 | `AGFF` | **Golden Sun - L'Age Perdu (France)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AGFF-r0-8f9a854618332d4a.html) | `AGFF-r0-8f9a854618332d4a` | `01` | Joybus · MultiBoot · 4P Link |
 | `AVDJ` | **Legend of Dynamic - Goushouden - Houkai no Rondo (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AVDJ-r0-8fdfa4bf01581dcd.html) | `AVDJ-r0-8fdfa4bf01581dcd` | `D9` | Joybus · MultiBoot |
-| `????` | **91402c881595a39b** | `` | `01` | Joybus · MultiBoot · 4P Link |
+| `????` | **91402c881595a39b** | — | `01` | Joybus · MultiBoot · 4P Link |
 | `BD2J` | **Duel Masters 2 - Invincible Advance (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BD2J-r0-915fada793849b6b.html) | `BD2J-r0-915fada793849b6b` | `A7` | Joybus · MultiBoot |
 | `A5DE` | [Disney Sports - Snowboarding (USA)](Disney-Sports-Snowboarding) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A5DE-r0-919f99362d732528.html) | `A5DE-r0-919f99362d732528` | `A4` | Joybus · MultiBoot · 4P Link |
 | `BGZE` | **Madagascar (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BGZE-r0-91ad85e8582f3a78.html) | `BGZE-r0-91ad85e8582f3a78` | `52` | Joybus · MultiBoot |
@@ -584,7 +584,7 @@ GameCube games can boot a GBA without a cartridge inserted using Joybus MultiBoo
 | `BS8J` | **Spyro Advance - Wakuwaku Tomodachi Daisakusen! (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BS8J-r0-92de2441d9ec0bac.html) | `BS8J-r0-92de2441d9ec0bac` | `7D` | Joybus · MultiBoot · 4P Link |
 | `ASIE` | [Sims, The - Bustin' Out (USA, Europe) (En,Fr,De,Es,It,Nl)](Sims-The-Bustin-Out) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ASIE-r0-92ead9ff9467dbc2.html) | `ASIE-r0-92ead9ff9467dbc2` | `69` | Joybus · MultiBoot · 4P Link |
 | `AXPD` | [Pokemon - Saphir-Edition (Germany)](Pokemon-Saphir-Edition-AXPD) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXPD-r0-93273046f4a89990.html) | `AXPD-r0-93273046f4a89990` | `01` | Joybus · MultiBoot · 4P Link |
-| `????` | **9333d687cb16e4fc** | `` | `01` | Joybus · MultiBoot |
+| `????` | **9333d687cb16e4fc** | — | `01` | Joybus · MultiBoot |
 | `BD5J` | **Duel Masters 2 - Kirifuda Shoubu Ver. (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BD5J-r0-938d3c96df6d8493.html) | `BD5J-r0-938d3c96df6d8493` | `A7` | Joybus · MultiBoot |
 | `AMMJ` | [Momotarou Matsuri (Japan) (Rev 1)](Momotarou-Matsuri) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AMMJ-r1-938fa27a934ac3f4.html) | `AMMJ-r1-938fa27a934ac3f4` | `18` | Joybus · MultiBoot |
 | `AS3E` | **Kelly Slater's Pro Surfer (USA, Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AS3E-r0-93be76156f5c3cde.html) | `AS3E-r0-93be76156f5c3cde` | `52` | Joybus · MultiBoot · 4P Link |
@@ -620,12 +620,12 @@ GameCube games can boot a GBA without a cartridge inserted using Joybus MultiBoo
 | `AVSY` | **Sword of Mana (Europe) (Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AVSY-r0-9bc8fc44116b8a5a.html) | `AVSY-r0-9bc8fc44116b8a5a` | `01` | Joybus · MultiBoot · 4P Link |
 | `BREE` | **Riviera - The Promised Land (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BREE-r0-9c11c7c147eed526.html) | `BREE-r0-9c11c7c147eed526` | `EB` | Joybus · MultiBoot · 4P Link |
 | `AGBJ` | [Wild Thornberrys Movie, The (USA, Europe) (Beta)](GBA-AV-Adapter) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AGBJ-r0-9c60e94a712b141a.html) | `AGBJ-r0-9c60e94a712b141a` | `01` | Joybus · MultiBoot · 4P Link |
-| `????` | **9cbac31f7ed968d9** | `` | `01` | Joybus · MultiBoot |
+| `????` | **9cbac31f7ed968d9** | — | `01` | Joybus · MultiBoot |
 | `AZJP` | **Dragon Ball Z - Supersonic Warriors (Europe) (En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AZJP-r0-9d41a69d263fdbde.html) | `AZJP-r0-9d41a69d263fdbde` | `B2` | Joybus · MultiBoot · 4P Link |
 | `BTQJ` | **Tantei Gakuen Q - Meitantei wa Kimi da! (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BTQJ-r0-9d74c0129cc7f488.html) | `BTQJ-r0-9d74c0129cc7f488` | `A4` | Joybus · MultiBoot · 4P Link |
 | `A4NJ` | **Bokujou Monogatari - Mineral Town no Nakama-tachi (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A4NJ-r0-9d82f8d67714d84d.html) | `A4NJ-r0-9d82f8d67714d84d` | `99` | Joybus · MultiBoot |
 | `AN8E` | [Tales of Phantasia (USA, Australia)](Tales-of-Phantasia) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AN8E-r0-9df35c5abfadf2d1.html) | `AN8E-r0-9df35c5abfadf2d1` | `01` | Joybus · MultiBoot |
-| `????` | **9eac81ade75cd7ea** | `` | `01` | Joybus · MultiBoot · 4P Link |
+| `????` | **9eac81ade75cd7ea** | — | `01` | Joybus · MultiBoot · 4P Link |
 | `A8DJ` | **Doubutsu-jima no Chobigurumi (Japan) (Rev 1)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A8DJ-r1-9ec7a31b40d441ec.html) | `A8DJ-r1-9ec7a31b40d441ec` | `2N` | Joybus · MultiBoot · 4P Link |
 | `AGRE` | **ESPN Final Round Golf 2002 (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AGRE-r0-9f3d1c31958c19a8.html) | `AGRE-r0-9f3d1c31958c19a8` | `A4` | Joybus · MultiBoot · 4P Link |
 | `BN2E` | **Naruto - Ninja Council 2 (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BN2E-r0-9faf9865da9f5d98.html) | `BN2E-r0-9faf9865da9f5d98` | `DA` | Joybus · MultiBoot · 4P Link |
@@ -636,12 +636,12 @@ GameCube games can boot a GBA without a cartridge inserted using Joybus MultiBoo
 | `B2DJ` | **Super Donkey Kong 2 (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B2DJ-r0-a12dd5a0933e051a.html) | `B2DJ-r0-a12dd5a0933e051a` | `01` | Joybus · MultiBoot · 4P Link |
 | `BY6J` | **Yu-Gi-Oh! Duel Monsters Expert 2006 (Japan) (En,Ja,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BY6J-r0-a14ff3d2f0cd14ca.html) | `BY6J-r0-a14ff3d2f0cd14ca` | `A4` | Joybus · MultiBoot · 4P Link |
 | `BXGE` | **2-in-1 Fun Pack - Shrek 2 + Madagascar (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BXGE-r0-a175113ea14290f2.html) | `BXGE-r0-a175113ea14290f2` | `52` | Joybus · MultiBoot |
-| `????` | **a2361ec17eda1d09** | `` | `01` | Joybus · MultiBoot · 4P Link |
+| `????` | **a2361ec17eda1d09** | — | `01` | Joybus · MultiBoot · 4P Link |
 | `AUSJ` | [From TV Animation One Piece - Mezase! King of Berry (Japan)](From-TV-Animation-One-Piece-Mezase-King-of-Berry) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AUSJ-r0-a26fb2c5622fb567.html) | `AUSJ-r0-a26fb2c5622fb567` | `D9` | Joybus · MultiBoot · 4P Link |
 | `BCNE` | [Crash Nitro Kart (USA)](Crash-Nitro-Kart) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BCNE-r0-a280a04d6796030c.html) | `BCNE-r0-a280a04d6796030c` | `7D` | Joybus · MultiBoot · 4P Link |
 | `ATWY` | **Tetris Worlds (Europe) (En,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/ATWY-r0-a285b318071118b1.html) | `ATWY-r0-a285b318071118b1` | `78` | Joybus · MultiBoot · 4P Link |
 | `B8CP` | [Kingdom Hearts - Chain of Memories (Europe) (En,Fr,De,Es,It)](Kingdom-Hearts-Chain-of-Memories-B8CP) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/B8CP-r0-a28761aff292e7f7.html) | `B8CP-r0-a28761aff292e7f7` | `GD` | Joybus · MultiBoot · 4P Link |
-| `    ` | **a2ef04e82bc0ae12** | `` | `70` | Joybus · MultiBoot · 4P Link |
+| `    ` | **a2ef04e82bc0ae12** | — | `70` | Joybus · MultiBoot · 4P Link |
 | `AMVJ` | [Magical Vacation (Japan)](Magical-Vacation) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AMVJ-r0-a3209cc16050f458.html) | `AMVJ-r0-a3209cc16050f458` | `01` | Joybus · MultiBoot · 4P Link |
 | `BT5F` | [2 Jeux en 1 - Titeuf - Ze Gag Machine + Titeuf - Mega Compet (France)](2-Jeux-en-1-Titeuf-Ze-Gag-Machine-Titeuf-Mega-Compet) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BT5F-r0-a3c35b4b690aeeb8.html) | `BT5F-r0-a3c35b4b690aeeb8` | `70` | Joybus · MultiBoot |
 | `AKMJ` | **Kiwame Mahjong Deluxe - Mirai Senshi 21 (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AKMJ-r0-a41265f2a5c779fb.html) | `AKMJ-r0-a41265f2a5c779fb` | `E7` | Joybus · MultiBoot · 4P Link |
@@ -757,7 +757,7 @@ GameCube games can boot a GBA without a cartridge inserted using Joybus MultiBoo
 | `BH5P` | **Over the Hedge (Europe)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BH5P-r0-c2da80da1beeb067.html) | `BH5P-r0-c2da80da1beeb067` | `52` | Joybus · MultiBoot |
 | `A5CP` | **SimCity 2000 (Europe) (En,Fr,De,Es,It) (Rev 1)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A5CP-r1-c2e097713ff7dccc.html) | `A5CP-r1-c2e097713ff7dccc` | `20` | Joybus · MultiBoot |
 | `BW7P` | **2 Games in 1 - Sonic Battle + ChuChu Rocket! (Europe) (En,Ja,Fr,De,Es,It+En,Ja,Fr,De,Es)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BW7P-r0-c2e761660b68bcef.html) | `BW7P-r0-c2e761660b68bcef` | `8P` | Joybus · MultiBoot · 4P Link |
-| `????` | **c3677beef91f28ef** | `` | `01` | Joybus · MultiBoot · 4P Link |
+| `????` | **c3677beef91f28ef** | — | `01` | Joybus · MultiBoot · 4P Link |
 | `BESX` | **Extreme Skate Adventure (Europe) (Fr,De)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BESX-r0-c36bd46b540f72e3.html) | `BESX-r0-c36bd46b540f72e3` | `52` | Joybus · MultiBoot |
 | `AXPE` | [Pokemon - Sapphire Version (USA, Europe)](Pokemon-Sapphire-Version-AXPE-2) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AXPE-r0-c36c1b899503e882.html) | `AXPE-r0-c36c1b899503e882` | `01` | Joybus · MultiBoot · 4P Link |
 | `BQWE` | **Strawberry Shortcake - Summertime Adventure - Special Edition (USA)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BQWE-r0-c3c07cdcdb133e42.html) | `BQWE-r0-c3c07cdcdb133e42` | `5G` | Joybus · MultiBoot |
@@ -781,11 +781,11 @@ GameCube games can boot a GBA without a cartridge inserted using Joybus MultiBoo
 | `A4NE` | [Harvest Moon - Friends of Mineral Town (USA)](Harvest-Moon-Friends-of-Mineral-Town) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A4NE-r0-ca6cebe7211b6f26.html) | `A4NE-r0-ca6cebe7211b6f26` | `E9` | Joybus · MultiBoot |
 | `A7KE` | [Kirby - Nightmare in Dream Land (USA)](Kirby-Nightmare-in-Dream-Land) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A7KE-r0-caa4e11b61022579.html) | `A7KE-r0-caa4e11b61022579` | `01` | Joybus · MultiBoot · 4P Link |
 | `BI3S` | **Spider-Man 3 (Spain)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BI3S-r0-cad36659ff6bd3fa.html) | `BI3S-r0-cad36659ff6bd3fa` | `52` | Joybus · MultiBoot |
-| `????` | **cb2aaaf09048e865** | `` | `01` | Joybus · MultiBoot |
+| `????` | **cb2aaaf09048e865** | — | `01` | Joybus · MultiBoot |
 | `BMHE` | [Medal of Honor - Infiltrator (USA, Europe) (En,Fr,De)](Medal-of-Honor-Infiltrator) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BMHE-r0-cb2afd12e286890f.html) | `BMHE-r0-cb2afd12e286890f` | `69` | Joybus · MultiBoot · 4P Link |
 | `AEXE` | [King of Fighters EX 2, The - Howling Blood (USA) (Beta) (2003-04-03)](King-of-Fighters-EX-2-The-Howling-Blood) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AEXE-r0-cb5c697614c92572.html) | `AEXE-r0-cb5c697614c92572` | `51` | Joybus · MultiBoot |
 | `A6DE` | [Disney Sports - Soccer (USA)](Disney-Sports-Soccer) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A6DE-r0-cb7ee4c90be3dd79.html) | `A6DE-r0-cb7ee4c90be3dd79` | `A4` | Joybus · MultiBoot · 4P Link |
-| `????` | **cbbef2d4de850321** | `` | `01` | Joybus · MultiBoot |
+| `????` | **cbbef2d4de850321** | — | `01` | Joybus · MultiBoot |
 | `BICS` | **Increibles, Los (Spain)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BICS-r0-cbc2148623093eb9.html) | `BICS-r0-cbc2148623093eb9` | `78` | Joybus · MultiBoot |
 | `BPGF` | [Pokemon - Version Vert Feuille (France)](Pokemon-Version-Vert-Feuille) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BPGF-r0-cc0fa93f4631d081.html) | `BPGF-r0-cc0fa93f4631d081` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `BX3P` | **2 in 1 Game Pack - Spider-Man & Spider-Man 2 (Europe) (En,Fr,De+En,Fr,De,Es,It)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BX3P-r0-cc3824308428b94d.html) | `BX3P-r0-cc3824308428b94d` | `52` | Joybus · MultiBoot |
@@ -908,7 +908,7 @@ GameCube games can boot a GBA without a cartridge inserted using Joybus MultiBoo
 | `A9QJ` | [Kururin Paradise (Japan)](Kururin-Paradise) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/A9QJ-r0-ed9bac12fe065d11.html) | `A9QJ-r0-ed9bac12fe065d11` | `01` | Joybus · MultiBoot · 4P Link |
 | `AWUP` | **Sabre Wulf (Europe) (En,Fr,De)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AWUP-r0-edcb010dd8ad83bb.html) | `AWUP-r0-edcb010dd8ad83bb` | `78` | Joybus · MultiBoot |
 | `RZWE` | [WarioWare - Twisted! (USA, Australia)](WarioWare-Twisted) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/RZWE-r0-ee1f05e0dde1ca1c.html) | `RZWE-r0-ee1f05e0dde1ca1c` | `01` | Joybus · MultiBoot |
-| `????` | **ee716c7032fa75b0** | `` | `01` | Joybus |
+| `????` | **ee716c7032fa75b0** | — | `01` | Joybus |
 | `BGZJ` | **Madagascar (Japan)** · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BGZJ-r0-ee89d36e50be4099.html) | `BGZJ-r0-ee89d36e50be4099` | `B2` | Joybus · MultiBoot |
 | `BPRD` | [Pokemon - Feuerrote Edition (Germany)](Pokemon-Feuerrote-Edition) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/BPRD-r0-eed4fb0242bcbb6e.html) | `BPRD-r0-eed4fb0242bcbb6e` | `01` | Joybus · MultiBoot · 4P Link · Wireless RFU |
 | `AVEE` | [Ultimate Beach Soccer (USA)](Ultimate-Beach-Soccer) · [Corpus Web Browser](https://jidoughost-tl.github.io/gbakit/titles/AVEE-r0-eed58607e7c099dc.html) | `AVEE-r0-eed58607e7c099dc` | `6U` | Joybus · MultiBoot |

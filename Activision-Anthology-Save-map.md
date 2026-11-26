@@ -24,7 +24,7 @@ This report presents clean-room reverse-engineering analysis of the battery save
 ### Slot Layout
 | Slot Name | Offset (hex) | Size (bytes) | Role | Selection & Validation Rule |
 |---|---|---|---|---|
-| `anthology_global_save` | `0x0000` | 512 (`0x200`) | `global_config` | Validated by 8-byte header magic at offset 0x00 matching 'ANT`x\x01m/'. |
+| `anthology_global_save` | `0x0000` | 512 (`0x200`) | `global_config` | Validated by 8-byte header magic at offset 0x00 matching 'ANT'x\x01m/'. |
 
 ## 3. Save Writer, Reader & Caller-Chain Architecture
 ### Hardware I/O Driver Functions
@@ -44,7 +44,7 @@ This report presents clean-room reverse-engineering analysis of the battery save
 ### Magic Signatures
 | Offset (hex) | Bytes (hex) | ASCII | Decompiled Functions | Verified in Code | Verified in .sav |
 |---|---|---|---|---|---|
-| `0x0000` | `2f6d017860544e41` | `/m.x`TNA` | `0x08110f18`, `0x08110fc8` | `True` | `True` |
+| `0x0000` | `2f6d017860544e41` | `` /m.x`TNA `` | `0x08110f18`, `0x08110fc8` | `True` | `True` |
 
 ### Checksum & Integrity Validation
 | Checksum Name | Algorithm | Stored Offset | Covered Range | Formula & Decompiled Proof | Confidence |

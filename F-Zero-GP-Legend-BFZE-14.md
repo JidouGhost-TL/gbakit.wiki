@@ -71,7 +71,7 @@ gbakit assets export rom.gba --asset-map BFZE-r0-f499a88fae072452.asset-map.json
 
 - **Detected Accessories:** **Nintendo Netcard (e-Reader Proto)**
 - **Nintendo Netcard (e-Reader Proto):** Nintendo Netcard / Card-e network prototype build with `e-Reader` hooks
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
 
 ## Communication & Multiplayer Capabilities
 

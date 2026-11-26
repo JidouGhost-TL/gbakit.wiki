@@ -45,7 +45,7 @@ gbakit assets export rom.gba --asset-map BM5E-r0-688fa9c01be4cbfe.asset-map.json
 
 - **Detected Accessories:** **e-Reader Link**
 - **e-Reader Link:** Explicit `Card-e` string @ `0x0786f1`
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
 
 ## Communication & Multiplayer Capabilities
 

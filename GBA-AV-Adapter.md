@@ -52,4 +52,4 @@ gbakit assets export rom.gba --asset-map AGBJ-r0-0d2c9a684faf3055.asset-map.json
 
 - **Detected Accessories:** **TV Tuner / AV Adapter**
 - **TV Tuner / AV Adapter:** External TV tuner or AV adapter cartridge
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.

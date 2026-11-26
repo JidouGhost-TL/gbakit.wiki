@@ -53,4 +53,4 @@ gbakit assets export rom.gba --asset-map GHTJ-r0-f7e8e9811cec8d58.asset-map.json
 
 - **Detected Accessories:** **Joy Carry Rewritable Cart**
 - **Joy Carry Rewritable Cart:** Nintendo kiosk-rewritable Joy Carry flash cartridge
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.

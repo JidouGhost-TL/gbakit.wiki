@@ -87,7 +87,7 @@ gbakit assets export rom.gba --asset-map B4WE-r0-b04adfca9cae47fc.asset-map.json
 - **Detected Accessories:** **e-Reader Link**, **Battle Chip Gate**
 - **e-Reader Link:** Game-side e-Reader Link / Card-e compatible title
 - **Battle Chip Gate:** Capcom Battle / Progress / Beast Chip Gate link-port toy adapter
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
 
 ## Communication & Multiplayer Capabilities
 

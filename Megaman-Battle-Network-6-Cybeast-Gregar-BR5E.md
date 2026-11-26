@@ -63,7 +63,7 @@ gbakit assets export rom.gba --asset-map BR5E-r0-572e113eeb53bb29.asset-map.json
 - **e-Reader Link:** Game-side e-Reader Link / Card-e compatible title
 - **Battle Chip Gate:** Capcom Battle / Progress / Beast Chip Gate link-port toy adapter
 - **Wireless Adapter (RFU_V1024):** Nintendo Wireless Adapter (`AGB-015`) SDK `RFU_V1024` + `RFU-MBOOT`
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
 
 ## Communication & Multiplayer Capabilities
 

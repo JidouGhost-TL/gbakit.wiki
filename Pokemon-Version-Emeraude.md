@@ -66,7 +66,7 @@ gbakit assets export rom.gba --asset-map BPEE-r0-a9dec84dfe7f62ab.asset-map.json
 - **Detected Accessories:** **e-Reader Link**, **Wireless Adapter (RFU_V1026)**
 - **e-Reader Link:** Game-side e-Reader Link / Card-e compatible title
 - **Wireless Adapter (RFU_V1026):** Nintendo Wireless Adapter (`AGB-015`) SDK `RFU_V1026` + `RFU-MBOOT`
-- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche--rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
+- **Reference & Detection:** [Cartridge Hardware & Niche Accessories](Cartridge-Hardware#niche-and-rare-accessories-343-roms) · Auto-detected from ROM bytes via `gbakit inspect`.
 
 ## Communication & Multiplayer Capabilities
 
