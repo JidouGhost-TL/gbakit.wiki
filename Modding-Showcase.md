@@ -67,4 +67,4 @@ gbakit text replace firered.gba --offset 0x1C582D --table pokemon-gen3-en \
   --text "Modded with gbakit!\nPress A to continue." --allow-relocate -o firered_text_mod.gba --json
 ```
 
-*Updated 2026-11-26 05:05 UTC*
+*Updated 2026-11-26 16:55 UTC*

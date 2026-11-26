@@ -98,4 +98,4 @@ gbakit save verify ALUP alup_lategame.sav --json
 gbakit save set ALUP alup_lategame.sav --field score_entry_score --value 999999 -o alup_custom.sav
 ```
 
-*Updated 2026-11-26 05:05 UTC*
+*Updated 2026-11-26 16:55 UTC*

@@ -1,15 +1,15 @@
-# Verified GBA Debug Menu Micro-Patches (82 Titles)
+# Verified GBA Debug Menu Micro-Patches (85 Titles)
 
 > **[← Home](Home)** · **[Getting Started](Getting-Started)** · **[Architecture](Architecture)** · **[Interactive Debug Gallery ↗](https://jidoughost-tl.github.io/gbakit/debug-menus.html)**
 
-`gba-patches` embeds **82 clean-room verified `.ips` debug / test / sound-test micro-patches** (Waves 1–12), each 15–45 bytes total, reverse-engineered strictly from static analysis and verified live in headless mGBA with real controller input.
+`gba-patches` embeds **85 clean-room verified `.ips` debug / test / sound-test micro-patches** (Waves 1–13), each 14–45 bytes total, reverse-engineered strictly from static analysis and verified live in headless mGBA with real controller input.
 
 ---
 
 ## 1. CLI Usage (`gbakit patch`)
 
 ```sh
-# List all 82 embedded verified debug-menu micro-patches:
+# List all 85 embedded verified debug-menu micro-patches:
 gbakit patch list-debug-menus [--json]
 
 # Auto-detect ROM by AGB header and apply its embedded debug-menu micro-patch:
@@ -25,7 +25,7 @@ gbakit patch create original.gba modified.gba -o out.bps --format bps
 
 ---
 
-## 2. Complete Catalog of All 82 Verified Debug Menu Patches (Waves 1–12)
+## 2. Complete Catalog of All 85 Verified Debug Menu Patches (Waves 1–13)
 
 | Code | Game Title | Hook Type | Target Handler | IPS Size | Activation Input | Description |
 | --- | --- | --- | --- | ---: | --- | --- |
@@ -33,6 +33,7 @@ gbakit patch create original.gba modified.gba -o out.bps --format bps
 | `A2CE` | [Castlevania - Aria of Sorrow](Castlevania-Aria-of-Sorrow) | `thumb_imm_scene_override` | `0x080005DE` | 15 B | `DOWN` → `A` | Konami scene dispatcher override at 0x0000050a: replace scene index load with movs r0, #0x12 to boot into Boss Rush / Debug Room |
 | `A2JJ` | [J.League Winning Eleven Advance 2002](J-League-Winning-Eleven-Advance-2002) | `thumb_state_init_override` | `0x08004110` | 17 B | `DOWN` → `DOWN` → `A` | Override initial main-loop state store at 0x000312 (ldr r0,[pc,#0x3c]; strh r4,[r0] -> movs r1,#5; strb r1,[r0]) to boot directly into Konami TEST MODE (ANIME NO / AUDIO TEST / CABLE TEST / MEMORY TEST / COLOR TEST / BACKUP TEST / BIG TESTMODE) |
 | `A3EJ` | Bakuten Shoot Beyblade 2002 - Gekisen! Team Battle!! Kouryuu no Shou - Daichi Hen | `thumb_imm_scene_override` | `0x0800BFA8` | 15 B | `DOWN` → `DOWN` → `A` | Patch scene dispatcher at 0x0800534e (ldr r0,[r4] -> movs r0,#49) to select jump-table index 48 (AGB SYSTEM DEBUG MENU at 0x0800bfa9) |
+| `A3JJ` | Gyakuten Saiban 3 | `state_jump_table_ptr` | `0x08001A28` | 17 B | `A` → `DOWN` → `DOWN` → `DOWN` → `A` → `RIGHT` → `A` | Redirect main state table entry 0x0C at 0x081610b8 (0x0800cc09 -> 0x08001a29) to launch 7-entry DEBUG MENU (VRAM VIEW, SOUND TEST, OBJ TEST, MOVIE TEST, FLAG EDIT, SCENARIO, EXIT) |
 | `A3OJ` | [Di Gi Charat - DigiCommunication](Di-Gi-Charat-DigiCommunication) | `thumb_imm_scene_override` | `0x08002798` | 15 B | `DOWN` → `DOWN` → `A` | Override boot scene push at 0x001e86 (movs r0, #1 -> movs r0, #0) to boot directly into Di Gi Charat Scene 0 Test Menu (Sound Test / Script Test / Chain Test) |
 | `A3WJ` | Bakuten Shoot Beyblade 2002 - Gekisen! Team Battle!! Seiryuu no Shou - Takao Hen | `thumb_imm_scene_override` | `0x0800BFA8` | 15 B | `DOWN` → `DOWN` → `A` | Patch scene dispatcher at 0x0800534e (ldr r0,[r4] -> movs r0,#49) to select jump-table index 48 (AGB SYSTEM DEBUG MENU at 0x0800bfa9) |
 | `A4WJ` | Gachasute! Dino Device 2 - Phoenix | `thumb_retail_guard_bypass` | `0x080095D0` | 22 B | `DOWN` → `DOWN` → `A` | Override initial scene at 0x005b2c (movs r0, #0x1e -> movs r0, #0x30) and bypass retail 0x30->0x1e redirect at 0x005b40 (bne -> b) to boot into DEBUG MENU ----- DINODEVICE2 |
@@ -65,6 +66,7 @@ gbakit patch create original.gba modified.gba -o out.bps --format bps
 | `AJ8J` | Jurassic Park Institute Tour - Dinosaur Rescue | `thumb_imm_mode_override` | `0x08002790` | 15 B | `DOWN` → `A` | Taito / Jupit scene mode selector override at 0x000025c8: replace movs r0, #2 with movs r0, #0 to boot directly into Mode 0 debug menu |
 | `AJ9J` | Super Robot Taisen R | `thumb_imm_scene_override` | `0x08004e60` | 15 B | `DOWN` → `DOWN` → `A` | Patch scene dispatcher at 0x08004d72 (ldr r0,[r4] -> movs r0,#49) to select jump-table index 48 (AGB SYSTEM DEBUG MENU at 0x08004e60) |
 | `AJZJ` | Bomberman Jetters - Densetsu no Bomberman | `thumb_imm_scene_override` | `0x0800039A` | 15 B | `DOWN` → `DOWN` → `A` | Patch Hudson scene dispatcher at 0x0800039a (ldr r0,[r4] -> movs r0,#90) to select scene 0x5a (TEST SELECT debug menu) |
+| `ALFE` | [Dragon Ball Z - The Legacy of Goku II](Dragon-Ball-Z-The-Legacy-of-Goku-II) | `thumb_bl_redirect` | `0x080056B0` | 17 B | `RIGHT` → `DOWN` | Redirect post-copyright screen constructor call at 0x080001e6 (bl 0x0801d378 -> bl 0x080056b0) to boot directly into interactive DEBUG menu (MUSIC TEST, SAMPLE TEST, MAP TEST, ZONE, AREA, VARIATION) |
 | `AMAE` | [Super Mario Advance](Super-Mario-Advance) | `thumb_imm_scene_override` | `0x0801AB45` | 15 B | `DOWN` → `A` | Nintendo scene selector override at 0x00001c78: replace ldrb r1, [r2] with movs r1, #1 to boot into Mode 1 Game Select Menu |
 | `ANNJ` | Gekitou Densetsu Noah - Dream Management | `thumb_branch_override` | `0x0803356C` | 17 B | `DOWN` → `DOWN` | Thumb branch at 0x08035c12 redirecting boot task initialization to Hudson Soft Sound Test developer menu (0x0803356C) |
 | `AO3E` | Terminator 3 - Rise of the Machines | `menu_handler_swap` | `0x080078B4` | 33 B | `DOWN` → `DOWN` → `A` | Bypass intro sequence guard at 0x0074f4 (beq -> nop) and swap menu[0] update/draw pointers at 0x0074cc/0x0074d0 to menu[5] SOUND TEST (0x080078b5 / 0x08007e99) |
@@ -92,6 +94,7 @@ gbakit patch create original.gba modified.gba -o out.bps --format bps
 | `BHRJ` | Hagane no Renkinjutsushi - Meisou no Rondo | `scene_descriptor_table_override` | `0x08014100` | 29 B | `RIGHT` → `RIGHT` → `A` | Patch scene table at 0x0817D8A8 (slot 1) with slot 0 debug menu descriptor [DEBUG MENU] (16 bytes) |
 | `BK6J` | [Kouchuu Ouja Mushiking - Greatest Champion e no Michi](Kouchuu-Ouja-Mushiking-Greatest-Champion-e-no-Michi) | `thumb_imm_task_override` | `0x08001090` | 15 B | `DOWN` → `DOWN` → `A` | Patch initial task spawn at 0x0800033a (movs r0, #21 -> movs r0, #6) to spawn debug menu process |
 | `BK8J` | Kappa no Kai-kata - Kaatan Daibouken! | `thumb_imm_scene_override` | `0x0800EDE0` | 15 B | `L` → `R` → `DOWN` | Override boot scene argument at 0x000346 (movs r0, #0x1c -> movs r0, #3) to boot directly into Scene 3 Developer <L/R> Sprite/Animation Viewer (0x0800ede1) |
+| `BKTP` | Steel Empire | `thumb_imm_mode_override` | `0x08000A64` | 14 B | `L+SELECT+START` → `R` | Patch boot debug-flag initializer at 0x08000410 (movs r0,#0 -> movs r0,#0xa5) to arm debug mode flag *(u8*)0x03003be4 at boot; press L+SELECT+START to open 6-mode VRAM VIEW debugger |
 | `BLTE` | Looney Tunes - Back in Action | `thumb_branch_override` | `0x0801B98C` | 17 B | `DOWN` → `DOWN` | Thumb branch at Scene 0 dispatcher entry (0x080005d0) redirecting to developer debug level select handler (0x0801B98C) |
 | `BLYE` | Lemony Snicket's A Series of Unfortunate Events | `thumb_imm_scene_override` | `0x0801CDE8` | 15 B | `DOWN` → `DOWN` → `A` | Override post-logo scene transition at 0x021a62 (movs r0, #1 -> movs r0, #9) to boot directly into Scene 9 Debug Menu (Map Select / Map Select Replay / Test Sound and Music / Cheat To Book 1-3 / Toggle Invincibility) |
 | `BM8J` | Mermaid Melody - Pichi Pichi Pitch - Pichi Pichi Party | `scene_struct_ptr_swap` | `0x08002B74` | 17 B | `RIGHT` → `RIGHT` → `L` → `R` | Replace boot Konami scene struct pointer at 0x00f598 (0x0829b118 klogo -> 0x0829af40 bg_test) to boot directly into interactive BG TEST background viewer |
@@ -112,4 +115,4 @@ gbakit patch create original.gba modified.gba -o out.bps --format bps
 | `BZME` | [Legend of Zelda, The - The Minish Cap](Legend-of-Zelda-The-The-Minish-Cap) | `thumb_imm_scene_override` | `0x08050450` | 15 B | `DOWN` → `DOWN` → `A` | Flagship scene dispatcher override at 0x00055ec0: replace movs r0, #0 with movs r0, #1 to boot directly into game debug startup handler |
 | `U3IE` | [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand-U3IE) | `thumb_branch_override` | `0x081D1C3A` | 15 B | `DOWN` → `A` | Konami solar sensor check bypass at 0x001d1c34: replace beq with b #0x81d1c3a to force sensor check success and boot into RTC time setup |
 
-*Updated 2026-11-26 05:05 UTC*
+*Updated 2026-11-26 16:55 UTC*

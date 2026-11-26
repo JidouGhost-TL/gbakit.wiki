@@ -1,6 +1,6 @@
 # Getting Started with `gbakit`
 
-[`gbakit`](https://github.com/JidouGhost-TL/gbakit) is an open-source, clean-room Rust toolkit and CLI for inspecting Game Boy Advance (AGB) ROMs, decompressing/recompressing GBA BIOS assets, ripping PPU graphics, scanning & exporting audio across **13 GBA sound engines**, decoding/encoding/rendering **Nintendo e-Reader DotCode & `vpk0`**, scanning & exporting **Mobiclip & GBA Video streams**, applying **82 verified debug-menu micro-patches**, verifying **193 button-combo cheats**, and verifying/repairing GBA battery saves (`.sav`) across **814 / 814 saving families**, built on top of [`formatkit`](https://github.com/JidouGhost-TL/formatkit) (`0.1.10`).
+[`gbakit`](https://github.com/JidouGhost-TL/gbakit) is an open-source, clean-room Rust toolkit and CLI for inspecting Game Boy Advance (AGB) ROMs, decompressing/recompressing GBA BIOS assets, ripping PPU graphics, scanning & exporting audio across **13 GBA sound engines**, decoding/encoding/rendering **Nintendo e-Reader DotCode & `vpk0`**, scanning & exporting **Mobiclip & GBA Video streams**, applying **85 verified debug-menu micro-patches**, verifying **193 button-combo cheats**, and verifying/repairing GBA battery saves (`.sav`) across **814 / 814 saving families**, built on top of [`formatkit`](https://github.com/JidouGhost-TL/formatkit) (`0.1.10`).
 
 ## Building from Source
 
@@ -80,9 +80,9 @@ gbakit text font-replace path/to/game.gba --offset 0x200000 --image font.png --c
 > Every write-back pipeline (`gbakit gfx replace`, `gbakit audio replace`, and `gbakit text replace`) is verified end-to-end by modifying retail GBA ROMs and booting them in headless `libmgba.so.0.10` (both in-place and `0xFF` free-space relocation with automatic 32-bit ROM pointer patching). See **[Modding Showcase](Modding-Showcase)** for before/after screenshots, exact ROM offsets, pointer counts, and 600-frame DirectSound PCM diffs.
 
 ### Debug Menu Micro-Patches & Unified IPS / UPS / BPS Patching (`gbakit patch`)
-[`gba-patches`](Debug-Menus) embeds **82 clean-room verified `.ips` debug-menu micro-patches** (Waves 1–12) plus unified IPS, UPS, and BPS patching:
+[`gba-patches`](Debug-Menus) embeds **85 clean-room verified `.ips` debug-menu micro-patches** (Waves 1–13) plus unified IPS, UPS, and BPS patching:
 ```sh
-# List all 82 embedded debug / test / sound-test micro-patches:
+# List all 85 embedded debug / test / sound-test micro-patches:
 gbakit patch list-debug-menus [--json]
 
 # Auto-detect a ROM by header and apply its embedded debug-menu patch:
@@ -197,7 +197,7 @@ if let Some(patch) = patches::find_for_rom(&rom_bytes) {
 ## Deep-Dive Technical References
 
 - **[Audio Engines (13 GBA Sound Engines & Standalone Synth Crates)](Audio-Engines):** Full coverage of M4A/Sappy, Shin'en GAX, Factor 5 MusyX, Krawall, Konami KCE/RelocBank32, Rareware, Logik State GBAModPlay, Southpaw, Nintendo R&D1 "Kaede", Paragon 5, Nintendo EAD SMA, Engine Software (EIRE v2.0), and Cosmigo Sonix.
-- **[Debug Menus (82 Verified Micro-Patches)](Debug-Menus):** Complete catalog of all 82 clean-room `.ips` debug / test / sound-test patches across Waves 1–12.
+- **[Debug Menus (85 Verified Micro-Patches)](Debug-Menus):** Complete catalog of all 85 clean-room `.ips` debug / test / sound-test patches across Waves 1–13.
 - **[Button-Combo Cheats (193 Verified Retail Titles)](Button-Combo-Cheats):** Complete catalog of all 193 4-way counterfactually verified button-combo cheats (143 Visual+RAM + 50 RAM) across Waves 1–3.
 - **[Cartridge Hardware & Niche Accessories](Cartridge-Hardware):** 78 physical PCB sensor titles (RTC, Solar, Tilt, Gyro, Rumble) + 343 niche-accessory ROMs (Game Boy Player `libgbp`/DRM, Mobile Adapter GB, Play-Yan/MP3, e-Reader, Battle Chip Gate, Wireless RFU, `SIO_UART`).
 - **[Link Cable & Multiplayer Communications](Link-Multiplayer):** All 5 GBA multiplayer architectures — 16-bit Multi-Play (`SIOMULTI`, 2–4 players), Single-Cartridge MultiBoot (`SWI 0x25`), Normal Mode 8/32-bit SPI (`SIODATA32`), GameCube Joybus (`DOL-011`), and Nintendo Wireless Adapter (`AGB-015` / `RFU_Vxxxx`, `--mode rfu`) — with live multi-process hardware proofs.
