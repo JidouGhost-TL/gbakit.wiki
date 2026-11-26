@@ -22,6 +22,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Mapped Fields:** `21` · **Caller Chains:** `3` · **Python-Verified Checksums:** `1`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `A8SE` (`A8SE-r0-996de33330ac729d`, header family `A8S`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 83,517 B (81.6 KiB) (1.99%) | 494 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 493,496 B (481.9 KiB) (11.77%) | 1 |
+| **Unknown** | 3,617,291 B (3.45 MiB) (86.24%) | 457 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 952 |
+| **Coverage %** | **13.76%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 536 / 952 (56.30%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (491 · 70,432 B (68.8 KiB)) · `compress.bios-rle` (1 · 12,165 B (11.9 KiB)) · `audio.m4a-song-table` (1 · 728 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00106248` | 152,496 B (148.9 KiB) | `4.012` bits/B | 0 |
+| `0x0022AED4` | 150,160 B (146.6 KiB) | `3.755` bits/B | 0 |
+| `0x002F9430` | 140,292 B (137.0 KiB) | `4.661` bits/B | 0 |
+| `0x000D7A50` | 138,528 B (135.3 KiB) | `4.379` bits/B | 1 |
+| `0x0020248C` | 136,920 B (133.7 KiB) | `4.318` bits/B | 0 |
+
+- **Download Asset Map:** [`A8SE-r0-996de33330ac729d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A8SE-r0-996de33330ac729d.asset-map.json.gz) (57,108 B (55.8 KiB))
+
+```sh
+gzip -dk A8SE-r0-996de33330ac729d.asset-map.json.gz && gbakit map verify rom.gba A8SE-r0-996de33330ac729d.asset-map.json
+gbakit assets export rom.gba --asset-map A8SE-r0-996de33330ac729d.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`1` ASCII strings)

@@ -24,6 +24,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `1494` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V122`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `AS4E` (`AS4E-r1-f429b77fbbac75ca`, header family `AS4`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,196,466 B (1.14 MiB) (14.26%) | 2,047 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,295,692 B (1.24 MiB) (15.45%) | 1 |
+| **Unknown** | 5,896,450 B (5.62 MiB) (70.29%) | 1,579 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 3,627 |
+| **Coverage %** | **29.71%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,016 / 3,627 (55.58%) | — |
+
+- **Top Identified Formats:** `audio.konami-sample` (109 · 628,821 B (614.1 KiB)) · `compress.bios-rle` (1,503 · 449,885 B (439.3 KiB)) · `gfx.gba-palette` (434 · 117,568 B (114.8 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0027D0C0` | 471,360 B (460.3 KiB) | `3.301` bits/B | 1 |
+| `0x004E0220` | 269,668 B (263.3 KiB) | `2.796` bits/B | 0 |
+| `0x001EB280` | 154,144 B (150.5 KiB) | `3.854` bits/B | 0 |
+| `0x00132F00` | 150,816 B (147.3 KiB) | `3.615` bits/B | 0 |
+| `0x005268A8` | 150,108 B (146.6 KiB) | `4.721` bits/B | 0 |
+
+- **Download Asset Map:** [`AS4E-r1-f429b77fbbac75ca.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AS4E-r1-f429b77fbbac75ca.asset-map.json.gz) (166,221 B (162.3 KiB))
+
+```sh
+gzip -dk AS4E-r1-f429b77fbbac75ca.asset-map.json.gz && gbakit map verify rom.gba AS4E-r1-f429b77fbbac75ca.asset-map.json
+gbakit assets export rom.gba --asset-map AS4E-r1-f429b77fbbac75ca.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Custom 16-bit Huffman (`126` ASCII strings · `1` Shift-JIS runs)

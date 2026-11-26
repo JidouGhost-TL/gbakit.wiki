@@ -32,6 +32,37 @@ Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching**
 | :---: | :---: |
 | ![BD4E Baseline](images/late-game-saves/bd4e_early_slot_select.png) | ![BD4E Late-Game Save](images/late-game-saves/bd4e_late_03_portal_run.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 2,016,213 B (1.92 MiB) (12.02%) | 1,505 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 0 B (0.00%) | 0 |
+| **Unknown** | 14,761,003 B (14.08 MiB) (87.98%) | 1,269 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 2,774 |
+| **Coverage %** | **12.02%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,579 / 2,774 (56.92%) | — |
+
+- **Top Identified Formats:** `audio.gax-sample` (158 · 1,517,877 B (1.45 MiB)) · `rom.multiboot` (2 · 400,896 B (391.5 KiB)) · `gfx.gba-palette` (1,344 · 97,248 B (95.0 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0026FF3E` | 13,205,202 B (12.59 MiB) | `6.164` bits/B | 0 |
+| `0x00F69C10` | 615,408 B (601.0 KiB) | `0.000` bits/B | 0 |
+| `0x000ABE50` | 317,588 B (310.1 KiB) | `3.395` bits/B | 0 |
+| `0x00048B20` | 132,612 B (129.5 KiB) | `4.037` bits/B | 0 |
+| `0x00019F24` | 30,616 B (29.9 KiB) | `6.630` bits/B | 0 |
+
+- **Download Asset Map:** [`BD4E-r1-9600098f85758fe3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BD4E-r1-9600098f85758fe3.asset-map.json.gz) (148,935 B (145.4 KiB))
+
+```sh
+gzip -dk BD4E-r1-9600098f85758fe3.asset-map.json.gz && gbakit map verify rom.gba BD4E-r1-9600098f85758fe3.asset-map.json
+gbakit assets export rom.gba --asset-map BD4E-r1-9600098f85758fe3.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`224` ASCII strings · `2` Shift-JIS runs)

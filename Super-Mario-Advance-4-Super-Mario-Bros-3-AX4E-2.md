@@ -8,6 +8,39 @@
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `Flash 1M`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `AX4E` (`AX4E-r1-53ec98fc672d94e3`, header family `AX4`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,890,519 B (1.80 MiB) (45.07%) | 1,141 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 125,445 B (122.5 KiB) (2.99%) | 1 |
+| **Unknown** | 2,178,340 B (2.08 MiB) (51.94%) | 978 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 2,120 |
+| **Coverage %** | **48.06%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,121 / 2,120 (52.88%) | — |
+
+- **Top Identified Formats:** `audio.ead-sma-sample` (94 · 1,006,890 B (983.3 KiB)) · `compress.bios-lz77` (311 · 715,967 B (699.2 KiB)) · `gfx.gba-palette` (726 · 71,712 B (70.0 KiB)) · `compress.bios-huffman` (8 · 59,754 B (58.4 KiB)) · `rom.multiboot` (1 · 36,004 B (35.2 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x002FC523` | 128,813 B (125.8 KiB) | `6.391` bits/B | 0 |
+| `0x00290714` | 104,780 B (102.3 KiB) | `7.291` bits/B | 0 |
+| `0x003C98A8` | 97,619 B (95.3 KiB) | `6.118` bits/B | 0 |
+| `0x001AF5D4` | 96,992 B (94.7 KiB) | `3.780` bits/B | 0 |
+| `0x001990B4` | 91,392 B (89.2 KiB) | `3.449` bits/B | 5 |
+
+- **Download Asset Map:** [`AX4E-r1-53ec98fc672d94e3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AX4E-r1-53ec98fc672d94e3.asset-map.json.gz) (118,691 B (115.9 KiB))
+
+```sh
+gzip -dk AX4E-r1-53ec98fc672d94e3.asset-map.json.gz && gbakit map verify rom.gba AX4E-r1-53ec98fc672d94e3.asset-map.json
+gbakit assets export rom.gba --asset-map AX4E-r1-53ec98fc672d94e3.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** LZ77-compressed ASCII (`2` ASCII strings · `1` LZ77 ASCII blocks)

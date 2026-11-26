@@ -20,6 +20,37 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `976` · RLE (`0x30`): `0` · Compressed Pointer Tables: `50` · SDK Save Tags: `EEPROM_V124`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,082,075 B (1.03 MiB) (12.90%) | 2,401 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 233,112 B (227.6 KiB) (2.78%) | 1 |
+| **Unknown** | 7,073,421 B (6.75 MiB) (84.32%) | 2,009 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 4,411 |
+| **Coverage %** | **15.68%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,494 / 4,411 (56.54%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (788 · 917,036 B (895.5 KiB)) · `gfx.gba-palette` (1,608 · 75,456 B (73.7 KiB)) · `compress.bios-rle` (1 · 28,925 B (28.2 KiB)) · `compress.bios-huffman` (1 · 26,550 B (25.9 KiB)) · `rom.multiboot` (1 · 25,348 B (24.8 KiB)) · `audio.m4a-song-table` (1 · 8,568 B (8.4 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x002D26D0` | 5,196,440 B (4.96 MiB) | `7.157` bits/B | 2 |
+| `0x001B6454` | 1,138,552 B (1.09 MiB) | `7.379` bits/B | 8 |
+| `0x00042C90` | 62,592 B (61.1 KiB) | `5.819` bits/B | 1 |
+| `0x00052130` | 42,980 B (42.0 KiB) | `6.341` bits/B | 0 |
+| `0x00026F4C` | 39,872 B (38.9 KiB) | `6.616` bits/B | 0 |
+
+- **Download Asset Map:** [`B8ME-r0-9966220a787c51f6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B8ME-r0-9966220a787c51f6.asset-map.json.gz) (222,838 B (217.6 KiB))
+
+```sh
+gzip -dk B8ME-r0-9966220a787c51f6.asset-map.json.gz && gbakit map verify rom.gba B8ME-r0-9966220a787c51f6.asset-map.json
+gbakit assets export rom.gba --asset-map B8ME-r0-9966220a787c51f6.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** LZ77-compressed ASCII (`7` ASCII strings · `2` Shift-JIS runs · `5` LZ77 ASCII blocks)

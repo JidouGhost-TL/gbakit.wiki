@@ -12,6 +12,39 @@
 
 ![Boot](screenshots/FDKJ-r0-c3b05c5b0f4fe4ad-boot.png) ![Loaded](screenshots/FDKJ-r0-c3b05c5b0f4fe4ad-loaded.png)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `FDKE` (`FDKE-r0-eb95e91780768410`, header family `FDK`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 264,032 B (257.8 KiB) (25.18%) | 25 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 0 B (0.00%) | 0 |
+| **Unknown** | 784,544 B (766.2 KiB) (74.82%) | 25 |
+| **Total ROM Size** | 1,048,576 B (1.00 MiB) | 50 |
+| **Coverage %** | **25.18%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 24 / 50 (48.00%) | — |
+
+- **Top Identified Formats:** `rom.multiboot` (1 · 262,144 B (256.0 KiB)) · `gfx.gba-palette` (23 · 1,696 B (1.7 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0004CFC0` | 733,248 B (716.1 KiB) | `8.000` bits/B | 0 |
+| `0x00004ED4` | 33,004 B (32.2 KiB) | `7.320` bits/B | 0 |
+| `0x0000113C` | 6,660 B (6.5 KiB) | `6.073` bits/B | 0 |
+| `0x000000C0` | 4,064 B (4.0 KiB) | `6.390` bits/B | 1 |
+| `0x00004100` | 1,936 B (1.9 KiB) | `5.940` bits/B | 0 |
+
+- **Download Asset Map:** [`FDKE-r0-eb95e91780768410.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FDKE-r0-eb95e91780768410.asset-map.json.gz) (3,159 B (3.1 KiB))
+
+```sh
+gzip -dk FDKE-r0-eb95e91780768410.asset-map.json.gz && gbakit map verify rom.gba FDKE-r0-eb95e91780768410.asset-map.json
+gbakit assets export rom.gba --asset-map FDKE-r0-eb95e91780768410.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text

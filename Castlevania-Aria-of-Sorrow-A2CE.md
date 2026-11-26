@@ -36,6 +36,39 @@ gbakit cheat verify A2CE
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `462` · RLE (`0x30`): `0` · Compressed Pointer Tables: `2` · SDK Save Tags: `SRAM_F_V102`
 - **Live mGBA VRAM/PRAM Probe (600f):** `1012` non-zero tiles · `22` active palettes · VRAM ROM matches: `20/100` · PRAM ROM matches: `1/4`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `A2CE` (`A2CE-r0-910f88d3701e6c9f`, header family `A2C`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 185,368 B (181.0 KiB) (2.21%) | 1,795 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,765,020 B (1.68 MiB) (21.04%) | 1 |
+| **Unknown** | 6,438,220 B (6.14 MiB) (76.75%) | 1,625 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 3,421 |
+| **Coverage %** | **23.25%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,895 / 3,421 (55.39%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (1,793 · 181,216 B (177.0 KiB)) · `audio.m4a-song-table` (1 · 3,960 B (3.9 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0027DCB0` | 4,011,188 B (3.83 MiB) | `7.588` bits/B | 8 |
+| `0x00226AE4` | 352,852 B (344.6 KiB) | `4.402` bits/B | 0 |
+| `0x00162964` | 311,732 B (304.4 KiB) | `1.374` bits/B | 0 |
+| `0x00075988` | 44,696 B (43.6 KiB) | `6.615` bits/B | 0 |
+| `0x00048048` | 44,244 B (43.2 KiB) | `6.716` bits/B | 0 |
+
+- **Download Asset Map:** [`A2CE-r0-910f88d3701e6c9f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2CE-r0-910f88d3701e6c9f.asset-map.json.gz) (195,724 B (191.1 KiB))
+
+```sh
+gzip -dk A2CE-r0-910f88d3701e6c9f.asset-map.json.gz && gbakit map verify rom.gba A2CE-r0-910f88d3701e6c9f.asset-map.json
+gbakit assets export rom.gba --asset-map A2CE-r0-910f88d3701e6c9f.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`3,604` ASCII strings)

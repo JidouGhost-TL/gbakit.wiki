@@ -35,6 +35,37 @@ gbakit cheat verify APZP
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V122`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 196,448 B (191.8 KiB) (2.34%) | 1,559 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 71,776 B (70.1 KiB) (0.86%) | 1 |
+| **Unknown** | 8,120,384 B (7.74 MiB) (96.80%) | 1,389 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,949 |
+| **Coverage %** | **3.20%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,587 / 2,949 (53.81%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (1,523 · 195,136 B (190.6 KiB)) · `audio.konami-sample` (35 · 1,120 B (1.1 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00408938` | 3,975,928 B (3.79 MiB) | `6.858` bits/B | 0 |
+| `0x00353028` | 725,000 B (708.0 KiB) | `6.869` bits/B | 0 |
+| `0x00303B00` | 324,872 B (317.3 KiB) | `6.715` bits/B | 0 |
+| `0x001A0610` | 134,148 B (131.0 KiB) | `4.084` bits/B | 0 |
+| `0x001E1528` | 124,880 B (122.0 KiB) | `5.074` bits/B | 0 |
+
+- **Download Asset Map:** [`APZP-r0-db2bfae97c982583.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/APZP-r0-db2bfae97c982583.asset-map.json.gz) (151,468 B (147.9 KiB))
+
+```sh
+gzip -dk APZP-r0-db2bfae97c982583.asset-map.json.gz && gbakit map verify rom.gba APZP-r0-db2bfae97c982583.asset-map.json
+gbakit assets export rom.gba --asset-map APZP-r0-db2bfae97c982583.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`56` ASCII strings · `16` Shift-JIS runs)

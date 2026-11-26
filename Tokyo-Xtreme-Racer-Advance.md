@@ -31,6 +31,37 @@ gbakit cheat verify BTZE
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V124`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 84,096 B (82.1 KiB) (2.01%) | 238 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 122,220 B (119.4 KiB) (2.91%) | 1 |
+| **Unknown** | 3,987,988 B (3.80 MiB) (95.08%) | 220 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 459 |
+| **Coverage %** | **4.92%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 267 / 459 (58.17%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (237 · 83,904 B (81.9 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0021004C` | 433,272 B (423.1 KiB) | `6.410` bits/B | 0 |
+| `0x00090B08` | 388,352 B (379.2 KiB) | `3.308` bits/B | 1 |
+| `0x000F0C08` | 360,688 B (352.2 KiB) | `4.602` bits/B | 0 |
+| `0x0004E3AC` | 266,324 B (260.1 KiB) | `2.385` bits/B | 0 |
+| `0x003844DC` | 212,636 B (207.7 KiB) | `6.733` bits/B | 0 |
+
+- **Download Asset Map:** [`BTZE-r0-fd9542217ea2f00c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BTZE-r0-fd9542217ea2f00c.asset-map.json.gz) (28,928 B (28.2 KiB))
+
+```sh
+gzip -dk BTZE-r0-fd9542217ea2f00c.asset-map.json.gz && gbakit map verify rom.gba BTZE-r0-fd9542217ea2f00c.asset-map.json
+gbakit assets export rom.gba --asset-map BTZE-r0-fd9542217ea2f00c.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`94` ASCII strings)

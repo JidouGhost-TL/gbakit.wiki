@@ -28,6 +28,39 @@ Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching**
 | :---: | :---: |
 | ![AAME Baseline](images/late-game-saves/aame_early_title_menu.png) | ![AAME Late-Game Save](images/late-game-saves/aame_late_02_file_select_loaded.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `AAME` (`AAME-r0-2ea06ceae0d1c6c2`, header family `AAM`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,079,389 B (1.03 MiB) (12.87%) | 1,789 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,560,452 B (1.49 MiB) (18.60%) | 1 |
+| **Unknown** | 5,748,767 B (5.48 MiB) (68.53%) | 1,511 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 3,301 |
+| **Coverage %** | **31.47%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,964 / 3,301 (59.50%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (367 · 929,723 B (907.9 KiB)) · `gfx.gba-palette` (1,419 · 145,728 B (142.3 KiB)) · `audio.m4a-song-table` (1 · 3,640 B (3.6 KiB)) · `gba.rom-header` (1 · 192 B) · `compress.bios-huffman` (1 · 106 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x001BBC18` | 1,125,324 B (1.07 MiB) | `7.368` bits/B | 0 |
+| `0x00323354` | 450,616 B (440.1 KiB) | `7.168` bits/B | 0 |
+| `0x00125894` | 246,612 B (240.8 KiB) | `6.097` bits/B | 0 |
+| `0x002CE804` | 152,652 B (149.1 KiB) | `6.644` bits/B | 0 |
+| `0x002FFAB4` | 145,536 B (142.1 KiB) | `7.266` bits/B | 0 |
+
+- **Download Asset Map:** [`AAME-r0-2ea06ceae0d1c6c2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AAME-r0-2ea06ceae0d1c6c2.asset-map.json.gz) (187,800 B (183.4 KiB))
+
+```sh
+gzip -dk AAME-r0-2ea06ceae0d1c6c2.asset-map.json.gz && gbakit map verify rom.gba AAME-r0-2ea06ceae0d1c6c2.asset-map.json
+gbakit assets export rom.gba --asset-map AAME-r0-2ea06ceae0d1c6c2.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Custom 16-bit Huffman (`4` Shift-JIS runs · `1` LZ77 ASCII blocks)

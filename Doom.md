@@ -31,6 +31,37 @@ gbakit cheat verify ADME
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/ADME_control.png) | ![After (Cheat Reaction)](screenshots/cheats/ADME_reaction.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 611,042 B (596.7 KiB) (7.28%) | 431 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 729,616 B (712.5 KiB) (8.70%) | 1 |
+| **Unknown** | 7,047,950 B (6.72 MiB) (84.02%) | 390 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 822 |
+| **Coverage %** | **15.98%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 440 / 822 (53.53%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (68 · 561,602 B (548.4 KiB)) · `gfx.gba-palette` (360 · 47,040 B (45.9 KiB)) · `audio.southpaw-sample` (2 · 2,208 B (2.2 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00177F28` | 509,740 B (497.8 KiB) | `6.902` bits/B | 0 |
+| `0x00302080` | 406,300 B (396.8 KiB) | `4.561` bits/B | 0 |
+| `0x00030470` | 352,664 B (344.4 KiB) | `6.914` bits/B | 0 |
+| `0x006005A0` | 261,888 B (255.8 KiB) | `3.727` bits/B | 0 |
+| `0x00520A50` | 222,236 B (217.0 KiB) | `6.433` bits/B | 0 |
+
+- **Download Asset Map:** [`ADME-r0-f5f4f0aac6c1884e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ADME-r0-f5f4f0aac6c1884e.asset-map.json.gz) (47,519 B (46.4 KiB))
+
+```sh
+gzip -dk ADME-r0-f5f4f0aac6c1884e.asset-map.json.gz && gbakit map verify rom.gba ADME-r0-f5f4f0aac6c1884e.asset-map.json
+gbakit assets export rom.gba --asset-map ADME-r0-f5f4f0aac6c1884e.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Custom 16-bit Huffman (`103` ASCII strings)

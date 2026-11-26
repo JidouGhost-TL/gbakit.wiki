@@ -22,4 +22,4 @@
 ---
 - **[Full 3,409-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 
-*Updated 2026-11-25 22:38 UTC*
+*Updated 2026-11-26 01:12 UTC*

@@ -27,6 +27,39 @@ gbakit cheat verify BMGE
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `1` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_V113`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BMGE` (`BMGE-r0-f58b827e5b1d2ccb`, header family `BMG`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 145,965 B (142.5 KiB) (0.87%) | 1,434 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 680,492 B (664.5 KiB) (4.06%) | 1 |
+| **Unknown** | 15,950,759 B (15.21 MiB) (95.07%) | 1,380 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 2,815 |
+| **Coverage %** | **4.93%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,465 / 2,815 (52.04%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (1,431 · 120,672 B (117.8 KiB)) · `compress.bios-rle` (1 · 18,701 B (18.3 KiB)) · `audio.m4a-song-table` (1 · 6,400 B (6.2 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00932E24` | 727,700 B (710.6 KiB) | `7.571` bits/B | 0 |
+| `0x00A2A0D0` | 616,556 B (602.1 KiB) | `7.828` bits/B | 0 |
+| `0x00C4E644` | 504,376 B (492.6 KiB) | `7.714` bits/B | 1 |
+| `0x0035DE8C` | 397,756 B (388.4 KiB) | `5.321` bits/B | 0 |
+| `0x0058666C` | 377,136 B (368.3 KiB) | `6.640` bits/B | 0 |
+
+- **Download Asset Map:** [`BMGE-r0-f58b827e5b1d2ccb.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BMGE-r0-f58b827e5b1d2ccb.asset-map.json.gz) (164,265 B (160.4 KiB))
+
+```sh
+gzip -dk BMGE-r0-f58b827e5b1d2ccb.asset-map.json.gz && gbakit map verify rom.gba BMGE-r0-f58b827e5b1d2ccb.asset-map.json
+gbakit assets export rom.gba --asset-map BMGE-r0-f58b827e5b1d2ccb.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text (`18` ASCII strings · `1` Shift-JIS runs)

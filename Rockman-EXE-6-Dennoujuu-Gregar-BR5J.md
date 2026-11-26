@@ -8,6 +8,39 @@
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `SRAM 256K`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BR5E` (`BR5E-r0-572e113eeb53bb29`, header family `BR5`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 625,251 B (610.6 KiB) (7.45%) | 2,743 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 7,316 B (7.1 KiB) (0.09%) | 1 |
+| **Unknown** | 7,756,041 B (7.40 MiB) (92.46%) | 2,411 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 5,155 |
+| **Coverage %** | **7.54%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,855 / 5,155 (55.38%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (298 · 374,917 B (366.1 KiB)) · `gfx.gba-palette` (2,440 · 232,640 B (227.2 KiB)) · `compress.bios-huffman` (3 · 13,710 B (13.4 KiB)) · `audio.m4a-song-table` (1 · 3,792 B (3.7 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0078AF72` | 472,058 B (461.0 KiB) | `6.785` bits/B | 0 |
+| `0x0016823C` | 367,808 B (359.2 KiB) | `7.466` bits/B | 0 |
+| `0x0061A870` | 236,448 B (230.9 KiB) | `5.799` bits/B | 0 |
+| `0x00656228` | 187,640 B (183.2 KiB) | `5.893` bits/B | 0 |
+| `0x002C7750` | 102,024 B (99.6 KiB) | `6.414` bits/B | 0 |
+
+- **Download Asset Map:** [`BR5E-r0-572e113eeb53bb29.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BR5E-r0-572e113eeb53bb29.asset-map.json.gz) (283,800 B (277.1 KiB))
+
+```sh
+gzip -dk BR5E-r0-572e113eeb53bb29.asset-map.json.gz && gbakit map verify rom.gba BR5E-r0-572e113eeb53bb29.asset-map.json
+gbakit assets export rom.gba --asset-map BR5E-r0-572e113eeb53bb29.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** LZ77-compressed ASCII · custom 1-byte charmap (base 'A' = 0x26) (`11` ASCII strings · `1` LZ77 ASCII blocks)

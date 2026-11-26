@@ -8,6 +8,39 @@
 - **Engine / SDK Community:** `comm-011`
 - **Battery Save Media:** `SRAM 256K`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BFZE` (`BFZE-r0-f499a88fae072452`, header family `BFZ`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 3,870,935 B (3.69 MiB) (23.07%) | 3,192 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 4,436,432 B (4.23 MiB) (26.44%) | 1 |
+| **Unknown** | 8,469,849 B (8.08 MiB) (50.48%) | 2,702 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 5,895 |
+| **Coverage %** | **49.52%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 3,276 / 5,895 (55.57%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (353 · 2,477,643 B (2.36 MiB)) · `compress.bios-rle` (1,334 · 949,252 B (927.0 KiB)) · `gfx.gba-palette` (1,501 · 426,752 B (416.8 KiB)) · `rom.multiboot` (2 · 14,280 B (13.9 KiB)) · `audio.m4a-song-table` (1 · 2,816 B (2.8 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00AB6BD4` | 1,106,524 B (1.06 MiB) | `6.344` bits/B | 1 |
+| `0x009C83C6` | 904,262 B (883.1 KiB) | `6.124` bits/B | 0 |
+| `0x00268778` | 265,664 B (259.4 KiB) | `5.168` bits/B | 0 |
+| `0x000E668C` | 238,340 B (232.8 KiB) | `7.196` bits/B | 0 |
+| `0x00142340` | 193,516 B (189.0 KiB) | `6.678` bits/B | 0 |
+
+- **Download Asset Map:** [`BFZE-r0-f499a88fae072452.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BFZE-r0-f499a88fae072452.asset-map.json.gz) (271,933 B (265.6 KiB))
+
+```sh
+gzip -dk BFZE-r0-f499a88fae072452.asset-map.json.gz && gbakit map verify rom.gba BFZE-r0-f499a88fae072452.asset-map.json
+gbakit assets export rom.gba --asset-map BFZE-r0-f499a88fae072452.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`90` ASCII strings)

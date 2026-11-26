@@ -22,6 +22,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Mapped Fields:** `21` · **Caller Chains:** `6` · **Python-Verified Checksums:** `2`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BRYE` (`BRYE-r0-fe9184c36995ae11`, header family `BRY`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 727,797 B (710.7 KiB) (8.68%) | 1,212 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 38,756 B (37.8 KiB) (0.46%) | 1 |
+| **Unknown** | 7,622,055 B (7.27 MiB) (90.86%) | 1,108 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,321 |
+| **Coverage %** | **9.14%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,175 / 2,321 (50.62%) | — |
+
+- **Top Identified Formats:** `audio.konami-sample` (101 · 584,085 B (570.4 KiB)) · `gfx.gba-palette` (1,110 · 143,520 B (140.2 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x005E68E4` | 680,956 B (665.0 KiB) | `7.297` bits/B | 0 |
+| `0x00549F50` | 536,504 B (523.9 KiB) | `7.199` bits/B | 0 |
+| `0x0020B840` | 263,216 B (257.0 KiB) | `7.226` bits/B | 0 |
+| `0x004F16E4` | 219,336 B (214.2 KiB) | `7.313` bits/B | 0 |
+| `0x0045019C` | 198,268 B (193.6 KiB) | `7.904` bits/B | 1 |
+
+- **Download Asset Map:** [`BRYE-r0-fe9184c36995ae11.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BRYE-r0-fe9184c36995ae11.asset-map.json.gz) (137,845 B (134.6 KiB))
+
+```sh
+gzip -dk BRYE-r0-fe9184c36995ae11.asset-map.json.gz && gbakit map verify rom.gba BRYE-r0-fe9184c36995ae11.asset-map.json
+gbakit assets export rom.gba --asset-map BRYE-r0-fe9184c36995ae11.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`28` ASCII strings · `6` Shift-JIS runs)

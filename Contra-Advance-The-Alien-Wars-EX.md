@@ -31,6 +31,37 @@ gbakit cheat verify ACAE
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/ACAE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/ACAE_reaction.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 165,002 B (161.1 KiB) (3.93%) | 1,318 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 441,601 B (431.3 KiB) (10.53%) | 1 |
+| **Unknown** | 3,587,701 B (3.42 MiB) (85.54%) | 1,207 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 2,526 |
+| **Coverage %** | **14.46%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,531 / 2,526 (60.61%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (1,315 · 121,280 B (118.4 KiB)) · `compress.bios-huffman` (1 · 38,554 B (37.7 KiB)) · `audio.m4a-song-table` (1 · 4,976 B (4.9 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x000A0728` | 196,836 B (192.2 KiB) | `7.737` bits/B | 0 |
+| `0x00003BE8` | 187,612 B (183.2 KiB) | `6.561` bits/B | 0 |
+| `0x0013406C` | 185,212 B (180.9 KiB) | `7.140` bits/B | 0 |
+| `0x00161408` | 136,416 B (133.2 KiB) | `6.569` bits/B | 0 |
+| `0x00033D20` | 100,764 B (98.4 KiB) | `6.671` bits/B | 1 |
+
+- **Download Asset Map:** [`AAWE-r0-534e15112a285464.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AAWE-r0-534e15112a285464.asset-map.json.gz) (150,329 B (146.8 KiB))
+
+```sh
+gzip -dk AAWE-r0-534e15112a285464.asset-map.json.gz && gbakit map verify rom.gba AAWE-r0-534e15112a285464.asset-map.json
+gbakit assets export rom.gba --asset-map AAWE-r0-534e15112a285464.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`5` ASCII strings)

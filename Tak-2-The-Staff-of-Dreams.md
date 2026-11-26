@@ -21,6 +21,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `1`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BT9E` (`BT9E-r0-573bc027e97fe95b`, header family `BT9`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 3,304,974 B (3.15 MiB) (39.40%) | 1,885 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 420,616 B (410.8 KiB) (5.01%) | 1 |
+| **Unknown** | 4,663,018 B (4.45 MiB) (55.59%) | 1,806 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 3,692 |
+| **Coverage %** | **44.41%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,757 / 3,692 (47.59%) | — |
+
+- **Top Identified Formats:** `audio.konami-sample` (189 · 2,994,756 B (2.86 MiB)) · `gfx.gba-palette` (1,692 · 255,744 B (249.8 KiB)) · `compress.bios-huffman` (3 · 54,282 B (53.0 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0021287C` | 233,920 B (228.4 KiB) | `5.749` bits/B | 7 |
+| `0x00487A14` | 218,852 B (213.7 KiB) | `5.141` bits/B | 0 |
+| `0x00185DB8` | 188,912 B (184.5 KiB) | `6.026` bits/B | 0 |
+| `0x00090934` | 160,476 B (156.7 KiB) | `6.189` bits/B | 0 |
+| `0x002DE218` | 138,804 B (135.6 KiB) | `6.699` bits/B | 0 |
+
+- **Download Asset Map:** [`BT9E-r0-573bc027e97fe95b.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BT9E-r0-573bc027e97fe95b.asset-map.json.gz) (205,468 B (200.7 KiB))
+
+```sh
+gzip -dk BT9E-r0-573bc027e97fe95b.asset-map.json.gz && gbakit map verify rom.gba BT9E-r0-573bc027e97fe95b.asset-map.json
+gbakit assets export rom.gba --asset-map BT9E-r0-573bc027e97fe95b.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`140` ASCII strings · `16` Shift-JIS runs)

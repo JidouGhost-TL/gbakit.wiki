@@ -12,6 +12,37 @@
 
 ![Boot](screenshots/FMBJ-r0-06438689da8fca36-boot.png)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 263,840 B (257.7 KiB) (25.16%) | 19 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 0 B (0.00%) | 0 |
+| **Unknown** | 784,736 B (766.3 KiB) (74.84%) | 19 |
+| **Total ROM Size** | 1,048,576 B (1.00 MiB) | 38 |
+| **Coverage %** | **25.16%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 17 / 38 (44.74%) | — |
+
+- **Top Identified Formats:** `rom.multiboot` (1 · 262,144 B (256.0 KiB)) · `gfx.gba-palette` (17 · 1,504 B (1.5 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x000A01F8` | 392,712 B (383.5 KiB) | `8.000` bits/B | 0 |
+| `0x00060040` | 262,552 B (256.4 KiB) | `8.000` bits/B | 0 |
+| `0x0004D62C` | 76,096 B (74.3 KiB) | `7.999` bits/B | 0 |
+| `0x000062FC` | 29,488 B (28.8 KiB) | `7.418` bits/B | 0 |
+| `0x00001164` | 6,796 B (6.6 KiB) | `6.070` bits/B | 0 |
+
+- **Download Asset Map:** [`FMBJ-r0-06438689da8fca36.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FMBJ-r0-06438689da8fca36.asset-map.json.gz) (2,555 B (2.5 KiB))
+
+```sh
+gzip -dk FMBJ-r0-06438689da8fca36.asset-map.json.gz && gbakit map verify rom.gba FMBJ-r0-06438689da8fca36.asset-map.json
+gbakit assets export rom.gba --asset-map FMBJ-r0-06438689da8fca36.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text

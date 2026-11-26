@@ -35,6 +35,37 @@ gbakit cheat verify AVPP
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `1` · RLE (`0x30`): `1500` · Compressed Pointer Tables: `0` · SDK Save Tags: none
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 40,096 B (39.2 KiB) (0.96%) | 228 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 77,108 B (75.3 KiB) (1.84%) | 1 |
+| **Unknown** | 4,077,100 B (3.89 MiB) (97.21%) | 220 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 449 |
+| **Coverage %** | **2.79%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 234 / 449 (52.12%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (227 · 39,904 B (39.0 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x003888A8` | 412,196 B (402.5 KiB) | `5.431` bits/B | 0 |
+| `0x00020E48` | 379,408 B (370.5 KiB) | `5.977` bits/B | 0 |
+| `0x002FF3DC` | 346,208 B (338.1 KiB) | `5.317` bits/B | 0 |
+| `0x00120400` | 331,540 B (323.8 KiB) | `4.527` bits/B | 0 |
+| `0x001C272C` | 319,732 B (312.2 KiB) | `4.520` bits/B | 0 |
+
+- **Download Asset Map:** [`AVPP-r0-d71817446f40cf52.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AVPP-r0-d71817446f40cf52.asset-map.json.gz) (27,346 B (26.7 KiB))
+
+```sh
+gzip -dk AVPP-r0-d71817446f40cf52.asset-map.json.gz && gbakit map verify rom.gba AVPP-r0-d71817446f40cf52.asset-map.json
+gbakit assets export rom.gba --asset-map AVPP-r0-d71817446f40cf52.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`640` ASCII strings)

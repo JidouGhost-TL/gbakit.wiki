@@ -16,6 +16,39 @@
 
 - **DirectSound WaveData PCM:** `5` samples (`0` looped, `65.4 KB` PCM)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BKME` (`BKME-r0-40c5d612a3e499b4`, header family `BKM`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 891,374 B (870.5 KiB) (10.63%) | 433 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 88,800 B (86.7 KiB) (1.06%) | 1 |
+| **Unknown** | 7,408,434 B (7.07 MiB) (88.32%) | 297 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 731 |
+| **Coverage %** | **11.68%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 494 / 731 (67.58%) | — |
+
+- **Top Identified Formats:** `audio.gax-sample` (73 · 853,046 B (833.1 KiB)) · `gfx.gba-palette` (358 · 37,856 B (37.0 KiB)) · `compress.bios-huffman` (1 · 280 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00718F10` | 857,616 B (837.5 KiB) | `7.620` bits/B | 0 |
+| `0x00667780` | 679,296 B (663.4 KiB) | `4.947` bits/B | 0 |
+| `0x004647CC` | 571,444 B (558.1 KiB) | `6.437` bits/B | 0 |
+| `0x00348120` | 294,376 B (287.5 KiB) | `4.740` bits/B | 0 |
+| `0x0014AEAC` | 282,652 B (276.0 KiB) | `7.194` bits/B | 0 |
+
+- **Download Asset Map:** [`BKME-r0-40c5d612a3e499b4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BKME-r0-40c5d612a3e499b4.asset-map.json.gz) (44,644 B (43.6 KiB))
+
+```sh
+gzip -dk BKME-r0-40c5d612a3e499b4.asset-map.json.gz && gbakit map verify rom.gba BKME-r0-40c5d612a3e499b4.asset-map.json
+gbakit assets export rom.gba --asset-map BKME-r0-40c5d612a3e499b4.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text (`8` ASCII strings · `2` Shift-JIS runs)

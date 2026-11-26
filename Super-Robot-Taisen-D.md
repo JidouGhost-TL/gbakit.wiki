@@ -35,6 +35,37 @@ gbakit cheat verify A6SJ
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `FLASH512_V131`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 39,008 B (38.1 KiB) (0.47%) | 704 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 6,860 B (6.7 KiB) (0.08%) | 1 |
+| **Unknown** | 8,342,740 B (7.96 MiB) (99.45%) | 680 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,385 |
+| **Coverage %** | **0.55%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 732 / 1,385 (52.85%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (703 · 38,816 B (37.9 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00710710` | 973,780 B (951.0 KiB) | `7.171` bits/B | 0 |
+| `0x00480834` | 917,532 B (896.0 KiB) | `6.449` bits/B | 0 |
+| `0x006301EC` | 823,188 B (803.9 KiB) | `7.179` bits/B | 0 |
+| `0x00352120` | 590,128 B (576.3 KiB) | `6.222` bits/B | 0 |
+| `0x002D0FE4` | 522,320 B (510.1 KiB) | `7.039` bits/B | 0 |
+
+- **Download Asset Map:** [`A6SJ-r0-12b706b637a6504c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A6SJ-r0-12b706b637a6504c.asset-map.json.gz) (81,525 B (79.6 KiB))
+
+```sh
+gzip -dk A6SJ-r0-12b706b637a6504c.asset-map.json.gz && gbakit map verify rom.gba A6SJ-r0-12b706b637a6504c.asset-map.json
+gbakit assets export rom.gba --asset-map A6SJ-r0-12b706b637a6504c.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Custom 16-bit Huffman (`200` Shift-JIS runs)

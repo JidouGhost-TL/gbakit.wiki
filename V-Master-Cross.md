@@ -31,6 +31,37 @@ gbakit cheat verify AVMJ
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/AVMJ_control.png) | ![After (Cheat Reaction)](screenshots/cheats/AVMJ_reaction.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 573,551 B (560.1 KiB) (3.42%) | 2,513 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 771,157 B (753.1 KiB) (4.60%) | 1 |
+| **Unknown** | 15,432,508 B (14.72 MiB) (91.98%) | 2,402 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 4,916 |
+| **Coverage %** | **8.02%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,646 / 4,916 (53.82%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (2,413 · 544,256 B (531.5 KiB)) · `compress.bios-lz77` (98 · 26,743 B (26.1 KiB)) · `audio.m4a-song-table` (1 · 2,360 B (2.3 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00831544` | 7,415,399 B (7.07 MiB) | `5.839` bits/B | 1 |
+| `0x0035DF38` | 379,868 B (371.0 KiB) | `7.070` bits/B | 0 |
+| `0x002C7D54` | 315,248 B (307.9 KiB) | `7.259` bits/B | 0 |
+| `0x002800C4` | 194,420 B (189.9 KiB) | `7.266` bits/B | 0 |
+| `0x00222418` | 171,928 B (167.9 KiB) | `6.672` bits/B | 0 |
+
+- **Download Asset Map:** [`AVMJ-r0-22b795f72e06389a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AVMJ-r0-22b795f72e06389a.asset-map.json.gz) (283,692 B (277.0 KiB))
+
+```sh
+gzip -dk AVMJ-r0-22b795f72e06389a.asset-map.json.gz && gbakit map verify rom.gba AVMJ-r0-22b795f72e06389a.asset-map.json
+gbakit assets export rom.gba --asset-map AVMJ-r0-22b795f72e06389a.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Shift-JIS (uncompressed) (`13` ASCII strings · `200` Shift-JIS runs)

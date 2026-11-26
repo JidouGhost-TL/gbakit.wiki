@@ -20,6 +20,37 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `1`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 2,267,697 B (2.16 MiB) (27.03%) | 2,113 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 211,860 B (206.9 KiB) (2.53%) | 1 |
+| **Unknown** | 5,909,051 B (5.64 MiB) (70.44%) | 1,829 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 3,943 |
+| **Coverage %** | **29.56%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,134 / 3,943 (54.12%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (903 · 1,891,344 B (1.80 MiB)) · `rom.multiboot` (1 · 262,144 B (256.0 KiB)) · `gfx.gba-palette` (1,206 · 87,552 B (85.5 KiB)) · `compress.bios-rle` (1 · 24,729 B (24.1 KiB)) · `audio.m4a-song-table` (1 · 1,736 B (1.7 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x006AFD1C` | 329,188 B (321.5 KiB) | `6.975` bits/B | 0 |
+| `0x00600020` | 328,672 B (321.0 KiB) | `6.817` bits/B | 0 |
+| `0x00722250` | 248,492 B (242.7 KiB) | `6.238` bits/B | 0 |
+| `0x00793554` | 219,348 B (214.2 KiB) | `6.822` bits/B | 0 |
+| `0x00764600` | 192,308 B (187.8 KiB) | `6.496` bits/B | 0 |
+
+- **Download Asset Map:** [`BNCE-r0-01417b3bd73133a9.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BNCE-r0-01417b3bd73133a9.asset-map.json.gz) (205,435 B (200.6 KiB))
+
+```sh
+gzip -dk BNCE-r0-01417b3bd73133a9.asset-map.json.gz && gbakit map verify rom.gba BNCE-r0-01417b3bd73133a9.asset-map.json
+gbakit assets export rom.gba --asset-map BNCE-r0-01417b3bd73133a9.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`355` ASCII strings · `21` Shift-JIS runs · `5` LZ77 ASCII blocks)

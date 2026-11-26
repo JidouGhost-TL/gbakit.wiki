@@ -33,6 +33,37 @@ Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching**
 | :---: | :---: |
 | ![BSTE Baseline](images/late-game-saves/bste_early_realm_explore.png) | ![BSTE Late-Game Save](images/late-game-saves/bste_late_03_dragon_realms.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 2,044,626 B (1.95 MiB) (12.19%) | 1,676 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 0 B (0.00%) | 0 |
+| **Unknown** | 14,732,590 B (14.05 MiB) (87.81%) | 1,461 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 3,137 |
+| **Coverage %** | **12.19%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,706 / 3,137 (54.38%) | — |
+
+- **Top Identified Formats:** `audio.gax-sample` (169 · 1,473,446 B (1.41 MiB)) · `rom.multiboot` (2 · 400,940 B (391.5 KiB)) · `gfx.gba-palette` (1,504 · 170,048 B (166.1 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0025837E` | 13,705,370 B (13.07 MiB) | `6.267` bits/B | 0 |
+| `0x00FCC244` | 212,412 B (207.4 KiB) | `0.001` bits/B | 0 |
+| `0x0003CC44` | 134,660 B (131.5 KiB) | `4.040` bits/B | 0 |
+| `0x000D2CCC` | 105,384 B (102.9 KiB) | `4.118` bits/B | 1 |
+| `0x0002632C` | 40,408 B (39.5 KiB) | `6.674` bits/B | 0 |
+
+- **Download Asset Map:** [`BSTE-r1-974ff2bab4e5d7d2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BSTE-r1-974ff2bab4e5d7d2.asset-map.json.gz) (165,795 B (161.9 KiB))
+
+```sh
+gzip -dk BSTE-r1-974ff2bab4e5d7d2.asset-map.json.gz && gbakit map verify rom.gba BSTE-r1-974ff2bab4e5d7d2.asset-map.json
+gbakit assets export rom.gba --asset-map BSTE-r1-974ff2bab4e5d7d2.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`197` ASCII strings)

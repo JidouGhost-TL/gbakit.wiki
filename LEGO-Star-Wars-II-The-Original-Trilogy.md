@@ -24,6 +24,37 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `591` · RLE (`0x30`): `178` · Compressed Pointer Tables: `1` · SDK Save Tags: `EEPROM_V124`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 2,554,406 B (2.44 MiB) (15.23%) | 3,227 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 266,103 B (259.9 KiB) (1.59%) | 1 |
+| **Unknown** | 13,956,707 B (13.31 MiB) (83.19%) | 3,077 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 6,305 |
+| **Coverage %** | **16.81%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 3,477 / 6,305 (55.15%) | — |
+
+- **Top Identified Formats:** `audio.krawall-sample` (302 · 2,401,140 B (2.29 MiB)) · `gfx.gba-palette` (2,795 · 121,600 B (118.8 KiB)) · `compress.bios-huffman` (1 · 24,540 B (24.0 KiB)) · `compress.bios-rle` (31 · 3,553 B (3.5 KiB)) · `compress.bios-lz77` (97 · 3,381 B (3.3 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00CCC028` | 299,176 B (292.2 KiB) | `7.922` bits/B | 0 |
+| `0x00A5DA94` | 267,060 B (260.8 KiB) | `7.861` bits/B | 0 |
+| `0x00D1DA04` | 260,108 B (254.0 KiB) | `7.930` bits/B | 0 |
+| `0x00D70608` | 254,988 B (249.0 KiB) | `7.936` bits/B | 0 |
+| `0x00B85680` | 224,360 B (219.1 KiB) | `7.932` bits/B | 0 |
+
+- **Download Asset Map:** [`BL7E-r0-74b44acfe3b55d4f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BL7E-r0-74b44acfe3b55d4f.asset-map.json.gz) (357,576 B (349.2 KiB))
+
+```sh
+gzip -dk BL7E-r0-74b44acfe3b55d4f.asset-map.json.gz && gbakit map verify rom.gba BL7E-r0-74b44acfe3b55d4f.asset-map.json
+gbakit assets export rom.gba --asset-map BL7E-r0-74b44acfe3b55d4f.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`250` ASCII strings · `1` Shift-JIS runs)

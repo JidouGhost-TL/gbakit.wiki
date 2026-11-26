@@ -25,6 +25,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **DirectSound WaveData PCM:** `77` samples (`36` looped, `455.7 KB` PCM)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BMXE` (`BMXE-r0-fc94f65380b65b87`, header family `BMX`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 3,376,987 B (3.22 MiB) (40.26%) | 1,998 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 35,020 B (34.2 KiB) (0.42%) | 1 |
+| **Unknown** | 4,976,601 B (4.75 MiB) (59.33%) | 1,690 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 3,689 |
+| **Coverage %** | **40.67%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,121 / 3,689 (57.50%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (516 · 3,166,183 B (3.02 MiB)) · `gfx.gba-palette` (1,479 · 198,048 B (193.4 KiB)) · `rom.multiboot` (1 · 6,900 B (6.7 KiB)) · `audio.m4a-song-table` (1 · 5,664 B (5.5 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0076004C` | 620,264 B (605.7 KiB) | `2.223` bits/B | 0 |
+| `0x001E2E54` | 256,172 B (250.2 KiB) | `6.096` bits/B | 0 |
+| `0x00196750` | 235,320 B (229.8 KiB) | `6.883` bits/B | 0 |
+| `0x001466D0` | 188,904 B (184.5 KiB) | `7.364` bits/B | 0 |
+| `0x007327D4` | 119,520 B (116.7 KiB) | `6.707` bits/B | 0 |
+
+- **Download Asset Map:** [`BMXE-r0-fc94f65380b65b87.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BMXE-r0-fc94f65380b65b87.asset-map.json.gz) (202,732 B (198.0 KiB))
+
+```sh
+gzip -dk BMXE-r0-fc94f65380b65b87.asset-map.json.gz && gbakit map verify rom.gba BMXE-r0-fc94f65380b65b87.asset-map.json
+gbakit assets export rom.gba --asset-map BMXE-r0-fc94f65380b65b87.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`1` ASCII strings · `8` Shift-JIS runs)

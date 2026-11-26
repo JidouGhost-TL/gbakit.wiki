@@ -12,6 +12,33 @@
 
 ![Boot](screenshots/PASS-r0-4635731e1725a1e6-boot.png)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 192 B (0.02%) | 1 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 0 B (0.00%) | 0 |
+| **Unknown** | 1,048,384 B (1023.8 KiB) (99.98%) | 1 |
+| **Total ROM Size** | 1,048,576 B (1.00 MiB) | 2 |
+| **Coverage %** | **0.02%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 0 / 2 (0.00%) | — |
+
+- **Top Identified Formats:** `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x000000C0` | 1,048,384 B (1023.8 KiB) | `5.477` bits/B | 0 |
+
+- **Download Asset Map:** [`PASS-r0-4635731e1725a1e6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/PASS-r0-4635731e1725a1e6.asset-map.json.gz) (429 B)
+
+```sh
+gzip -dk PASS-r0-4635731e1725a1e6.asset-map.json.gz && gbakit map verify rom.gba PASS-r0-4635731e1725a1e6.asset-map.json
+gbakit assets export rom.gba --asset-map PASS-r0-4635731e1725a1e6.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`216` ASCII strings)

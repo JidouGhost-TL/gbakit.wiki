@@ -25,6 +25,37 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **DirectSound WaveData PCM:** `31` samples (`0` looped, `944.9 KB` PCM)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 406,765 B (397.2 KiB) (4.85%) | 795 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,027,128 B (1003.1 KiB) (12.24%) | 1 |
+| **Unknown** | 6,954,715 B (6.63 MiB) (82.91%) | 744 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,540 |
+| **Coverage %** | **17.09%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 798 / 1,540 (51.82%) | — |
+
+- **Top Identified Formats:** `audio.konami-sample` (41 · 239,917 B (234.3 KiB)) · `gfx.gba-palette` (753 · 166,656 B (162.8 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00476574` | 483,272 B (471.9 KiB) | `4.948` bits/B | 0 |
+| `0x000000C0` | 272,900 B (266.5 KiB) | `5.898` bits/B | 0 |
+| `0x00278F9C` | 139,912 B (136.6 KiB) | `7.438` bits/B | 0 |
+| `0x00213D8C` | 117,372 B (114.6 KiB) | `7.679` bits/B | 1 |
+| `0x001E0F28` | 111,072 B (108.5 KiB) | `7.575` bits/B | 0 |
+
+- **Download Asset Map:** [`A4CE-r0-24c222bb1813f24e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A4CE-r0-24c222bb1813f24e.asset-map.json.gz) (92,465 B (90.3 KiB))
+
+```sh
+gzip -dk A4CE-r0-24c222bb1813f24e.asset-map.json.gz && gbakit map verify rom.gba A4CE-r0-24c222bb1813f24e.asset-map.json
+gbakit assets export rom.gba --asset-map A4CE-r0-24c222bb1813f24e.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`44` ASCII strings)

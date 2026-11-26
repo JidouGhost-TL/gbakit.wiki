@@ -20,6 +20,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `ANXE` (`ANXE-r0-e5c18739cbe0f509`, header family `ANX`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 867,036 B (846.7 KiB) (20.67%) | 2,071 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 275,236 B (268.8 KiB) (6.56%) | 1 |
+| **Unknown** | 3,052,032 B (2.91 MiB) (72.77%) | 1,927 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 3,999 |
+| **Coverage %** | **27.23%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,165 / 3,999 (54.14%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (595 · 732,862 B (715.7 KiB)) · `gfx.gba-palette` (1,473 · 126,336 B (123.4 KiB)) · `compress.bios-huffman` (1 · 4,038 B (3.9 KiB)) · `audio.m4a-song-table` (1 · 3,608 B (3.5 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0015AF50` | 432,096 B (422.0 KiB) | `2.322` bits/B | 0 |
+| `0x0033ECBC` | 144,104 B (140.7 KiB) | `7.074` bits/B | 8 |
+| `0x00014668` | 116,932 B (114.2 KiB) | `6.510` bits/B | 0 |
+| `0x00368BC0` | 108,728 B (106.2 KiB) | `7.490` bits/B | 0 |
+| `0x002A818C` | 101,968 B (99.6 KiB) | `4.344` bits/B | 0 |
+
+- **Download Asset Map:** [`ANXE-r0-e5c18739cbe0f509.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ANXE-r0-e5c18739cbe0f509.asset-map.json.gz) (221,006 B (215.8 KiB))
+
+```sh
+gzip -dk ANXE-r0-e5c18739cbe0f509.asset-map.json.gz && gbakit map verify rom.gba ANXE-r0-e5c18739cbe0f509.asset-map.json
+gbakit assets export rom.gba --asset-map ANXE-r0-e5c18739cbe0f509.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** LZ77-compressed ASCII (`1` ASCII strings · `5` LZ77 ASCII blocks)

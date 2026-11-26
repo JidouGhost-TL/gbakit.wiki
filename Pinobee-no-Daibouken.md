@@ -20,6 +20,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `APBE` (`APBE-r0-b111c47083f055f1`, header family `APB`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 215,004 B (210.0 KiB) (2.56%) | 1,367 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 312,668 B (305.3 KiB) (3.73%) | 1 |
+| **Unknown** | 7,860,936 B (7.50 MiB) (93.71%) | 1,162 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,530 |
+| **Coverage %** | **6.29%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,533 / 2,530 (60.59%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (1,290 · 107,040 B (104.5 KiB)) · `compress.bios-lz77` (66 · 91,316 B (89.2 KiB)) · `compress.bios-huffman` (9 · 15,288 B (14.9 KiB)) · `audio.m4a-song-table` (1 · 1,168 B (1.1 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0055F2F8` | 660,072 B (644.6 KiB) | `2.794` bits/B | 0 |
+| `0x0067C9FC` | 506,612 B (494.7 KiB) | `2.552` bits/B | 0 |
+| `0x000B9CAC` | 426,840 B (416.8 KiB) | `7.819` bits/B | 0 |
+| `0x00510BF0` | 304,144 B (297.0 KiB) | `3.015` bits/B | 0 |
+| `0x002948BC` | 273,844 B (267.4 KiB) | `6.918` bits/B | 0 |
+
+- **Download Asset Map:** [`APBE-r0-b111c47083f055f1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/APBE-r0-b111c47083f055f1.asset-map.json.gz) (132,255 B (129.2 KiB))
+
+```sh
+gzip -dk APBE-r0-b111c47083f055f1.asset-map.json.gz && gbakit map verify rom.gba APBE-r0-b111c47083f055f1.asset-map.json
+gbakit assets export rom.gba --asset-map APBE-r0-b111c47083f055f1.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`1` ASCII strings)

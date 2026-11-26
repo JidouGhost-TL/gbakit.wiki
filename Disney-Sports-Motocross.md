@@ -24,6 +24,37 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `17` · RLE (`0x30`): `0` · Compressed Pointer Tables: `1` · SDK Save Tags: `EEPROM_V122`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 588,650 B (574.9 KiB) (3.51%) | 907 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 121,312 B (118.5 KiB) (0.72%) | 1 |
+| **Unknown** | 16,067,254 B (15.32 MiB) (95.77%) | 842 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 1,750 |
+| **Coverage %** | **4.23%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 943 / 1,750 (53.89%) | — |
+
+- **Top Identified Formats:** `audio.krawall-sample` (5 · 298,791 B (291.8 KiB)) · `gfx.gba-palette` (882 · 184,704 B (180.4 KiB)) · `compress.bios-rle` (1 · 53,902 B (52.6 KiB)) · `compress.bios-lz77` (17 · 49,729 B (48.6 KiB)) · `compress.bios-huffman` (1 · 1,332 B (1.3 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x009A30D4` | 724,736 B (707.8 KiB) | `1.831` bits/B | 1 |
+| `0x008C0020` | 655,328 B (640.0 KiB) | `1.811` bits/B | 0 |
+| `0x00466434` | 631,868 B (617.1 KiB) | `7.545` bits/B | 0 |
+| `0x005888A8` | 622,884 B (608.3 KiB) | `7.154` bits/B | 0 |
+| `0x00354934` | 571,108 B (557.7 KiB) | `7.408` bits/B | 0 |
+
+- **Download Asset Map:** [`AOME-r0-97a54acad2b7cec3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AOME-r0-97a54acad2b7cec3.asset-map.json.gz) (103,556 B (101.1 KiB))
+
+```sh
+gzip -dk AOME-r0-97a54acad2b7cec3.asset-map.json.gz && gbakit map verify rom.gba AOME-r0-97a54acad2b7cec3.asset-map.json
+gbakit assets export rom.gba --asset-map AOME-r0-97a54acad2b7cec3.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Shift-JIS (uncompressed) (`14` ASCII strings · `156` Shift-JIS runs)

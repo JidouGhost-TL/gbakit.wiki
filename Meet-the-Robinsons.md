@@ -21,6 +21,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `14` · **Caller Chains:** `5` · **Python-Verified Checksums:** `1`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BRHE` (`BRHE-r0-3296198ff1cc808a`, header family `BRH`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 2,208,700 B (2.11 MiB) (26.33%) | 827 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 840,771 B (821.1 KiB) (10.02%) | 1 |
+| **Unknown** | 5,339,137 B (5.09 MiB) (63.65%) | 622 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,450 |
+| **Coverage %** | **36.35%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 864 / 1,450 (59.59%) | — |
+
+- **Top Identified Formats:** `compress.bios-huffman` (125 · 1,211,752 B (1.16 MiB)) · `compress.bios-lz77` (20 · 805,692 B (786.8 KiB)) · `gfx.gba-palette` (680 · 189,280 B (184.8 KiB)) · `audio.m4a-song-table` (1 · 1,784 B (1.7 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00231B0C` | 194,136 B (189.6 KiB) | `6.893` bits/B | 0 |
+| `0x003BAD6C` | 162,616 B (158.8 KiB) | `4.029` bits/B | 0 |
+| `0x00496B28` | 141,852 B (138.5 KiB) | `2.645` bits/B | 0 |
+| `0x0036F410` | 131,948 B (128.9 KiB) | `2.386` bits/B | 0 |
+| `0x0020FE20` | 106,776 B (104.3 KiB) | `5.887` bits/B | 0 |
+
+- **Download Asset Map:** [`BRHE-r0-3296198ff1cc808a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BRHE-r0-3296198ff1cc808a.asset-map.json.gz) (85,059 B (83.1 KiB))
+
+```sh
+gzip -dk BRHE-r0-3296198ff1cc808a.asset-map.json.gz && gbakit map verify rom.gba BRHE-r0-3296198ff1cc808a.asset-map.json
+gbakit assets export rom.gba --asset-map BRHE-r0-3296198ff1cc808a.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Custom 16-bit Huffman (`156` ASCII strings)

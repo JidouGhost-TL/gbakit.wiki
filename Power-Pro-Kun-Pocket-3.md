@@ -24,6 +24,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_V110`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `AP3J` (`AP3J-r1-ca6fafb374678219`, header family `AP3`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 134,944 B (131.8 KiB) (1.61%) | 1,842 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 542,612 B (529.9 KiB) (6.47%) | 1 |
+| **Unknown** | 7,711,052 B (7.35 MiB) (91.92%) | 1,616 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 3,459 |
+| **Coverage %** | **8.08%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,246 / 3,459 (64.93%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (1,841 · 134,752 B (131.6 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0043B738` | 3,408,180 B (3.25 MiB) | `7.058` bits/B | 0 |
+| `0x0028ECEC` | 325,900 B (318.3 KiB) | `5.504` bits/B | 1 |
+| `0x002DF348` | 200,852 B (196.1 KiB) | `3.278` bits/B | 0 |
+| `0x00222820` | 123,336 B (120.4 KiB) | `4.190` bits/B | 0 |
+| `0x00268D78` | 121,628 B (118.8 KiB) | `6.212` bits/B | 0 |
+
+- **Download Asset Map:** [`AP3J-r1-ca6fafb374678219.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AP3J-r1-ca6fafb374678219.asset-map.json.gz) (167,639 B (163.7 KiB))
+
+```sh
+gzip -dk AP3J-r1-ca6fafb374678219.asset-map.json.gz && gbakit map verify rom.gba AP3J-r1-ca6fafb374678219.asset-map.json
+gbakit assets export rom.gba --asset-map AP3J-r1-ca6fafb374678219.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text (`22` ASCII strings)

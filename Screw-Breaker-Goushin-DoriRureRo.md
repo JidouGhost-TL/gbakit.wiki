@@ -12,6 +12,39 @@
 
 ![Boot](screenshots/V49J-r0-411cc8ffdacd5698-boot.png)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `V49E` (`V49E-r0-95b8a2b69103dcbc`, header family `V49`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 931,326 B (909.5 KiB) (11.10%) | 1,671 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,788,092 B (1.71 MiB) (21.32%) | 1 |
+| **Unknown** | 5,669,190 B (5.41 MiB) (67.58%) | 1,468 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 3,140 |
+| **Coverage %** | **32.42%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,882 / 3,140 (59.94%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (620 · 744,000 B (726.6 KiB)) · `gfx.gba-palette` (1,045 · 110,720 B (108.1 KiB)) · `compress.bios-huffman` (4 · 73,318 B (71.6 KiB)) · `audio.m4a-song-table` (1 · 3,096 B (3.0 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x005085D0` | 1,323,380 B (1.26 MiB) | `7.499` bits/B | 0 |
+| `0x003F3ED0` | 1,129,192 B (1.08 MiB) | `4.571` bits/B | 0 |
+| `0x0024CED4` | 185,440 B (181.1 KiB) | `3.024` bits/B | 0 |
+| `0x002D7A44` | 83,292 B (81.3 KiB) | `2.460` bits/B | 0 |
+| `0x00288020` | 66,616 B (65.1 KiB) | `2.382` bits/B | 0 |
+
+- **Download Asset Map:** [`V49E-r0-95b8a2b69103dcbc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/V49E-r0-95b8a2b69103dcbc.asset-map.json.gz) (173,533 B (169.5 KiB))
+
+```sh
+gzip -dk V49E-r0-95b8a2b69103dcbc.asset-map.json.gz && gbakit map verify rom.gba V49E-r0-95b8a2b69103dcbc.asset-map.json
+gbakit assets export rom.gba --asset-map V49E-r0-95b8a2b69103dcbc.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Game Freak Gen 3 custom 1-byte charmap (base 'A' = 0xBB) (`26` ASCII strings · `3` Shift-JIS runs · `5` LZ77 ASCII blocks)

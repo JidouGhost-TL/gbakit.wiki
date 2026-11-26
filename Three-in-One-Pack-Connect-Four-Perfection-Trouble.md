@@ -35,6 +35,37 @@ gbakit cheat verify B65E
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: none
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 32,389 B (31.6 KiB) (0.77%) | 160 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,857,308 B (1.77 MiB) (44.28%) | 1 |
+| **Unknown** | 2,304,607 B (2.20 MiB) (54.95%) | 145 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 306 |
+| **Coverage %** | **45.05%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 174 / 306 (56.86%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (158 · 31,456 B (30.7 KiB)) · `compress.bios-rle` (1 · 741 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x001D1EE0` | 378,040 B (369.2 KiB) | `6.364` bits/B | 0 |
+| `0x000D1638` | 251,052 B (245.2 KiB) | `5.618` bits/B | 0 |
+| `0x0019F94C` | 206,196 B (201.4 KiB) | `6.215` bits/B | 0 |
+| `0x0004082C` | 195,028 B (190.5 KiB) | `4.799` bits/B | 0 |
+| `0x0001071C` | 194,012 B (189.5 KiB) | `4.418` bits/B | 0 |
+
+- **Download Asset Map:** [`B65E-r0-a72bad45358bb176.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B65E-r0-a72bad45358bb176.asset-map.json.gz) (19,230 B (18.8 KiB))
+
+```sh
+gzip -dk B65E-r0-a72bad45358bb176.asset-map.json.gz && gbakit map verify rom.gba B65E-r0-a72bad45358bb176.asset-map.json
+gbakit assets export rom.gba --asset-map B65E-r0-a72bad45358bb176.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text (`9` ASCII strings)

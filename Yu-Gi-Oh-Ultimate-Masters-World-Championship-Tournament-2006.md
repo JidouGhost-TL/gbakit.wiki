@@ -35,6 +35,37 @@ gbakit cheat verify BY6E
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `93` · RLE (`0x30`): `0` · Compressed Pointer Tables: `1` · SDK Save Tags: `SRAM_F_V103`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 4,025,730 B (3.84 MiB) (12.00%) | 2,638 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 0 B (0.00%) | 0 |
+| **Unknown** | 29,528,702 B (28.16 MiB) (88.00%) | 2,570 |
+| **Total ROM Size** | 33,554,432 B (32.00 MiB) | 5,208 |
+| **Coverage %** | **12.00%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,469 / 5,208 (47.41%) | — |
+
+- **Top Identified Formats:** `audio.konami-sample` (269 · 3,558,621 B (3.39 MiB)) · `gfx.gba-palette` (2,356 · 372,512 B (363.8 KiB)) · `compress.bios-huffman` (1 · 90,942 B (88.8 KiB)) · `compress.bios-lz77` (10 · 2,926 B (2.9 KiB)) · `compress.bios-rle` (1 · 537 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x01ED51A8` | 1,224,280 B (1.17 MiB) | `8.000` bits/B | 2 |
+| `0x00DE023C` | 922,084 B (900.5 KiB) | `7.643` bits/B | 0 |
+| `0x00C69AB0` | 877,696 B (857.1 KiB) | `7.617` bits/B | 0 |
+| `0x006CA204` | 874,732 B (854.2 KiB) | `7.541` bits/B | 0 |
+| `0x00A49220` | 850,188 B (830.3 KiB) | `7.662` bits/B | 0 |
+
+- **Download Asset Map:** [`BY6E-r0-f405c620da05a817.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BY6E-r0-f405c620da05a817.asset-map.json.gz) (314,874 B (307.5 KiB))
+
+```sh
+gzip -dk BY6E-r0-f405c620da05a817.asset-map.json.gz && gbakit map verify rom.gba BY6E-r0-f405c620da05a817.asset-map.json
+gbakit assets export rom.gba --asset-map BY6E-r0-f405c620da05a817.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`34,377` ASCII strings · `61` Shift-JIS runs)

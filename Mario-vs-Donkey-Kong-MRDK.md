@@ -8,6 +8,37 @@
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `None / unknown`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 490,692 B (479.2 KiB) (2.92%) | 2,082 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 802,532 B (783.7 KiB) (4.78%) | 1 |
+| **Unknown** | 15,483,992 B (14.77 MiB) (92.29%) | 2,029 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 4,112 |
+| **Coverage %** | **7.71%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,142 / 4,112 (52.09%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (2,080 · 475,040 B (463.9 KiB)) · `compress.bios-rle` (1 · 15,460 B (15.1 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00753134` | 8,294,376 B (7.91 MiB) | `6.982` bits/B | 0 |
+| `0x001C8504` | 231,988 B (226.6 KiB) | `4.560` bits/B | 0 |
+| `0x004A3648` | 186,444 B (182.1 KiB) | `1.622` bits/B | 0 |
+| `0x00547D08` | 164,608 B (160.8 KiB) | `1.749` bits/B | 0 |
+| `0x003A6758` | 144,236 B (140.9 KiB) | `1.008` bits/B | 0 |
+
+- **Download Asset Map:** [`MRDK-r0-db4fff90b9f4f87c.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/MRDK-r0-db4fff90b9f4f87c.asset-map.json.gz) (223,597 B (218.4 KiB))
+
+```sh
+gzip -dk MRDK-r0-db4fff90b9f4f87c.asset-map.json.gz && gbakit map verify rom.gba MRDK-r0-db4fff90b9f4f87c.asset-map.json
+gbakit assets export rom.gba --asset-map MRDK-r0-db4fff90b9f4f87c.asset-map.json -o out/
+```
+
 ## Niche & Rare Accessories
 
 - **Detected Accessories:** **e-Reader Link**

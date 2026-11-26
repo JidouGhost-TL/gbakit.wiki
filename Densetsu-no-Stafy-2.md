@@ -20,6 +20,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `AVFJ` (`AVFJ-r0-57e1108d3ec3f3ff`, header family `AVF`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 3,521,326 B (3.36 MiB) (20.99%) | 3,241 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 4,251,996 B (4.06 MiB) (25.34%) | 1 |
+| **Unknown** | 9,003,894 B (8.59 MiB) (53.67%) | 2,845 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 6,087 |
+| **Coverage %** | **46.33%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 3,309 / 6,087 (54.36%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (1,416 · 3,123,032 B (2.98 MiB)) · `gfx.gba-palette` (1,818 · 227,136 B (221.8 KiB)) · `compress.bios-rle` (3 · 146,220 B (142.8 KiB)) · `compress.bios-huffman` (2 · 23,682 B (23.1 KiB)) · `audio.m4a-song-table` (1 · 1,064 B (1.0 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0099E354` | 2,440,016 B (2.33 MiB) | `6.912` bits/B | 1 |
+| `0x0080936C` | 1,657,792 B (1.58 MiB) | `6.450` bits/B | 0 |
+| `0x00383A18` | 416,220 B (406.5 KiB) | `3.898` bits/B | 0 |
+| `0x006B9E09` | 198,771 B (194.1 KiB) | `2.282` bits/B | 0 |
+| `0x00735318` | 117,248 B (114.5 KiB) | `2.073` bits/B | 0 |
+
+- **Download Asset Map:** [`AVFJ-r0-57e1108d3ec3f3ff.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AVFJ-r0-57e1108d3ec3f3ff.asset-map.json.gz) (320,072 B (312.6 KiB))
+
+```sh
+gzip -dk AVFJ-r0-57e1108d3ec3f3ff.asset-map.json.gz && gbakit map verify rom.gba AVFJ-r0-57e1108d3ec3f3ff.asset-map.json
+gbakit assets export rom.gba --asset-map AVFJ-r0-57e1108d3ec3f3ff.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** LZ77-compressed ASCII (`13` ASCII strings · `200` Shift-JIS runs · `3` LZ77 ASCII blocks)

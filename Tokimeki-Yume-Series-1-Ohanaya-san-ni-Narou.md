@@ -35,6 +35,37 @@ gbakit cheat verify AF7J
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `276` · RLE (`0x30`): `0` · Compressed Pointer Tables: `13` · SDK Save Tags: `EEPROM_V122`, `SRAM_V112`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,144,765 B (1.09 MiB) (27.29%) | 802 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 822 B (0.02%) | 1 |
+| **Unknown** | 3,048,717 B (2.91 MiB) (72.69%) | 682 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 1,485 |
+| **Coverage %** | **27.31%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 838 / 1,485 (56.43%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (280 · 1,045,989 B (1021.5 KiB)) · `gfx.gba-palette` (520 · 98,240 B (95.9 KiB)) · `audio.m4a-song-table` (1 · 344 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x000B0404` | 222,796 B (217.6 KiB) | `7.173` bits/B | 0 |
+| `0x003B90D0` | 217,940 B (212.8 KiB) | `3.079` bits/B | 1 |
+| `0x00071730` | 191,952 B (187.5 KiB) | `7.218` bits/B | 0 |
+| `0x00249470` | 164,260 B (160.4 KiB) | `6.949` bits/B | 0 |
+| `0x0035E09C` | 144,484 B (141.1 KiB) | `7.118` bits/B | 0 |
+
+- **Download Asset Map:** [`AF7J-r0-86ac0d657d7b526d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AF7J-r0-86ac0d657d7b526d.asset-map.json.gz) (80,459 B (78.6 KiB))
+
+```sh
+gzip -dk AF7J-r0-86ac0d657d7b526d.asset-map.json.gz && gbakit map verify rom.gba AF7J-r0-86ac0d657d7b526d.asset-map.json
+gbakit assets export rom.gba --asset-map AF7J-r0-86ac0d657d7b526d.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`24` ASCII strings)

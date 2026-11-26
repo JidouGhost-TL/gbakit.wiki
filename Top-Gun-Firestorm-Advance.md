@@ -36,6 +36,37 @@ gbakit cheat verify ATGE
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: none
 - **Live mGBA VRAM/PRAM Probe (600f):** `1966` non-zero tiles · `32` active palettes · VRAM ROM matches: `0/246` · PRAM ROM matches: `4/4`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 167,488 B (163.6 KiB) (3.99%) | 1,494 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 25,576 B (25.0 KiB) (0.61%) | 1 |
+| **Unknown** | 4,001,240 B (3.82 MiB) (95.40%) | 1,226 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 2,721 |
+| **Coverage %** | **4.60%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,632 / 2,721 (59.98%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (1,493 · 167,296 B (163.4 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x002E3C48` | 1,138,640 B (1.09 MiB) | `4.035` bits/B | 0 |
+| `0x00050828` | 273,740 B (267.3 KiB) | `6.139` bits/B | 0 |
+| `0x000007CC` | 79,932 B (78.1 KiB) | `6.707` bits/B | 0 |
+| `0x0024A6A4` | 76,592 B (74.8 KiB) | `7.486` bits/B | 1 |
+| `0x00040324` | 65,252 B (63.7 KiB) | `6.510` bits/B | 0 |
+
+- **Download Asset Map:** [`ATGE-r0-1151b7b986881300.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ATGE-r0-1151b7b986881300.asset-map.json.gz) (156,924 B (153.2 KiB))
+
+```sh
+gzip -dk ATGE-r0-1151b7b986881300.asset-map.json.gz && gbakit map verify rom.gba ATGE-r0-1151b7b986881300.asset-map.json
+gbakit assets export rom.gba --asset-map ATGE-r0-1151b7b986881300.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text

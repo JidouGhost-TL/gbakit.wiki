@@ -44,6 +44,37 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `225` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V122`
 - **Live mGBA VRAM/PRAM Probe (600f):** `683` non-zero tiles · `32` active palettes · VRAM ROM matches: `0/83` · PRAM ROM matches: `1/3`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 360,944 B (352.5 KiB) (4.30%) | 284 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 16,960 B (16.6 KiB) (0.20%) | 1 |
+| **Unknown** | 8,010,704 B (7.64 MiB) (95.50%) | 267 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 552 |
+| **Coverage %** | **4.50%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 262 / 552 (47.46%) | — |
+
+- **Top Identified Formats:** `audio.konami-sample` (28 · 284,548 B (277.9 KiB)) · `gfx.gba-palette` (254 · 60,928 B (59.5 KiB)) · `compress.bios-huffman` (1 · 15,276 B (14.9 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00247F40` | 777,152 B (758.9 KiB) | `7.651` bits/B | 0 |
+| `0x004C8218` | 647,448 B (632.3 KiB) | `7.612` bits/B | 0 |
+| `0x000FE614` | 367,532 B (358.9 KiB) | `7.648` bits/B | 0 |
+| `0x00313C30` | 320,724 B (313.2 KiB) | `7.582` bits/B | 0 |
+| `0x001DB394` | 293,996 B (287.1 KiB) | `7.679` bits/B | 0 |
+
+- **Download Asset Map:** [`A2LE-r0-07ebf45c939725cb.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2LE-r0-07ebf45c939725cb.asset-map.json.gz) (34,245 B (33.4 KiB))
+
+```sh
+gzip -dk A2LE-r0-07ebf45c939725cb.asset-map.json.gz && gbakit map verify rom.gba A2LE-r0-07ebf45c939725cb.asset-map.json
+gbakit assets export rom.gba --asset-map A2LE-r0-07ebf45c939725cb.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`334` ASCII strings · `5` LZ77 ASCII blocks)

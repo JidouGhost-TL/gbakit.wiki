@@ -12,6 +12,39 @@
 
 ![Boot](screenshots/B3AJ-r0-c89385633526f32a-boot.png) ![Loaded](screenshots/B3AJ-r0-c89385633526f32a-loaded.png)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `B3AE` (`B3AE-r0-721d5d0339f4c97a`, header family `B3A`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,880,793 B (1.79 MiB) (11.21%) | 2,041 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 233,251 B (227.8 KiB) (1.39%) | 1 |
+| **Unknown** | 14,663,172 B (13.98 MiB) (87.40%) | 1,995 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 4,037 |
+| **Coverage %** | **12.60%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,224 / 4,037 (55.09%) | — |
+
+- **Top Identified Formats:** `audio.krawall-sample` (265 · 1,734,723 B (1.65 MiB)) · `gfx.gba-palette` (1,753 · 120,416 B (117.6 KiB)) · `compress.bios-huffman` (1 · 24,854 B (24.3 KiB)) · `compress.bios-lz77` (10 · 334 B) · `compress.bios-rle` (11 · 274 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x000FE00C` | 235,700 B (230.2 KiB) | `7.495` bits/B | 0 |
+| `0x00A3201C` | 210,352 B (205.4 KiB) | `7.908` bits/B | 0 |
+| `0x00C1E67C` | 190,868 B (186.4 KiB) | `7.956` bits/B | 1 |
+| `0x00B3B8B0` | 188,396 B (184.0 KiB) | `7.954` bits/B | 1 |
+| `0x000C2830` | 186,512 B (182.1 KiB) | `7.875` bits/B | 0 |
+
+- **Download Asset Map:** [`B3AE-r0-721d5d0339f4c97a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B3AE-r0-721d5d0339f4c97a.asset-map.json.gz) (239,200 B (233.6 KiB))
+
+```sh
+gzip -dk B3AE-r0-721d5d0339f4c97a.asset-map.json.gz && gbakit map verify rom.gba B3AE-r0-721d5d0339f4c97a.asset-map.json
+gbakit assets export rom.gba --asset-map B3AE-r0-721d5d0339f4c97a.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`47` ASCII strings)

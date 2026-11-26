@@ -27,6 +27,37 @@ Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in 
 gbakit cheat verify AR9E
 ```
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 203,432 B (198.7 KiB) (2.43%) | 1,158 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 426,168 B (416.2 KiB) (5.08%) | 1 |
+| **Unknown** | 7,759,008 B (7.40 MiB) (92.49%) | 1,106 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,265 |
+| **Coverage %** | **7.51%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,184 / 2,265 (52.27%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (1,155 · 168,000 B (164.1 KiB)) · `compress.bios-huffman` (1 · 34,632 B (33.8 KiB)) · `audio.m4a-song-table` (1 · 608 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0062EE28` | 1,269,920 B (1.21 MiB) | `5.531` bits/B | 0 |
+| `0x00548320` | 706,020 B (689.5 KiB) | `6.374` bits/B | 0 |
+| `0x00422E20` | 252,336 B (246.4 KiB) | `7.131` bits/B | 0 |
+| `0x0033E020` | 205,396 B (200.6 KiB) | `7.092` bits/B | 0 |
+| `0x002A0284` | 202,900 B (198.1 KiB) | `6.893` bits/B | 0 |
+
+- **Download Asset Map:** [`AR9E-r0-e0deda4906e0b9da.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AR9E-r0-e0deda4906e0b9da.asset-map.json.gz) (125,169 B (122.2 KiB))
+
+```sh
+gzip -dk AR9E-r0-e0deda4906e0b9da.asset-map.json.gz && gbakit map verify rom.gba AR9E-r0-e0deda4906e0b9da.asset-map.json
+gbakit assets export rom.gba --asset-map AR9E-r0-e0deda4906e0b9da.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`906` ASCII strings)

@@ -31,6 +31,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `5` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BFFE` (`BFFE-r0-bbafb77d2be577ca`, header family `BFF`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,038,231 B (1013.9 KiB) (6.19%) | 2,098 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,177,760 B (1.12 MiB) (7.02%) | 1 |
+| **Unknown** | 14,561,225 B (13.89 MiB) (86.79%) | 1,830 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 3,929 |
+| **Coverage %** | **13.21%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,170 / 3,929 (55.23%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (401 · 836,763 B (817.2 KiB)) · `gfx.gba-palette` (1,694 · 195,328 B (190.8 KiB)) · `audio.m4a-song-table` (1 · 5,736 B (5.6 KiB)) · `compress.bios-huffman` (1 · 212 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x008D46C0` | 6,340,768 B (6.05 MiB) | `7.125` bits/B | 8 |
+| `0x00426410` | 4,901,960 B (4.67 MiB) | `7.289` bits/B | 0 |
+| `0x002F440C` | 166,148 B (162.3 KiB) | `1.857` bits/B | 0 |
+| `0x002C4874` | 119,296 B (116.5 KiB) | `1.713` bits/B | 0 |
+| `0x0018438C` | 88,400 B (86.3 KiB) | `6.753` bits/B | 0 |
+
+- **Download Asset Map:** [`BFFE-r0-bbafb77d2be577ca.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BFFE-r0-bbafb77d2be577ca.asset-map.json.gz) (216,372 B (211.3 KiB))
+
+```sh
+gzip -dk BFFE-r0-bbafb77d2be577ca.asset-map.json.gz && gbakit map verify rom.gba BFFE-r0-bbafb77d2be577ca.asset-map.json
+gbakit assets export rom.gba --asset-map BFFE-r0-bbafb77d2be577ca.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`118` ASCII strings · `33` Shift-JIS runs)

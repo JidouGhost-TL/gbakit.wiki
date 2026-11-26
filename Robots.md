@@ -22,6 +22,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Mapped Fields:** `13` · **Caller Chains:** `5` · **Python-Verified Checksums:** `2`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BRTE` (`BRTE-r0-547fd647fc2a7954`, header family `BRT`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,428,291 B (1.36 MiB) (8.51%) | 2,103 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 132,923 B (129.8 KiB) (0.79%) | 1 |
+| **Unknown** | 15,216,002 B (14.51 MiB) (90.69%) | 1,949 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 4,053 |
+| **Coverage %** | **9.31%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,675 / 4,053 (66.00%) | — |
+
+- **Top Identified Formats:** `audio.krawall-sample` (142 · 1,153,598 B (1.10 MiB)) · `gfx.gba-palette` (1,887 · 237,504 B (231.9 KiB)) · `compress.bios-huffman` (3 · 34,998 B (34.2 KiB)) · `compress.bios-rle` (37 · 1,098 B (1.1 KiB)) · `compress.bios-lz77` (33 · 901 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0088C8FC` | 195,520 B (190.9 KiB) | `7.776` bits/B | 0 |
+| `0x006B8DE4` | 193,480 B (188.9 KiB) | `7.580` bits/B | 0 |
+| `0x00A7F824` | 188,012 B (183.6 KiB) | `7.757` bits/B | 0 |
+| `0x009147E4` | 179,944 B (175.7 KiB) | `7.743` bits/B | 0 |
+| `0x0060FF64` | 175,676 B (171.6 KiB) | `7.796` bits/B | 0 |
+
+- **Download Asset Map:** [`BRTE-r0-547fd647fc2a7954.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BRTE-r0-547fd647fc2a7954.asset-map.json.gz) (232,103 B (226.7 KiB))
+
+```sh
+gzip -dk BRTE-r0-547fd647fc2a7954.asset-map.json.gz && gbakit map verify rom.gba BRTE-r0-547fd647fc2a7954.asset-map.json
+gbakit assets export rom.gba --asset-map BRTE-r0-547fd647fc2a7954.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`24` ASCII strings)

@@ -34,6 +34,39 @@ Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching**
 | :---: | :---: |
 | ![AZWP Baseline (Fresh Save)](images/late-game-saves/azwp_baseline.png) | ![AZWP Deep In-Game Warp](images/late-game-saves/azwp_ingame.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `AZWE` (`AZWE-r0-c09be39a09b37f6a`, header family `AZW`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 167,752 B (163.8 KiB) (2.00%) | 1,605 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 116,612 B (113.9 KiB) (1.39%) | 1 |
+| **Unknown** | 8,104,244 B (7.73 MiB) (96.61%) | 1,419 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 3,025 |
+| **Coverage %** | **3.39%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,880 / 3,025 (62.15%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (1,595 · 123,520 B (120.6 KiB)) · `compress.bios-huffman` (1 · 25,496 B (24.9 KiB)) · `audio.rd1-sample` (8 · 18,544 B (18.1 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0040AD64` | 4,033,304 B (3.85 MiB) | `6.956` bits/B | 0 |
+| `0x00282CD4` | 560,936 B (547.8 KiB) | `7.555` bits/B | 0 |
+| `0x00384478` | 532,536 B (520.1 KiB) | `5.072` bits/B | 0 |
+| `0x001C5F14` | 356,916 B (348.6 KiB) | `7.219` bits/B | 0 |
+| `0x00124DA0` | 241,516 B (235.9 KiB) | `6.949` bits/B | 0 |
+
+- **Download Asset Map:** [`AZWE-r0-c09be39a09b37f6a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AZWE-r0-c09be39a09b37f6a.asset-map.json.gz) (170,749 B (166.7 KiB))
+
+```sh
+gzip -dk AZWE-r0-c09be39a09b37f6a.asset-map.json.gz && gbakit map verify rom.gba AZWE-r0-c09be39a09b37f6a.asset-map.json
+gbakit assets export rom.gba --asset-map AZWE-r0-c09be39a09b37f6a.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Shift-JIS (uncompressed) (`29` ASCII strings · `200` Shift-JIS runs)

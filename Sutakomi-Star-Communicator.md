@@ -12,6 +12,37 @@
 
 ![Boot](screenshots/ASKJ-r0-8431715720d40839-boot.png)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 31,266 B (30.5 KiB) (0.37%) | 296 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 0 B (0.00%) | 0 |
+| **Unknown** | 8,357,342 B (7.97 MiB) (99.63%) | 281 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 577 |
+| **Coverage %** | **0.37%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 324 / 577 (56.15%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (294 · 18,528 B (18.1 KiB)) · `compress.bios-rle` (1 · 12,546 B (12.3 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00484868` | 1,564,916 B (1.49 MiB) | `3.549` bits/B | 0 |
+| `0x00738588` | 817,784 B (798.6 KiB) | `5.280` bits/B | 0 |
+| `0x00240820` | 740,628 B (723.3 KiB) | `3.810` bits/B | 0 |
+| `0x00300868` | 588,956 B (575.2 KiB) | `3.791` bits/B | 0 |
+| `0x0008F804` | 552,532 B (539.6 KiB) | `6.870` bits/B | 0 |
+
+- **Download Asset Map:** [`ASKJ-r0-8431715720d40839.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ASKJ-r0-8431715720d40839.asset-map.json.gz) (35,457 B (34.6 KiB))
+
+```sh
+gzip -dk ASKJ-r0-8431715720d40839.asset-map.json.gz && gbakit map verify rom.gba ASKJ-r0-8431715720d40839.asset-map.json
+gbakit assets export rom.gba --asset-map ASKJ-r0-8431715720d40839.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Shift-JIS (uncompressed) (`4` ASCII strings · `200` Shift-JIS runs)

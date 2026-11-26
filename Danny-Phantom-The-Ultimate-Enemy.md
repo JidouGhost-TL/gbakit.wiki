@@ -26,6 +26,37 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V124`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 845,928 B (826.1 KiB) (20.17%) | 631 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 542,634 B (529.9 KiB) (12.94%) | 1 |
+| **Unknown** | 2,805,742 B (2.68 MiB) (66.89%) | 292 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 924 |
+| **Coverage %** | **33.11%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 691 / 924 (74.78%) | — |
+
+- **Top Identified Formats:** `compress.bios-huffman` (387 · 785,608 B (767.2 KiB)) · `gfx.gba-palette` (242 · 59,104 B (57.7 KiB)) · `audio.m4a-song-table` (1 · 1,024 B (1.0 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0025985C` | 234,176 B (228.7 KiB) | `2.134` bits/B | 0 |
+| `0x000C9CDC` | 220,652 B (215.5 KiB) | `7.498` bits/B | 0 |
+| `0x001D3AE8` | 214,988 B (209.9 KiB) | `3.056` bits/B | 0 |
+| `0x00223354` | 172,968 B (168.9 KiB) | `2.547` bits/B | 0 |
+| `0x00144B40` | 142,432 B (139.1 KiB) | `3.893` bits/B | 1 |
+
+- **Download Asset Map:** [`BUEE-r0-a88c36755e56a773.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BUEE-r0-a88c36755e56a773.asset-map.json.gz) (57,015 B (55.7 KiB))
+
+```sh
+gzip -dk BUEE-r0-a88c36755e56a773.asset-map.json.gz && gbakit map verify rom.gba BUEE-r0-a88c36755e56a773.asset-map.json
+gbakit assets export rom.gba --asset-map BUEE-r0-a88c36755e56a773.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`494` ASCII strings)

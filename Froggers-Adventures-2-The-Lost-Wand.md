@@ -31,6 +31,37 @@ gbakit cheat verify AFBE
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `3` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V122`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 2,303,518 B (2.20 MiB) (27.46%) | 1,537 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 25,248 B (24.7 KiB) (0.30%) | 1 |
+| **Unknown** | 6,059,842 B (5.78 MiB) (72.24%) | 1,462 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 3,000 |
+| **Coverage %** | **27.76%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,360 / 3,000 (45.33%) | — |
+
+- **Top Identified Formats:** `audio.konami-sample` (238 · 2,072,238 B (1.98 MiB)) · `gfx.gba-palette` (1,295 · 214,720 B (209.7 KiB)) · `rom.multiboot` (3 · 16,368 B (16.0 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0030EAF4` | 204,308 B (199.5 KiB) | `7.439` bits/B | 0 |
+| `0x005F528C` | 173,104 B (169.0 KiB) | `4.872` bits/B | 0 |
+| `0x0050F0C0` | 114,656 B (112.0 KiB) | `1.212` bits/B | 0 |
+| `0x004CD8AC` | 112,052 B (109.4 KiB) | `3.802` bits/B | 0 |
+| `0x0058B8A0` | 104,868 B (102.4 KiB) | `0.554` bits/B | 0 |
+
+- **Download Asset Map:** [`AFBE-r0-91cbe813cb96506e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AFBE-r0-91cbe813cb96506e.asset-map.json.gz) (169,985 B (166.0 KiB))
+
+```sh
+gzip -dk AFBE-r0-91cbe813cb96506e.asset-map.json.gz && gbakit map verify rom.gba AFBE-r0-91cbe813cb96506e.asset-map.json
+gbakit assets export rom.gba --asset-map AFBE-r0-91cbe813cb96506e.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`2,305` ASCII strings · `17` Shift-JIS runs)

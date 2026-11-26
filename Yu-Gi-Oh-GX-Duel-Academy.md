@@ -31,6 +31,37 @@ gbakit cheat verify BYGE
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `1` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_V113`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 5,882,956 B (5.61 MiB) (17.53%) | 2,780 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 0 B (0.00%) | 0 |
+| **Unknown** | 27,671,476 B (26.39 MiB) (82.47%) | 2,721 |
+| **Total ROM Size** | 33,554,432 B (32.00 MiB) | 5,501 |
+| **Coverage %** | **17.53%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,654 / 5,501 (48.25%) | — |
+
+- **Top Identified Formats:** `audio.konami-sample` (209 · 4,809,324 B (4.59 MiB)) · `gfx.gba-palette` (2,570 · 1,073,440 B (1.02 MiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x010401FC` | 16,514,564 B (15.75 MiB) | `7.569` bits/B | 1 |
+| `0x007A8820` | 149,236 B (145.7 KiB) | `7.884` bits/B | 0 |
+| `0x00F5A0BC` | 105,736 B (103.3 KiB) | `7.430` bits/B | 0 |
+| `0x00BAA728` | 72,600 B (70.9 KiB) | `5.822` bits/B | 0 |
+| `0x00B87EA8` | 65,024 B (63.5 KiB) | `5.894` bits/B | 0 |
+
+- **Download Asset Map:** [`BYGE-r0-0c2f606986c84d58.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BYGE-r0-0c2f606986c84d58.asset-map.json.gz) (320,237 B (312.7 KiB))
+
+```sh
+gzip -dk BYGE-r0-0c2f606986c84d58.asset-map.json.gz && gbakit map verify rom.gba BYGE-r0-0c2f606986c84d58.asset-map.json
+gbakit assets export rom.gba --asset-map BYGE-r0-0c2f606986c84d58.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`8,382` ASCII strings · `33` Shift-JIS runs)

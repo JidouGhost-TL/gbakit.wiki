@@ -20,6 +20,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BLRE` (`BLRE-r0-b5f556593c5fbe35`, header family `BLR`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,848,405 B (1.76 MiB) (11.02%) | 3,935 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 13,431 B (13.1 KiB) (0.08%) | 1 |
+| **Unknown** | 14,915,380 B (14.22 MiB) (88.90%) | 3,675 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 7,611 |
+| **Coverage %** | **11.10%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 4,259 / 7,611 (55.96%) | — |
+
+- **Top Identified Formats:** `audio.krawall-sample` (271 · 1,676,494 B (1.60 MiB)) · `gfx.gba-palette` (3,644 · 170,848 B (166.8 KiB)) · `compress.bios-lz77` (14 · 448 B) · `compress.bios-rle` (5 · 423 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00BDB6DC` | 4,330,669 B (4.13 MiB) | `7.113` bits/B | 0 |
+| `0x00A775BC` | 198,924 B (194.3 KiB) | `7.970` bits/B | 1 |
+| `0x00AA80C8` | 163,748 B (159.9 KiB) | `7.965` bits/B | 1 |
+| `0x009CB47C` | 155,624 B (152.0 KiB) | `7.963` bits/B | 1 |
+| `0x002DDCDC` | 153,828 B (150.2 KiB) | `7.387` bits/B | 0 |
+
+- **Download Asset Map:** [`BLRE-r0-b5f556593c5fbe35.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BLRE-r0-b5f556593c5fbe35.asset-map.json.gz) (414,889 B (405.2 KiB))
+
+```sh
+gzip -dk BLRE-r0-b5f556593c5fbe35.asset-map.json.gz && gbakit map verify rom.gba BLRE-r0-b5f556593c5fbe35.asset-map.json
+gbakit assets export rom.gba --asset-map BLRE-r0-b5f556593c5fbe35.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`31` ASCII strings · `4` Shift-JIS runs)

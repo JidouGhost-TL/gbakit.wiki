@@ -17,6 +17,39 @@
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `FLASH_V126`
 - **Live mGBA VRAM/PRAM Probe (600f):** `263` non-zero tiles · `3` active palettes · VRAM ROM matches: `33/33` · PRAM ROM matches: `1/1`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `AICJ` (`AICJ-r0-d58bb4043876d6f0`, header family `AIC`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 43,776 B (42.8 KiB) (0.52%) | 162 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 399,392 B (390.0 KiB) (4.76%) | 1 |
+| **Unknown** | 7,945,440 B (7.58 MiB) (94.72%) | 143 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 306 |
+| **Coverage %** | **5.28%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 171 / 306 (55.88%) | — |
+
+- **Top Identified Formats:** `compress.bios-huffman` (1 · 25,256 B (24.7 KiB)) · `gfx.gba-palette` (159 · 14,208 B (13.9 KiB)) · `audio.m4a-song-table` (1 · 4,120 B (4.0 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x001C2538` | 3,520,960 B (3.36 MiB) | `7.656` bits/B | 0 |
+| `0x00090720` | 837,004 B (817.4 KiB) | `7.609` bits/B | 0 |
+| `0x00660020` | 786,400 B (768.0 KiB) | `3.888` bits/B | 0 |
+| `0x00720200` | 392,704 B (383.5 KiB) | `3.435` bits/B | 0 |
+| `0x00162F54` | 390,596 B (381.4 KiB) | `7.636` bits/B | 0 |
+
+- **Download Asset Map:** [`AICJ-r0-d58bb4043876d6f0.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AICJ-r0-d58bb4043876d6f0.asset-map.json.gz) (19,644 B (19.2 KiB))
+
+```sh
+gzip -dk AICJ-r0-d58bb4043876d6f0.asset-map.json.gz && gbakit map verify rom.gba AICJ-r0-d58bb4043876d6f0.asset-map.json
+gbakit assets export rom.gba --asset-map AICJ-r0-d58bb4043876d6f0.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Shift-JIS (uncompressed) (`4` ASCII strings · `200` Shift-JIS runs)

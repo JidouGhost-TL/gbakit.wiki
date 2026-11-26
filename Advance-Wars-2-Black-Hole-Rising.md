@@ -17,6 +17,37 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `19` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 2,067,252 B (1.97 MiB) (24.64%) | 2,333 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,999,132 B (1.91 MiB) (23.83%) | 1 |
+| **Unknown** | 4,322,224 B (4.12 MiB) (51.52%) | 1,935 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 4,269 |
+| **Coverage %** | **48.48%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,411 / 4,269 (56.48%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (990 · 1,740,554 B (1.66 MiB)) · `gfx.gba-palette` (1,313 · 196,576 B (192.0 KiB)) · `compress.bios-rle` (25 · 84,390 B (82.4 KiB)) · `rom.multiboot` (3 · 41,500 B (40.5 KiB)) · `audio.m4a-song-table` (1 · 4,040 B (3.9 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0033FAF8` | 325,620 B (318.0 KiB) | `7.151` bits/B | 0 |
+| `0x003AEF48` | 300,780 B (293.7 KiB) | `6.794` bits/B | 0 |
+| `0x0058D0D0` | 215,600 B (210.5 KiB) | `6.803` bits/B | 1 |
+| `0x00313858` | 180,864 B (176.6 KiB) | `7.262` bits/B | 0 |
+| `0x005F29C4` | 152,864 B (149.3 KiB) | `5.488` bits/B | 0 |
+
+- **Download Asset Map:** [`AW2E-r0-ef3cc89273f9df88.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AW2E-r0-ef3cc89273f9df88.asset-map.json.gz) (221,527 B (216.3 KiB))
+
+```sh
+gzip -dk AW2E-r0-ef3cc89273f9df88.asset-map.json.gz && gbakit map verify rom.gba AW2E-r0-ef3cc89273f9df88.asset-map.json
+gbakit assets export rom.gba --asset-map AW2E-r0-ef3cc89273f9df88.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`5,777` ASCII strings · `28` Shift-JIS runs · `4` LZ77 ASCII blocks)

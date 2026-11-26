@@ -24,6 +24,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V122`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `AKOE` (`AKOE-r1-ebe80bc5f11e06c7`, header family `AKO`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 154,728 B (151.1 KiB) (1.84%) | 3,124 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 12,812 B (12.5 KiB) (0.15%) | 1 |
+| **Unknown** | 8,221,068 B (7.84 MiB) (98.00%) | 3,108 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 6,233 |
+| **Coverage %** | **2.00%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 3,140 / 6,233 (50.38%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (3,122 · 152,704 B (149.1 KiB)) · `audio.m4a-song-table` (1 · 1,832 B (1.8 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00777680` | 533,680 B (521.2 KiB) | `6.959` bits/B | 0 |
+| `0x002C9C44` | 281,952 B (275.3 KiB) | `4.911` bits/B | 0 |
+| `0x00363228` | 248,464 B (242.6 KiB) | `4.822` bits/B | 0 |
+| `0x003C03FC` | 246,980 B (241.2 KiB) | `4.933` bits/B | 0 |
+| `0x0049EDBC` | 244,384 B (238.7 KiB) | `4.960` bits/B | 0 |
+
+- **Download Asset Map:** [`AKOE-r1-ebe80bc5f11e06c7.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AKOE-r1-ebe80bc5f11e06c7.asset-map.json.gz) (356,018 B (347.7 KiB))
+
+```sh
+gzip -dk AKOE-r1-ebe80bc5f11e06c7.asset-map.json.gz && gbakit map verify rom.gba AKOE-r1-ebe80bc5f11e06c7.asset-map.json
+gbakit assets export rom.gba --asset-map AKOE-r1-ebe80bc5f11e06c7.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`4` ASCII strings)

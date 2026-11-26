@@ -35,6 +35,37 @@ gbakit cheat verify BW8P
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `303` · RLE (`0x30`): `2` · Compressed Pointer Tables: `6` · SDK Save Tags: `FLASH512_V133`, `FLASH512_V133`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,723,400 B (1.64 MiB) (10.27%) | 1,491 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 4,145 B (4.0 KiB) (0.02%) | 1 |
+| **Unknown** | 15,049,671 B (14.35 MiB) (89.70%) | 1,299 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 2,791 |
+| **Coverage %** | **10.30%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,571 / 2,791 (56.29%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (270 · 1,148,664 B (1.10 MiB)) · `rom.multiboot` (3 · 358,352 B (350.0 KiB)) · `gfx.gba-palette` (1,216 · 214,592 B (209.6 KiB)) · `audio.m4a-song-table` (1 · 1,600 B (1.6 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00A61214` | 1,798,396 B (1.72 MiB) | `2.693` bits/B | 0 |
+| `0x00DF77A8` | 872,284 B (851.8 KiB) | `6.487` bits/B | 0 |
+| `0x00ECEE30` | 718,508 B (701.7 KiB) | `6.550` bits/B | 0 |
+| `0x00C18330` | 654,532 B (639.2 KiB) | `2.990` bits/B | 0 |
+| `0x00D62344` | 611,396 B (597.1 KiB) | `6.264` bits/B | 0 |
+
+- **Download Asset Map:** [`BW8P-r0-8a934c3a58f9483f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BW8P-r0-8a934c3a58f9483f.asset-map.json.gz) (156,079 B (152.4 KiB))
+
+```sh
+gzip -dk BW8P-r0-8a934c3a58f9483f.asset-map.json.gz && gbakit map verify rom.gba BW8P-r0-8a934c3a58f9483f.asset-map.json
+gbakit assets export rom.gba --asset-map BW8P-r0-8a934c3a58f9483f.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`151` ASCII strings · `200` Shift-JIS runs · `1` LZ77 ASCII blocks)

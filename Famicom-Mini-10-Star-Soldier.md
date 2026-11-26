@@ -20,6 +20,33 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 192 B (0.02%) | 1 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 975,188 B (952.3 KiB) (93.00%) | 1 |
+| **Unknown** | 73,196 B (71.5 KiB) (6.98%) | 1 |
+| **Total ROM Size** | 1,048,576 B (1.00 MiB) | 3 |
+| **Coverage %** | **93.02%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 0 / 3 (0.00%) | — |
+
+- **Top Identified Formats:** `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x000000C0` | 73,196 B (71.5 KiB) | `7.526` bits/B | 0 |
+
+- **Download Asset Map:** [`FSOJ-r0-2ebfcd0a4f4a271f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FSOJ-r0-2ebfcd0a4f4a271f.asset-map.json.gz) (583 B)
+
+```sh
+gzip -dk FSOJ-r0-2ebfcd0a4f4a271f.asset-map.json.gz && gbakit map verify rom.gba FSOJ-r0-2ebfcd0a4f4a271f.asset-map.json
+gbakit assets export rom.gba --asset-map FSOJ-r0-2ebfcd0a4f4a271f.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text

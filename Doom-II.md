@@ -25,6 +25,37 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V120`
 - **Live mGBA VRAM/PRAM Probe (600f):** `456` non-zero tiles · `7` active palettes · VRAM ROM matches: `0/44` · PRAM ROM matches: `0/1`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 167,936 B (164.0 KiB) (1.00%) | 781 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 17,856 B (17.4 KiB) (0.11%) | 1 |
+| **Unknown** | 16,591,424 B (15.82 MiB) (98.89%) | 748 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 1,530 |
+| **Coverage %** | **1.11%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 786 / 1,530 (51.37%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (778 · 121,376 B (118.5 KiB)) · `compress.bios-huffman` (1 · 46,104 B (45.0 KiB)) · `compress.bios-rle` (1 · 264 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x001E2380` | 956,472 B (934.1 KiB) | `7.665` bits/B | 0 |
+| `0x001443E0` | 566,056 B (552.8 KiB) | `7.581` bits/B | 0 |
+| `0x00AFE0A0` | 409,212 B (399.6 KiB) | `6.235` bits/B | 0 |
+| `0x00F9FD20` | 355,140 B (346.8 KiB) | `6.681` bits/B | 0 |
+| `0x00E68020` | 332,320 B (324.5 KiB) | `6.672` bits/B | 0 |
+
+- **Download Asset Map:** [`A9DE-r0-2a4c00510638659b.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A9DE-r0-2a4c00510638659b.asset-map.json.gz) (94,291 B (92.1 KiB))
+
+```sh
+gzip -dk A9DE-r0-2a4c00510638659b.asset-map.json.gz && gbakit map verify rom.gba A9DE-r0-2a4c00510638659b.asset-map.json
+gbakit assets export rom.gba --asset-map A9DE-r0-2a4c00510638659b.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`38` ASCII strings · `2` Shift-JIS runs)

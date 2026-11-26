@@ -8,6 +8,37 @@
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `EEPROM 64K`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 269,736 B (263.4 KiB) (6.43%) | 119 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 2,867,868 B (2.74 MiB) (68.38%) | 1 |
+| **Unknown** | 1,056,700 B (1.01 MiB) (25.19%) | 105 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 225 |
+| **Coverage %** | **74.81%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 127 / 225 (56.44%) | — |
+
+- **Top Identified Formats:** `rom.multiboot` (1 · 262,144 B (256.0 KiB)) · `gfx.gba-palette` (116 · 6,592 B (6.4 KiB)) · `audio.m4a-song-table` (1 · 808 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0001A2EC` | 384,220 B (375.2 KiB) | `4.075` bits/B | 0 |
+| `0x00108E7C` | 237,240 B (231.7 KiB) | `6.483` bits/B | 8 |
+| `0x000D1440` | 121,348 B (118.5 KiB) | `3.149` bits/B | 0 |
+| `0x000C30D8` | 52,028 B (50.8 KiB) | `2.857` bits/B | 0 |
+| `0x00005088` | 51,964 B (50.7 KiB) | `6.470` bits/B | 0 |
+
+- **Download Asset Map:** [`TCHK-r48-a5dac843f942d397.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/TCHK-r48-a5dac843f942d397.asset-map.json.gz) (13,583 B (13.3 KiB))
+
+```sh
+gzip -dk TCHK-r48-a5dac843f942d397.asset-map.json.gz && gbakit map verify rom.gba TCHK-r48-a5dac843f942d397.asset-map.json
+gbakit assets export rom.gba --asset-map TCHK-r48-a5dac843f942d397.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Minimal / tile-graphic UI text (`2` ASCII strings)

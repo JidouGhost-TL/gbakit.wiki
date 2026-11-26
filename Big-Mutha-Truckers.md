@@ -20,6 +20,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `B63E` (`B63E-r0-78a17fd1ed21f93a`, header family `B63`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,030,820 B (1006.7 KiB) (24.58%) | 914 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 416 B (0.01%) | 1 |
+| **Unknown** | 3,163,068 B (3.02 MiB) (75.41%) | 877 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 1,792 |
+| **Coverage %** | **24.59%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,072 / 1,792 (59.82%) | — |
+
+- **Top Identified Formats:** `audio.krawall-sample` (89 · 818,829 B (799.6 KiB)) · `compress.bios-huffman` (3 · 94,966 B (92.7 KiB)) · `gfx.gba-palette` (816 · 69,312 B (67.7 KiB)) · `compress.bios-lz77` (5 · 47,521 B (46.4 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00230B68` | 322,580 B (315.0 KiB) | `7.113` bits/B | 0 |
+| `0x002861B0` | 269,924 B (263.6 KiB) | `7.972` bits/B | 0 |
+| `0x00048C84` | 269,904 B (263.6 KiB) | `3.329` bits/B | 0 |
+| `0x001D0B68` | 206,240 B (201.4 KiB) | `6.958` bits/B | 0 |
+| `0x003B0BC4` | 191,432 B (186.9 KiB) | `5.633` bits/B | 0 |
+
+- **Download Asset Map:** [`B63E-r0-78a17fd1ed21f93a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B63E-r0-78a17fd1ed21f93a.asset-map.json.gz) (91,843 B (89.7 KiB))
+
+```sh
+gzip -dk B63E-r0-78a17fd1ed21f93a.asset-map.json.gz && gbakit map verify rom.gba B63E-r0-78a17fd1ed21f93a.asset-map.json
+gbakit assets export rom.gba --asset-map B63E-r0-78a17fd1ed21f93a.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`134` ASCII strings)

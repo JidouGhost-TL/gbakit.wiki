@@ -22,6 +22,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Mapped Fields:** `16` · **Caller Chains:** `4` · **Python-Verified Checksums:** `4`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BH3E` (`BH3E-r0-4185b6791dc36ae7`, header family `BH3`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 3,254,710 B (3.10 MiB) (9.70%) | 784 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 253 B (0.00%) | 1 |
+| **Unknown** | 30,299,469 B (28.90 MiB) (90.30%) | 673 |
+| **Total ROM Size** | 33,554,432 B (32.00 MiB) | 1,458 |
+| **Coverage %** | **9.70%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 809 / 1,458 (55.49%) | — |
+
+- **Top Identified Formats:** `audio.gax-sample` (105 · 3,203,294 B (3.05 MiB)) · `gfx.gba-palette` (677 · 50,944 B (49.8 KiB)) · `compress.bios-huffman` (1 · 280 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x019D09BC` | 1,835,004 B (1.75 MiB) | `5.790` bits/B | 0 |
+| `0x01EF18DC` | 1,107,495 B (1.06 MiB) | `0.343` bits/B | 0 |
+| `0x0169CDB8` | 998,336 B (974.9 KiB) | `7.086` bits/B | 0 |
+| `0x01E01724` | 968,104 B (945.4 KiB) | `5.351` bits/B | 0 |
+| `0x0149759C` | 965,220 B (942.6 KiB) | `7.165` bits/B | 0 |
+
+- **Download Asset Map:** [`BH3E-r0-4185b6791dc36ae7.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BH3E-r0-4185b6791dc36ae7.asset-map.json.gz) (79,321 B (77.5 KiB))
+
+```sh
+gzip -dk BH3E-r0-4185b6791dc36ae7.asset-map.json.gz && gbakit map verify rom.gba BH3E-r0-4185b6791dc36ae7.asset-map.json
+gbakit assets export rom.gba --asset-map BH3E-r0-4185b6791dc36ae7.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text (`42` ASCII strings · `3` Shift-JIS runs)

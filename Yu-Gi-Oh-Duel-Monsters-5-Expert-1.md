@@ -8,6 +8,39 @@
 - **Engine / SDK Community:** `comm-014`
 - **Battery Save Media:** `SRAM 256K`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `AY5E` (`AY5E-r0-1085ec7471106d15`, header family `AY5`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 738,569 B (721.3 KiB) (8.80%) | 706 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 31,384 B (30.6 KiB) (0.37%) | 1 |
+| **Unknown** | 7,618,655 B (7.27 MiB) (90.82%) | 668 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,375 |
+| **Coverage %** | **9.18%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 667 / 1,375 (48.51%) | — |
+
+- **Top Identified Formats:** `audio.konami-sample` (62 · 482,122 B (470.8 KiB)) · `gfx.gba-palette` (642 · 153,984 B (150.4 KiB)) · `compress.bios-rle` (1 · 102,271 B (99.9 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00349DF0` | 1,011,472 B (987.8 KiB) | `7.635` bits/B | 0 |
+| `0x002A4B08` | 676,552 B (660.7 KiB) | `7.588` bits/B | 0 |
+| `0x00514634` | 595,696 B (581.7 KiB) | `7.621` bits/B | 0 |
+| `0x00495950` | 519,364 B (507.2 KiB) | `7.584` bits/B | 0 |
+| `0x005A5D44` | 516,272 B (504.2 KiB) | `7.640` bits/B | 0 |
+
+- **Download Asset Map:** [`AY5E-r0-1085ec7471106d15.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AY5E-r0-1085ec7471106d15.asset-map.json.gz) (81,593 B (79.7 KiB))
+
+```sh
+gzip -dk AY5E-r0-1085ec7471106d15.asset-map.json.gz && gbakit map verify rom.gba AY5E-r0-1085ec7471106d15.asset-map.json
+gbakit assets export rom.gba --asset-map AY5E-r0-1085ec7471106d15.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`2,497` ASCII strings · `3` Shift-JIS runs)

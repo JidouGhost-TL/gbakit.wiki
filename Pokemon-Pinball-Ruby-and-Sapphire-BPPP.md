@@ -8,6 +8,39 @@
 - **Engine / SDK Community:** `comm-011`
 - **Battery Save Media:** `None / unknown`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BPPE` (`BPPE-r0-1a2bbb845456873d`, header family `BPP`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 242,460 B (236.8 KiB) (2.89%) | 528 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,327,152 B (1.27 MiB) (15.82%) | 1 |
+| **Unknown** | 6,818,996 B (6.50 MiB) (81.29%) | 424 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 953 |
+| **Coverage %** | **18.71%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 553 / 953 (58.03%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (13 · 132,468 B (129.4 KiB)) · `gfx.gba-palette` (513 · 107,136 B (104.6 KiB)) · `audio.m4a-song-table` (1 · 2,664 B (2.6 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x005D004C` | 318,144 B (310.7 KiB) | `7.614` bits/B | 0 |
+| `0x001C3648` | 307,996 B (300.8 KiB) | `1.774` bits/B | 0 |
+| `0x00410820` | 282,732 B (276.1 KiB) | `3.318` bits/B | 0 |
+| `0x00293210` | 262,848 B (256.7 KiB) | `1.811` bits/B | 0 |
+| `0x004C0C8C` | 257,152 B (251.1 KiB) | `5.319` bits/B | 0 |
+
+- **Download Asset Map:** [`BPPE-r0-1a2bbb845456873d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BPPE-r0-1a2bbb845456873d.asset-map.json.gz) (56,990 B (55.7 KiB))
+
+```sh
+gzip -dk BPPE-r0-1a2bbb845456873d.asset-map.json.gz && gbakit map verify rom.gba BPPE-r0-1a2bbb845456873d.asset-map.json
+gbakit assets export rom.gba --asset-map BPPE-r0-1a2bbb845456873d.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Minimal / tile-graphic UI text (`11` ASCII strings)

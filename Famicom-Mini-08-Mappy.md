@@ -20,6 +20,37 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,600 B (1.6 KiB) (0.15%) | 15 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 898,060 B (877.0 KiB) (85.65%) | 1 |
+| **Unknown** | 148,916 B (145.4 KiB) (14.20%) | 15 |
+| **Total ROM Size** | 1,048,576 B (1.00 MiB) | 31 |
+| **Coverage %** | **85.80%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 14 / 31 (45.16%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (14 · 1,408 B (1.4 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00009D00` | 110,324 B (107.7 KiB) | `7.171` bits/B | 0 |
+| `0x00004BA4` | 20,752 B (20.3 KiB) | `6.303` bits/B | 0 |
+| `0x00000E84` | 6,280 B (6.1 KiB) | `6.013` bits/B | 0 |
+| `0x000000C0` | 3,376 B (3.3 KiB) | `6.381` bits/B | 0 |
+| `0x00002C48` | 2,760 B (2.7 KiB) | `4.942` bits/B | 0 |
+
+- **Download Asset Map:** [`FMPJ-r0-ec1bd6efabfb1689.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FMPJ-r0-ec1bd6efabfb1689.asset-map.json.gz) (2,246 B (2.2 KiB))
+
+```sh
+gzip -dk FMPJ-r0-ec1bd6efabfb1689.asset-map.json.gz && gbakit map verify rom.gba FMPJ-r0-ec1bd6efabfb1689.asset-map.json
+gbakit assets export rom.gba --asset-map FMPJ-r0-ec1bd6efabfb1689.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text

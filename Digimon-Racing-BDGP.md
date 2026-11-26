@@ -8,6 +8,39 @@
 - **Engine / SDK Community:** `comm-006`
 - **Battery Save Media:** `None / unknown`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BDGE` (`BDGE-r0-f955ffeb7bed54f7`, header family `BDG`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 2,703,867 B (2.58 MiB) (32.23%) | 1,791 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 44,279 B (43.2 KiB) (0.53%) | 1 |
+| **Unknown** | 5,640,462 B (5.38 MiB) (67.24%) | 1,755 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 3,547 |
+| **Coverage %** | **32.76%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,948 / 3,547 (54.92%) | — |
+
+- **Top Identified Formats:** `audio.krawall-sample` (396 · 2,493,262 B (2.38 MiB)) · `gfx.gba-palette` (1,346 · 88,672 B (86.6 KiB)) · `compress.bios-rle` (2 · 62,279 B (60.8 KiB)) · `compress.bios-lz77` (46 · 59,462 B (58.1 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00239920` | 521,452 B (509.2 KiB) | `6.174` bits/B | 0 |
+| `0x001C4F25` | 440,059 B (429.7 KiB) | `6.032` bits/B | 0 |
+| `0x001645A4` | 341,608 B (333.6 KiB) | `6.086` bits/B | 0 |
+| `0x00115570` | 286,476 B (279.8 KiB) | `6.187` bits/B | 0 |
+| `0x002BB10D` | 87,207 B (85.2 KiB) | `6.315` bits/B | 0 |
+
+- **Download Asset Map:** [`BDGE-r0-f955ffeb7bed54f7.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BDGE-r0-f955ffeb7bed54f7.asset-map.json.gz) (198,023 B (193.4 KiB))
+
+```sh
+gzip -dk BDGE-r0-f955ffeb7bed54f7.asset-map.json.gz && gbakit map verify rom.gba BDGE-r0-f955ffeb7bed54f7.asset-map.json
+gbakit assets export rom.gba --asset-map BDGE-r0-f955ffeb7bed54f7.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`27` ASCII strings)

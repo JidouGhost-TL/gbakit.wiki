@@ -21,6 +21,37 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `1`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 985,980 B (962.9 KiB) (11.75%) | 414 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 128 B (0.00%) | 1 |
+| **Unknown** | 7,402,500 B (7.06 MiB) (88.24%) | 302 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 717 |
+| **Coverage %** | **11.76%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 307 / 717 (42.82%) | — |
+
+- **Top Identified Formats:** `audio.krawall-sample` (110 · 949,692 B (927.4 KiB)) · `gfx.gba-palette` (303 · 36,096 B (35.2 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00721700` | 911,488 B (890.1 KiB) | `7.304` bits/B | 0 |
+| `0x006253A2` | 896,094 B (875.1 KiB) | `6.674` bits/B | 0 |
+| `0x0040F170` | 409,272 B (399.7 KiB) | `5.036` bits/B | 0 |
+| `0x004A4868` | 354,312 B (346.0 KiB) | `5.524` bits/B | 0 |
+| `0x0024C954` | 345,652 B (337.6 KiB) | `5.373` bits/B | 0 |
+
+- **Download Asset Map:** [`A7OE-r0-b39b223cfa5a6e19.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A7OE-r0-b39b223cfa5a6e19.asset-map.json.gz) (44,468 B (43.4 KiB))
+
+```sh
+gzip -dk A7OE-r0-b39b223cfa5a6e19.asset-map.json.gz && gbakit map verify rom.gba A7OE-r0-b39b223cfa5a6e19.asset-map.json
+gbakit assets export rom.gba --asset-map A7OE-r0-b39b223cfa5a6e19.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`668` ASCII strings)

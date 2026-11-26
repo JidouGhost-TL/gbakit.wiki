@@ -8,6 +8,39 @@
 - **Engine / SDK Community:** `comm-013`
 - **Battery Save Media:** `None / unknown`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BGNE` (`BGNE-r0-d7952790a4b82b6d`, header family `BGN`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 28,800 B (28.1 KiB) (0.69%) | 445 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 14,620 B (14.3 KiB) (0.35%) | 1 |
+| **Unknown** | 4,150,884 B (3.96 MiB) (98.96%) | 397 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 843 |
+| **Coverage %** | **1.04%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 472 / 843 (55.99%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (444 · 28,608 B (27.9 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00107E80` | 288,112 B (281.4 KiB) | `6.957` bits/B | 0 |
+| `0x002209C0` | 252,124 B (246.2 KiB) | `6.891` bits/B | 0 |
+| `0x00333AB8` | 200,024 B (195.3 KiB) | `6.924` bits/B | 0 |
+| `0x0025E39C` | 190,740 B (186.3 KiB) | `6.916` bits/B | 0 |
+| `0x002B8ADC` | 185,624 B (181.3 KiB) | `6.818` bits/B | 0 |
+
+- **Download Asset Map:** [`BGNE-r0-d7952790a4b82b6d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BGNE-r0-d7952790a4b82b6d.asset-map.json.gz) (48,645 B (47.5 KiB))
+
+```sh
+gzip -dk BGNE-r0-d7952790a4b82b6d.asset-map.json.gz && gbakit map verify rom.gba BGNE-r0-d7952790a4b82b6d.asset-map.json
+gbakit assets export rom.gba --asset-map BGNE-r0-d7952790a4b82b6d.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text

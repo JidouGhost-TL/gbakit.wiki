@@ -12,6 +12,37 @@
 
 ![Boot](screenshots/JPAJ-r0-90c3dccecbea1e7f-boot.png)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 4,416 B (4.3 KiB) (0.11%) | 43 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 3,410,164 B (3.25 MiB) (81.30%) | 1 |
+| **Unknown** | 779,724 B (761.4 KiB) (18.59%) | 36 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 80 |
+| **Coverage %** | **81.41%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 49 / 80 (61.25%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (42 · 4,224 B (4.1 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00016CAC` | 240,120 B (234.5 KiB) | `3.336` bits/B | 0 |
+| `0x0008E5CC` | 201,024 B (196.3 KiB) | `0.068` bits/B | 0 |
+| `0x00062AC0` | 163,840 B (160.0 KiB) | `1.178` bits/B | 2 |
+| `0x000516C4` | 65,532 B (64.0 KiB) | `1.068` bits/B | 0 |
+| `0x00006DB0` | 57,812 B (56.5 KiB) | `6.107` bits/B | 0 |
+
+- **Download Asset Map:** [`JPAJ-r0-90c3dccecbea1e7f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/JPAJ-r0-90c3dccecbea1e7f.asset-map.json.gz) (5,378 B (5.3 KiB))
+
+```sh
+gzip -dk JPAJ-r0-90c3dccecbea1e7f.asset-map.json.gz && gbakit map verify rom.gba JPAJ-r0-90c3dccecbea1e7f.asset-map.json
+gbakit assets export rom.gba --asset-map JPAJ-r0-90c3dccecbea1e7f.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`5` ASCII strings)

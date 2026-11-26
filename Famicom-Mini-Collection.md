@@ -8,6 +8,39 @@
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `EEPROM 64K`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `FICE` (`FICE-r0-2f68937c830fe192`, header family `FIC`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 264,032 B (257.8 KiB) (25.18%) | 25 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 0 B (0.00%) | 0 |
+| **Unknown** | 784,544 B (766.2 KiB) (74.82%) | 25 |
+| **Total ROM Size** | 1,048,576 B (1.00 MiB) | 50 |
+| **Coverage %** | **25.18%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 23 / 50 (46.00%) | — |
+
+- **Top Identified Formats:** `rom.multiboot` (1 · 262,144 B (256.0 KiB)) · `gfx.gba-palette` (23 · 1,696 B (1.7 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0004CFA0` | 733,280 B (716.1 KiB) | `8.000` bits/B | 0 |
+| `0x00004EC0` | 32,992 B (32.2 KiB) | `7.320` bits/B | 0 |
+| `0x00001128` | 6,660 B (6.5 KiB) | `6.073` bits/B | 0 |
+| `0x000000C0` | 4,044 B (3.9 KiB) | `6.398` bits/B | 0 |
+| `0x000040EC` | 1,936 B (1.9 KiB) | `5.925` bits/B | 0 |
+
+- **Download Asset Map:** [`FICE-r0-2f68937c830fe192.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FICE-r0-2f68937c830fe192.asset-map.json.gz) (3,144 B (3.1 KiB))
+
+```sh
+gzip -dk FICE-r0-2f68937c830fe192.asset-map.json.gz && gbakit map verify rom.gba FICE-r0-2f68937c830fe192.asset-map.json
+gbakit assets export rom.gba --asset-map FICE-r0-2f68937c830fe192.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text

@@ -18,6 +18,37 @@
 - **Live mGBA VRAM/PRAM Probe (600f):** `1242` non-zero tiles · `16` active palettes · VRAM ROM matches: `0/95` · PRAM ROM matches: `2/2`
 - **DirectSound WaveData PCM:** `2` samples (`0` looped, `95.6 KB` PCM)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 99,948 B (97.6 KiB) (2.38%) | 332 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 135,433 B (132.3 KiB) (3.23%) | 1 |
+| **Unknown** | 3,958,923 B (3.78 MiB) (94.39%) | 327 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 660 |
+| **Coverage %** | **5.61%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 340 / 660 (51.52%) | — |
+
+- **Top Identified Formats:** `compress.bios-huffman` (7 · 60,108 B (58.7 KiB)) · `gfx.gba-palette` (324 · 39,648 B (38.7 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x000E676C` | 1,248,980 B (1.19 MiB) | `1.912` bits/B | 0 |
+| `0x002B1598` | 503,456 B (491.7 KiB) | `5.478` bits/B | 2 |
+| `0x003659E0` | 297,792 B (290.8 KiB) | `2.946` bits/B | 2 |
+| `0x000B0104` | 197,640 B (193.0 KiB) | `5.312` bits/B | 0 |
+| `0x000694A0` | 148,716 B (145.2 KiB) | `6.842` bits/B | 0 |
+
+- **Download Asset Map:** [`B6FE-r0-04f2430571194a94.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B6FE-r0-04f2430571194a94.asset-map.json.gz) (37,329 B (36.5 KiB))
+
+```sh
+gzip -dk B6FE-r0-04f2430571194a94.asset-map.json.gz && gbakit map verify rom.gba B6FE-r0-04f2430571194a94.asset-map.json
+gbakit assets export rom.gba --asset-map B6FE-r0-04f2430571194a94.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text (`24` ASCII strings)

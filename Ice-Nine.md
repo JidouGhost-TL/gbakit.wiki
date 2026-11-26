@@ -36,6 +36,37 @@ gbakit cheat verify AR3E
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V120`
 - **DirectSound WaveData PCM:** `2` samples (`0` looped, `104.4 KB` PCM)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 36,768 B (35.9 KiB) (0.44%) | 244 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 75,072 B (73.3 KiB) (0.89%) | 1 |
+| **Unknown** | 8,276,768 B (7.89 MiB) (98.67%) | 233 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 478 |
+| **Coverage %** | **1.33%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 247 / 478 (51.67%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (243 · 36,576 B (35.7 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00407850` | 797,156 B (778.5 KiB) | `5.952` bits/B | 0 |
+| `0x00620C40` | 448,512 B (438.0 KiB) | `6.833` bits/B | 0 |
+| `0x0071BC20` | 445,544 B (435.1 KiB) | `6.369` bits/B | 0 |
+| `0x00121638` | 374,416 B (365.6 KiB) | `6.954` bits/B | 0 |
+| `0x002080E8` | 343,840 B (335.8 KiB) | `7.700` bits/B | 0 |
+
+- **Download Asset Map:** [`AR3E-r0-5966d11dd20bbd49.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AR3E-r0-5966d11dd20bbd49.asset-map.json.gz) (29,326 B (28.6 KiB))
+
+```sh
+gzip -dk AR3E-r0-5966d11dd20bbd49.asset-map.json.gz && gbakit map verify rom.gba AR3E-r0-5966d11dd20bbd49.asset-map.json
+gbakit assets export rom.gba --asset-map AR3E-r0-5966d11dd20bbd49.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`1,422` ASCII strings)

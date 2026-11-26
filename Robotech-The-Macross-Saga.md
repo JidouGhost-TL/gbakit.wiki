@@ -31,6 +31,37 @@ gbakit cheat verify ARBE
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/ARBE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/ARBE_reaction.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 162,880 B (159.1 KiB) (1.94%) | 1,125 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 853,174 B (833.2 KiB) (10.17%) | 1 |
+| **Unknown** | 7,372,554 B (7.03 MiB) (87.89%) | 924 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,050 |
+| **Coverage %** | **12.11%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,218 / 2,050 (59.41%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (1,124 · 162,688 B (158.9 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x004BC474` | 2,428,736 B (2.32 MiB) | `1.490` bits/B | 0 |
+| `0x0019A354` | 286,376 B (279.7 KiB) | `5.071` bits/B | 0 |
+| `0x00112624` | 231,508 B (226.1 KiB) | `6.318` bits/B | 0 |
+| `0x00494028` | 164,908 B (161.0 KiB) | `2.096` bits/B | 0 |
+| `0x0029C228` | 162,520 B (158.7 KiB) | `6.251` bits/B | 0 |
+
+- **Download Asset Map:** [`ARBE-r0-07e2ac34326977a7.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ARBE-r0-07e2ac34326977a7.asset-map.json.gz) (117,100 B (114.4 KiB))
+
+```sh
+gzip -dk ARBE-r0-07e2ac34326977a7.asset-map.json.gz && gbakit map verify rom.gba ARBE-r0-07e2ac34326977a7.asset-map.json
+gbakit assets export rom.gba --asset-map ARBE-r0-07e2ac34326977a7.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`624` ASCII strings)

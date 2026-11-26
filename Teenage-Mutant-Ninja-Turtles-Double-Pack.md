@@ -35,6 +35,37 @@ gbakit cheat verify BT8E
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `1377` · RLE (`0x30`): `1` · Compressed Pointer Tables: `41` · SDK Save Tags: `EEPROM_V124`, `EEPROM_V124`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 161,542 B (157.8 KiB) (0.96%) | 2,997 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 257 B (0.00%) | 1 |
+| **Unknown** | 16,615,417 B (15.85 MiB) (99.04%) | 2,887 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 5,885 |
+| **Coverage %** | **0.96%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 3,065 / 5,885 (52.08%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (2,985 · 129,600 B (126.6 KiB)) · `compress.bios-lz77` (10 · 24,390 B (23.8 KiB)) · `audio.m4a-song-table` (1 · 7,360 B (7.2 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00684058` | 9,944,743 B (9.48 MiB) | `5.973` bits/B | 8 |
+| `0x002A36A0` | 4,058,360 B (3.87 MiB) | `6.000` bits/B | 0 |
+| `0x00017090` | 102,388 B (100.0 KiB) | `6.499` bits/B | 0 |
+| `0x00036CAC` | 78,372 B (76.5 KiB) | `6.626` bits/B | 0 |
+| `0x002333C8` | 53,312 B (52.1 KiB) | `3.954` bits/B | 0 |
+
+- **Download Asset Map:** [`BT8E-r0-05267b1bdce75047.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BT8E-r0-05267b1bdce75047.asset-map.json.gz) (334,825 B (327.0 KiB))
+
+```sh
+gzip -dk BT8E-r0-05267b1bdce75047.asset-map.json.gz && gbakit map verify rom.gba BT8E-r0-05267b1bdce75047.asset-map.json
+gbakit assets export rom.gba --asset-map BT8E-r0-05267b1bdce75047.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`4,708` ASCII strings · `1` Shift-JIS runs · `3` LZ77 ASCII blocks)

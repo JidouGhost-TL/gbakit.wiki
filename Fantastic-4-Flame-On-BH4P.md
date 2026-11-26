@@ -12,6 +12,39 @@
 
 - **DirectSound WaveData PCM:** `5` samples (`0` looped, `198.5 KB` PCM)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BH4E` (`BH4E-r0-76617921c67e554e`, header family `BH4`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 59,328 B (57.9 KiB) (0.71%) | 289 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 38,280 B (37.4 KiB) (0.46%) | 1 |
+| **Unknown** | 8,291,000 B (7.91 MiB) (98.84%) | 286 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 576 |
+| **Coverage %** | **1.16%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 296 / 576 (51.39%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (288 · 59,136 B (57.8 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x006D2E90` | 1,069,532 B (1.02 MiB) | `5.931` bits/B | 0 |
+| `0x00665C78` | 446,968 B (436.5 KiB) | `5.829` bits/B | 0 |
+| `0x00460A04` | 403,716 B (394.3 KiB) | `6.495` bits/B | 0 |
+| `0x00620760` | 283,896 B (277.2 KiB) | `3.855` bits/B | 0 |
+| `0x0057068C` | 238,796 B (233.2 KiB) | `6.156` bits/B | 0 |
+
+- **Download Asset Map:** [`BH4E-r0-76617921c67e554e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BH4E-r0-76617921c67e554e.asset-map.json.gz) (35,767 B (34.9 KiB))
+
+```sh
+gzip -dk BH4E-r0-76617921c67e554e.asset-map.json.gz && gbakit map verify rom.gba BH4E-r0-76617921c67e554e.asset-map.json
+gbakit assets export rom.gba --asset-map BH4E-r0-76617921c67e554e.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`1,141` ASCII strings · `3` Shift-JIS runs)

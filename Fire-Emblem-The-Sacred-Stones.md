@@ -33,6 +33,37 @@ Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching**
 | :---: | :---: |
 | ![BE8E Baseline (Fresh Save)](images/late-game-saves/be8e_baseline.png) | ![BE8E Deep In-Game Warp](images/late-game-saves/be8e_ingame.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 2,897,051 B (2.76 MiB) (17.27%) | 2,980 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 256 B (0.00%) | 1 |
+| **Unknown** | 13,879,909 B (13.24 MiB) (82.73%) | 2,316 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 5,297 |
+| **Coverage %** | **17.27%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 3,025 / 5,297 (57.11%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (1,851 · 2,393,381 B (2.28 MiB)) · `rom.multiboot` (2 · 304,956 B (297.8 KiB)) · `compress.bios-rle` (1 · 107,524 B (105.0 KiB)) · `gfx.gba-palette` (1,123 · 66,176 B (64.6 KiB)) · `compress.bios-huffman` (1 · 16,822 B (16.4 KiB)) · `audio.m4a-song-table` (1 · 8,000 B (7.8 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00B647F4` | 4,830,988 B (4.61 MiB) | `4.529` bits/B | 0 |
+| `0x007A576C` | 3,623,244 B (3.46 MiB) | `6.809` bits/B | 0 |
+| `0x0042388C` | 504,932 B (493.1 KiB) | `6.380` bits/B | 0 |
+| `0x000E8410` | 487,908 B (476.5 KiB) | `7.966` bits/B | 0 |
+| `0x004C4F8C` | 264,056 B (257.9 KiB) | `6.883` bits/B | 0 |
+
+- **Download Asset Map:** [`BE8E-r0-638cda9d9b726572.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BE8E-r0-638cda9d9b726572.asset-map.json.gz) (246,118 B (240.3 KiB))
+
+```sh
+gzip -dk BE8E-r0-638cda9d9b726572.asset-map.json.gz && gbakit map verify rom.gba BE8E-r0-638cda9d9b726572.asset-map.json
+gbakit assets export rom.gba --asset-map BE8E-r0-638cda9d9b726572.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Custom 16-bit Huffman (`11` ASCII strings · `4` Shift-JIS runs)

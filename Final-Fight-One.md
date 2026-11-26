@@ -33,6 +33,37 @@ Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching**
 | :---: | :---: |
 | ![AFFE Baseline](images/late-game-saves/affe_early_char_select_early.png) | ![AFFE Late-Game Save](images/late-game-saves/affe_late_03_street_brawl.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 494,708 B (483.1 KiB) (11.79%) | 908 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 187,112 B (182.7 KiB) (4.46%) | 1 |
+| **Unknown** | 3,512,484 B (3.35 MiB) (83.74%) | 777 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 1,686 |
+| **Coverage %** | **16.26%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 976 / 1,686 (57.89%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (293 · 425,068 B (415.1 KiB)) · `gfx.gba-palette` (613 · 68,576 B (67.0 KiB)) · `audio.m4a-song-table` (1 · 872 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00193D50` | 271,892 B (265.5 KiB) | `7.325` bits/B | 0 |
+| `0x00204AE0` | 233,736 B (228.3 KiB) | `7.205` bits/B | 0 |
+| `0x000D1E50` | 218,848 B (213.7 KiB) | `7.541` bits/B | 0 |
+| `0x002D9E20` | 189,440 B (185.0 KiB) | `4.391` bits/B | 0 |
+| `0x00107550` | 169,136 B (165.2 KiB) | `7.378` bits/B | 0 |
+
+- **Download Asset Map:** [`AFFE-r0-c952ccc0bd0f6599.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AFFE-r0-c952ccc0bd0f6599.asset-map.json.gz) (94,520 B (92.3 KiB))
+
+```sh
+gzip -dk AFFE-r0-c952ccc0bd0f6599.asset-map.json.gz && gbakit map verify rom.gba AFFE-r0-c952ccc0bd0f6599.asset-map.json
+gbakit assets export rom.gba --asset-map AFFE-r0-c952ccc0bd0f6599.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`3` ASCII strings · `1` Shift-JIS runs)

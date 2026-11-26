@@ -35,6 +35,37 @@ gbakit cheat verify BTHE
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: none
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 52,970 B (51.7 KiB) (1.26%) | 550 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,105,866 B (1.05 MiB) (26.37%) | 1 |
+| **Unknown** | 3,035,468 B (2.89 MiB) (72.37%) | 412 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 963 |
+| **Coverage %** | **27.63%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 603 / 963 (62.62%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (548 · 52,576 B (51.3 KiB)) · `compress.bios-huffman` (1 · 202 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0018FA8C` | 1,280,992 B (1.22 MiB) | `6.652` bits/B | 1 |
+| `0x0000E0D4` | 108,716 B (106.2 KiB) | `7.014` bits/B | 0 |
+| `0x002D9020` | 102,422 B (100.0 KiB) | `7.461` bits/B | 0 |
+| `0x0015EE20` | 91,096 B (89.0 KiB) | `3.291` bits/B | 0 |
+| `0x000F7E54` | 41,016 B (40.1 KiB) | `1.544` bits/B | 0 |
+
+- **Download Asset Map:** [`BTHE-r0-a36d8b077397c250.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BTHE-r0-a36d8b077397c250.asset-map.json.gz) (57,134 B (55.8 KiB))
+
+```sh
+gzip -dk BTHE-r0-a36d8b077397c250.asset-map.json.gz && gbakit map verify rom.gba BTHE-r0-a36d8b077397c250.asset-map.json
+gbakit assets export rom.gba --asset-map BTHE-r0-a36d8b077397c250.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`80` ASCII strings)

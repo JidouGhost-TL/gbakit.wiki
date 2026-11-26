@@ -25,6 +25,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V122`, `EEPROM_V122`
 - **Live mGBA VRAM/PRAM Probe (600f):** `1240` non-zero tiles · `32` active palettes · VRAM ROM matches: `5/159` · PRAM ROM matches: `4/4`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `A64J` (`A64J-r1-a7f2f2af808a00cb`, header family `A64`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 44,920 B (43.9 KiB) (1.07%) | 359 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 81 B (0.00%) | 1 |
+| **Unknown** | 4,149,303 B (3.96 MiB) (98.93%) | 344 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 704 |
+| **Coverage %** | **1.07%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 391 / 704 (55.54%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (357 · 44,064 B (43.0 KiB)) · `audio.m4a-song-table` (1 · 664 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0036DA70` | 599,359 B (585.3 KiB) | `1.390` bits/B | 0 |
+| `0x00080A28` | 329,448 B (321.7 KiB) | `6.607` bits/B | 0 |
+| `0x00035B98` | 305,520 B (298.4 KiB) | `6.546` bits/B | 7 |
+| `0x0026FFB4` | 125,924 B (123.0 KiB) | `4.601` bits/B | 0 |
+| `0x0029D718` | 121,408 B (118.6 KiB) | `4.703` bits/B | 0 |
+
+- **Download Asset Map:** [`A64J-r1-a7f2f2af808a00cb.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A64J-r1-a7f2f2af808a00cb.asset-map.json.gz) (43,356 B (42.3 KiB))
+
+```sh
+gzip -dk A64J-r1-a7f2f2af808a00cb.asset-map.json.gz && gbakit map verify rom.gba A64J-r1-a7f2f2af808a00cb.asset-map.json
+gbakit assets export rom.gba --asset-map A64J-r1-a7f2f2af808a00cb.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`9` ASCII strings)

@@ -31,6 +31,39 @@ gbakit cheat verify B66E
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/B66E_control.png) | ![After (Cheat Reaction)](screenshots/cheats/B66E_reaction.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `B66E` (`B66E-r1-5b7d27e6fa58fc84`, header family `B66`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 151,711 B (148.2 KiB) (3.62%) | 200 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 392,412 B (383.2 KiB) (9.36%) | 1 |
+| **Unknown** | 3,650,181 B (3.48 MiB) (87.03%) | 169 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 370 |
+| **Coverage %** | **12.97%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 224 / 370 (60.54%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (5 · 108,831 B (106.3 KiB)) · `gfx.gba-palette` (194 · 42,688 B (41.7 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00300710` | 516,544 B (504.4 KiB) | `7.633` bits/B | 0 |
+| `0x001A4378` | 418,888 B (409.1 KiB) | `6.469` bits/B | 0 |
+| `0x002719CC` | 363,836 B (355.3 KiB) | `7.629` bits/B | 0 |
+| `0x0020A7E0` | 326,200 B (318.6 KiB) | `6.196` bits/B | 0 |
+| `0x002CA728` | 221,128 B (215.9 KiB) | `7.644` bits/B | 0 |
+
+- **Download Asset Map:** [`B66E-r1-5b7d27e6fa58fc84.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B66E-r1-5b7d27e6fa58fc84.asset-map.json.gz) (23,233 B (22.7 KiB))
+
+```sh
+gzip -dk B66E-r1-5b7d27e6fa58fc84.asset-map.json.gz && gbakit map verify rom.gba B66E-r1-5b7d27e6fa58fc84.asset-map.json
+gbakit assets export rom.gba --asset-map B66E-r1-5b7d27e6fa58fc84.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Custom 16-bit Huffman (`32` ASCII strings)

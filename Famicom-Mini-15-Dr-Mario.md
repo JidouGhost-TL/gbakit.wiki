@@ -8,6 +8,39 @@
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `EEPROM 64K`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `FDME` (`FDME-r0-0c8e7923a5fbb99f`, header family `FDM`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 264,640 B (258.4 KiB) (25.24%) | 29 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 0 B (0.00%) | 0 |
+| **Unknown** | 783,936 B (765.6 KiB) (74.76%) | 29 |
+| **Total ROM Size** | 1,048,576 B (1.00 MiB) | 58 |
+| **Coverage %** | **25.24%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 27 / 58 (46.55%) | — |
+
+- **Top Identified Formats:** `rom.multiboot` (1 · 262,144 B (256.0 KiB)) · `gfx.gba-palette` (27 · 2,304 B (2.2 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0005DE20` | 664,032 B (648.5 KiB) | `8.000` bits/B | 0 |
+| `0x00010040` | 56,800 B (55.5 KiB) | `5.656` bits/B | 0 |
+| `0x000064EC` | 33,684 B (32.9 KiB) | `3.037` bits/B | 0 |
+| `0x00001530` | 6,828 B (6.7 KiB) | `6.070` bits/B | 0 |
+| `0x0000E8A0` | 5,216 B (5.1 KiB) | `2.541` bits/B | 0 |
+
+- **Download Asset Map:** [`FDME-r0-0c8e7923a5fbb99f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FDME-r0-0c8e7923a5fbb99f.asset-map.json.gz) (3,607 B (3.5 KiB))
+
+```sh
+gzip -dk FDME-r0-0c8e7923a5fbb99f.asset-map.json.gz && gbakit map verify rom.gba FDME-r0-0c8e7923a5fbb99f.asset-map.json
+gbakit assets export rom.gba --asset-map FDME-r0-0c8e7923a5fbb99f.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text

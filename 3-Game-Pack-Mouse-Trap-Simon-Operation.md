@@ -31,6 +31,37 @@ gbakit cheat verify B3OE
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/B3OE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/B3OE_reaction.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 167,110 B (163.2 KiB) (3.98%) | 204 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,503,783 B (1.43 MiB) (35.85%) | 1 |
+| **Unknown** | 2,523,411 B (2.41 MiB) (60.16%) | 202 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 407 |
+| **Coverage %** | **39.84%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 211 / 407 (51.84%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (2 · 131,485 B (128.4 KiB)) · `gfx.gba-palette` (200 · 34,720 B (33.9 KiB)) · `compress.bios-rle` (1 · 713 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x001E1B0C` | 399,068 B (389.7 KiB) | `6.573` bits/B | 0 |
+| `0x00252748` | 213,124 B (208.1 KiB) | `6.951` bits/B | 0 |
+| `0x00152248` | 189,272 B (184.8 KiB) | `4.898` bits/B | 0 |
+| `0x001C293C` | 127,408 B (124.4 KiB) | `6.242` bits/B | 0 |
+| `0x00101FE8` | 125,720 B (122.8 KiB) | `3.835` bits/B | 0 |
+
+- **Download Asset Map:** [`B3OE-r0-0c15414d8df2c220.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B3OE-r0-0c15414d8df2c220.asset-map.json.gz) (24,412 B (23.8 KiB))
+
+```sh
+gzip -dk B3OE-r0-0c15414d8df2c220.asset-map.json.gz && gbakit map verify rom.gba B3OE-r0-0c15414d8df2c220.asset-map.json
+gbakit assets export rom.gba --asset-map B3OE-r0-0c15414d8df2c220.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text (`1` ASCII strings)

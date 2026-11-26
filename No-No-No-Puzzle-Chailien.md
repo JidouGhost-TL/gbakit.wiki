@@ -35,6 +35,37 @@ gbakit cheat verify BKRJ
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `679` · RLE (`0x30`): `0` · Compressed Pointer Tables: `34` · SDK Save Tags: `EEPROM_V124`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,883,267 B (1.80 MiB) (22.45%) | 1,705 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 10,860 B (10.6 KiB) (0.13%) | 1 |
+| **Unknown** | 6,494,481 B (6.19 MiB) (77.42%) | 1,431 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 3,137 |
+| **Coverage %** | **22.58%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,762 / 3,137 (56.17%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (691 · 1,711,451 B (1.63 MiB)) · `gfx.gba-palette` (1,010 · 102,880 B (100.5 KiB)) · `rom.multiboot` (1 · 61,524 B (60.1 KiB)) · `audio.m4a-song-table` (1 · 6,544 B (6.4 KiB)) · `compress.bios-huffman` (1 · 676 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00319574` | 471,040 B (460.0 KiB) | `6.662` bits/B | 0 |
+| `0x00219D20` | 469,804 B (458.8 KiB) | `6.477` bits/B | 0 |
+| `0x0010BA28` | 412,384 B (402.7 KiB) | `5.853` bits/B | 0 |
+| `0x002C315C` | 353,272 B (345.0 KiB) | `5.920` bits/B | 0 |
+| `0x0076DF48` | 307,384 B (300.2 KiB) | `0.272` bits/B | 0 |
+
+- **Download Asset Map:** [`BKRJ-r0-d62a437dfdf20029.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BKRJ-r0-d62a437dfdf20029.asset-map.json.gz) (165,489 B (161.6 KiB))
+
+```sh
+gzip -dk BKRJ-r0-d62a437dfdf20029.asset-map.json.gz && gbakit map verify rom.gba BKRJ-r0-d62a437dfdf20029.asset-map.json
+gbakit assets export rom.gba --asset-map BKRJ-r0-d62a437dfdf20029.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** LZ77-compressed ASCII (`13` ASCII strings · `6` Shift-JIS runs · `1` LZ77 ASCII blocks)

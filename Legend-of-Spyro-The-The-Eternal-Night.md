@@ -22,6 +22,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Mapped Fields:** `15` · **Caller Chains:** `6` · **Python-Verified Checksums:** `2`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BU7E` (`BU7E-r0-faf9087020176b7f`, header family `BU7`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 9,441,705 B (9.00 MiB) (28.14%) | 2,237 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 252 B (0.00%) | 1 |
+| **Unknown** | 24,112,475 B (23.00 MiB) (71.86%) | 2,154 |
+| **Total ROM Size** | 33,554,432 B (32.00 MiB) | 4,392 |
+| **Coverage %** | **28.14%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,309 / 4,392 (52.57%) | — |
+
+- **Top Identified Formats:** `audio.krawall-sample` (511 · 9,084,659 B (8.66 MiB)) · `gfx.gba-palette` (1,710 · 335,520 B (327.7 KiB)) · `compress.bios-huffman` (1 · 13,858 B (13.5 KiB)) · `compress.bios-rle` (9 · 7,273 B (7.1 KiB)) · `compress.bios-lz77` (5 · 203 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x01F5D46C` | 666,264 B (650.6 KiB) | `0.120` bits/B | 0 |
+| `0x005C5408` | 487,428 B (476.0 KiB) | `4.234` bits/B | 0 |
+| `0x01152510` | 353,108 B (344.8 KiB) | `7.904` bits/B | 0 |
+| `0x00576360` | 323,240 B (315.7 KiB) | `3.373` bits/B | 0 |
+| `0x0048F020` | 319,460 B (312.0 KiB) | `4.839` bits/B | 0 |
+
+- **Download Asset Map:** [`BU7E-r0-faf9087020176b7f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BU7E-r0-faf9087020176b7f.asset-map.json.gz) (263,927 B (257.7 KiB))
+
+```sh
+gzip -dk BU7E-r0-faf9087020176b7f.asset-map.json.gz && gbakit map verify rom.gba BU7E-r0-faf9087020176b7f.asset-map.json
+gbakit assets export rom.gba --asset-map BU7E-r0-faf9087020176b7f.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`48` ASCII strings)

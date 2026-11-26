@@ -35,6 +35,37 @@ gbakit cheat verify BNSE
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V124`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 65,152 B (63.6 KiB) (0.78%) | 576 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 75,623 B (73.9 KiB) (0.90%) | 1 |
+| **Unknown** | 8,247,833 B (7.87 MiB) (98.32%) | 505 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,082 |
+| **Coverage %** | **1.68%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 589 / 1,082 (54.44%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (575 · 64,960 B (63.4 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0069F42C` | 1,369,197 B (1.31 MiB) | `7.262` bits/B | 0 |
+| `0x001D7608` | 1,114,208 B (1.06 MiB) | `6.512` bits/B | 0 |
+| `0x0054C964` | 630,156 B (615.4 KiB) | `3.737` bits/B | 0 |
+| `0x000EEAAC` | 625,092 B (610.4 KiB) | `6.041` bits/B | 0 |
+| `0x0005C8E8` | 409,376 B (399.8 KiB) | `6.916` bits/B | 0 |
+
+- **Download Asset Map:** [`BNSE-r0-53817aec76a623dc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BNSE-r0-53817aec76a623dc.asset-map.json.gz) (64,402 B (62.9 KiB))
+
+```sh
+gzip -dk BNSE-r0-53817aec76a623dc.asset-map.json.gz && gbakit map verify rom.gba BNSE-r0-53817aec76a623dc.asset-map.json
+gbakit assets export rom.gba --asset-map BNSE-r0-53817aec76a623dc.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`111` ASCII strings)

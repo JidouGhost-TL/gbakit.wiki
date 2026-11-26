@@ -25,6 +25,37 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `158` · RLE (`0x30`): `0` · Compressed Pointer Tables: `12` · SDK Save Tags: `EEPROM_V124`
 - **Live mGBA VRAM/PRAM Probe (600f):** `382` non-zero tiles · `18` active palettes · VRAM ROM matches: `0/48` · PRAM ROM matches: `0/2`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 2,126,797 B (2.03 MiB) (25.35%) | 512 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,787,204 B (1.70 MiB) (21.31%) | 1 |
+| **Unknown** | 4,474,607 B (4.27 MiB) (53.34%) | 396 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 909 |
+| **Coverage %** | **46.66%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 645 / 909 (70.96%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (167 · 1,432,939 B (1.37 MiB)) · `audio.krawall-sample` (4 · 462,488 B (451.6 KiB)) · `compress.bios-huffman` (1 · 176,170 B (172.0 KiB)) · `gfx.gba-palette` (339 · 55,008 B (53.7 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00338360` | 600,332 B (586.3 KiB) | `6.255` bits/B | 0 |
+| `0x003CAC8C` | 575,720 B (562.2 KiB) | `6.049` bits/B | 0 |
+| `0x002BDEFC` | 416,140 B (406.4 KiB) | `6.137` bits/B | 0 |
+| `0x0045FCA8` | 381,992 B (373.0 KiB) | `5.561` bits/B | 0 |
+| `0x001E8470` | 245,856 B (240.1 KiB) | `1.264` bits/B | 1 |
+
+- **Download Asset Map:** [`BBNE-r0-7b049b53b0926eef.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BBNE-r0-7b049b53b0926eef.asset-map.json.gz) (49,588 B (48.4 KiB))
+
+```sh
+gzip -dk BBNE-r0-7b049b53b0926eef.asset-map.json.gz && gbakit map verify rom.gba BBNE-r0-7b049b53b0926eef.asset-map.json
+gbakit assets export rom.gba --asset-map BBNE-r0-7b049b53b0926eef.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`180` ASCII strings · `4` LZ77 ASCII blocks)

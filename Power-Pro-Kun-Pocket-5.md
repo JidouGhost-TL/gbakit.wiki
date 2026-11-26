@@ -16,6 +16,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `A5PJ` (`A5PJ-r1-745d25249a5da2a6`, header family `A5P`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 136,320 B (133.1 KiB) (1.63%) | 1,720 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 34,540 B (33.7 KiB) (0.41%) | 1 |
+| **Unknown** | 8,217,748 B (7.84 MiB) (97.96%) | 1,468 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 3,189 |
+| **Coverage %** | **2.04%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,919 / 3,189 (60.18%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (1,719 · 136,128 B (132.9 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x005B3DEC` | 2,374,440 B (2.26 MiB) | `7.165` bits/B | 0 |
+| `0x003B2160` | 437,240 B (427.0 KiB) | `4.920` bits/B | 0 |
+| `0x00219874` | 345,996 B (337.9 KiB) | `6.136` bits/B | 0 |
+| `0x00356D88` | 255,664 B (249.7 KiB) | `6.368` bits/B | 0 |
+| `0x0027D098` | 215,856 B (210.8 KiB) | `6.481` bits/B | 0 |
+
+- **Download Asset Map:** [`A5PJ-r1-745d25249a5da2a6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A5PJ-r1-745d25249a5da2a6.asset-map.json.gz) (175,910 B (171.8 KiB))
+
+```sh
+gzip -dk A5PJ-r1-745d25249a5da2a6.asset-map.json.gz && gbakit map verify rom.gba A5PJ-r1-745d25249a5da2a6.asset-map.json
+gbakit assets export rom.gba --asset-map A5PJ-r1-745d25249a5da2a6.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text (`59` ASCII strings · `1` Shift-JIS runs)

@@ -20,6 +20,37 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 264,096 B (257.9 KiB) (25.19%) | 27 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 0 B (0.00%) | 0 |
+| **Unknown** | 784,480 B (766.1 KiB) (74.81%) | 27 |
+| **Total ROM Size** | 1,048,576 B (1.00 MiB) | 54 |
+| **Coverage %** | **25.19%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 27 / 54 (50.00%) | — |
+
+- **Top Identified Formats:** `rom.multiboot` (1 · 262,144 B (256.0 KiB)) · `gfx.gba-palette` (25 · 1,760 B (1.7 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0004D35C` | 732,324 B (715.2 KiB) | `8.000` bits/B | 0 |
+| `0x00005230` | 33,068 B (32.3 KiB) | `7.317` bits/B | 0 |
+| `0x000013F4` | 6,780 B (6.6 KiB) | `6.084` bits/B | 0 |
+| `0x0000098C` | 2,484 B (2.4 KiB) | `6.188` bits/B | 1 |
+| `0x000000C0` | 2,220 B (2.2 KiB) | `6.221` bits/B | 0 |
+
+- **Download Asset Map:** [`FP7E-r0-e5dd09eb171d1081.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/FP7E-r0-e5dd09eb171d1081.asset-map.json.gz) (3,374 B (3.3 KiB))
+
+```sh
+gzip -dk FP7E-r0-e5dd09eb171d1081.asset-map.json.gz && gbakit map verify rom.gba FP7E-r0-e5dd09eb171d1081.asset-map.json
+gbakit assets export rom.gba --asset-map FP7E-r0-e5dd09eb171d1081.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text

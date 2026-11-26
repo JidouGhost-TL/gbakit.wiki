@@ -12,6 +12,39 @@
 
 ![Boot](screenshots/U32J-r0-dbdd96dc07d23f12-boot.png)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `U32E` (`U32E-r0-b51b6c667f4ff78f`, header family `U32`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 94,496 B (92.3 KiB) (0.56%) | 1,109 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 2,557,076 B (2.44 MiB) (15.24%) | 1 |
+| **Unknown** | 14,125,644 B (13.47 MiB) (84.20%) | 976 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 2,086 |
+| **Coverage %** | **15.80%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,278 / 2,086 (61.27%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (1,107 · 86,304 B (84.3 KiB)) · `audio.m4a-song-table` (1 · 8,000 B (7.8 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00320A78` | 1,074,684 B (1.02 MiB) | `7.033` bits/B | 0 |
+| `0x008C0020` | 794,336 B (775.7 KiB) | `6.225` bits/B | 0 |
+| `0x00427094` | 757,760 B (740.0 KiB) | `6.651` bits/B | 0 |
+| `0x004FDB60` | 679,336 B (663.4 KiB) | `7.239` bits/B | 0 |
+| `0x00CDCD00` | 651,004 B (635.7 KiB) | `6.632` bits/B | 0 |
+
+- **Download Asset Map:** [`U32E-r0-b51b6c667f4ff78f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/U32E-r0-b51b6c667f4ff78f.asset-map.json.gz) (116,369 B (113.6 KiB))
+
+```sh
+gzip -dk U32E-r0-b51b6c667f4ff78f.asset-map.json.gz && gbakit map verify rom.gba U32E-r0-b51b6c667f4ff78f.asset-map.json
+gbakit assets export rom.gba --asset-map U32E-r0-b51b6c667f4ff78f.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`5,874` ASCII strings · `3` Shift-JIS runs)

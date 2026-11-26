@@ -12,6 +12,37 @@
 
 ![Boot](screenshots/KYGE-r0-0a65d4c44c4cb803-boot.png)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 81,752 B (79.8 KiB) (0.97%) | 1,174 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,809,384 B (1.73 MiB) (21.57%) | 1 |
+| **Unknown** | 6,497,472 B (6.20 MiB) (77.46%) | 1,021 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,196 |
+| **Coverage %** | **22.54%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,333 / 2,196 (60.70%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (1,172 · 78,784 B (76.9 KiB)) · `audio.m4a-song-table` (1 · 2,776 B (2.7 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00540F4C` | 419,552 B (409.7 KiB) | `6.714` bits/B | 0 |
+| `0x002B89A0` | 363,804 B (355.3 KiB) | `7.616` bits/B | 0 |
+| `0x004C1A60` | 351,232 B (343.0 KiB) | `6.691` bits/B | 0 |
+| `0x00078270` | 306,752 B (299.6 KiB) | `7.039` bits/B | 0 |
+| `0x0034E4D0` | 162,404 B (158.6 KiB) | `6.750` bits/B | 0 |
+
+- **Download Asset Map:** [`KYGE-r0-0a65d4c44c4cb803.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/KYGE-r0-0a65d4c44c4cb803.asset-map.json.gz) (129,658 B (126.6 KiB))
+
+```sh
+gzip -dk KYGE-r0-0a65d4c44c4cb803.asset-map.json.gz && gbakit map verify rom.gba KYGE-r0-0a65d4c44c4cb803.asset-map.json
+gbakit assets export rom.gba --asset-map KYGE-r0-0a65d4c44c4cb803.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`2` ASCII strings)

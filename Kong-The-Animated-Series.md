@@ -31,6 +31,37 @@ gbakit cheat verify AKQE
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `172` · Compressed Pointer Tables: `0` · SDK Save Tags: none
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 207,563 B (202.7 KiB) (2.47%) | 435 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 129,755 B (126.7 KiB) (1.55%) | 1 |
+| **Unknown** | 8,051,290 B (7.68 MiB) (95.98%) | 426 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 862 |
+| **Coverage %** | **4.02%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 432 / 862 (50.12%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (428 · 115,936 B (113.2 KiB)) · `audio.krawall-sample` (6 · 91,435 B (89.3 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x006D88A5` | 295,013 B (288.1 KiB) | `3.520` bits/B | 0 |
+| `0x006760C5` | 265,007 B (258.8 KiB) | `2.166` bits/B | 0 |
+| `0x0007F9EC` | 263,700 B (257.5 KiB) | `4.279` bits/B | 0 |
+| `0x00630880` | 260,132 B (254.0 KiB) | `2.995` bits/B | 0 |
+| `0x00230A20` | 242,908 B (237.2 KiB) | `4.061` bits/B | 0 |
+
+- **Download Asset Map:** [`AKQE-r0-594254b0d11ed798.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AKQE-r0-594254b0d11ed798.asset-map.json.gz) (52,487 B (51.3 KiB))
+
+```sh
+gzip -dk AKQE-r0-594254b0d11ed798.asset-map.json.gz && gbakit map verify rom.gba AKQE-r0-594254b0d11ed798.asset-map.json
+gbakit assets export rom.gba --asset-map AKQE-r0-594254b0d11ed798.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`783` ASCII strings)

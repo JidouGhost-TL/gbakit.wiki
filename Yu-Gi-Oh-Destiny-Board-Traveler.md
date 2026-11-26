@@ -22,6 +22,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Mapped Fields:** `13` · **Caller Chains:** `4` · **Python-Verified Checksums:** `2`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BYDE` (`BYDE-r0-ca818f32cba69d4a`, header family `BYD`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 760,282 B (742.5 KiB) (9.06%) | 851 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 78,496 B (76.7 KiB) (0.94%) | 1 |
+| **Unknown** | 7,549,830 B (7.20 MiB) (90.00%) | 723 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,575 |
+| **Coverage %** | **10.00%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 865 / 1,575 (54.92%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (214 · 481,306 B (470.0 KiB)) · `gfx.gba-palette` (635 · 275,200 B (268.8 KiB)) · `audio.m4a-song-table` (1 · 3,584 B (3.5 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00252620` | 5,875,520 B (5.60 MiB) | `6.141` bits/B | 8 |
+| `0x00197076` | 763,818 B (745.9 KiB) | `5.793` bits/B | 0 |
+| `0x00053A6C` | 194,336 B (189.8 KiB) | `5.641` bits/B | 0 |
+| `0x00021720` | 61,408 B (60.0 KiB) | `6.634` bits/B | 0 |
+| `0x0014204C` | 52,856 B (51.6 KiB) | `3.682` bits/B | 0 |
+
+- **Download Asset Map:** [`BYDE-r0-ca818f32cba69d4a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BYDE-r0-ca818f32cba69d4a.asset-map.json.gz) (86,050 B (84.0 KiB))
+
+```sh
+gzip -dk BYDE-r0-ca818f32cba69d4a.asset-map.json.gz && gbakit map verify rom.gba BYDE-r0-ca818f32cba69d4a.asset-map.json
+gbakit assets export rom.gba --asset-map BYDE-r0-ca818f32cba69d4a.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`3,280` ASCII strings · `200` Shift-JIS runs)

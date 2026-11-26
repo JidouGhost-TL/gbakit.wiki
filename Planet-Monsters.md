@@ -31,6 +31,37 @@ gbakit cheat verify APME
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: none
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 104,375 B (101.9 KiB) (2.49%) | 231 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 780,760 B (762.5 KiB) (18.61%) | 1 |
+| **Unknown** | 3,309,169 B (3.16 MiB) (78.90%) | 221 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 453 |
+| **Coverage %** | **21.10%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 228 / 453 (50.33%) | — |
+
+- **Top Identified Formats:** `audio.krawall-sample` (4 · 69,591 B (68.0 KiB)) · `gfx.gba-palette` (226 · 34,592 B (33.8 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0014BB20` | 740,592 B (723.2 KiB) | `3.570` bits/B | 0 |
+| `0x00290128` | 528,472 B (516.1 KiB) | `3.543` bits/B | 0 |
+| `0x0023F7E9` | 204,973 B (200.2 KiB) | `2.986` bits/B | 0 |
+| `0x000B07FC` | 199,452 B (194.8 KiB) | `6.824` bits/B | 0 |
+| `0x00311380` | 197,288 B (192.7 KiB) | `3.879` bits/B | 0 |
+
+- **Download Asset Map:** [`APME-r0-2637b182f8db3bfd.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/APME-r0-2637b182f8db3bfd.asset-map.json.gz) (26,987 B (26.4 KiB))
+
+```sh
+gzip -dk APME-r0-2637b182f8db3bfd.asset-map.json.gz && gbakit map verify rom.gba APME-r0-2637b182f8db3bfd.asset-map.json
+gbakit assets export rom.gba --asset-map APME-r0-2637b182f8db3bfd.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`10` ASCII strings · `2` Shift-JIS runs)

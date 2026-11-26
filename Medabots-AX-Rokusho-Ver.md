@@ -27,6 +27,37 @@ gbakit cheat verify AK9E
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/AK9E_control.png) | ![After (Cheat Reaction)](screenshots/cheats/AK9E_reaction.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 559,097 B (546.0 KiB) (6.66%) | 1,560 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,427,920 B (1.36 MiB) (17.02%) | 1 |
+| **Unknown** | 6,401,591 B (6.11 MiB) (76.31%) | 1,270 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,831 |
+| **Coverage %** | **23.69%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,629 / 2,831 (57.54%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (680 · 351,672 B (343.4 KiB)) · `gfx.gba-palette` (871 · 141,632 B (138.3 KiB)) · `compress.bios-rle` (8 · 65,601 B (64.1 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0053A69C` | 716,256 B (699.5 KiB) | `2.674` bits/B | 0 |
+| `0x00282820` | 448,480 B (438.0 KiB) | `7.222` bits/B | 0 |
+| `0x0014C730` | 248,768 B (242.9 KiB) | `6.900` bits/B | 0 |
+| `0x000A53E0` | 237,608 B (232.0 KiB) | `6.583` bits/B | 0 |
+| `0x00504E9C` | 219,104 B (214.0 KiB) | `2.613` bits/B | 0 |
+
+- **Download Asset Map:** [`AK9E-r0-c1d194d9ffc70306.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AK9E-r0-c1d194d9ffc70306.asset-map.json.gz) (141,728 B (138.4 KiB))
+
+```sh
+gzip -dk AK9E-r0-c1d194d9ffc70306.asset-map.json.gz && gbakit map verify rom.gba AK9E-r0-c1d194d9ffc70306.asset-map.json
+gbakit assets export rom.gba --asset-map AK9E-r0-c1d194d9ffc70306.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** LZ77-compressed ASCII (`14` ASCII strings · `1` Shift-JIS runs · `1` LZ77 ASCII blocks)

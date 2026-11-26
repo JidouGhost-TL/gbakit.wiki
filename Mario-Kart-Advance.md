@@ -8,6 +8,39 @@
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `Flash 512K`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `AMKE` (`AMKE-r0-aadc8b9f3c947ff6`, header family `AMK`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 861,710 B (841.5 KiB) (20.54%) | 905 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 0 B (0.00%) | 0 |
+| **Unknown** | 3,332,594 B (3.18 MiB) (79.46%) | 725 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 1,630 |
+| **Coverage %** | **20.54%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 992 / 1,630 (60.86%) | — |
+
+- **Top Identified Formats:** `rom.multiboot` (2 · 491,520 B (480.0 KiB)) · `compress.bios-lz77` (445 · 333,462 B (325.6 KiB)) · `gfx.gba-palette` (456 · 33,312 B (32.5 KiB)) · `audio.m4a-song-table` (1 · 3,224 B (3.1 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00380000` | 524,288 B (512.0 KiB) | `2.214` bits/B | 0 |
+| `0x00273C48` | 389,312 B (380.2 KiB) | `6.348` bits/B | 0 |
+| `0x001E6048` | 386,024 B (377.0 KiB) | `2.160` bits/B | 0 |
+| `0x00103130` | 231,400 B (226.0 KiB) | `6.557` bits/B | 8 |
+| `0x00142BA0` | 204,244 B (199.5 KiB) | `6.739` bits/B | 0 |
+
+- **Download Asset Map:** [`AMKE-r0-aadc8b9f3c947ff6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMKE-r0-aadc8b9f3c947ff6.asset-map.json.gz) (87,206 B (85.2 KiB))
+
+```sh
+gzip -dk AMKE-r0-aadc8b9f3c947ff6.asset-map.json.gz && gbakit map verify rom.gba AMKE-r0-aadc8b9f3c947ff6.asset-map.json
+gbakit assets export rom.gba --asset-map AMKE-r0-aadc8b9f3c947ff6.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text (`5` ASCII strings · `1` Shift-JIS runs)

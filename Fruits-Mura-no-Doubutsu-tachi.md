@@ -35,6 +35,39 @@ gbakit cheat verify BFDJ
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V124`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BFDJ` (`BFDJ-r2-d100ab6aeb688b46`, header family `BFD`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 151,904 B (148.3 KiB) (1.81%) | 1,502 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 2,581,764 B (2.46 MiB) (30.78%) | 1 |
+| **Unknown** | 5,654,940 B (5.39 MiB) (67.41%) | 1,389 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,892 |
+| **Coverage %** | **32.59%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,637 / 2,892 (56.60%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (1,500 · 150,720 B (147.2 KiB)) · `audio.m4a-song-table` (1 · 992 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x001275D0` | 500,276 B (488.6 KiB) | `6.327` bits/B | 0 |
+| `0x002AC708` | 204,832 B (200.0 KiB) | `4.227` bits/B | 1 |
+| `0x003B0020` | 188,444 B (184.0 KiB) | `4.926` bits/B | 0 |
+| `0x001F090C` | 157,660 B (154.0 KiB) | `7.531` bits/B | 0 |
+| `0x00383860` | 138,084 B (134.8 KiB) | `5.137` bits/B | 0 |
+
+- **Download Asset Map:** [`BFDJ-r2-d100ab6aeb688b46.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BFDJ-r2-d100ab6aeb688b46.asset-map.json.gz) (165,167 B (161.3 KiB))
+
+```sh
+gzip -dk BFDJ-r2-d100ab6aeb688b46.asset-map.json.gz && gbakit map verify rom.gba BFDJ-r2-d100ab6aeb688b46.asset-map.json
+gbakit assets export rom.gba --asset-map BFDJ-r2-d100ab6aeb688b46.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`15` ASCII strings · `8` Shift-JIS runs)

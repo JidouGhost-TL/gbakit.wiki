@@ -31,6 +31,37 @@ gbakit cheat verify A3QE
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/A3QE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/A3QE_reaction.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 411,360 B (401.7 KiB) (4.90%) | 1,674 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 300,212 B (293.2 KiB) (3.58%) | 1 |
+| **Unknown** | 7,677,036 B (7.32 MiB) (91.52%) | 1,593 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 3,268 |
+| **Coverage %** | **8.48%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,732 / 3,268 (53.00%) | — |
+
+- **Top Identified Formats:** `rom.multiboot` (1 · 262,144 B (256.0 KiB)) · `gfx.gba-palette` (1,672 · 149,024 B (145.5 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x003375B0` | 1,226,788 B (1.17 MiB) | `7.035` bits/B | 0 |
+| `0x004B85F4` | 588,396 B (574.6 KiB) | `7.077` bits/B | 0 |
+| `0x0054B6E0` | 457,644 B (446.9 KiB) | `7.634` bits/B | 0 |
+| `0x00110394` | 457,048 B (446.3 KiB) | `6.941` bits/B | 0 |
+| `0x005BB2AC` | 335,460 B (327.6 KiB) | `7.463` bits/B | 0 |
+
+- **Download Asset Map:** [`A3QE-r0-bcfcf623a1addb0f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A3QE-r0-bcfcf623a1addb0f.asset-map.json.gz) (187,047 B (182.7 KiB))
+
+```sh
+gzip -dk A3QE-r0-bcfcf623a1addb0f.asset-map.json.gz && gbakit map verify rom.gba A3QE-r0-bcfcf623a1addb0f.asset-map.json
+gbakit assets export rom.gba --asset-map A3QE-r0-bcfcf623a1addb0f.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`1,209` ASCII strings · `7` Shift-JIS runs)

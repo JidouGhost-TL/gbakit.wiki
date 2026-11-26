@@ -20,6 +20,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `B27E` (`B27E-r0-daf1cf05aa37abf7`, header family `B27`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 2,709,208 B (2.58 MiB) (16.15%) | 746 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 3,082,956 B (2.94 MiB) (18.38%) | 1 |
+| **Unknown** | 10,985,052 B (10.48 MiB) (65.48%) | 462 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 1,209 |
+| **Coverage %** | **34.52%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 756 / 1,209 (62.53%) | — |
+
+- **Top Identified Formats:** `audio.gax-sample` (276 · 2,667,840 B (2.54 MiB)) · `gfx.gba-palette` (468 · 40,896 B (39.9 KiB)) · `compress.bios-huffman` (1 · 280 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00C27AB0` | 802,552 B (783.7 KiB) | `5.577` bits/B | 0 |
+| `0x006465CC` | 760,372 B (742.6 KiB) | `4.886` bits/B | 0 |
+| `0x004615CC` | 715,316 B (698.6 KiB) | `4.947` bits/B | 0 |
+| `0x005C45A8` | 532,484 B (520.0 KiB) | `4.975` bits/B | 0 |
+| `0x00AE65A8` | 492,516 B (481.0 KiB) | `5.023` bits/B | 0 |
+
+- **Download Asset Map:** [`B27E-r0-daf1cf05aa37abf7.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B27E-r0-daf1cf05aa37abf7.asset-map.json.gz) (64,438 B (62.9 KiB))
+
+```sh
+gzip -dk B27E-r0-daf1cf05aa37abf7.asset-map.json.gz && gbakit map verify rom.gba B27E-r0-daf1cf05aa37abf7.asset-map.json
+gbakit assets export rom.gba --asset-map B27E-r0-daf1cf05aa37abf7.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`614` ASCII strings)

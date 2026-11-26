@@ -12,6 +12,39 @@
 
 ![Boot](screenshots/BKAJ-r0-0000c46dc2c00c45-boot.png)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BKAJ` (`BKAJ-r1-219f91b477b908cc`, header family `BKA`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 126,280 B (123.3 KiB) (0.75%) | 3,477 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 256 B (0.00%) | 1 |
+| **Unknown** | 16,650,680 B (15.88 MiB) (99.25%) | 3,443 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 6,921 |
+| **Coverage %** | **0.75%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 3,545 / 6,921 (51.22%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (3,475 · 125,600 B (122.7 KiB)) · `audio.m4a-song-table` (1 · 488 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x008A7044` | 7,704,252 B (7.35 MiB) | `5.309` bits/B | 0 |
+| `0x00704FC8` | 1,711,764 B (1.63 MiB) | `5.909` bits/B | 0 |
+| `0x00117410` | 1,247,808 B (1.19 MiB) | `5.989` bits/B | 0 |
+| `0x004432E4` | 765,436 B (747.5 KiB) | `6.848` bits/B | 0 |
+| `0x00508520` | 299,788 B (292.8 KiB) | `6.809` bits/B | 0 |
+
+- **Download Asset Map:** [`BKAJ-r1-219f91b477b908cc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BKAJ-r1-219f91b477b908cc.asset-map.json.gz) (321,489 B (314.0 KiB))
+
+```sh
+gzip -dk BKAJ-r1-219f91b477b908cc.asset-map.json.gz && gbakit map verify rom.gba BKAJ-r1-219f91b477b908cc.asset-map.json
+gbakit assets export rom.gba --asset-map BKAJ-r1-219f91b477b908cc.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Custom 16-bit Huffman (`43` ASCII strings · `200` Shift-JIS runs)

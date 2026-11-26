@@ -27,6 +27,37 @@ gbakit cheat verify BEDE
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V124`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,350,024 B (1.29 MiB) (16.09%) | 377 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 535,084 B (522.5 KiB) (6.38%) | 1 |
+| **Unknown** | 6,503,500 B (6.20 MiB) (77.53%) | 271 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 649 |
+| **Coverage %** | **22.47%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 391 / 649 (60.25%) | — |
+
+- **Top Identified Formats:** `audio.gax-sample` (102 · 1,320,176 B (1.26 MiB)) · `gfx.gba-palette` (273 · 29,376 B (28.7 KiB)) · `compress.bios-huffman` (1 · 280 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00460020` | 1,509,436 B (1.44 MiB) | `3.467` bits/B | 0 |
+| `0x006688A8` | 1,100,312 B (1.05 MiB) | `6.744` bits/B | 0 |
+| `0x005D087C` | 622,604 B (608.0 KiB) | `2.125` bits/B | 0 |
+| `0x003C3C5C` | 312,560 B (305.2 KiB) | `4.942` bits/B | 0 |
+| `0x00250A24` | 270,052 B (263.7 KiB) | `3.953` bits/B | 0 |
+
+- **Download Asset Map:** [`BEDE-r0-3885f9ba95fb1e8a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BEDE-r0-3885f9ba95fb1e8a.asset-map.json.gz) (35,067 B (34.2 KiB))
+
+```sh
+gzip -dk BEDE-r0-3885f9ba95fb1e8a.asset-map.json.gz && gbakit map verify rom.gba BEDE-r0-3885f9ba95fb1e8a.asset-map.json
+gbakit assets export rom.gba --asset-map BEDE-r0-3885f9ba95fb1e8a.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`87` ASCII strings)

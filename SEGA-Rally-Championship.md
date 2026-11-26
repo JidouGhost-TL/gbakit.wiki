@@ -16,6 +16,37 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `4` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 538,448 B (525.8 KiB) (6.42%) | 2,013 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 686,530 B (670.4 KiB) (8.18%) | 1 |
+| **Unknown** | 7,163,630 B (6.83 MiB) (85.40%) | 1,895 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 3,909 |
+| **Coverage %** | **14.60%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,060 / 3,909 (52.70%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (2,011 · 537,152 B (524.6 KiB)) · `audio.m4a-song-table` (1 · 1,104 B (1.1 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00555CE0` | 968,564 B (945.9 KiB) | `3.310` bits/B | 0 |
+| `0x0014CE44` | 736,212 B (719.0 KiB) | `7.305` bits/B | 0 |
+| `0x00108FD4` | 222,988 B (217.8 KiB) | `7.379` bits/B | 0 |
+| `0x00660020` | 172,324 B (168.3 KiB) | `3.148` bits/B | 0 |
+| `0x00213D50` | 133,676 B (130.5 KiB) | `7.391` bits/B | 0 |
+
+- **Download Asset Map:** [`AYLE-r0-f1f5c54f4a6c5092.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AYLE-r0-f1f5c54f4a6c5092.asset-map.json.gz) (219,265 B (214.1 KiB))
+
+```sh
+gzip -dk AYLE-r0-f1f5c54f4a6c5092.asset-map.json.gz && gbakit map verify rom.gba AYLE-r0-f1f5c54f4a6c5092.asset-map.json
+gbakit assets export rom.gba --asset-map AYLE-r0-f1f5c54f4a6c5092.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Custom 16-bit Huffman (`17` ASCII strings)

@@ -12,6 +12,39 @@
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `688` · RLE (`0x30`): `25` · Compressed Pointer Tables: `25` · SDK Save Tags: `FLASH_V121`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `AWRE` (`AWRE-r1-4dd4bd22441f29b2`, header family `AWR`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,177,153 B (1.12 MiB) (28.07%) | 2,279 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 33,420 B (32.6 KiB) (0.80%) | 1 |
+| **Unknown** | 2,983,731 B (2.85 MiB) (71.14%) | 1,952 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 4,232 |
+| **Coverage %** | **28.86%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,345 / 4,232 (55.41%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (703 · 878,349 B (857.8 KiB)) · `gfx.gba-palette` (1,547 · 192,544 B (188.0 KiB)) · `compress.bios-rle` (25 · 62,326 B (60.9 KiB)) · `compress.bios-huffman` (1 · 32,958 B (32.2 KiB)) · `rom.multiboot` (1 · 8,984 B (8.8 KiB)) · `audio.m4a-song-table` (1 · 1,800 B (1.8 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x001C8DA8` | 307,072 B (299.9 KiB) | `7.429` bits/B | 0 |
+| `0x003BD0E0` | 240,788 B (235.1 KiB) | `6.726` bits/B | 2 |
+| `0x0018AD3C` | 149,996 B (146.5 KiB) | `7.410` bits/B | 0 |
+| `0x001685D4` | 141,128 B (137.8 KiB) | `6.683` bits/B | 0 |
+| `0x00213D48` | 123,552 B (120.7 KiB) | `7.050` bits/B | 0 |
+
+- **Download Asset Map:** [`AWRE-r1-4dd4bd22441f29b2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AWRE-r1-4dd4bd22441f29b2.asset-map.json.gz) (229,274 B (223.9 KiB))
+
+```sh
+gzip -dk AWRE-r1-4dd4bd22441f29b2.asset-map.json.gz && gbakit map verify rom.gba AWRE-r1-4dd4bd22441f29b2.asset-map.json
+gbakit assets export rom.gba --asset-map AWRE-r1-4dd4bd22441f29b2.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`5,305` ASCII strings · `29` Shift-JIS runs · `4` LZ77 ASCII blocks)

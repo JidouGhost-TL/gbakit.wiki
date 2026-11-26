@@ -12,6 +12,39 @@
 
 ![Boot](screenshots/AXPF-r1-476ef6e6534894d0-boot.png)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `AXPE` (`AXPE-r2-02ca41513580a8b7`, header family `AXP`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 522,644 B (510.4 KiB) (3.12%) | 2,081 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,383,440 B (1.32 MiB) (8.25%) | 1 |
+| **Unknown** | 14,871,132 B (14.18 MiB) (88.64%) | 1,873 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 3,955 |
+| **Coverage %** | **11.36%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,259 / 3,955 (57.12%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (259 · 288,798 B (282.0 KiB)) · `gfx.gba-palette` (1,803 · 198,816 B (194.2 KiB)) · `compress.bios-rle` (13 · 28,230 B (27.6 KiB)) · `audio.m4a-song-table` (1 · 3,744 B (3.7 KiB)) · `compress.bios-huffman` (4 · 2,864 B (2.8 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x006B083C` | 6,617,028 B (6.31 MiB) | `0.002` bits/B | 0 |
+| `0x00D06CBB` | 1,734,453 B (1.65 MiB) | `5.652` bits/B | 0 |
+| `0x00654204` | 378,392 B (369.5 KiB) | `6.712` bits/B | 0 |
+| `0x0057DAB8` | 330,084 B (322.3 KiB) | `7.552` bits/B | 0 |
+| `0x00163A34` | 245,424 B (239.7 KiB) | `5.165` bits/B | 0 |
+
+- **Download Asset Map:** [`AXPE-r2-02ca41513580a8b7.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AXPE-r2-02ca41513580a8b7.asset-map.json.gz) (226,428 B (221.1 KiB))
+
+```sh
+gzip -dk AXPE-r2-02ca41513580a8b7.asset-map.json.gz && gbakit map verify rom.gba AXPE-r2-02ca41513580a8b7.asset-map.json
+gbakit assets export rom.gba --asset-map AXPE-r2-02ca41513580a8b7.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Game Freak Gen 3 custom 1-byte charmap (base 'A' = 0xBB) (`23` ASCII strings · `2` Shift-JIS runs · `5` LZ77 ASCII blocks)

@@ -31,6 +31,37 @@ gbakit cheat verify ATIJ
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `98` · RLE (`0x30`): `0` · Compressed Pointer Tables: `6` · SDK Save Tags: `FLASH_V126`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 2,486,214 B (2.37 MiB) (29.64%) | 654 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 2,637,002 B (2.51 MiB) (31.44%) | 1 |
+| **Unknown** | 3,265,392 B (3.11 MiB) (38.93%) | 632 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,287 |
+| **Coverage %** | **61.07%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 584 / 1,287 (45.38%) | — |
+
+- **Top Identified Formats:** `audio.konami-sample` (125 · 1,771,666 B (1.69 MiB)) · `compress.bios-lz77` (94 · 619,828 B (605.3 KiB)) · `gfx.gba-palette` (434 · 94,528 B (92.3 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00275F1C` | 174,028 B (169.9 KiB) | `3.395` bits/B | 0 |
+| `0x001FE90C` | 173,648 B (169.6 KiB) | `0.910` bits/B | 0 |
+| `0x0039FBCC` | 93,396 B (91.2 KiB) | `5.639` bits/B | 2 |
+| `0x0026233C` | 76,836 B (75.0 KiB) | `5.936` bits/B | 0 |
+| `0x0005072C` | 66,016 B (64.5 KiB) | `6.038` bits/B | 0 |
+
+- **Download Asset Map:** [`ATIJ-r0-e5bc9daaa8e74f1a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ATIJ-r0-e5bc9daaa8e74f1a.asset-map.json.gz) (73,977 B (72.2 KiB))
+
+```sh
+gzip -dk ATIJ-r0-e5bc9daaa8e74f1a.asset-map.json.gz && gbakit map verify rom.gba ATIJ-r0-e5bc9daaa8e74f1a.asset-map.json
+gbakit assets export rom.gba --asset-map ATIJ-r0-e5bc9daaa8e74f1a.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Shift-JIS (uncompressed) (`1` ASCII strings · `110` Shift-JIS runs)

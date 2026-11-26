@@ -24,6 +24,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `156` · RLE (`0x30`): `25` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V122`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `AZ8E` (`AZ8E-r1-f962afeedbce54a6`, header family `AZ8`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,571,296 B (1.50 MiB) (18.73%) | 1,273 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 89,212 B (87.1 KiB) (1.06%) | 1 |
+| **Unknown** | 6,728,100 B (6.42 MiB) (80.21%) | 1,213 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,487 |
+| **Coverage %** | **19.79%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,263 / 2,487 (50.78%) | — |
+
+- **Top Identified Formats:** `audio.logik-sample` (150 · 1,373,870 B (1.31 MiB)) · `gfx.gba-palette` (1,121 · 135,712 B (132.5 KiB)) · `compress.bios-huffman` (1 · 61,522 B (60.1 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00546708` | 699,392 B (683.0 KiB) | `2.867` bits/B | 0 |
+| `0x002DD60C` | 432,564 B (422.4 KiB) | `7.258` bits/B | 0 |
+| `0x004B807C` | 365,800 B (357.2 KiB) | `5.372` bits/B | 0 |
+| `0x00491928` | 152,792 B (149.2 KiB) | `4.233` bits/B | 0 |
+| `0x000E52D0` | 122,840 B (120.0 KiB) | `6.867` bits/B | 0 |
+
+- **Download Asset Map:** [`AZ8E-r1-f962afeedbce54a6.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AZ8E-r1-f962afeedbce54a6.asset-map.json.gz) (143,936 B (140.6 KiB))
+
+```sh
+gzip -dk AZ8E-r1-f962afeedbce54a6.asset-map.json.gz && gbakit map verify rom.gba AZ8E-r1-f962afeedbce54a6.asset-map.json
+gbakit assets export rom.gba --asset-map AZ8E-r1-f962afeedbce54a6.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`19` ASCII strings · `1` Shift-JIS runs)

@@ -36,6 +36,37 @@ gbakit cheat verify AB2E
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `23` · RLE (`0x30`): `0` · Compressed Pointer Tables: `1` · SDK Save Tags: `SRAM_V112`
 - **Live mGBA VRAM/PRAM Probe (600f):** `1639` non-zero tiles · `12` active palettes · VRAM ROM matches: `53/221` · PRAM ROM matches: `1/3`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 425,321 B (415.4 KiB) (10.14%) | 1,094 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 97,133 B (94.9 KiB) (2.32%) | 1 |
+| **Unknown** | 3,671,850 B (3.50 MiB) (87.54%) | 1,045 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 2,140 |
+| **Coverage %** | **12.46%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,141 / 2,140 (53.32%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (22 · 323,413 B (315.8 KiB)) · `gfx.gba-palette` (1,067 · 75,904 B (74.1 KiB)) · `compress.bios-huffman` (3 · 20,500 B (20.0 KiB)) · `audio.m4a-song-table` (1 · 5,312 B (5.2 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x002D69D4` | 426,904 B (416.9 KiB) | `5.632` bits/B | 0 |
+| `0x000CFD50` | 197,352 B (192.7 KiB) | `7.136` bits/B | 8 |
+| `0x001D083C` | 194,500 B (189.9 KiB) | `6.508` bits/B | 0 |
+| `0x002AFE44` | 138,096 B (134.9 KiB) | `6.216` bits/B | 0 |
+| `0x0021EBC0` | 124,804 B (121.9 KiB) | `7.270` bits/B | 0 |
+
+- **Download Asset Map:** [`AB2E-r0-ea3b2e4c8d0d8bc9.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AB2E-r0-ea3b2e4c8d0d8bc9.asset-map.json.gz) (126,129 B (123.2 KiB))
+
+```sh
+gzip -dk AB2E-r0-ea3b2e4c8d0d8bc9.asset-map.json.gz && gbakit map verify rom.gba AB2E-r0-ea3b2e4c8d0d8bc9.asset-map.json
+gbakit assets export rom.gba --asset-map AB2E-r0-ea3b2e4c8d0d8bc9.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) · custom 1-byte charmap (base 'A' = 0x48) (`91` ASCII strings · `6` Shift-JIS runs)

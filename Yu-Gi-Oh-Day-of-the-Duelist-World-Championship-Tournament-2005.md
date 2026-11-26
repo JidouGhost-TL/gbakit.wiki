@@ -35,6 +35,37 @@ gbakit cheat verify BYOP
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `108` · RLE (`0x30`): `0` · Compressed Pointer Tables: `7` · SDK Save Tags: `SRAM_V113`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 4,321,650 B (4.12 MiB) (25.76%) | 2,725 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 826,064 B (806.7 KiB) (4.92%) | 1 |
+| **Unknown** | 11,629,502 B (11.09 MiB) (69.32%) | 2,650 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 5,376 |
+| **Coverage %** | **30.68%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,651 / 5,376 (49.31%) | — |
+
+- **Top Identified Formats:** `audio.konami-sample` (159 · 3,140,298 B (2.99 MiB)) · `compress.bios-lz77` (112 · 871,776 B (851.3 KiB)) · `gfx.gba-palette` (2,451 · 282,432 B (275.8 KiB)) · `compress.bios-huffman` (1 · 16,954 B (16.6 KiB)) · `compress.bios-rle` (1 · 9,998 B (9.8 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0073C428` | 988,752 B (965.6 KiB) | `7.655` bits/B | 0 |
+| `0x00477C90` | 596,380 B (582.4 KiB) | `7.709` bits/B | 0 |
+| `0x006A36A8` | 532,368 B (519.9 KiB) | `7.522` bits/B | 0 |
+| `0x0057D960` | 470,448 B (459.4 KiB) | `7.541` bits/B | 0 |
+| `0x00641154` | 402,740 B (393.3 KiB) | `7.554` bits/B | 0 |
+
+- **Download Asset Map:** [`BYOP-r0-a8d26ade772b03c5.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BYOP-r0-a8d26ade772b03c5.asset-map.json.gz) (308,912 B (301.7 KiB))
+
+```sh
+gzip -dk BYOP-r0-a8d26ade772b03c5.asset-map.json.gz && gbakit map verify rom.gba BYOP-r0-a8d26ade772b03c5.asset-map.json
+gbakit assets export rom.gba --asset-map BYOP-r0-a8d26ade772b03c5.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`20,483` ASCII strings · `7` Shift-JIS runs)

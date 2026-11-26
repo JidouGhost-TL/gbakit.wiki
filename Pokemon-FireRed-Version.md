@@ -27,6 +27,39 @@ Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching**
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `2159` · RLE (`0x30`): `0` · Compressed Pointer Tables: `14` · SDK Save Tags: `FLASH1M_V103`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BPRE` (`BPRE-r1-729041b940afe031`, header family `BPR`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 476,066 B (464.9 KiB) (2.84%) | 2,010 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,373,408 B (1.31 MiB) (8.19%) | 1 |
+| **Unknown** | 14,927,742 B (14.24 MiB) (88.98%) | 1,814 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 3,825 |
+| **Coverage %** | **11.02%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,156 / 3,825 (56.37%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (1,821 · 228,192 B (222.8 KiB)) · `compress.bios-lz77` (183 · 217,342 B (212.2 KiB)) · `compress.bios-huffman` (2 · 20,172 B (19.7 KiB)) · `compress.bios-rle` (2 · 7,392 B (7.2 KiB)) · `audio.m4a-song-table` (1 · 2,776 B (2.7 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x004A3E04` | 10,538,268 B (10.05 MiB) | `3.856` bits/B | 0 |
+| `0x003ED1A8` | 745,860 B (728.4 KiB) | `6.307` bits/B | 0 |
+| `0x001FC0A0` | 220,272 B (215.1 KiB) | `1.994` bits/B | 0 |
+| `0x001716A4` | 210,984 B (206.0 KiB) | `5.268` bits/B | 0 |
+| `0x000577C8` | 101,948 B (99.6 KiB) | `6.293` bits/B | 0 |
+
+- **Download Asset Map:** [`BPRE-r1-729041b940afe031.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BPRE-r1-729041b940afe031.asset-map.json.gz) (215,079 B (210.0 KiB))
+
+```sh
+gzip -dk BPRE-r1-729041b940afe031.asset-map.json.gz && gbakit map verify rom.gba BPRE-r1-729041b940afe031.asset-map.json
+gbakit assets export rom.gba --asset-map BPRE-r1-729041b940afe031.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Game Freak Gen 3 custom 1-byte charmap (base 'A' = 0xBB) (`14` ASCII strings · `41` Shift-JIS runs · `5` LZ77 ASCII blocks)

@@ -27,6 +27,37 @@ gbakit cheat verify BR6E
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/BR6E_control.png) | ![After (Cheat Reaction)](screenshots/cheats/BR6E_reaction.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 536,532 B (524.0 KiB) (6.40%) | 2,723 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 7,316 B (7.1 KiB) (0.09%) | 1 |
+| **Unknown** | 7,844,760 B (7.48 MiB) (93.52%) | 2,395 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 5,119 |
+| **Coverage %** | **6.48%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,831 / 5,119 (55.30%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (222 · 282,600 B (276.0 KiB)) · `gfx.gba-palette` (2,497 · 236,864 B (231.3 KiB)) · `compress.bios-huffman` (2 · 13,084 B (12.8 KiB)) · `audio.m4a-song-table` (1 · 3,792 B (3.7 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00775B60` | 559,116 B (546.0 KiB) | `6.770` bits/B | 1 |
+| `0x001707B0` | 326,652 B (319.0 KiB) | `7.409` bits/B | 0 |
+| `0x0061E6F4` | 138,764 B (135.5 KiB) | `5.763` bits/B | 0 |
+| `0x002C7750` | 102,024 B (99.6 KiB) | `6.414` bits/B | 0 |
+| `0x005B86C8` | 85,996 B (84.0 KiB) | `5.709` bits/B | 1 |
+
+- **Download Asset Map:** [`BR6E-r0-a37c1028adb72082.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BR6E-r0-a37c1028adb72082.asset-map.json.gz) (282,914 B (276.3 KiB))
+
+```sh
+gzip -dk BR6E-r0-a37c1028adb72082.asset-map.json.gz && gbakit map verify rom.gba BR6E-r0-a37c1028adb72082.asset-map.json
+gbakit assets export rom.gba --asset-map BR6E-r0-a37c1028adb72082.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** LZ77-compressed ASCII · custom 1-byte charmap (base 'A' = 0x26) (`11` ASCII strings · `1` LZ77 ASCII blocks)

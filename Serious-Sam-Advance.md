@@ -17,6 +17,37 @@
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `53` · RLE (`0x30`): `4` · Compressed Pointer Tables: `2` · SDK Save Tags: none
 - **Live mGBA VRAM/PRAM Probe (600f):** `1200` non-zero tiles · `16` active palettes · VRAM ROM matches: `0/7` · PRAM ROM matches: `2/2`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,032,405 B (1008.2 KiB) (12.31%) | 717 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 395,032 B (385.8 KiB) (4.71%) | 1 |
+| **Unknown** | 6,961,171 B (6.64 MiB) (82.98%) | 584 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,302 |
+| **Coverage %** | **17.02%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 734 / 1,302 (56.37%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (55 · 855,051 B (835.0 KiB)) · `gfx.gba-palette` (654 · 113,568 B (110.9 KiB)) · `compress.bios-rle` (6 · 62,506 B (61.0 KiB)) · `audio.m4a-song-table` (1 · 1,088 B (1.1 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00526EEB` | 2,579,037 B (2.46 MiB) | `7.305` bits/B | 0 |
+| `0x0037AB94` | 374,528 B (365.8 KiB) | `4.755` bits/B | 0 |
+| `0x00330814` | 195,484 B (190.9 KiB) | `6.021` bits/B | 0 |
+| `0x00201180` | 194,160 B (189.6 KiB) | `6.055` bits/B | 0 |
+| `0x0012243C` | 164,000 B (160.2 KiB) | `6.201` bits/B | 0 |
+
+- **Download Asset Map:** [`AENE-r0-e35b4ec9b8df2631.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AENE-r0-e35b4ec9b8df2631.asset-map.json.gz) (71,726 B (70.0 KiB))
+
+```sh
+gzip -dk AENE-r0-e35b4ec9b8df2631.asset-map.json.gz && gbakit map verify rom.gba AENE-r0-e35b4ec9b8df2631.asset-map.json
+gbakit assets export rom.gba --asset-map AENE-r0-e35b4ec9b8df2631.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`2,019` ASCII strings · `11` Shift-JIS runs)

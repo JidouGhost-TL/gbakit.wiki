@@ -17,6 +17,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `19` · **Caller Chains:** `3` · **Python-Verified Checksums:** `4`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `A3AE` (`A3AE-r0-a8bb331a6f0ff7af`, header family `A3A`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,645,721 B (1.57 MiB) (39.24%) | 1,467 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 10,195 B (10.0 KiB) (0.24%) | 1 |
+| **Unknown** | 2,538,388 B (2.42 MiB) (60.52%) | 1,210 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 2,678 |
+| **Coverage %** | **39.48%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,472 / 2,678 (54.97%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (457 · 736,599 B (719.3 KiB)) · `audio.ead-sma-sample` (79 · 721,238 B (704.3 KiB)) · `gfx.gba-palette` (922 · 99,104 B (96.8 KiB)) · `compress.bios-huffman` (7 · 52,616 B (51.4 KiB)) · `rom.multiboot` (1 · 35,972 B (35.1 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x000C0014` | 397,056 B (387.8 KiB) | `6.453` bits/B | 0 |
+| `0x0006031C` | 392,408 B (383.2 KiB) | `6.350` bits/B | 0 |
+| `0x0003F61C` | 132,320 B (129.2 KiB) | `6.411` bits/B | 0 |
+| `0x00010170` | 130,668 B (127.6 KiB) | `6.281` bits/B | 0 |
+| `0x00309C70` | 107,636 B (105.1 KiB) | `6.354` bits/B | 0 |
+
+- **Download Asset Map:** [`A3AE-r0-a8bb331a6f0ff7af.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A3AE-r0-a8bb331a6f0ff7af.asset-map.json.gz) (148,871 B (145.4 KiB))
+
+```sh
+gzip -dk A3AE-r0-a8bb331a6f0ff7af.asset-map.json.gz && gbakit map verify rom.gba A3AE-r0-a8bb331a6f0ff7af.asset-map.json
+gbakit assets export rom.gba --asset-map A3AE-r0-a8bb331a6f0ff7af.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text · custom 1-byte charmap (base 'A' = 0xd8) (`4` ASCII strings · `2` Shift-JIS runs)

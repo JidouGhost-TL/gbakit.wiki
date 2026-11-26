@@ -12,6 +12,37 @@
 
 ![Boot](screenshots/U3IE-r0-aad4eaf0b3ab9f80-boot.png)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 93,842 B (91.6 KiB) (0.56%) | 635 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,202,096 B (1.15 MiB) (7.17%) | 1 |
+| **Unknown** | 15,481,278 B (14.76 MiB) (92.28%) | 626 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 1,262 |
+| **Coverage %** | **7.72%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 658 / 1,262 (52.14%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (631 · 80,192 B (78.3 KiB)) · `audio.m4a-song-table` (1 · 7,248 B (7.1 KiB)) · `compress.bios-lz77` (2 · 6,210 B (6.1 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00411030` | 946,156 B (924.0 KiB) | `6.796` bits/B | 0 |
+| `0x00E40C10` | 628,652 B (613.9 KiB) | `6.612` bits/B | 0 |
+| `0x002F906C` | 555,164 B (542.2 KiB) | `6.774` bits/B | 0 |
+| `0x00395588` | 371,972 B (363.3 KiB) | `6.740` bits/B | 0 |
+| `0x00250E30` | 368,832 B (360.2 KiB) | `7.388` bits/B | 0 |
+
+- **Download Asset Map:** [`U3IE-r0-aad4eaf0b3ab9f80.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/U3IE-r0-aad4eaf0b3ab9f80.asset-map.json.gz) (76,595 B (74.8 KiB))
+
+```sh
+gzip -dk U3IE-r0-aad4eaf0b3ab9f80.asset-map.json.gz && gbakit map verify rom.gba U3IE-r0-aad4eaf0b3ab9f80.asset-map.json
+gbakit assets export rom.gba --asset-map U3IE-r0-aad4eaf0b3ab9f80.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`2,393` ASCII strings)

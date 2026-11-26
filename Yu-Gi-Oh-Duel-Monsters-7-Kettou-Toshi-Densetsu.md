@@ -22,6 +22,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Mapped Fields:** `16` · **Caller Chains:** `4` · **Python-Verified Checksums:** `2`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `AY7E` (`AY7E-r0-093f986a92d73c48`, header family `AY7`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 6,484,361 B (6.18 MiB) (38.65%) | 2,755 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 256 B (0.00%) | 1 |
+| **Unknown** | 10,292,599 B (9.82 MiB) (61.35%) | 1,522 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 4,278 |
+| **Coverage %** | **38.65%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,813 / 4,278 (65.76%) | — |
+
+- **Top Identified Formats:** `compress.bios-huffman` (948 · 4,248,548 B (4.05 MiB)) · `compress.bios-lz77` (78 · 1,931,837 B (1.84 MiB)) · `gfx.gba-palette` (1,727 · 301,984 B (294.9 KiB)) · `audio.m4a-song-table` (1 · 1,800 B (1.8 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x009F49C8` | 6,337,848 B (6.04 MiB) | `6.271` bits/B | 8 |
+| `0x009464D4` | 712,172 B (695.5 KiB) | `5.819` bits/B | 1 |
+| `0x00525DA0` | 528,024 B (515.6 KiB) | `1.050` bits/B | 0 |
+| `0x004B4D74` | 382,868 B (373.9 KiB) | `1.448` bits/B | 0 |
+| `0x0018D920` | 282,096 B (275.5 KiB) | `1.690` bits/B | 0 |
+
+- **Download Asset Map:** [`AY7E-r0-093f986a92d73c48.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AY7E-r0-093f986a92d73c48.asset-map.json.gz) (238,101 B (232.5 KiB))
+
+```sh
+gzip -dk AY7E-r0-093f986a92d73c48.asset-map.json.gz && gbakit map verify rom.gba AY7E-r0-093f986a92d73c48.asset-map.json
+gbakit assets export rom.gba --asset-map AY7E-r0-093f986a92d73c48.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`25,503` ASCII strings · `200` Shift-JIS runs)

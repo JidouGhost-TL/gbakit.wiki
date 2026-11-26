@@ -35,6 +35,37 @@ gbakit cheat verify ARQE
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: none
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 837,644 B (818.0 KiB) (19.97%) | 1,827 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 353,654 B (345.4 KiB) (8.43%) | 1 |
+| **Unknown** | 3,003,006 B (2.86 MiB) (71.60%) | 1,714 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 3,542 |
+| **Coverage %** | **28.40%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,196 / 3,542 (62.00%) | — |
+
+- **Top Identified Formats:** `audio.konami-sample` (100 · 427,020 B (417.0 KiB)) · `gfx.gba-palette` (1,726 · 410,432 B (400.8 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x002983A4` | 113,176 B (110.5 KiB) | `4.355` bits/B | 0 |
+| `0x0038A04A` | 102,630 B (100.2 KiB) | `0.947` bits/B | 1 |
+| `0x001EAE20` | 87,548 B (85.5 KiB) | `0.568` bits/B | 1 |
+| `0x002517B4` | 86,412 B (84.4 KiB) | `0.969` bits/B | 1 |
+| `0x002B3FBC` | 86,412 B (84.4 KiB) | `0.406` bits/B | 1 |
+
+- **Download Asset Map:** [`ARQE-r0-21ec9e1cce05932b.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ARQE-r0-21ec9e1cce05932b.asset-map.json.gz) (202,950 B (198.2 KiB))
+
+```sh
+gzip -dk ARQE-r0-21ec9e1cce05932b.asset-map.json.gz && gbakit map verify rom.gba ARQE-r0-21ec9e1cce05932b.asset-map.json
+gbakit assets export rom.gba --asset-map ARQE-r0-21ec9e1cce05932b.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`86` ASCII strings · `3` Shift-JIS runs)

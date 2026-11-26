@@ -8,6 +8,39 @@
 - **Engine / SDK Community:** `comm-016`
 - **Battery Save Media:** `SRAM 256K`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `B8KE` (`B8KE-r0-cfb194cd0cb37378`, header family `B8K`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,665,719 B (1.59 MiB) (9.93%) | 2,880 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 839,512 B (819.8 KiB) (5.00%) | 1 |
+| **Unknown** | 14,271,985 B (13.61 MiB) (85.07%) | 2,625 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 5,506 |
+| **Coverage %** | **14.93%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 3,197 / 5,506 (58.06%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (323 · 662,161 B (646.6 KiB)) · `rom.multiboot` (5 · 379,872 B (371.0 KiB)) · `gfx.gba-palette` (2,141 · 326,272 B (318.6 KiB)) · `compress.bios-rle` (409 · 292,262 B (285.4 KiB)) · `audio.m4a-song-table` (1 · 4,960 B (4.8 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x008FDD1E` | 2,474,418 B (2.36 MiB) | `6.602` bits/B | 0 |
+| `0x00B5B230` | 2,173,652 B (2.07 MiB) | `6.682` bits/B | 8 |
+| `0x00E8490C` | 714,652 B (697.9 KiB) | `1.843` bits/B | 8 |
+| `0x00D94B9C` | 552,636 B (539.7 KiB) | `2.060` bits/B | 8 |
+| `0x00696300` | 434,176 B (424.0 KiB) | `4.218` bits/B | 0 |
+
+- **Download Asset Map:** [`B8KE-r0-cfb194cd0cb37378.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B8KE-r0-cfb194cd0cb37378.asset-map.json.gz) (289,792 B (283.0 KiB))
+
+```sh
+gzip -dk B8KE-r0-cfb194cd0cb37378.asset-map.json.gz && gbakit map verify rom.gba B8KE-r0-cfb194cd0cb37378.asset-map.json
+gbakit assets export rom.gba --asset-map B8KE-r0-cfb194cd0cb37378.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`9` ASCII strings · `2` Shift-JIS runs)

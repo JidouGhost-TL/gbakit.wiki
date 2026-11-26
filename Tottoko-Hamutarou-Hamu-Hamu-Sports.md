@@ -8,6 +8,39 @@
 - **Engine / SDK Community:** `comm-001`
 - **Battery Save Media:** `SRAM 256K`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `B85P` (`B85P-r0-d5fb1e05c2661fa2`, header family `B85`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 81,909 B (80.0 KiB) (0.49%) | 470 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 131,072 B (128.0 KiB) (0.78%) | 1 |
+| **Unknown** | 16,564,235 B (15.80 MiB) (98.73%) | 410 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 881 |
+| **Coverage %** | **1.27%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 493 / 881 (55.96%) | — |
+
+- **Top Identified Formats:** `compress.bios-rle` (1 · 50,901 B (49.7 KiB)) · `gfx.gba-palette` (468 · 30,816 B (30.1 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x000E3264` | 2,526,620 B (2.41 MiB) | `6.685` bits/B | 0 |
+| `0x00E408FC` | 1,341,188 B (1.28 MiB) | `5.398` bits/B | 0 |
+| `0x004A1A48` | 681,528 B (665.6 KiB) | `4.741` bits/B | 0 |
+| `0x00AB0020` | 589,792 B (576.0 KiB) | `1.680` bits/B | 0 |
+| `0x00380664` | 522,272 B (510.0 KiB) | `4.874` bits/B | 0 |
+
+- **Download Asset Map:** [`B85P-r0-d5fb1e05c2661fa2.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B85P-r0-d5fb1e05c2661fa2.asset-map.json.gz) (52,522 B (51.3 KiB))
+
+```sh
+gzip -dk B85P-r0-d5fb1e05c2661fa2.asset-map.json.gz && gbakit map verify rom.gba B85P-r0-d5fb1e05c2661fa2.asset-map.json
+gbakit assets export rom.gba --asset-map B85P-r0-d5fb1e05c2661fa2.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`15,874` ASCII strings · `85` Shift-JIS runs)

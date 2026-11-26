@@ -31,6 +31,37 @@ gbakit cheat verify AO7J
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/AO7J_control.png) | ![After (Cheat Reaction)](screenshots/cheats/AO7J_reaction.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 87,441 B (85.4 KiB) (1.04%) | 714 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 31,740 B (31.0 KiB) (0.38%) | 1 |
+| **Unknown** | 8,269,427 B (7.89 MiB) (98.58%) | 664 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,379 |
+| **Coverage %** | **1.42%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 755 / 1,379 (54.75%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (644 · 47,968 B (46.8 KiB)) · `compress.bios-lz77` (67 · 33,579 B (32.8 KiB)) · `compress.bios-huffman` (1 · 4,254 B (4.2 KiB)) · `audio.m4a-song-table` (1 · 1,448 B (1.4 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00313F28` | 1,180,956 B (1.13 MiB) | `6.734` bits/B | 0 |
+| `0x006669B8` | 562,760 B (549.6 KiB) | `6.200` bits/B | 0 |
+| `0x0058F770` | 471,792 B (460.7 KiB) | `7.343` bits/B | 0 |
+| `0x002A1F50` | 279,992 B (273.4 KiB) | `7.256` bits/B | 0 |
+| `0x00604060` | 272,492 B (266.1 KiB) | `6.832` bits/B | 0 |
+
+- **Download Asset Map:** [`AO7J-r0-277abf0f3145430f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AO7J-r0-277abf0f3145430f.asset-map.json.gz) (77,452 B (75.6 KiB))
+
+```sh
+gzip -dk AO7J-r0-277abf0f3145430f.asset-map.json.gz && gbakit map verify rom.gba AO7J-r0-277abf0f3145430f.asset-map.json
+gbakit assets export rom.gba --asset-map AO7J-r0-277abf0f3145430f.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Shift-JIS (uncompressed) (`1` ASCII strings · `200` Shift-JIS runs)

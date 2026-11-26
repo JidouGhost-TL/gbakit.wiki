@@ -17,6 +17,37 @@
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `52` · RLE (`0x30`): `391` · Compressed Pointer Tables: `17` · SDK Save Tags: `EEPROM_V121`
 - **Live mGBA VRAM/PRAM Probe (600f):** `542` non-zero tiles · `1` active palettes · VRAM ROM matches: `60/67` · PRAM ROM matches: `0/0`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,102,332 B (1.05 MiB) (26.28%) | 1,023 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 159,136 B (155.4 KiB) (3.79%) | 1 |
+| **Unknown** | 2,932,836 B (2.80 MiB) (69.92%) | 809 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 1,833 |
+| **Coverage %** | **30.08%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,082 / 1,833 (59.03%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (52 · 370,352 B (361.7 KiB)) · `audio.gax-sample` (42 · 339,346 B (331.4 KiB)) · `compress.bios-rle` (404 · 290,946 B (284.1 KiB)) · `gfx.gba-palette` (523 · 101,216 B (98.8 KiB)) · `compress.bios-huffman` (1 · 280 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x001CF984` | 199,548 B (194.9 KiB) | `1.831` bits/B | 0 |
+| `0x00122484` | 167,552 B (163.6 KiB) | `4.244` bits/B | 0 |
+| `0x00200520` | 152,152 B (148.6 KiB) | `1.353` bits/B | 0 |
+| `0x0018EB24` | 139,860 B (136.6 KiB) | `1.560` bits/B | 0 |
+| `0x002C1FBC` | 135,728 B (132.5 KiB) | `2.881` bits/B | 0 |
+
+- **Download Asset Map:** [`AS5E-r0-f78471e44924237a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AS5E-r0-f78471e44924237a.asset-map.json.gz) (94,669 B (92.5 KiB))
+
+```sh
+gzip -dk AS5E-r0-f78471e44924237a.asset-map.json.gz && gbakit map verify rom.gba AS5E-r0-f78471e44924237a.asset-map.json
+gbakit assets export rom.gba --asset-map AS5E-r0-f78471e44924237a.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`114` ASCII strings)

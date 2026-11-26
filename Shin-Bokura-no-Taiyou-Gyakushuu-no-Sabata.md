@@ -12,6 +12,37 @@
 
 ![Boot](screenshots/U33J-r0-0b170fc99def2ca5-boot.png)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 116,216 B (113.5 KiB) (0.69%) | 1,622 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,539,772 B (1.47 MiB) (9.18%) | 1 |
+| **Unknown** | 15,121,228 B (14.42 MiB) (90.13%) | 1,450 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 3,073 |
+| **Coverage %** | **9.87%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,088 / 3,073 (67.95%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (1,620 · 104,160 B (101.7 KiB)) · `audio.m4a-song-table` (1 · 11,864 B (11.6 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00DCC318` | 603,988 B (589.8 KiB) | `6.695` bits/B | 0 |
+| `0x00344594` | 547,188 B (534.4 KiB) | `7.353` bits/B | 0 |
+| `0x003FC164` | 452,220 B (441.6 KiB) | `6.672` bits/B | 0 |
+| `0x00D603DC` | 442,140 B (431.8 KiB) | `5.648` bits/B | 0 |
+| `0x0046EFDC` | 364,688 B (356.1 KiB) | `7.077` bits/B | 0 |
+
+- **Download Asset Map:** [`U33J-r0-0b170fc99def2ca5.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/U33J-r0-0b170fc99def2ca5.asset-map.json.gz) (162,891 B (159.1 KiB))
+
+```sh
+gzip -dk U33J-r0-0b170fc99def2ca5.asset-map.json.gz && gbakit map verify rom.gba U33J-r0-0b170fc99def2ca5.asset-map.json
+gbakit assets export rom.gba --asset-map U33J-r0-0b170fc99def2ca5.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`24` ASCII strings · `2` Shift-JIS runs)

@@ -22,6 +22,37 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Mapped Fields:** `9` · **Caller Chains:** `3` · **Python-Verified Checksums:** `2`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,410,144 B (1.34 MiB) (8.41%) | 2,238 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 257 B (0.00%) | 1 |
+| **Unknown** | 15,366,815 B (14.65 MiB) (91.59%) | 1,808 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 4,047 |
+| **Coverage %** | **8.41%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,358 / 4,047 (58.27%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (1,010 · 1,175,936 B (1.12 MiB)) · `compress.bios-huffman` (2 · 127,400 B (124.4 KiB)) · `gfx.gba-palette` (1,224 · 103,008 B (100.6 KiB)) · `audio.m4a-song-table` (1 · 3,608 B (3.5 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0073DEDC` | 9,183,267 B (8.76 MiB) | `2.823` bits/B | 1 |
+| `0x0027AEA4` | 237,540 B (232.0 KiB) | `6.843` bits/B | 0 |
+| `0x003C5EC0` | 177,872 B (173.7 KiB) | `0.785` bits/B | 0 |
+| `0x00332DB5` | 164,727 B (160.9 KiB) | `0.863` bits/B | 0 |
+| `0x00133904` | 164,208 B (160.4 KiB) | `7.092` bits/B | 0 |
+
+- **Download Asset Map:** [`A2UJ-r0-fd444702f465698e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A2UJ-r0-fd444702f465698e.asset-map.json.gz) (217,358 B (212.3 KiB))
+
+```sh
+gzip -dk A2UJ-r0-fd444702f465698e.asset-map.json.gz && gbakit map verify rom.gba A2UJ-r0-fd444702f465698e.asset-map.json
+gbakit assets export rom.gba --asset-map A2UJ-r0-fd444702f465698e.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** LZ77-compressed ASCII (`3` ASCII strings · `1` Shift-JIS runs · `1` LZ77 ASCII blocks)

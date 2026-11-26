@@ -24,6 +24,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `653` · RLE (`0x30`): `22` · Compressed Pointer Tables: `8` · SDK Save Tags: `FLASH1M_V102`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BFTJ` (`BFTJ-r0-80567cd4a90a1691`, header family `BFT`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 2,952,327 B (2.82 MiB) (17.60%) | 2,775 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 280 B (0.00%) | 1 |
+| **Unknown** | 13,824,609 B (13.18 MiB) (82.40%) | 2,532 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 5,308 |
+| **Coverage %** | **17.60%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,938 / 5,308 (55.35%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (648 · 1,746,922 B (1.67 MiB)) · `rom.multiboot` (10 · 795,208 B (776.6 KiB)) · `gfx.gba-palette` (2,102 · 363,904 B (355.4 KiB)) · `compress.bios-huffman` (2 · 39,062 B (38.1 KiB)) · `compress.bios-rle` (11 · 3,527 B (3.4 KiB)) · `audio.m4a-song-table` (1 · 3,512 B (3.4 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00DCA618` | 2,316,496 B (2.21 MiB) | `0.103` bits/B | 0 |
+| `0x008ECDBC` | 461,224 B (450.4 KiB) | `5.056` bits/B | 0 |
+| `0x00ACBCA4` | 452,724 B (442.1 KiB) | `5.344` bits/B | 0 |
+| `0x0099BBDC` | 410,872 B (401.2 KiB) | `5.177` bits/B | 0 |
+| `0x00893BFC` | 364,480 B (355.9 KiB) | `5.303` bits/B | 0 |
+
+- **Download Asset Map:** [`BFTJ-r0-80567cd4a90a1691.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BFTJ-r0-80567cd4a90a1691.asset-map.json.gz) (276,840 B (270.4 KiB))
+
+```sh
+gzip -dk BFTJ-r0-80567cd4a90a1691.asset-map.json.gz && gbakit map verify rom.gba BFTJ-r0-80567cd4a90a1691.asset-map.json
+gbakit assets export rom.gba --asset-map BFTJ-r0-80567cd4a90a1691.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Shift-JIS (uncompressed) (`1` ASCII strings · `200` Shift-JIS runs)

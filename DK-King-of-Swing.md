@@ -22,6 +22,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Mapped Fields:** `11` · **Caller Chains:** `3` · **Python-Verified Checksums:** `1`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BBKE` (`BBKE-r0-f24ee049e02652e4`, header family `BBK`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 403,832 B (394.4 KiB) (4.81%) | 823 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 320,268 B (312.8 KiB) (3.82%) | 1 |
+| **Unknown** | 7,664,508 B (7.31 MiB) (91.37%) | 725 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,549 |
+| **Coverage %** | **8.63%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 878 / 1,549 (56.68%) | — |
+
+- **Top Identified Formats:** `rom.multiboot` (2 · 261,360 B (255.2 KiB)) · `gfx.gba-palette` (819 · 140,928 B (137.6 KiB)) · `audio.m4a-song-table` (1 · 1,352 B (1.3 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x001B5074` | 511,408 B (499.4 KiB) | `5.425` bits/B | 0 |
+| `0x00491DAC` | 344,632 B (336.6 KiB) | `0.931` bits/B | 0 |
+| `0x000DA020` | 229,604 B (224.2 KiB) | `4.351` bits/B | 0 |
+| `0x00410860` | 225,320 B (220.0 KiB) | `5.092` bits/B | 0 |
+| `0x0077C39C` | 219,480 B (214.3 KiB) | `7.345` bits/B | 0 |
+
+- **Download Asset Map:** [`BBKE-r0-f24ee049e02652e4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BBKE-r0-f24ee049e02652e4.asset-map.json.gz) (87,158 B (85.1 KiB))
+
+```sh
+gzip -dk BBKE-r0-f24ee049e02652e4.asset-map.json.gz && gbakit map verify rom.gba BBKE-r0-f24ee049e02652e4.asset-map.json
+gbakit assets export rom.gba --asset-map BBKE-r0-f24ee049e02652e4.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Custom 16-bit Huffman (`319` ASCII strings · `1` Shift-JIS runs)

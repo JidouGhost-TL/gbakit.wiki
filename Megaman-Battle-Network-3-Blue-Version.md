@@ -27,6 +27,37 @@ gbakit cheat verify A3XE
 | :---: | :---: |
 | ![Before (Control)](screenshots/cheats/A3XE_control.png) | ![After (Cheat Reaction)](screenshots/cheats/A3XE_reaction.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 240,428 B (234.8 KiB) (2.87%) | 2,423 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,084 B (1.1 KiB) (0.01%) | 1 |
+| **Unknown** | 8,147,096 B (7.77 MiB) (97.12%) | 2,005 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 4,429 |
+| **Coverage %** | **2.88%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,648 / 4,429 (59.79%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (2,418 · 175,296 B (171.2 KiB)) · `compress.bios-rle` (1 · 47,490 B (46.4 KiB)) · `compress.bios-lz77` (1 · 8,414 B (8.2 KiB)) · `compress.bios-huffman` (1 · 6,396 B (6.2 KiB)) · `audio.m4a-song-table` (1 · 2,640 B (2.6 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00702E6C` | 1,035,608 B (1011.3 KiB) | `6.597` bits/B | 1 |
+| `0x001C5DB0` | 211,800 B (206.8 KiB) | `7.282` bits/B | 0 |
+| `0x001744F8` | 142,832 B (139.5 KiB) | `7.266` bits/B | 0 |
+| `0x00290AD0` | 117,412 B (114.7 KiB) | `7.065` bits/B | 0 |
+| `0x00240428` | 113,008 B (110.4 KiB) | `5.313` bits/B | 0 |
+
+- **Download Asset Map:** [`A3XE-r0-8c6767788f99dc9e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A3XE-r0-8c6767788f99dc9e.asset-map.json.gz) (242,873 B (237.2 KiB))
+
+```sh
+gzip -dk A3XE-r0-8c6767788f99dc9e.asset-map.json.gz && gbakit map verify rom.gba A3XE-r0-8c6767788f99dc9e.asset-map.json
+gbakit assets export rom.gba --asset-map A3XE-r0-8c6767788f99dc9e.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text · custom 1-byte charmap (base 'A' = 0x25) (`9` ASCII strings · `1` Shift-JIS runs)

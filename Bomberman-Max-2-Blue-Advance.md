@@ -17,6 +17,37 @@
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `386` · RLE (`0x30`): `0` · Compressed Pointer Tables: `7` · SDK Save Tags: `EEPROM_V121`
 - **Live mGBA VRAM/PRAM Probe (600f):** `1243` non-zero tiles · `16` active palettes · VRAM ROM matches: `31/155` · PRAM ROM matches: `1/2`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 3,991,355 B (3.81 MiB) (47.58%) | 1,462 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 675,386 B (659.6 KiB) (8.05%) | 1 |
+| **Unknown** | 3,721,867 B (3.55 MiB) (44.37%) | 1,204 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,667 |
+| **Coverage %** | **55.63%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,519 / 2,667 (56.96%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (376 · 3,703,809 B (3.53 MiB)) · `gfx.gba-palette` (1,082 · 265,024 B (258.8 KiB)) · `rom.multiboot` (1 · 18,560 B (18.1 KiB)) · `compress.bios-huffman` (1 · 2,882 B (2.8 KiB)) · `audio.m4a-song-table` (1 · 888 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00355D24` | 500,632 B (488.9 KiB) | `4.083` bits/B | 0 |
+| `0x0018D738` | 208,456 B (203.6 KiB) | `6.987` bits/B | 0 |
+| `0x00322D24` | 131,040 B (128.0 KiB) | `3.416` bits/B | 0 |
+| `0x0030358C` | 128,888 B (125.9 KiB) | `3.701` bits/B | 0 |
+| `0x001EEA58` | 128,204 B (125.2 KiB) | `2.175` bits/B | 0 |
+
+- **Download Asset Map:** [`AMHE-r0-e7ab828cda726d11.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AMHE-r0-e7ab828cda726d11.asset-map.json.gz) (144,100 B (140.7 KiB))
+
+```sh
+gzip -dk AMHE-r0-e7ab828cda726d11.asset-map.json.gz && gbakit map verify rom.gba AMHE-r0-e7ab828cda726d11.asset-map.json
+gbakit assets export rom.gba --asset-map AMHE-r0-e7ab828cda726d11.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text · custom 1-byte charmap (base 'A' = 0x25) (`1` ASCII strings · `4` Shift-JIS runs)

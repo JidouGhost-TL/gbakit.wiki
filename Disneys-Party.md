@@ -31,6 +31,37 @@ gbakit cheat verify BD8E
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `129` · RLE (`0x30`): `0` · Compressed Pointer Tables: `17` · SDK Save Tags: `EEPROM_V122`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,354,721 B (1.29 MiB) (16.15%) | 1,069 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 963,412 B (940.8 KiB) (11.48%) | 1 |
+| **Unknown** | 6,070,475 B (5.79 MiB) (72.37%) | 969 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,039 |
+| **Coverage %** | **27.63%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,132 / 2,039 (55.52%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (142 · 899,217 B (878.1 KiB)) · `rom.multiboot` (1 · 262,144 B (256.0 KiB)) · `gfx.gba-palette` (924 · 192,288 B (187.8 KiB)) · `audio.m4a-song-table` (1 · 880 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x005CD884` | 213,056 B (208.1 KiB) | `4.906` bits/B | 1 |
+| `0x00396710` | 201,444 B (196.7 KiB) | `1.196` bits/B | 0 |
+| `0x003C7A14` | 198,656 B (194.0 KiB) | `1.126` bits/B | 2 |
+| `0x00172D8C` | 195,188 B (190.6 KiB) | `7.458` bits/B | 0 |
+| `0x0014ADD4` | 163,736 B (159.9 KiB) | `6.625` bits/B | 8 |
+
+- **Download Asset Map:** [`BD8E-r0-b1a08ee29d5d493d.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BD8E-r0-b1a08ee29d5d493d.asset-map.json.gz) (110,921 B (108.3 KiB))
+
+```sh
+gzip -dk BD8E-r0-b1a08ee29d5d493d.asset-map.json.gz && gbakit map verify rom.gba BD8E-r0-b1a08ee29d5d493d.asset-map.json
+gbakit assets export rom.gba --asset-map BD8E-r0-b1a08ee29d5d493d.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`15` ASCII strings · `10` Shift-JIS runs)

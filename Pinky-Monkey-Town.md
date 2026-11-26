@@ -27,6 +27,37 @@ Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in 
 gbakit cheat verify APNJ
 ```
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 698,275 B (681.9 KiB) (16.65%) | 742 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,938,592 B (1.85 MiB) (46.22%) | 1 |
+| **Unknown** | 1,557,437 B (1.49 MiB) (37.13%) | 627 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 1,370 |
+| **Coverage %** | **62.87%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 767 / 1,370 (55.99%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (214 · 608,931 B (594.7 KiB)) · `gfx.gba-palette` (525 · 81,600 B (79.7 KiB)) · `rom.multiboot` (1 · 7,240 B (7.1 KiB)) · `audio.m4a-song-table` (1 · 312 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x001A9984` | 248,188 B (242.4 KiB) | `7.098` bits/B | 1 |
+| `0x0020C5C4` | 93,552 B (91.4 KiB) | `6.811` bits/B | 0 |
+| `0x001EE158` | 79,624 B (77.8 KiB) | `5.662` bits/B | 2 |
+| `0x0015191F` | 62,977 B (61.5 KiB) | `6.347` bits/B | 0 |
+| `0x000A0618` | 55,040 B (53.8 KiB) | `2.370` bits/B | 0 |
+
+- **Download Asset Map:** [`APNJ-r0-d8b60a1934e34dcc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/APNJ-r0-d8b60a1934e34dcc.asset-map.json.gz) (75,821 B (74.0 KiB))
+
+```sh
+gzip -dk APNJ-r0-d8b60a1934e34dcc.asset-map.json.gz && gbakit map verify rom.gba APNJ-r0-d8b60a1934e34dcc.asset-map.json
+gbakit assets export rom.gba --asset-map APNJ-r0-d8b60a1934e34dcc.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text (`20` ASCII strings)

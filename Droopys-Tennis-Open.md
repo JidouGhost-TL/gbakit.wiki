@@ -31,6 +31,37 @@ gbakit cheat verify AD7P
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `14` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: none
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 496,155 B (484.5 KiB) (11.83%) | 1,559 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 102,576 B (100.2 KiB) (2.45%) | 1 |
+| **Unknown** | 3,595,573 B (3.43 MiB) (85.73%) | 1,495 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 3,055 |
+| **Coverage %** | **14.27%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,586 / 3,055 (51.91%) | — |
+
+- **Top Identified Formats:** `rom.multiboot` (1 · 262,144 B (256.0 KiB)) · `compress.bios-lz77` (15 · 123,183 B (120.3 KiB)) · `gfx.gba-palette` (1,539 · 102,048 B (99.7 KiB)) · `compress.bios-rle` (2 · 8,236 B (8.0 KiB)) · `audio.m4a-song-table` (1 · 352 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x001A5678` | 1,510,156 B (1.44 MiB) | `6.009` bits/B | 0 |
+| `0x00356184` | 593,356 B (579.4 KiB) | `5.525` bits/B | 0 |
+| `0x0008021C` | 124,104 B (121.2 KiB) | `5.882` bits/B | 0 |
+| `0x0002D82C` | 122,460 B (119.6 KiB) | `6.556` bits/B | 1 |
+| `0x0005DE44` | 71,876 B (70.2 KiB) | `6.792` bits/B | 0 |
+
+- **Download Asset Map:** [`AD7P-r0-0b7a8f7091827ae4.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AD7P-r0-0b7a8f7091827ae4.asset-map.json.gz) (118,101 B (115.3 KiB))
+
+```sh
+gzip -dk AD7P-r0-0b7a8f7091827ae4.asset-map.json.gz && gbakit map verify rom.gba AD7P-r0-0b7a8f7091827ae4.asset-map.json
+gbakit assets export rom.gba --asset-map AD7P-r0-0b7a8f7091827ae4.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text (`1` ASCII strings)

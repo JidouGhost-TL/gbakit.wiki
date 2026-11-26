@@ -36,6 +36,37 @@ gbakit cheat verify AF3J
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `526` · RLE (`0x30`): `0` · Compressed Pointer Tables: `3` · SDK Save Tags: `EEPROM_V122`
 - **Live mGBA VRAM/PRAM Probe (600f):** `909` non-zero tiles · `10` active palettes · VRAM ROM matches: `0/99` · PRAM ROM matches: `0/2`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 8,106,893 B (7.73 MiB) (48.32%) | 1,929 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,124,432 B (1.07 MiB) (6.70%) | 1 |
+| **Unknown** | 7,545,891 B (7.20 MiB) (44.98%) | 1,226 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 3,156 |
+| **Coverage %** | **55.02%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,074 / 3,156 (65.72%) | — |
+
+- **Top Identified Formats:** `compress.bios-huffman` (541 · 4,606,892 B (4.39 MiB)) · `compress.bios-lz77` (524 · 3,359,817 B (3.20 MiB)) · `gfx.gba-palette` (862 · 137,984 B (134.8 KiB)) · `audio.m4a-song-table` (1 · 2,008 B (2.0 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00266024` | 454,628 B (444.0 KiB) | `7.020` bits/B | 0 |
+| `0x00548050` | 367,672 B (359.1 KiB) | `1.409` bits/B | 0 |
+| `0x00151420` | 228,580 B (223.2 KiB) | `6.618` bits/B | 0 |
+| `0x00121314` | 195,824 B (191.2 KiB) | `6.511` bits/B | 0 |
+| `0x00189124` | 192,312 B (187.8 KiB) | `7.161` bits/B | 0 |
+
+- **Download Asset Map:** [`AF3J-r0-49e5cc2070d70e3a.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AF3J-r0-49e5cc2070d70e3a.asset-map.json.gz) (179,122 B (174.9 KiB))
+
+```sh
+gzip -dk AF3J-r0-49e5cc2070d70e3a.asset-map.json.gz && gbakit map verify rom.gba AF3J-r0-49e5cc2070d70e3a.asset-map.json
+gbakit assets export rom.gba --asset-map AF3J-r0-49e5cc2070d70e3a.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Shift-JIS (uncompressed) (`10` ASCII strings · `200` Shift-JIS runs)

@@ -52,6 +52,37 @@ Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching**
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `4` · RLE (`0x30`): `0` · Compressed Pointer Tables: `1` · SDK Save Tags: `EEPROM_V122`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 986,032 B (962.9 KiB) (23.51%) | 797 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,046,928 B (1022.4 KiB) (24.96%) | 1 |
+| **Unknown** | 2,161,344 B (2.06 MiB) (51.53%) | 761 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 1,559 |
+| **Coverage %** | **48.47%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 752 / 1,559 (48.24%) | — |
+
+- **Top Identified Formats:** `audio.ead-sma-sample` (88 · 806,720 B (787.8 KiB)) · `gfx.gba-palette` (696 · 85,152 B (83.2 KiB)) · `compress.bios-huffman` (7 · 52,616 B (51.4 KiB)) · `rom.multiboot` (1 · 35,972 B (35.1 KiB)) · `compress.bios-lz77` (4 · 5,380 B (5.3 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x002DF247` | 136,233 B (133.0 KiB) | `5.723` bits/B | 0 |
+| `0x0000F91C` | 133,352 B (130.2 KiB) | `6.375` bits/B | 0 |
+| `0x0010B13C` | 131,072 B (128.0 KiB) | `5.317` bits/B | 8 |
+| `0x00030224` | 127,928 B (124.9 KiB) | `6.355` bits/B | 0 |
+| `0x00051644` | 127,168 B (124.2 KiB) | `6.305` bits/B | 0 |
+
+- **Download Asset Map:** [`AA2E-r0-63d9fff04c635990.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AA2E-r0-63d9fff04c635990.asset-map.json.gz) (93,741 B (91.5 KiB))
+
+```sh
+gzip -dk AA2E-r0-63d9fff04c635990.asset-map.json.gz && gbakit map verify rom.gba AA2E-r0-63d9fff04c635990.asset-map.json
+gbakit assets export rom.gba --asset-map AA2E-r0-63d9fff04c635990.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`57` ASCII strings · `6` Shift-JIS runs)

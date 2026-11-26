@@ -24,6 +24,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `SRAM_F_V102`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `AHKJ` (`AHKJ-r1-cc0f3733fb8f4681`, header family `AHK`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 764,303 B (746.4 KiB) (9.11%) | 1,633 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 513,944 B (501.9 KiB) (6.13%) | 1 |
+| **Unknown** | 7,110,361 B (6.78 MiB) (84.76%) | 1,584 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 3,218 |
+| **Coverage %** | **15.24%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,614 / 3,218 (50.16%) | — |
+
+- **Top Identified Formats:** `audio.konami-sample` (60 · 586,607 B (572.9 KiB)) · `gfx.gba-palette` (1,572 · 177,504 B (173.3 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0057A350` | 2,085,928 B (1.99 MiB) | `5.479` bits/B | 0 |
+| `0x004CD6B4` | 707,228 B (690.7 KiB) | `7.467` bits/B | 0 |
+| `0x00373A14` | 605,756 B (591.6 KiB) | `6.154` bits/B | 0 |
+| `0x00407890` | 430,004 B (419.9 KiB) | `4.124` bits/B | 0 |
+| `0x00494208` | 183,620 B (179.3 KiB) | `2.565` bits/B | 0 |
+
+- **Download Asset Map:** [`AHKJ-r1-cc0f3733fb8f4681.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AHKJ-r1-cc0f3733fb8f4681.asset-map.json.gz) (177,706 B (173.5 KiB))
+
+```sh
+gzip -dk AHKJ-r1-cc0f3733fb8f4681.asset-map.json.gz && gbakit map verify rom.gba AHKJ-r1-cc0f3733fb8f4681.asset-map.json
+gbakit assets export rom.gba --asset-map AHKJ-r1-cc0f3733fb8f4681.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Shift-JIS (uncompressed) (`7` ASCII strings · `200` Shift-JIS runs)

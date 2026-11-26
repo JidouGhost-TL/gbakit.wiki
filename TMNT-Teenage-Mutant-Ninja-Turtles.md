@@ -21,6 +21,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `10` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BEXE` (`BEXE-r0-9c9c62e06ba3763e`, header family `BEX`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 102,008 B (99.6 KiB) (1.22%) | 657 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 231,312 B (225.9 KiB) (2.76%) | 1 |
+| **Unknown** | 8,055,288 B (7.68 MiB) (96.03%) | 600 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,258 |
+| **Coverage %** | **3.97%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 695 / 1,258 (55.25%) | — |
+
+- **Top Identified Formats:** `compress.bios-huffman` (8 · 52,880 B (51.6 KiB)) · `gfx.gba-palette` (647 · 47,104 B (46.0 KiB)) · `audio.m4a-song-table` (1 · 1,832 B (1.8 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00321524` | 995,068 B (971.7 KiB) | `6.500` bits/B | 0 |
+| `0x00508528` | 691,356 B (675.2 KiB) | `6.718` bits/B | 0 |
+| `0x0009555C` | 499,256 B (487.6 KiB) | `7.149` bits/B | 0 |
+| `0x006A6908` | 419,584 B (409.8 KiB) | `6.130` bits/B | 0 |
+| `0x001B785C` | 378,572 B (369.7 KiB) | `7.917` bits/B | 3 |
+
+- **Download Asset Map:** [`BEXE-r0-9c9c62e06ba3763e.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BEXE-r0-9c9c62e06ba3763e.asset-map.json.gz) (72,392 B (70.7 KiB))
+
+```sh
+gzip -dk BEXE-r0-9c9c62e06ba3763e.asset-map.json.gz && gbakit map verify rom.gba BEXE-r0-9c9c62e06ba3763e.asset-map.json
+gbakit assets export rom.gba --asset-map BEXE-r0-9c9c62e06ba3763e.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`668` ASCII strings)

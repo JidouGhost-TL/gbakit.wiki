@@ -12,6 +12,37 @@
 
 ![Boot](screenshots/PDA1-r0-93f58bb9bf0f74d9-boot.png)
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 32,480 B (31.7 KiB) (3.10%) | 170 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 693,664 B (677.4 KiB) (66.15%) | 1 |
+| **Unknown** | 322,432 B (314.9 KiB) (30.75%) | 129 |
+| **Total ROM Size** | 1,048,576 B (1.00 MiB) | 300 |
+| **Coverage %** | **69.25%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 184 / 300 (61.33%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (169 · 32,288 B (31.5 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00001B3C` | 87,464 B (85.4 KiB) | `6.548` bits/B | 1 |
+| `0x00017104` | 49,576 B (48.4 KiB) | `6.653` bits/B | 0 |
+| `0x00041C38` | 12,472 B (12.2 KiB) | `6.238` bits/B | 0 |
+| `0x00025174` | 11,488 B (11.2 KiB) | `3.863` bits/B | 0 |
+| `0x0004609C` | 10,736 B (10.5 KiB) | `6.183` bits/B | 0 |
+
+- **Download Asset Map:** [`PDA1-r0-93f58bb9bf0f74d9.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/PDA1-r0-93f58bb9bf0f74d9.asset-map.json.gz) (18,584 B (18.1 KiB))
+
+```sh
+gzip -dk PDA1-r0-93f58bb9bf0f74d9.asset-map.json.gz && gbakit map verify rom.gba PDA1-r0-93f58bb9bf0f74d9.asset-map.json
+gbakit assets export rom.gba --asset-map PDA1-r0-93f58bb9bf0f74d9.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`78` ASCII strings)

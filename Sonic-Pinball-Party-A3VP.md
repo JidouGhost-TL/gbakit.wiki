@@ -32,6 +32,39 @@ Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching**
 | :---: | :---: |
 | ![A3VP Baseline](images/late-game-saves/a3vp_early_pinball_table.png) | ![A3VP Late-Game Save](images/late-game-saves/a3vp_late_03_pinball_mode.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `A3VE` (`A3VE-r0-5690eb0a58ac2461`, header family `A3V`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,503,746 B (1.43 MiB) (17.93%) | 1,164 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 461,452 B (450.6 KiB) (5.50%) | 1 |
+| **Unknown** | 6,423,410 B (6.13 MiB) (76.57%) | 981 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,146 |
+| **Coverage %** | **23.43%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,239 / 2,146 (57.74%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (266 · 1,127,170 B (1.07 MiB)) · `rom.multiboot` (1 · 262,144 B (256.0 KiB)) · `gfx.gba-palette` (895 · 112,640 B (110.0 KiB)) · `audio.m4a-song-table` (1 · 1,600 B (1.6 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x001350F0` | 391,816 B (382.6 KiB) | `6.290` bits/B | 0 |
+| `0x005738D7` | 292,353 B (285.5 KiB) | `1.750` bits/B | 0 |
+| `0x001BEF34` | 231,820 B (226.4 KiB) | `6.755` bits/B | 0 |
+| `0x0028C9DC` | 214,716 B (209.7 KiB) | `7.085` bits/B | 0 |
+| `0x00694510` | 213,928 B (208.9 KiB) | `2.702` bits/B | 0 |
+
+- **Download Asset Map:** [`A3VE-r0-5690eb0a58ac2461.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A3VE-r0-5690eb0a58ac2461.asset-map.json.gz) (116,618 B (113.9 KiB))
+
+```sh
+gzip -dk A3VE-r0-5690eb0a58ac2461.asset-map.json.gz && gbakit map verify rom.gba A3VE-r0-5690eb0a58ac2461.asset-map.json
+gbakit assets export rom.gba --asset-map A3VE-r0-5690eb0a58ac2461.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** LZ77-compressed ASCII (`3` ASCII strings · `200` Shift-JIS runs · `1` LZ77 ASCII blocks)

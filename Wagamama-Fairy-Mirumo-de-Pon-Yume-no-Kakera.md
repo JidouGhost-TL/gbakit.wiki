@@ -27,6 +27,37 @@ Zero-patch retail controller cheat (Wave 3), 4-way counterfactually verified in 
 gbakit cheat verify BWFJ
 ```
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 120,254 B (117.4 KiB) (1.43%) | 339 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 205,420 B (200.6 KiB) (2.45%) | 1 |
+| **Unknown** | 8,062,934 B (7.69 MiB) (96.12%) | 298 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 638 |
+| **Coverage %** | **3.88%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 366 / 638 (57.37%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (25 · 73,302 B (71.6 KiB)) · `gfx.gba-palette` (312 · 45,984 B (44.9 KiB)) · `audio.m4a-song-table` (1 · 776 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x003E0020` | 824,564 B (805.2 KiB) | `4.780` bits/B | 0 |
+| `0x00610458` | 476,716 B (465.5 KiB) | `7.308` bits/B | 8 |
+| `0x002E3A24` | 378,404 B (369.5 KiB) | `5.337` bits/B | 0 |
+| `0x0072C664` | 331,776 B (324.0 KiB) | `1.511` bits/B | 1 |
+| `0x0019EA08` | 272,064 B (265.7 KiB) | `4.226` bits/B | 0 |
+
+- **Download Asset Map:** [`BWFJ-r0-d28a15e12b4a6676.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BWFJ-r0-d28a15e12b4a6676.asset-map.json.gz) (38,802 B (37.9 KiB))
+
+```sh
+gzip -dk BWFJ-r0-d28a15e12b4a6676.asset-map.json.gz && gbakit map verify rom.gba BWFJ-r0-d28a15e12b4a6676.asset-map.json
+gbakit assets export rom.gba --asset-map BWFJ-r0-d28a15e12b4a6676.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Shift-JIS (uncompressed) (`44` ASCII strings · `200` Shift-JIS runs)

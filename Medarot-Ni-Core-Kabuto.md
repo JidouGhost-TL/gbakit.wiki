@@ -17,6 +17,39 @@
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `2035` · RLE (`0x30`): `0` · Compressed Pointer Tables: `47` · SDK Save Tags: `EEPROM_V122`
 - **Live mGBA VRAM/PRAM Probe (600f):** `1099` non-zero tiles · `21` active palettes · VRAM ROM matches: `0/141` · PRAM ROM matches: `1/3`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `A5KJ` (`A5KJ-r1-5cee1802871d73e1`, header family `A5K`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,714,625 B (1.64 MiB) (20.44%) | 2,729 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 242,032 B (236.4 KiB) (2.89%) | 1 |
+| **Unknown** | 6,431,951 B (6.13 MiB) (76.67%) | 2,394 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 5,124 |
+| **Coverage %** | **23.33%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,956 / 5,124 (57.69%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (1,716 · 1,421,253 B (1.36 MiB)) · `compress.bios-rle` (2 · 203,740 B (199.0 KiB)) · `gfx.gba-palette` (1,010 · 89,440 B (87.3 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x006D8F7F` | 966,417 B (943.8 KiB) | `7.069` bits/B | 0 |
+| `0x0017D9B0` | 468,680 B (457.7 KiB) | `5.986` bits/B | 0 |
+| `0x0029045C` | 368,284 B (359.7 KiB) | `7.469` bits/B | 0 |
+| `0x003680F0` | 264,608 B (258.4 KiB) | `6.646` bits/B | 0 |
+| `0x00458C4C` | 225,000 B (219.7 KiB) | `7.252` bits/B | 2 |
+
+- **Download Asset Map:** [`A5KJ-r1-5cee1802871d73e1.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/A5KJ-r1-5cee1802871d73e1.asset-map.json.gz) (261,385 B (255.3 KiB))
+
+```sh
+gzip -dk A5KJ-r1-5cee1802871d73e1.asset-map.json.gz && gbakit map verify rom.gba A5KJ-r1-5cee1802871d73e1.asset-map.json
+gbakit assets export rom.gba --asset-map A5KJ-r1-5cee1802871d73e1.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text (`1` ASCII strings)

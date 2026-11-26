@@ -35,6 +35,37 @@ gbakit cheat verify AK8E
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `636` · RLE (`0x30`): `7` · Compressed Pointer Tables: `11` · SDK Save Tags: `EEPROM_V122`, `FLASH_V126`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 557,349 B (544.3 KiB) (6.64%) | 1,539 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,429,068 B (1.36 MiB) (17.04%) | 1 |
+| **Unknown** | 6,402,191 B (6.11 MiB) (76.32%) | 1,252 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,792 |
+| **Coverage %** | **23.68%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,606 / 2,792 (57.52%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (680 · 350,596 B (342.4 KiB)) · `gfx.gba-palette` (850 · 140,960 B (137.7 KiB)) · `compress.bios-rle` (8 · 65,601 B (64.1 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0053A63C` | 716,256 B (699.5 KiB) | `2.674` bits/B | 0 |
+| `0x002D084C` | 278,632 B (272.1 KiB) | `6.866` bits/B | 0 |
+| `0x0028304C` | 264,388 B (258.2 KiB) | `7.222` bits/B | 0 |
+| `0x0014C6D0` | 248,768 B (242.9 KiB) | `6.900` bits/B | 0 |
+| `0x00504E3C` | 219,104 B (214.0 KiB) | `2.613` bits/B | 0 |
+
+- **Download Asset Map:** [`AK8E-r0-7560329757ded622.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AK8E-r0-7560329757ded622.asset-map.json.gz) (139,226 B (136.0 KiB))
+
+```sh
+gzip -dk AK8E-r0-7560329757ded622.asset-map.json.gz && gbakit map verify rom.gba AK8E-r0-7560329757ded622.asset-map.json
+gbakit assets export rom.gba --asset-map AK8E-r0-7560329757ded622.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** LZ77-compressed ASCII (`14` ASCII strings · `1` Shift-JIS runs · `1` LZ77 ASCII blocks)

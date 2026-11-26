@@ -22,6 +22,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Mapped Fields:** `7` · **Caller Chains:** `1` · **Python-Verified Checksums:** `1`
 - **mGBA 3-Way Counterfactual Fuzzing:** `checksum_enforced=None`, `repaired_save_accepted=None`, `visual_delta_on_edit=None`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BPFP` (`BPFP-r0-55b59083c9d4e858`, header family `BPF`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,220,437 B (1.16 MiB) (14.55%) | 1,048 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 169,724 B (165.7 KiB) (2.02%) | 1 |
+| **Unknown** | 6,998,447 B (6.67 MiB) (83.43%) | 810 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,859 |
+| **Coverage %** | **16.57%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,097 / 1,859 (59.01%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (466 · 852,017 B (832.0 KiB)) · `rom.multiboot` (10 · 244,172 B (238.4 KiB)) · `compress.bios-rle` (57 · 65,432 B (63.9 KiB)) · `gfx.gba-palette` (513 · 47,136 B (46.0 KiB)) · `audio.m4a-song-table` (1 · 11,488 B (11.2 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00425E98` | 1,505,816 B (1.44 MiB) | `6.910` bits/B | 0 |
+| `0x0021D410` | 1,131,768 B (1.08 MiB) | `6.554` bits/B | 0 |
+| `0x00331928` | 1,000,784 B (977.3 KiB) | `6.674` bits/B | 0 |
+| `0x00111A40` | 588,460 B (574.7 KiB) | `6.327` bits/B | 0 |
+| `0x001A150C` | 422,036 B (412.1 KiB) | `6.607` bits/B | 0 |
+
+- **Download Asset Map:** [`BPFP-r0-55b59083c9d4e858.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BPFP-r0-55b59083c9d4e858.asset-map.json.gz) (96,584 B (94.3 KiB))
+
+```sh
+gzip -dk BPFP-r0-55b59083c9d4e858.asset-map.json.gz && gbakit map verify rom.gba BPFP-r0-55b59083c9d4e858.asset-map.json
+gbakit assets export rom.gba --asset-map BPFP-r0-55b59083c9d4e858.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`13` ASCII strings · `15` Shift-JIS runs)

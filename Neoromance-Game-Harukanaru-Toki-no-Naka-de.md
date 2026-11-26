@@ -31,6 +31,39 @@ gbakit cheat verify ARNJ
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `1906` · RLE (`0x30`): `0` · Compressed Pointer Tables: `6` · SDK Save Tags: `EEPROM_V122`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `ARNJ` (`ARNJ-r1-7d82a3da02e205b5`, header family `ARN`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 4,833,205 B (4.61 MiB) (57.62%) | 2,391 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 49,256 B (48.1 KiB) (0.59%) | 1 |
+| **Unknown** | 3,506,147 B (3.34 MiB) (41.80%) | 1,937 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 4,329 |
+| **Coverage %** | **58.20%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,426 / 4,329 (56.04%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (2,001 · 4,804,347 B (4.58 MiB)) · `gfx.gba-palette` (388 · 27,776 B (27.1 KiB)) · `compress.bios-huffman` (1 · 890 B) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0016D420` | 281,312 B (274.7 KiB) | `6.337` bits/B | 0 |
+| `0x00714020` | 268,508 B (262.2 KiB) | `7.088` bits/B | 0 |
+| `0x000E1338` | 265,720 B (259.5 KiB) | `6.553` bits/B | 0 |
+| `0x006CDD2C` | 221,908 B (216.7 KiB) | `6.982` bits/B | 0 |
+| `0x000A2C4C` | 216,048 B (211.0 KiB) | `5.361` bits/B | 0 |
+
+- **Download Asset Map:** [`ARNJ-r1-7d82a3da02e205b5.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ARNJ-r1-7d82a3da02e205b5.asset-map.json.gz) (184,701 B (180.4 KiB))
+
+```sh
+gzip -dk ARNJ-r1-7d82a3da02e205b5.asset-map.json.gz && gbakit map verify rom.gba ARNJ-r1-7d82a3da02e205b5.asset-map.json
+gbakit assets export rom.gba --asset-map ARNJ-r1-7d82a3da02e205b5.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Shift-JIS (uncompressed) (`190` Shift-JIS runs)

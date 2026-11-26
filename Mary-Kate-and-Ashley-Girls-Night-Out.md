@@ -35,6 +35,37 @@ gbakit cheat verify AKSE
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `394` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V120`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 601,961 B (587.9 KiB) (14.35%) | 361 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 16,640 B (16.2 KiB) (0.40%) | 1 |
+| **Unknown** | 3,575,703 B (3.41 MiB) (85.25%) | 326 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 688 |
+| **Coverage %** | **14.75%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 282 / 688 (40.99%) | — |
+
+- **Top Identified Formats:** `audio.konami-sample` (92 · 561,993 B (548.8 KiB)) · `gfx.gba-palette` (268 · 39,776 B (38.8 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00330844` | 828,132 B (808.7 KiB) | `7.203` bits/B | 0 |
+| `0x00296740` | 456,640 B (445.9 KiB) | `7.060` bits/B | 0 |
+| `0x00224520` | 315,008 B (307.6 KiB) | `6.672` bits/B | 0 |
+| `0x00307B50` | 165,168 B (161.3 KiB) | `7.283` bits/B | 0 |
+| `0x002713C0` | 142,988 B (139.6 KiB) | `7.249` bits/B | 0 |
+
+- **Download Asset Map:** [`AKSE-r0-14fc3326f5cbbac3.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AKSE-r0-14fc3326f5cbbac3.asset-map.json.gz) (41,511 B (40.5 KiB))
+
+```sh
+gzip -dk AKSE-r0-14fc3326f5cbbac3.asset-map.json.gz && gbakit map verify rom.gba AKSE-r0-14fc3326f5cbbac3.asset-map.json
+gbakit assets export rom.gba --asset-map AKSE-r0-14fc3326f5cbbac3.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`117` ASCII strings · `5` LZ77 ASCII blocks)

@@ -35,6 +35,37 @@ gbakit cheat verify BMHE
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `0` · RLE (`0x30`): `0` · Compressed Pointer Tables: `0` · SDK Save Tags: `EEPROM_V120`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 4,374,289 B (4.17 MiB) (26.07%) | 743 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 1,019,888 B (996.0 KiB) (6.08%) | 1 |
+| **Unknown** | 11,383,039 B (10.86 MiB) (67.85%) | 522 |
+| **Total ROM Size** | 16,777,216 B (16.00 MiB) | 1,266 |
+| **Coverage %** | **32.15%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 645 / 1,266 (50.95%) | — |
+
+- **Top Identified Formats:** `video.mobiclip-v1` (15 · 2,925,360 B (2.79 MiB)) · `audio.logik-sample` (123 · 1,345,889 B (1.28 MiB)) · `gfx.gba-palette` (604 · 102,848 B (100.4 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00BD8338` | 3,337,432 B (3.18 MiB) | `6.895` bits/B | 0 |
+| `0x004806E4` | 461,504 B (450.7 KiB) | `3.808` bits/B | 0 |
+| `0x0016594C` | 371,180 B (362.5 KiB) | `6.672` bits/B | 0 |
+| `0x006FD064` | 206,080 B (201.2 KiB) | `3.932` bits/B | 0 |
+| `0x007945C4` | 203,296 B (198.5 KiB) | `2.440` bits/B | 0 |
+
+- **Download Asset Map:** [`BMHE-r0-cb2afd12e286890f.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BMHE-r0-cb2afd12e286890f.asset-map.json.gz) (72,648 B (70.9 KiB))
+
+```sh
+gzip -dk BMHE-r0-cb2afd12e286890f.asset-map.json.gz && gbakit map verify rom.gba BMHE-r0-cb2afd12e286890f.asset-map.json
+gbakit assets export rom.gba --asset-map BMHE-r0-cb2afd12e286890f.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`477` ASCII strings · `1` Shift-JIS runs)

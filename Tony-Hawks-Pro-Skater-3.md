@@ -21,6 +21,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `MEDIUM`
 - **Mapped Fields:** `7` · **Caller Chains:** `6` · **Python-Verified Checksums:** `1`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `AT3E` (`AT3E-r0-59ed9dc1ff97f5a9`, header family `AT3`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 796,065 B (777.4 KiB) (9.49%) | 1,343 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 3,752 B (3.7 KiB) (0.04%) | 1 |
+| **Unknown** | 7,588,791 B (7.24 MiB) (90.47%) | 867 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,211 |
+| **Coverage %** | **9.53%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,504 / 2,211 (68.02%) | — |
+
+- **Top Identified Formats:** `audio.gax-sample` (100 · 651,009 B (635.8 KiB)) · `gfx.gba-palette` (1,242 · 144,864 B (141.5 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00130484` | 5,905,096 B (5.63 MiB) | `7.412` bits/B | 0 |
+| `0x00773C4D` | 570,635 B (557.3 KiB) | `6.218` bits/B | 0 |
+| `0x0010C500` | 72,536 B (70.8 KiB) | `4.221` bits/B | 0 |
+| `0x000D4210` | 64,252 B (62.7 KiB) | `4.367` bits/B | 0 |
+| `0x000F0804` | 56,084 B (54.8 KiB) | `4.254` bits/B | 1 |
+
+- **Download Asset Map:** [`AT3E-r0-59ed9dc1ff97f5a9.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AT3E-r0-59ed9dc1ff97f5a9.asset-map.json.gz) (133,663 B (130.5 KiB))
+
+```sh
+gzip -dk AT3E-r0-59ed9dc1ff97f5a9.asset-map.json.gz && gbakit map verify rom.gba AT3E-r0-59ed9dc1ff97f5a9.asset-map.json
+gbakit assets export rom.gba --asset-map AT3E-r0-59ed9dc1ff97f5a9.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`315` ASCII strings · `2` Shift-JIS runs)

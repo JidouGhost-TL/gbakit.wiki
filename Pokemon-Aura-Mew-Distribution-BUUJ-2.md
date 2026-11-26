@@ -8,6 +8,39 @@
 - **Engine / SDK Community:** `unclustered`
 - **Battery Save Media:** `Flash 512K`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BUUJ` (`BUUJ-r0-bef4d1eb555db502`, header family `BUU`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 34,468 B (33.7 KiB) (0.82%) | 23 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 4,127,680 B (3.94 MiB) (98.41%) | 1 |
+| **Unknown** | 32,156 B (31.4 KiB) (0.77%) | 20 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 44 |
+| **Coverage %** | **99.23%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 23 / 44 (52.27%) | — |
+
+- **Top Identified Formats:** `rom.multiboot` (1 · 31,684 B (30.9 KiB)) · `gfx.gba-palette` (21 · 2,592 B (2.5 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00005E74` | 10,500 B (10.3 KiB) | `3.134` bits/B | 0 |
+| `0x000000C0` | 10,384 B (10.1 KiB) | `6.467` bits/B | 0 |
+| `0x0000379C` | 8,928 B (8.7 KiB) | `1.919` bits/B | 0 |
+| `0x00002B48` | 1,280 B (1.2 KiB) | `3.881` bits/B | 0 |
+| `0x00002970` | 440 B | `3.086` bits/B | 0 |
+
+- **Download Asset Map:** [`BUUJ-r0-bef4d1eb555db502.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BUUJ-r0-bef4d1eb555db502.asset-map.json.gz) (3,064 B (3.0 KiB))
+
+```sh
+gzip -dk BUUJ-r0-bef4d1eb555db502.asset-map.json.gz && gbakit map verify rom.gba BUUJ-r0-bef4d1eb555db502.asset-map.json
+gbakit assets export rom.gba --asset-map BUUJ-r0-bef4d1eb555db502.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text

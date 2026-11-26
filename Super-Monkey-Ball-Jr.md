@@ -32,6 +32,39 @@ Verified clean-room battery save (`.sav`) synthesized with **zero ROM patching**
 | :---: | :---: |
 | ![ALUP Baseline](images/late-game-saves/alup_early_character_stage.png) | ![ALUP Late-Game Save](images/late-game-saves/alup_late_03_stage_gameplay.png) |
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `ALUE` (`ALUE-r0-de40cac26ae34908`, header family `ALU`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 45,197 B (44.1 KiB) (1.08%) | 157 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 11,040 B (10.8 KiB) (0.26%) | 1 |
+| **Unknown** | 4,138,067 B (3.95 MiB) (98.66%) | 141 |
+| **Total ROM Size** | 4,194,304 B (4.00 MiB) | 299 |
+| **Coverage %** | **1.34%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 161 / 299 (53.85%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (155 · 43,840 B (42.8 KiB)) · `compress.bios-lz77` (1 · 1,165 B (1.1 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x002B0828` | 830,428 B (811.0 KiB) | `6.322` bits/B | 0 |
+| `0x00176050` | 569,328 B (556.0 KiB) | `6.734` bits/B | 0 |
+| `0x00104B20` | 464,144 B (453.3 KiB) | `6.728` bits/B | 0 |
+| `0x0037B424` | 347,160 B (339.0 KiB) | `6.555` bits/B | 0 |
+| `0x00273F1C` | 248,044 B (242.2 KiB) | `6.670` bits/B | 0 |
+
+- **Download Asset Map:** [`ALUE-r0-de40cac26ae34908.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/ALUE-r0-de40cac26ae34908.asset-map.json.gz) (18,845 B (18.4 KiB))
+
+```sh
+gzip -dk ALUE-r0-de40cac26ae34908.asset-map.json.gz && gbakit map verify rom.gba ALUE-r0-de40cac26ae34908.asset-map.json
+gbakit assets export rom.gba --asset-map ALUE-r0-de40cac26ae34908.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`227` ASCII strings)

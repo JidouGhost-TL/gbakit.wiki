@@ -31,6 +31,37 @@ gbakit cheat verify BT5F
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `275` · RLE (`0x30`): `30` · Compressed Pointer Tables: `0` · SDK Save Tags: none
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 871,864 B (851.4 KiB) (10.39%) | 595 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 141,959 B (138.6 KiB) (1.69%) | 1 |
+| **Unknown** | 7,374,785 B (7.03 MiB) (87.91%) | 532 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,128 |
+| **Coverage %** | **12.09%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 646 / 1,128 (57.27%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (238 · 580,620 B (567.0 KiB)) · `compress.bios-rle` (24 · 232,030 B (226.6 KiB)) · `gfx.gba-palette` (331 · 48,512 B (47.4 KiB)) · `compress.bios-huffman` (1 · 10,510 B (10.3 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x004D6828` | 835,796 B (816.2 KiB) | `7.170` bits/B | 0 |
+| `0x005A3328` | 743,992 B (726.6 KiB) | `6.965` bits/B | 0 |
+| `0x000288B8` | 617,524 B (603.1 KiB) | `2.330` bits/B | 0 |
+| `0x00460D20` | 453,224 B (442.6 KiB) | `6.101` bits/B | 0 |
+| `0x003A4C20` | 394,956 B (385.7 KiB) | `0.755` bits/B | 0 |
+
+- **Download Asset Map:** [`BT5F-r0-a3c35b4b690aeeb8.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BT5F-r0-a3c35b4b690aeeb8.asset-map.json.gz) (62,029 B (60.6 KiB))
+
+```sh
+gzip -dk BT5F-r0-a3c35b4b690aeeb8.asset-map.json.gz && gbakit map verify rom.gba BT5F-r0-a3c35b4b690aeeb8.asset-map.json
+gbakit assets export rom.gba --asset-map BT5F-r0-a3c35b4b690aeeb8.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text (`19` ASCII strings)

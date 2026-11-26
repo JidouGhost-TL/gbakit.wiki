@@ -21,6 +21,39 @@ Full reverse-engineered layout, caller chains, checksum verification, and fuzzin
 - **Confidence:** `HIGH`
 - **Mapped Fields:** `3` · **Caller Chains:** `2` · **Python-Verified Checksums:** `0`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `BHBE` (`BHBE-r0-ddf1b7ddfe58f724`, header family `BHB`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 120,192 B (117.4 KiB) (1.43%) | 466 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 26,031 B (25.4 KiB) (0.31%) | 1 |
+| **Unknown** | 8,242,385 B (7.86 MiB) (98.26%) | 430 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 897 |
+| **Coverage %** | **1.74%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 503 / 897 (56.08%) | — |
+
+- **Top Identified Formats:** `gfx.gba-palette` (465 · 120,000 B (117.2 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x0034B4E8` | 360,448 B (352.0 KiB) | `1.617` bits/B | 1 |
+| `0x003A39AC` | 360,448 B (352.0 KiB) | `1.627` bits/B | 1 |
+| `0x00779BEC` | 314,816 B (307.4 KiB) | `7.115` bits/B | 0 |
+| `0x00628DD0` | 307,452 B (300.2 KiB) | `1.034` bits/B | 0 |
+| `0x005BE754` | 307,232 B (300.0 KiB) | `0.966` bits/B | 0 |
+
+- **Download Asset Map:** [`BHBE-r0-ddf1b7ddfe58f724.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/BHBE-r0-ddf1b7ddfe58f724.asset-map.json.gz) (50,300 B (49.1 KiB))
+
+```sh
+gzip -dk BHBE-r0-ddf1b7ddfe58f724.asset-map.json.gz && gbakit map verify rom.gba BHBE-r0-ddf1b7ddfe58f724.asset-map.json
+gbakit assets export rom.gba --asset-map BHBE-r0-ddf1b7ddfe58f724.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Plain ASCII (uncompressed) (`300` ASCII strings · `2` Shift-JIS runs)

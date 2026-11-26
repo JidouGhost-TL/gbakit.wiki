@@ -35,6 +35,37 @@ gbakit cheat verify B4BE
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `1096` · RLE (`0x30`): `0` · Compressed Pointer Tables: `6` · SDK Save Tags: `SRAM_V113`, `SRAM_V113`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 842,740 B (823.0 KiB) (10.05%) | 2,330 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 35,940 B (35.1 KiB) (0.43%) | 1 |
+| **Unknown** | 7,509,928 B (7.16 MiB) (89.53%) | 2,048 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 4,379 |
+| **Coverage %** | **10.47%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 2,412 / 4,379 (55.08%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (452 · 529,159 B (516.8 KiB)) · `gfx.gba-palette` (1,873 · 254,336 B (248.4 KiB)) · `compress.bios-rle` (1 · 36,363 B (35.5 KiB)) · `compress.bios-huffman` (2 · 19,034 B (18.6 KiB)) · `audio.m4a-song-table` (1 · 3,656 B (3.6 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00162780` | 408,864 B (399.3 KiB) | `7.414` bits/B | 0 |
+| `0x001DB24C` | 179,812 B (175.6 KiB) | `7.483` bits/B | 0 |
+| `0x00113AA4` | 169,748 B (165.8 KiB) | `7.474` bits/B | 0 |
+| `0x00323A48` | 157,572 B (153.9 KiB) | `7.039` bits/B | 0 |
+| `0x00640020` | 131,076 B (128.0 KiB) | `5.978` bits/B | 0 |
+
+- **Download Asset Map:** [`B4BE-r0-63ea187c792f4bfc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/B4BE-r0-63ea187c792f4bfc.asset-map.json.gz) (242,138 B (236.5 KiB))
+
+```sh
+gzip -dk B4BE-r0-63ea187c792f4bfc.asset-map.json.gz && gbakit map verify rom.gba B4BE-r0-63ea187c792f4bfc.asset-map.json
+gbakit assets export rom.gba --asset-map B4BE-r0-63ea187c792f4bfc.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** 16-bit / UTF-16LE text · custom 1-byte charmap (base 'A' = 0x26) (`8` ASCII strings · `2` Shift-JIS runs)

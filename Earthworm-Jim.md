@@ -35,6 +35,37 @@ gbakit cheat verify AEJE
 
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `1` · RLE (`0x30`): `31` · Compressed Pointer Tables: `0` · SDK Save Tags: none
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,446,066 B (1.38 MiB) (17.24%) | 628 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 0 B (0.00%) | 0 |
+| **Unknown** | 6,942,542 B (6.62 MiB) (82.76%) | 474 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 1,102 |
+| **Coverage %** | **17.24%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 716 / 1,102 (64.97%) | — |
+
+- **Top Identified Formats:** `compress.bios-rle` (31 · 908,729 B (887.4 KiB)) · `audio.gax-sample` (111 · 407,865 B (398.3 KiB)) · `gfx.gba-palette` (485 · 129,280 B (126.2 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x004A08CC` | 589,620 B (575.8 KiB) | `2.150` bits/B | 0 |
+| `0x007A7C9C` | 361,316 B (352.8 KiB) | `6.618` bits/B | 0 |
+| `0x005F8080` | 182,324 B (178.1 KiB) | `2.465` bits/B | 0 |
+| `0x00191080` | 179,712 B (175.5 KiB) | `0.964` bits/B | 0 |
+| `0x00530820` | 158,644 B (154.9 KiB) | `2.811` bits/B | 0 |
+
+- **Download Asset Map:** [`AEJE-r0-1821cbb636e60d69.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AEJE-r0-1821cbb636e60d69.asset-map.json.gz) (68,563 B (67.0 KiB))
+
+```sh
+gzip -dk AEJE-r0-1821cbb636e60d69.asset-map.json.gz && gbakit map verify rom.gba AEJE-r0-1821cbb636e60d69.asset-map.json
+gbakit assets export rom.gba --asset-map AEJE-r0-1821cbb636e60d69.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** Compressed / custom-encoded text (`2` ASCII strings)

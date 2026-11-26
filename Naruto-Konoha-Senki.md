@@ -17,6 +17,39 @@
 - **BIOS Compression & Tags:** LZ77 (`0x10`): `818` · RLE (`0x30`): `0` · Compressed Pointer Tables: `5` · SDK Save Tags: `SRAM_F_V103`
 - **Live mGBA VRAM/PRAM Probe (600f):** `840` non-zero tiles · `16` active palettes · VRAM ROM matches: `0/102` · PRAM ROM matches: `1/3`
 
+## Asset Map (`formatkit.asset-map.v1`)
+
+> *Family representative map from `AUEJ` (`AUEJ-r1-83c92bed39f710bc`, header family `AUE`).*
+
+| Metric | Value | Entries |
+| --- | ---: | ---: |
+| **Identified** | 1,837,010 B (1.75 MiB) (21.90%) | 1,454 |
+| **Mapped** | 0 B (0.00%) | 0 |
+| **Opaque** | 2,431,120 B (2.32 MiB) (28.98%) | 1 |
+| **Unknown** | 4,120,478 B (3.93 MiB) (49.12%) | 1,195 |
+| **Total ROM Size** | 8,388,608 B (8.00 MiB) | 2,650 |
+| **Coverage %** | **50.88%** (`gbakit map verify`: PASS) | — |
+| **Entries w/ Code Refs** | 1,509 / 2,650 (56.94%) | — |
+
+- **Top Identified Formats:** `compress.bios-lz77` (842 · 1,719,800 B (1.64 MiB)) · `compress.bios-rle` (1 · 89,538 B (87.4 KiB)) · `gfx.gba-palette` (609 · 26,208 B (25.6 KiB)) · `audio.m4a-song-table` (1 · 1,272 B (1.2 KiB)) · `gba.rom-header` (1 · 192 B)
+
+### Largest `unknown` Extents (Headerless / Custom Asset Candidates)
+
+| Offset | Size | Shannon Entropy | Code Refs |
+| --- | ---: | ---: | ---: |
+| `0x00481EE8` | 767,724 B (749.7 KiB) | `6.051` bits/B | 0 |
+| `0x0055362E` | 276,738 B (270.3 KiB) | `0.280` bits/B | 0 |
+| `0x00031078` | 127,672 B (124.7 KiB) | `5.270` bits/B | 0 |
+| `0x0046608C` | 114,236 B (111.6 KiB) | `6.712` bits/B | 8 |
+| `0x00084890` | 74,564 B (72.8 KiB) | `6.694` bits/B | 0 |
+
+- **Download Asset Map:** [`AUEJ-r1-83c92bed39f710bc.asset-map.json.gz`](https://jidoughost-tl.github.io/gbakit/assets/asset-maps/AUEJ-r1-83c92bed39f710bc.asset-map.json.gz) (130,480 B (127.4 KiB))
+
+```sh
+gzip -dk AUEJ-r1-83c92bed39f710bc.asset-map.json.gz && gbakit map verify rom.gba AUEJ-r1-83c92bed39f710bc.asset-map.json
+gbakit assets export rom.gba --asset-map AUEJ-r1-83c92bed39f710bc.asset-map.json -o out/
+```
+
 ## Text, Fonts & Scene Data
 
 - **Primary Text Encoding:** LZ77-compressed ASCII (`200` Shift-JIS runs · `1` LZ77 ASCII blocks)
