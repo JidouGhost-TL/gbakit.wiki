@@ -118,4 +118,27 @@ gbakit patch create original.gba modified.gba -o out.bps --format bps
 | `BZME` | [Legend of Zelda, The - The Minish Cap](Legend-of-Zelda-The-The-Minish-Cap) | `thumb_imm_scene_override` | `0x08050450` | 15 B | `DOWN` → `DOWN` → `A` | Flagship scene dispatcher override at 0x00055ec0: replace movs r0, #0 with movs r0, #1 to boot directly into game debug startup handler |
 | `U3IE` | [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand-U3IE) | `thumb_branch_override` | `0x081D1C3A` | 15 B | `DOWN` → `A` | Konami solar sensor check bypass at 0x001d1c34: replace beq with b #0x81d1c3a to force sensor check success and boot into RTC time setup |
 
-*Updated 2026-11-26 19:29 UTC*
+---
+
+## 3. Developer Remnants Triage (696 Titles) & Ghidra-Verified On-Screen Assertion / Error Handlers
+
+Complementing the 88 live-proven interactive debug-menu patches above, a clean-room corpus-wide developer-remnants triage verified **1,649 GBA ROMs** (`17,290` static hits: `612` already documented, `1,845` newly routed, `2,979` benign, `11,854` auto-filtered false positives — count-only public projection with zero raw host/build paths) followed by **full-ROM Ghidra decompilation verification across 696 unique GBA titles** (`256` unpatched hidden-feature candidates + `440` remaining remnant leads, `100.0%` valid structured verdicts and `0 / 30` [`0.0%`] empirical false-negative rate on stratified benign/false-positive controls).
+
+Key triage outcomes:
+- **Zero missed interactive debug menus:** All 4 debug-menu hits encountered in the 440-title sweep (`A2CE`, `A4WJ`, `BN2E`, `BXKE`) already have shipped micro-patches in `gba-patches` above, and the 1 cheat hit (`AR3E`) is already in **[Button-Combo Cheats](Button-Combo-Cheats)**.
+- **58 / 58 toolchain & audio-middleware leads confirmed covered:** Cross-checking all 58 Ghidra-verified toolchain leads against `gbakit`'s 17-engine scanner confirms **100% (`58 / 58`)** are already detected (`56` primary `shinen_gax`, `1` multi-engine `m4a` + `shinen_gax` + `krawall` on `BLPP`, and `1` `krawall` on `BEME`).
+- **9 Ghidra-verified on-screen assertion / crash handlers:** Non-interactive diagnostic screens that render failure metadata to VRAM and halt (or offer a continue prompt) rather than exposing a callable debug menu:
+
+| Code | Game Title | Handler Function | Clean-Room Diagnostic Behavior |
+| --- | --- | --- | --- |
+| `BG3E` | [Dragon Ball Z - Buu's Fury](Dragon-Ball-Z-Buus-Fury-BG3E) | `FUN_0803df14` | Full-screen assertion-failure handler rendering file, line, and condition/error text to VRAM before halting in an infinite loop (called from bytecode interpreter and area-table bounds checks). |
+| `A9AE` | Demon Driver - Time to Burn Rubber! | `FUN_0800ba90` | Assertion-style error handler (`expr`, `file`, `line`, `msg`) forwarding to display helpers (`FUN_08013d44` / `FUN_0800b434`) across 5+ overlay/panel bounds-check call sites. |
+| `BB5E` | Arctic Tale | `FUN_08000954` | On-screen `AGB_DEBUG_ASSERT` crash handler rendered via `FUN_08000acc` with an `A + L + R` prompt to attempt continuation after an assertion failure. |
+| `BUFE` | [2 Games in 1! - Dragon Ball Z - Buu's Fury + Dragon Ball GT - Transformation](2-Games-in-1-Dragon-Ball-Z-Buus-Fury-Dragon-Ball-GT-Transformation) | `FUN_08002ed8` | Renders assertion-failure file, line, and condition/error text via `FUN_08002a9e` / `FUN_08002d2a` then halts in an infinite loop (with parallel assertion path `FUN_0806e550` for area/character/bytecode guards). |
+| `AHTJ` | Hikaru no Go - Taikenban (Demo) | `FUN_080519f0` | Non-returning assertion handler (`file`, `line`, `expr`) forwarding through `FUN_08051a14` into `FUN_08051a28`, invoked from Go-engine board-reading bounds checks. |
+| `A2JJ` | [J.League Winning Eleven Advance 2002](J-League-Winning-Eleven-Advance-2002) | `FUN_08106438` | Formatted assertion-failure handler (`assertion "%s" failed`) calling `FUN_08106488` / `FUN_0810649c` / `FUN_08106524` (separate from the interactive Konami `TEST MODE` patch listed in Section 2). |
+| `AGDE` | Lufia - The Ruins of Lore | `FUN_0808dd60` | Range-checking assertion guards invoking `FUN_08098498` with mode and coordinate bounds diagnostics (alongside a `MapNo`/`PosX` status display helper in `FUN_08038810`). |
+| `AFSE` | Flintstones, The - Big Trouble in Bedrock | `FUN_08013c60` | Coded hang-screen handler that blits error buffers to VRAM (`0x06000000`) via `FUN_08013d54`, configures `REG_DISPCNT`, and enters an infinite loop when called from null/invalid guards with distinct error codes (`0xd7`, `0xbf`, `0xc0`, `0xc4`, `0x134`). |
+| `BS3J` | Simple 2960 Tomodachi Series Vol. 3 - The Itsudemo Puzzle - Massugu Soroete Straws | `FUN_08000f0c` | Formats `"error:%s"` via `FUN_08000ef4` / `FUN_080124d0`, clears `REG_DISPCNT`, and spins on `VBlankIntrWait` while updating palette RAM as a non-returning fatal error display. |
+
+*Updated 2026-11-27 05:35 UTC*

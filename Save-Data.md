@@ -1,6 +1,8 @@
 # GBA Save Data (531 Mapped Formats)
 
-Clean-room battery save (`.sav`) reverse-engineering index derived from real `.sav` binaries, paired emulator save states (`.ss`), and trace-guided Ghidra decompilation. Updated 2026-11-26 19:29 UTC.
+Clean-room battery save (`.sav`) reverse-engineering index derived from real `.sav` binaries, paired emulator save states (`.ss`), and trace-guided Ghidra decompilation. Updated 2026-11-27 05:35 UTC.
+
+> **Embedded `gba-saves` Schema v2 Registry:** `gbakit` ships **846** built-in GBA save definitions, including **452 / 846 (53.4%)** rich semantic schemas (**7,640** fields, **440** checksums, **731** constraints, and **203** mirror copy groups) with full `gbakit save verify / decode / fix` support across EEPROM 512B/8KB, SRAM 32KB, and Flash 64KB/128KB.
 
 > **Zero-Patch Late-Game Saves, Hidden Unlocks & Boundary Fuzzing:** Browse downloadable late-game `.sav` files across all 5 media types, live `libmgba` deep-warp screenshots, hidden post-game mode unlocks (including 1986 NES *Metroid* in `BMXE`), and 1,766-trial counterfactual boundary fuzzing results in **[Late-Game Saves & Unlocks](Late-Game-Saves)**.
 
