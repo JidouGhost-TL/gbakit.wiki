@@ -2,11 +2,39 @@
 
 Clean-room corpus scan across **1,393** header families (**91** Engine/SDK communities, **11.28 GiB** ROM bytes scanned).
 
-## 1. BIOS Compression & Pointer-Table Totals
+## 1. BIOS Compression, Pointer-Table Scanning & Multi-Cart Dispatch
 
 - **BIOS LZ77 (`0x10`) streams:** 611,240 across 858 families
 - **Canonical RLE (`0x30`) streams:** 218,507 across 351 families
 - **ROM pointer tables (`>=8` entries):** 103,802 (**11,564** pointing to BIOS-compressed assets)
+- **Pointer-Table BIOS Compression Scanner (`gbakit map generate`):** Walks `0x08xxxxxx` pointer tables to recover BIOS `LZ77` / `Huffman` / `RLE` payloads that lack standalone magic headers (+13.6% to +15.8% mapped-ROM coverage lift on retail titles).
+- **Multi-Cart Recursive Dispatch (`rom.multicart`):** Detects 64 KiB bank-aligned multi-cart compilation sub-ROMs and recursively dispatches asset-map scanners across each embedded cartridge image.
+- **Third-Party Studio Codecs (`compress.studio-codecs`):** Symmetric encode/decode for `Hudson LZ`, `Konami` dictionary, `Shin'en Mode 7`, `RLE!` byte/halfword RLE, and `SGGA` LZ+Huffman/Elias-gamma.
+
+## 1.5. Symmetric Studio Container Formats (`FormatKit 0.1.19`)
+
+`gbakit` ships **18 symmetric studio container modules** (Waves 1–3, **43+ total registered formats** in `gbakit capabilities --json`) with byte-identical parse → pack round-trips built on `FormatKit 0.1.19` layout primitives:
+
+| Module ID | Container Tags / Layout | Wave |
+| --- | --- | --- |
+| `studio.plt-engine` | `PLT0` / `IMG0` / `PAT0` (+`TIM0`) / `SCR0` / `TON0` multi-asset engine packs | Wave 1 |
+| `studio.is-asc03` | `IS-ASC03` / `IS-ACG03` / `IS-MAP01` chunked map & graphics (`CLRF`, `CMNT`, `VER`, `PNL`, `MAP`, `LINK`, `MODE`, `END`) | Wave 1 |
+| `studio.piff-rbhf` | `PIFF` / `RBHF` / `RBHH` relocatable modules (`BODY`, `PACK`, `PKDW`, `PKDL`, `RELC`, `GLOB`) & `GLOBAL_SET` | Wave 1 |
+| `studio.riff-scr` | `RIFF` (standard & header-inclusive `SCR` framing), `SCR` `CODE` + `STR` tables & aligned name tables | Wave 1 |
+| `studio.anim-fram` | `ANIM` / `FRAM` sprite animation packages (chunked `XY`/`FRAM`/`PAL`/`END CHAR`, tables, pools) | Wave 2 |
+| `studio.mbm-mcm` | Paired `MBM0` / `MCM0` ROM asset packs (raw and `0x203` encoded payloads) | Wave 2 |
+| `studio.map0` | `MAP0` 4bpp packed-pixel map containers | Wave 2 |
+| `studio.mto0` | `MTO0` tagged key/value & compact record tables (multi-sentinel termination) | Wave 2 |
+| `studio.brow` | `BROWN` named record directories (64B/30B fixed-stride) & aligned message banks | Wave 2 |
+| `studio.pac3` | `PAC3` tagged control-word streams | Wave 2 |
+| `studio.nitro-gba` | Nitro-GBA BOM-framed `RECN` / `RNAN` / `RGCN` / `KNBA` / `LBAL` cell, animation, tile & label containers | Wave 3 |
+| `studio.jcg-engine` | `JSC0` tilemaps, `JCL0` BGR555 palette banks, `JCG0` 4bpp/8bpp tilesets & `AOB0` animated-object banks | Wave 3 |
+| `studio.marker-bundles` | Marker-delimited multi-member studio bundles (`AGBJ`, `D233`, `CBA0`, `MLXP`, `CNML`) | Wave 3 |
+| `studio.anp-engine` | `ANP` animation bundles, `HAP` (+`CG4`) sprite banks, `PLA` palette timelines & `PSI3` parameter scripts | Wave 3 |
+| `studio.scrp` | `SCRP` bytecode & `NVAR` / `SVAR` / `FUNC` symbol-table script containers | Wave 3 |
+| `studio.nsq0` | `NSQ0` 16-byte music event sequence tables with `0x2F` `END` terminator | Wave 3 |
+| `studio.lv-dir` | `LV1`..`LV6` 4-byte-aligned level-name & GBA ROM-pointer directories | Wave 3 |
+| `studio.webfoot` | Webfoot GBA `0x2C`-byte `AreaEntry` map tables & `ByteCodeInterpreter` script blobs | Wave 3 |
 
 ## 2. SDK Save-Media Tag Cross-Check
 
@@ -26,25 +54,9 @@ Cross-checked **1,064** embedded SDK ASCII tags against observed mGBA battery-sa
 - Communities with exact 256B ROM-to-VRAM block matches: **40** (666,880 bytes)
 - Communities with exact 256B ROM-to-PRAM palette block matches: **55** (25,344 bytes)
 
-## 4. Multi-Engine Audio & DirectSound WaveData PCM (53 / 70 DirectSound ROMs)
+## 4. Multi-Engine Audio & DirectSound WaveData PCM (20 Engines · 92.44% Synth Coverage)
 
-Across the full 3,409-ROM GBA corpus, `gbakit` supports **13 distinct GBA sound engines** (see **[Audio Engines](Audio-Engines)** for detailed engine specifications, standalone byte-exact Rust synth crates, and CLI usage):
-
-| # | Sound Engine | Variants / Features | Corpus Coverage | `gbakit` Export Formats |
-| ---: | --- | --- | --- | --- |
-| 1 | **Nintendo M4A / Sappy** | 6 ARM mixer variants (`Standard`, `PokemonGen3` [4-bit quadratic DPCM + reverse], `Mono`, `EarlyV1Stereo`, `EarlyV1Mono`, `MetroidRd1`) | ~1,666 ROMs | MIDI (`.mid`), WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`m4a` `0.1.1`) |
-| 2 | **Shin'en GAX** | 3 versions: `v1.99d` (signed PCM), `v3.01` / `v3.05` (unsigned PCM) | ~170+ ROMs | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`gax` `0.1.2`) |
-| 3 | **Factor 5 MusyX** | Sample pools, envelopes, macro synth & reverb | ~100+ ROMs | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`musyx` `0.1.2`) |
-| 4 | **Krawall** | 3 revisions: `EarlyLsr2`, `MidSignedUnpack`, `Standard` | 129 ROMs | MOD / S3M, WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`krawall` `0.1.1`) |
-| 5 | **Konami KCE / RelocBank32** | 6 revisions: KCEH + 151 cross-studio 32-byte soundbanks + 5 KCEJ generations | 216 ROMs | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`konami-kce` `0.1.1`) |
-| 6 | **Rareware GBA** | 4 ARM revisions incl. Banjo-Pilot `-1` carry bleed | 26 ROMs | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`rare-audio` `0.1.1`) |
-| 7 | **Logik State GBAModPlay** | 6 ARM revisions incl. `GBAMOD1.` & high-nibble-first 4-bit IMA ADPCM | 60 ROMs | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`logik-state` `0.1.1`) |
-| 8 | **Southpaw GBA** | 5 ARM/Thumb revisions incl. 5-frame echo mixer | 20 ROMs | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`southpaw-audio` `0.1.1`) |
-| 9 | **Nintendo R&D1 "Kaede"** | 2 ARM revisions (*WarioWare* 512-byte LUT & *Rhythm Tengoku* 1,024-byte LUT) — verbatim `.mid` + PCM8 | 12 ROMs | Verbatim MIDI (`.mid`), WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`rd1-kaede` `0.1.1`) |
-| 10 | **Paragon 5 GBASS** | 2 ARM revisions (GBASS v1 & v2 UNDEFINED-mode + 50% stereo crossfeed) | 17 ROMs | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`paragon5` `0.1.1`) |
-| 11 | **Nintendo EAD SMA** | 2 ARM revisions (*Super Mario Advance 2–4* + *The Legend of Zelda: ALttP*) | 35 ROMs | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`ead-sma` `0.1.0`) |
-| 12 | **Engine Software (EIRE v2.0)** | 2 ARM revisions (Bob Koon EIRE v2.0) | 65 ROMs | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`engine-sw-audio` `0.1.0`) |
-| 13 | **Cosmigo Sonix** | 3 ARM revisions | 14 ROMs | WAV16, SoundFont 2 (`.sf2`), byte-exact synth (`cosmigo-sonix` `0.1.0`) |
+Across the canonical GBA corpus, `gbakit` supports **20 distinct GBA sound engines** (**1,519 / 1,706** primary ROMs = **89.04%** total / **92.44%** of **1,641** GBA-audio-capable ROMs), backed by **20 / 20** published standalone `#![no_std]` Rust synth crates (**22** standalone GBA crates on `crates.io`). See **[Audio Engines](Audio-Engines)** for the complete 20-engine specification table, crate links, ARM7TDMI golden byte counts, and CLI usage.
 
 ### DirectSound WaveData PCM Samples by Community
 

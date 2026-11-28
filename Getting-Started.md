@@ -1,6 +1,6 @@
 # Getting Started with `gbakit`
 
-[`gbakit`](https://github.com/JidouGhost-TL/gbakit) is an open-source, clean-room Rust toolkit and CLI for inspecting Game Boy Advance (AGB) ROMs, decompressing/recompressing GBA BIOS assets, ripping PPU graphics, scanning & exporting audio across **17 GBA sound engines** (**1,478 / 1,706** ROMs = **86.64%** total / **90.07%** of **1,641** GBA-audio-capable ROMs, **94** multi-engine ROMs, backed by **19 standalone crates** on `crates.io`), decoding/encoding/rendering **Nintendo e-Reader DotCode & `vpk0`**, scanning & exporting **Mobiclip & GBA Video streams**, applying **88 verified debug-menu micro-patches**, verifying **193 button-combo cheats**, and verifying/repairing GBA battery saves (`.sav`) across **846 built-in save definitions** (**452 / 846 = 53.4%** rich semantic schemas with **7,640** fields, **440** checksums, **731** constraints, and **203** mirror copy groups), built on top of [`formatkit`](https://github.com/JidouGhost-TL/formatkit) (`0.1.17`).
+[`gbakit`](https://github.com/JidouGhost-TL/gbakit) is an open-source, clean-room Rust toolkit and CLI for inspecting Game Boy Advance (AGB) ROMs, decompressing/recompressing GBA BIOS & studio assets (**43+ registered formats** including **18 symmetric studio containers**, `rom.multicart`, and pointer-table BIOS compression), ripping PPU graphics, scanning & exporting audio across **20 GBA sound engines** (**1,519 / 1,706** ROMs = **89.04%** total / **92.44%** of **1,641** GBA-audio-capable ROMs, **100+** multi-engine ROMs, backed by **22 standalone crates** on `crates.io`), decoding/encoding/rendering **Nintendo e-Reader DotCode & `vpk0`**, scanning & exporting **Mobiclip & GBA Video streams**, applying **88 verified debug-menu micro-patches**, verifying **193 button-combo cheats**, and verifying/repairing GBA battery saves (`.sav`) across **850 built-in save definitions** (**484 / 850 = 56.9%** rich semantic schemas with **7,944** fields, **504** checksums, **987** constraints, and **203** mirror copy groups, including **32** live-verified Classic NES / Famicom Mini `EEPROM_V124` defs with `Crc16NesGba`), built on top of [`formatkit`](https://github.com/JidouGhost-TL/formatkit) (`0.1.19`). For interactive ARM7TDMI decompilation, pair `gbakit` with our standalone Ghidra 12.1.3 extension **[`JidouGhost-TL/ghidra-gba` `v0.1.1`](https://github.com/JidouGhost-TL/ghidra-gba)**.
 
 ## Building from Source
 
@@ -30,7 +30,7 @@ gbakit compress decode-rle  path/to/game.gba 0x24000 map.bin
 ```
 
 ### Multi-Engine Audio Scanning, Export & SoundFont Compilation (`gbakit audio`)
-`gbakit` auto-detects and extracts audio across **17 GBA sound engines** including multi-engine / multi-cart ROMs (`--all`) (see **[Audio Engines](Audio-Engines)** for full details):
+`gbakit` auto-detects and extracts audio across **20 GBA sound engines** including multi-engine / multi-cart ROMs (`--all`) (see **[Audio Engines](Audio-Engines)** for full details):
 ```sh
 # Auto-detect the GBA sound engine (or all engines on multi-cart ROMs) and list songs, samples, or soundbanks:
 gbakit audio scan path/to/game.gba [--all] [--json]
@@ -63,7 +63,7 @@ gbakit gfx tile4 path/to/vram.bin --offset 0x0 --palette 0x10000 -o tile.ppm
 
 ### Text, Charmaps (`.tbl`) & VWF Font Sheets (`gbakit text`)
 ```sh
-# List built-in charmaps (ascii, pokemon-gen3-en, shift-jis) and scan pointer tables:
+# List all 8 built-in charmaps (ascii, pokemon-gen3-en, shift-jis, capcom-megaman-en, breath-of-fire-en, tactics-ogre-en, metroid-fusion-en, utf16-le) and scan pointer tables:
 gbakit text tables [--json]
 gbakit text scan path/to/game.gba --table pokemon-gen3-en [--min-entries 10] [--json]
 
@@ -160,8 +160,19 @@ gbakit link dissect session.jsonl [--json]
 gbakit link dissect rfu.jsonl [--json]
 ```
 
+### Declarative ROM Asset Maps, Multi-Cart & Pointer-Table BIOS Scanning (`gbakit map`)
+Generate, merge, verify, and render `formatkit.asset-map.v1` ROM asset maps across all **43+** supported formats, including 64 KiB bank-aligned `rom.multicart` recursive sub-ROM dispatch, pointer-table BIOS compression (`LZ77`/`Huffman`/`RLE`), and **18 symmetric studio container modules**:
+```sh
+# Auto-generate (or non-destructively --merge) a formatkit.asset-map.v1 JSON map:
+gbakit map generate path/to/game.gba -o game.asset-map.json [--merge]
+
+# Verify bounds, hashes, and test-decodes against the ROM, or render a Markdown report:
+gbakit map verify   path/to/game.gba game.asset-map.json [--json]
+gbakit map markdown game.asset-map.json -o game-assets.md
+```
+
 ### Verify, Decode & Repair Battery Saves (`.sav`)
-[`gba-saves`](Architecture) embeds **846** clean-room verified definitions including **452 / 846 (53.4%)** rich semantic schemas (**7,640** fields, **440** checksums, **731** constraints, **203** mirror copy groups; lookup by 4-letter game code or custom JSON file):
+[`gba-saves`](Architecture) embeds **850** clean-room verified definitions including **484 / 850 (56.9%)** rich semantic schemas (**7,944** fields, **504** checksums, **987** constraints, **203** mirror copy groups — including **32** live-verified Classic NES / Famicom Mini `EEPROM_V124` definitions with reflected CRC-16 `Crc16NesGba`; lookup by 4-letter game code or custom JSON file):
 ```sh
 gbakit save verify AHRE path/to/save.sav
 gbakit save decode AHRE path/to/save.sav
@@ -196,8 +207,9 @@ if let Some(patch) = patches::find_for_rom(&rom_bytes) {
 
 ## Deep-Dive Technical References
 
-- **[Audio Engines (17 GBA Sound Engines & 19 Standalone Crates)](Audio-Engines):** Full coverage of M4A/Sappy, Shin'en GAX, Factor 5 MusyX, Krawall, Konami KCE, Rareware, Logik State GBAModPlay, Southpaw, Nintendo R&D1 "Kaede", Paragon 5, Nintendo EAD SMA, Engine Software (EIRE v1.x/v2.0), Cosmigo Sonix, Natsume Hybrid PSG+PCM, Michael Delaney / Allister Brimble Stereo, Full Fat DirectSound, and Hudson JP.
-- **[Debug Menus & Error Handlers (88 Verified Micro-Patches + 9 Assertion Screens)](Debug-Menus):** Complete catalog of all 88 clean-room `.ips` debug / test / sound-test patches across Waves 1–14, plus the 696-title remnants triage and 9 Ghidra-verified on-screen assertion/crash handlers.
+- **[Audio Engines (20 GBA Sound Engines & 22 Standalone Crates)](Audio-Engines):** Full coverage of M4A/Sappy (+ Dynamic-`MPlayStart`), Shin'en GAX, Factor 5 MusyX, Krawall, Konami KCE, Rareware, Logik State GBAModPlay, Southpaw, Nintendo R&D1 "Kaede", Paragon 5, Nintendo EAD SMA, Engine Software (Stereo EIRE v1.x/v2.0 + Mono EIRE), Cosmigo Sonix, Natsume Hybrid PSG+PCM, Michael Delaney / Allister Brimble Stereo, Full Fat DirectSound, Hudson JP, Skyworks Hybrid PSG+PCM, Webfoot Stereo DirectSound, and Skyworks 4-Ch Streaming PCM.
+- **[`ghidra-gba` `v0.1.1` (Ghidra 12.1.3 Extension)](https://github.com/JidouGhost-TL/ghidra-gba):** Standalone clean-room Ghidra 12.1.3 extension with auto-detecting `GbaRomLoader`, 104 MMIO register labels, multi-cart `crt0` detection, `GbaBiosSwiAnalyzer`, two-pass ARM/Thumb CDL execution-evidence seeder, and `>= 64 B` `0x00`/`0xFF` padding clip guard.
+- **[Debug Menus & Error Handlers (88 Verified Micro-Patches + 9 Assertion Screens)](Debug-Menus):** Complete catalog of all 88 clean-room `.ips` debug / test / sound-test patches across Waves 1–14, plus the 709-title remnants triage and 9 Ghidra-verified on-screen assertion/crash handlers.
 - **[Button-Combo Cheats (193 Verified Retail Titles)](Button-Combo-Cheats):** Complete catalog of all 193 4-way counterfactually verified button-combo cheats (143 Visual+RAM + 50 RAM) across Waves 1–3.
 - **[Cartridge Hardware & Niche Accessories](Cartridge-Hardware):** 78 physical PCB sensor titles (RTC, Solar, Tilt, Gyro, Rumble) + 343 niche-accessory ROMs (Game Boy Player `libgbp`/DRM, Mobile Adapter GB, Play-Yan/MP3, e-Reader, Battle Chip Gate, Wireless RFU, `SIO_UART`).
 - **[Link Cable & Multiplayer Communications](Link-Multiplayer):** All 5 GBA multiplayer architectures — 16-bit Multi-Play (`SIOMULTI`, 2–4 players), Single-Cartridge MultiBoot (`SWI 0x25`), Normal Mode 8/32-bit SPI (`SIODATA32`), GameCube Joybus (`DOL-011`), and Nintendo Wireless Adapter (`AGB-015` / `RFU_Vxxxx`, `--mode rfu`) — with live multi-process hardware proofs.

@@ -120,13 +120,13 @@ gbakit patch create original.gba modified.gba -o out.bps --format bps
 
 ---
 
-## 3. Developer Remnants Triage (696 Titles) & Ghidra-Verified On-Screen Assertion / Error Handlers
+## 3. Developer Remnants Triage (709 Titles) & Ghidra-Verified On-Screen Assertion / Error Handlers
 
-Complementing the 88 live-proven interactive debug-menu patches above, a clean-room corpus-wide developer-remnants triage verified **1,649 GBA ROMs** (`17,290` static hits: `612` already documented, `1,845` newly routed, `2,979` benign, `11,854` auto-filtered false positives — count-only public projection with zero raw host/build paths) followed by **full-ROM Ghidra decompilation verification across 696 unique GBA titles** (`256` unpatched hidden-feature candidates + `440` remaining remnant leads, `100.0%` valid structured verdicts and `0 / 30` [`0.0%`] empirical false-negative rate on stratified benign/false-positive controls).
+Complementing the 88 live-proven interactive debug-menu patches above, a clean-room corpus-wide developer-remnants triage verified **1,732 / 1,732 (100%)** full-ROM Ghidra 12.1.3 decompilations (`17,290` static hits — count-only public projection with zero raw host/build paths) followed by **full-ROM decompilation verification across 709 unique GBA titles** (`100.0%` valid structured verdicts and `0 / 30` [`0.0%`] empirical false-negative rate on stratified benign/false-positive controls).
 
 Key triage outcomes:
-- **Zero missed interactive debug menus:** All 4 debug-menu hits encountered in the 440-title sweep (`A2CE`, `A4WJ`, `BN2E`, `BXKE`) already have shipped micro-patches in `gba-patches` above, and the 1 cheat hit (`AR3E`) is already in **[Button-Combo Cheats](Button-Combo-Cheats)**.
-- **58 / 58 toolchain & audio-middleware leads confirmed covered:** Cross-checking all 58 Ghidra-verified toolchain leads against `gbakit`'s 17-engine scanner confirms **100% (`58 / 58`)** are already detected (`56` primary `shinen_gax`, `1` multi-engine `m4a` + `shinen_gax` + `krawall` on `BLPP`, and `1` `krawall` on `BEME`).
+- **Zero missed interactive debug menus:** All 4 debug-menu hits encountered in the remnant sweep (`A2CE`, `A4WJ`, `BN2E`, `BXKE`) already have shipped micro-patches in `gba-patches` above, and the 1 cheat hit (`AR3E`) is already in **[Button-Combo Cheats](Button-Combo-Cheats)**.
+- **60 / 60 toolchain & audio-middleware leads confirmed covered:** Cross-checking all Ghidra-verified toolchain leads against `gbakit`'s 20-engine scanner confirms **100%** are already detected.
 - **9 Ghidra-verified on-screen assertion / crash handlers:** Non-interactive diagnostic screens that render failure metadata to VRAM and halt (or offer a continue prompt) rather than exposing a callable debug menu:
 
 | Code | Game Title | Handler Function | Clean-Room Diagnostic Behavior |
@@ -141,4 +141,4 @@ Key triage outcomes:
 | `AFSE` | Flintstones, The - Big Trouble in Bedrock | `FUN_08013c60` | Coded hang-screen handler that blits error buffers to VRAM (`0x06000000`) via `FUN_08013d54`, configures `REG_DISPCNT`, and enters an infinite loop when called from null/invalid guards with distinct error codes (`0xd7`, `0xbf`, `0xc0`, `0xc4`, `0x134`). |
 | `BS3J` | Simple 2960 Tomodachi Series Vol. 3 - The Itsudemo Puzzle - Massugu Soroete Straws | `FUN_08000f0c` | Formats `"error:%s"` via `FUN_08000ef4` / `FUN_080124d0`, clears `REG_DISPCNT`, and spins on `VBlankIntrWait` while updating palette RAM as a non-returning fatal error display. |
 
-*Updated 2026-11-27 05:35 UTC*
+*Updated 2026-11-28 05:40 UTC*
