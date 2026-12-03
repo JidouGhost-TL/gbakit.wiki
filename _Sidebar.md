@@ -12,16 +12,16 @@
 - **[Link Cable &amp; Multiplayer (3082)](Link-Multiplayer)**
   - [Nintendo Wireless Adapter RFU (123)](Wireless-Adapter-RFU)
   - [GameCube Joybus Protocol (894)](GameCube-Joybus)
-- **[Save Data (484 Rich / 850 Built-In · 531 Mapped)](Save-Data)**
+- **[Save Data (521 Rich / 850 Built-In · 531 Mapped)](Save-Data)**
   - **[Late-Game Saves &amp; Unlocks (Zero-Patch)](Late-Game-Saves)**
-- **[Common Data Formats (43+ Formats)](Common-Data-Formats)**
+- **[Common Data Formats (47 Formats · 22 Studio)](Common-Data-Formats)**
 - **[Text &amp; Fonts](Text-and-Fonts)**
 - **[Engine &amp; SDK Communities (91)](Engine-SDK-Communities)**
 - **[Hardware MMIO](Ghidra-Hardware-MMIO)**
 
 ---
-- **[`ghidra-gba` `v0.1.1` (Ghidra 12.1.3) ↗](https://github.com/JidouGhost-TL/ghidra-gba)**
+- **[`ghidra-gba` `v0.2.0` (Ghidra 12.1.3) ↗](https://github.com/JidouGhost-TL/ghidra-gba)**
 - **[Full 3,409-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 - **[Community Discord ↗](https://discord.gg/khwxFSVNrS)**
 
-*Updated 2026-11-28 05:40 UTC*
+*Updated 2026-12-03 03:10 UTC*

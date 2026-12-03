@@ -1,8 +1,8 @@
 # GBA Save Data (531 Mapped Formats)
 
-Clean-room battery save (`.sav`) reverse-engineering index derived from real `.sav` binaries, paired emulator save states (`.ss`), and trace-guided Ghidra decompilation. Updated 2026-11-28 05:40 UTC.
+Clean-room battery save (`.sav`) reverse-engineering index derived from real `.sav` binaries, paired emulator save states (`.ss`), and trace-guided Ghidra decompilation. Updated 2026-12-03 03:10 UTC.
 
-> **Embedded `gba-saves` Schema v2 Registry:** `gbakit` ships **850** built-in GBA save definitions, including **484 / 850 (56.9%)** rich semantic schemas (**7,944** fields, **504** checksums, **987** field constraints, and **203** mirror copy groups) with full `gbakit save verify / decode / fix` support across EEPROM 512B/8KB, SRAM 32KB, and Flash 64KB/128KB — including **32** live-verified Classic NES / Famicom Mini `EEPROM_V124` definitions with reflected CRC-16 (`Crc16NesGba`, polynomial `0xD0A2`).
+> **Embedded `gba-saves` Schema v2 Registry (`gbakit v0.2.2`):** `gbakit` ships **850** built-in GBA save definitions, including **521 / 850 (61.3%)** rich semantic schemas (**8,217** fields, **574** checksums, and **215** mirror copy groups) with full `gbakit save verify / decode / fix` support across EEPROM 512B/8KB, SRAM 32KB, and Flash 64KB/128KB — including **34 / 34** live-verified Classic NES / Famicom Mini `EEPROM_V124` definitions with reflected CRC-16 (`Crc16NesGba` / `Crc16NesGbaV1`, polynomial `0xD0A2`), 35 newly promoted live-verified retail defs, and empirically mined boundary guardrails.
 
 > **Zero-Patch Late-Game Saves, Hidden Unlocks & Boundary Fuzzing:** Browse downloadable late-game `.sav` files across all 5 media types, live `libmgba` deep-warp screenshots, hidden post-game mode unlocks (including 1986 NES *Metroid* in `BMXE`), and 1,766-trial counterfactual boundary fuzzing results in **[Late-Game Saves & Unlocks](Late-Game-Saves)**.
 

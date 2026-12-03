@@ -9,11 +9,13 @@ Clean-room corpus scan across **1,393** header families (**91** Engine/SDK commu
 - **ROM pointer tables (`>=8` entries):** 103,802 (**11,564** pointing to BIOS-compressed assets)
 - **Pointer-Table BIOS Compression Scanner (`gbakit map generate`):** Walks `0x08xxxxxx` pointer tables to recover BIOS `LZ77` / `Huffman` / `RLE` payloads that lack standalone magic headers (+13.6% to +15.8% mapped-ROM coverage lift on retail titles).
 - **Multi-Cart Recursive Dispatch (`rom.multicart`):** Detects 64 KiB bank-aligned multi-cart compilation sub-ROMs and recursively dispatches asset-map scanners across each embedded cartridge image.
-- **Third-Party Studio Codecs (`compress.studio-codecs`):** Symmetric encode/decode for `Hudson LZ`, `Konami` dictionary, `Shin'en Mode 7`, `RLE!` byte/halfword RLE, and `SGGA` LZ+Huffman/Elias-gamma.
+- **Third-Party Studio Codecs (`compress.studio-codecs`):** Symmetric encode/decode for `Hudson LZ`, `Konami` dictionary, `Shin'en Mode 7`, `RLE!` byte/halfword RLE, `SGGA` LZ+Huffman/Elias-gamma, Chunsoft `AT4P`/`AT3P`, Griptonite Mode-3 Elias-gamma LZ77+dictionary-RLE, and Sting 16-bit split-stream `LZ16`.
+- **Non-Destructive Asset-Map Enrichment (`enrich_asset_map`):** Automatically links `relations.palette` and infers tile-grid `width` on `formatkit.asset-map.v1` entries without mutating existing extents.
+- **Level 1 & Level 2 Repack/Rebuild Suite (`replace_extent_in_rom`):** Verified across all 22 studio families (23/23 retail L1/L2 + 6/6 `libmgba` cold-boot proofs).
 
 ## 1.5. Symmetric Studio Container Formats (`FormatKit 0.1.19`)
 
-`gbakit` ships **18 symmetric studio container modules** (Waves 1–3, **43+ total registered formats** in `gbakit capabilities --json`) with byte-identical parse → pack round-trips built on `FormatKit 0.1.19` layout primitives:
+`gbakit v0.2.2` ships **22 symmetric studio container modules** (Waves 1–4, **47 total registered formats** in `gbakit capabilities --json`) with byte-identical parse → pack round-trips and Level 1/2 whole-ROM repack/rebuild built on `FormatKit 0.1.19` layout primitives:
 
 | Module ID | Container Tags / Layout | Wave |
 | --- | --- | --- |
@@ -35,6 +37,10 @@ Clean-room corpus scan across **1,393** header families (**91** Engine/SDK commu
 | `studio.nsq0` | `NSQ0` 16-byte music event sequence tables with `0x2F` `END` terminator | Wave 3 |
 | `studio.lv-dir` | `LV1`..`LV6` 4-byte-aligned level-name & GBA ROM-pointer directories | Wave 3 |
 | `studio.webfoot` | Webfoot GBA `0x2C`-byte `AreaEntry` map tables & `ByteCodeInterpreter` script blobs | Wave 3 |
+| `studio.chunsoft-siro-at4p` | Chunsoft `pksdir0` named ROM archives, `SIRO`/`SIR0` relocatable containers & `AT4P` (`AT4PX`/`AT4PN`) streams (`29.87 MiB`) | Wave 4 |
+| `studio.griptonite-gfx` | Griptonite 4-mode graphics wrapper & Mode-3 Elias-gamma LZ77+dictionary-RLE banks (23 ROMs / `102.61 MiB`) | Wave 4 |
+| `studio.sting-lz16` | Sting 16-bit split-stream `LZ16` compressed asset streams indexed by verified ROM pointer tables | Wave 4 |
+| `studio.konami-kce-cardbank` | Konami KCE named virtual-filesystem (VFS) archives with fixed-stride ASCII directories | Wave 4 |
 
 ## 2. SDK Save-Media Tag Cross-Check
 
