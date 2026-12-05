@@ -4,7 +4,7 @@
 - **[Getting Started with `gbakit`](Getting-Started)**
 - **[Modding Showcase (`libmgba` Proof)](Modding-Showcase)**
 - **[Architecture (`gbakit` + `formatkit`)](Architecture)**
-- **[Audio Engines (20 Engines · 22 Crates)](Audio-Engines)**
+- **[Audio Engines (21 Engines · 23 Crates)](Audio-Engines)**
 - **[Debug Menus (88 Patches + 9 Error Handlers)](Debug-Menus)**
 - **[Button-Combo Cheats (193)](Button-Combo-Cheats)**
 - **[Non-Retail Cartridges (357 ROMs)](Non-Retail-Cartridges)**
@@ -12,7 +12,7 @@
 - **[Link Cable &amp; Multiplayer (3082)](Link-Multiplayer)**
   - [Nintendo Wireless Adapter RFU (123)](Wireless-Adapter-RFU)
   - [GameCube Joybus Protocol (894)](GameCube-Joybus)
-- **[Save Data (521 Rich / 850 Built-In · 531 Mapped)](Save-Data)**
+- **[Save Data (839 Rich / 850 Built-In · 531 Mapped)](Save-Data)**
   - **[Late-Game Saves &amp; Unlocks (Zero-Patch)](Late-Game-Saves)**
 - **[Common Data Formats (47 Formats · 22 Studio)](Common-Data-Formats)**
 - **[Text &amp; Fonts](Text-and-Fonts)**
@@ -24,4 +24,4 @@
 - **[Full 3,409-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 - **[Community Discord ↗](https://discord.gg/khwxFSVNrS)**
 
-*Updated 2026-12-03 03:10 UTC*
+*Updated 2026-12-05 06:00 UTC*

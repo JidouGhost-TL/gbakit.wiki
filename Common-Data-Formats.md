@@ -10,12 +10,12 @@ Clean-room corpus scan across **1,393** header families (**91** Engine/SDK commu
 - **Pointer-Table BIOS Compression Scanner (`gbakit map generate`):** Walks `0x08xxxxxx` pointer tables to recover BIOS `LZ77` / `Huffman` / `RLE` payloads that lack standalone magic headers (+13.6% to +15.8% mapped-ROM coverage lift on retail titles).
 - **Multi-Cart Recursive Dispatch (`rom.multicart`):** Detects 64 KiB bank-aligned multi-cart compilation sub-ROMs and recursively dispatches asset-map scanners across each embedded cartridge image.
 - **Third-Party Studio Codecs (`compress.studio-codecs`):** Symmetric encode/decode for `Hudson LZ`, `Konami` dictionary, `Shin'en Mode 7`, `RLE!` byte/halfword RLE, `SGGA` LZ+Huffman/Elias-gamma, Chunsoft `AT4P`/`AT3P`, Griptonite Mode-3 Elias-gamma LZ77+dictionary-RLE, and Sting 16-bit split-stream `LZ16`.
-- **Non-Destructive Asset-Map Enrichment (`enrich_asset_map`):** Automatically links `relations.palette` and infers tile-grid `width` on `formatkit.asset-map.v1` entries without mutating existing extents.
+- **Non-Destructive Asset-Map Enrichment (`enrich_asset_map` & `asset-maps-v5`):** Automatically links `relations.palette` (**63.46%** of tile entries) and infers tile-grid `width` (**100%** of tile entries) across the corpus-wide **`asset-maps-v5`** refresh (**1,706 / 1,706** `gbakit map verify` PASS, **+155.57 MiB**) fused into honest **`rom-cartography-v6`** (**33.24%** accounted, `0` SVG firewall violations).
 - **Level 1 & Level 2 Repack/Rebuild Suite (`replace_extent_in_rom`):** Verified across all 22 studio families (23/23 retail L1/L2 + 6/6 `libmgba` cold-boot proofs).
 
 ## 1.5. Symmetric Studio Container Formats (`FormatKit 0.1.19`)
 
-`gbakit v0.2.2` ships **22 symmetric studio container modules** (Waves 1–4, **47 total registered formats** in `gbakit capabilities --json`) with byte-identical parse → pack round-trips and Level 1/2 whole-ROM repack/rebuild built on `FormatKit 0.1.19` layout primitives:
+`gbakit v0.2.3` ships **22 symmetric studio container modules** (Waves 1–4, **47 total registered formats** in `gbakit capabilities --json`) with byte-identical parse → pack round-trips and Level 1/2 whole-ROM repack/rebuild built on `FormatKit 0.1.19` layout primitives:
 
 | Module ID | Container Tags / Layout | Wave |
 | --- | --- | --- |
@@ -60,9 +60,9 @@ Cross-checked **1,064** embedded SDK ASCII tags against observed mGBA battery-sa
 - Communities with exact 256B ROM-to-VRAM block matches: **40** (666,880 bytes)
 - Communities with exact 256B ROM-to-PRAM palette block matches: **55** (25,344 bytes)
 
-## 4. Multi-Engine Audio & DirectSound WaveData PCM (20 Engines · 92.44% Synth Coverage)
+## 4. Multi-Engine Audio & DirectSound WaveData PCM (21 Engines · 93.54% Synth Coverage)
 
-Across the canonical GBA corpus, `gbakit` supports **20 distinct GBA sound engines** (**1,519 / 1,706** primary ROMs = **89.04%** total / **92.44%** of **1,641** GBA-audio-capable ROMs), backed by **20 / 20** published standalone `#![no_std]` Rust synth crates (**22** standalone GBA crates on `crates.io`). See **[Audio Engines](Audio-Engines)** for the complete 20-engine specification table, crate links, ARM7TDMI golden byte counts, and CLI usage.
+Across the canonical GBA corpus, `gbakit` supports **21 distinct GBA sound engines** (**1,535 / 1,641 = 93.54%** of GBA-audio-capable ROMs, **0.00% FP**, including **20** Torus Games ROMs via `torus-gba-audio v0.1.0`), backed by **21 / 21** published standalone `#![no_std]` Rust synth crates (**23** standalone GBA crates on `crates.io`). See **[Audio Engines](Audio-Engines)** for the complete 21-engine specification table, crate links, ARM7TDMI golden byte counts, and CLI usage.
 
 ### DirectSound WaveData PCM Samples by Community
 

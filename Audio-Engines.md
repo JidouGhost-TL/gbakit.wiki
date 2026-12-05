@@ -2,11 +2,11 @@
 
 > **[← Home](Home)** · **[Getting Started](Getting-Started)** · **[Architecture](Architecture)** · **[Common Data Formats](Common-Data-Formats)**
 
-`gbakit` (`gba-sound`) provides automatic engine detection, multi-engine scanning (`detect_sound_engines()`), sample/sequence extraction, and SoundFont 2 (`.sf2`) compilation across **all 20 shipped Game Boy Advance sound engines**, covering **1,519 / 1,706 canonical GBA ROMs (89.04% total / 92.44% of 1,641 GBA-audio-capable ROMs)** including **100+ multi-engine / multi-cart ROMs**. Each engine is backed by a published zero-dependency, `#![no_std]`, `#![deny(unsafe_code)]` standalone Rust synthesizer crate on `crates.io` and GitHub (**20 / 20 synth crates**, part of **22 standalone clean-room GBA crates** alongside `gba-ereader` and `mobiclip`), verified byte-for-byte against real `libmgba` ARM7TDMI golden output.
+`gbakit` (`gba-sound`) provides automatic engine detection, multi-engine scanning (`detect_sound_engines()`), sample/sequence extraction, and SoundFont 2 (`.sf2`) compilation across **all 21 shipped Game Boy Advance sound engines**, covering **1,535 / 1,641 GBA-audio-capable ROMs (93.54% synth-capable coverage, 0.00% FP)** including **100+ multi-engine / multi-cart ROMs**. Each engine is backed by a published zero-dependency, `#![no_std]`, `#![deny(unsafe_code)]` standalone Rust synthesizer crate on `crates.io` and GitHub (**21 / 21 synth crates**, part of **23 standalone clean-room GBA crates** alongside `gba-ereader` and `mobiclip`), verified byte-for-byte against real `libmgba` ARM7TDMI golden output.
 
 ---
 
-## 1. Supported GBA Sound Engines (20 / 20 Engines)
+## 1. Supported GBA Sound Engines (21 / 21 Engines)
 
 | # | Engine | Architecture / Revisions | Canonical Corpus (n = 1,706) | `gbakit` Capabilities |
 | ---: | --- | --- | ---: | --- |
@@ -30,14 +30,15 @@
 | 18 | **Nintendo EAD SMA** | **2 ARM revisions:** *Super Mario Advance 2–4* + *The Legend of Zelda: A Link to the Past* | **3 ROMs** | Soundpool scan, 16-bit WAV export, SoundFont 2 (`.sf2`) compilation, byte-exact ARM mixer (`ead-sma`) |
 | 19 | **Cosmigo Sonix** | **3 ARM revisions** + verbatim `MThd` MIDI extraction | **3 ROMs** | Verbatim `.mid` export, soundpool scan, 16-bit WAV export, SoundFont 2 (`.sf2`) compilation, byte-exact ARM mixer (`cosmigo-sonix`) |
 | 20 | **Nintendo R&D1 "Kaede"** | **2 ARM revisions:** *WarioWare* 512-byte LUT & *Rhythm Tengoku* 1,024-byte LUT — verbatim `.mid` (SMF) + PCM8 | **3 ROMs** | Verbatim `.mid` extraction, soundpool scan, 16-bit WAV export, SoundFont 2 (`.sf2`) compilation, byte-exact ARM mixer (`rd1-kaede`) |
+| 21 | **Torus Games Stereo DirectSound** | **3 revisions** (`Rev0`/`Rev1`/`Rev2`), `MUSC` + timer-table DirectSound music & SFX pools (`+21.05 MiB`) | **20 ROMs** | Soundpool scan, 16-bit WAV export, SoundFont 2 (`.sf2`) compilation, stereo DirectSound synth (`torus-gba-audio`) |
 
-> **Coverage Summary:** **1,519 / 1,706** primary ROMs detected (**89.04%** of the canonical corpus; **1,517 / 1,641 = 92.44%** of GBA-audio-capable ROMs, excluding 65 non-synth / emulated-hardware titles) with **0 panics** and **100+ multi-engine / multi-cart ROMs** mapped via `detect_sound_engines()`.
+> **Coverage Summary:** **1,535 / 1,641** GBA-audio-capable ROMs detected (**93.54%** synth-capable coverage, excluding 65 non-synth / emulated-hardware titles) with **0.00% FP**, **0 panics**, and **100+ multi-engine / multi-cart ROMs** mapped via `detect_sound_engines()`.
 
 ---
 
-## 2. Standalone Byte-Exact Rust Synth Crates (20 / 20 Published · 22 Total Standalone GBA Crates)
+## 2. Standalone Byte-Exact Rust Synth Crates (21 / 21 Published · 23 Total Standalone GBA Crates)
 
-All **20 / 20** shipped GBA audio engines have standalone **zero-dependency**, **`#![no_std]`**, **`#![deny(unsafe_code)]`** hardened Rust synthesizer crates published on both **crates.io** and **GitHub**, verified byte-for-byte against real `libmgba` ARM7TDMI golden output. Together with [`gba-ereader`](https://crates.io/crates/gba-ereader) (`0.1.0`) and [`mobiclip`](https://crates.io/crates/mobiclip) (`0.1.0`), `gbakit` is backed by **22 standalone clean-room GBA crates** on `crates.io`:
+All **21 / 21** shipped GBA audio engines have standalone **zero-dependency**, **`#![no_std]`**, **`#![deny(unsafe_code)]`** hardened Rust synthesizer crates published on both **crates.io** and **GitHub**, verified byte-for-byte against real `libmgba` ARM7TDMI golden output. Together with [`gba-ereader`](https://crates.io/crates/gba-ereader) (`0.1.0`) and [`mobiclip`](https://crates.io/crates/mobiclip) (`0.1.0`), `gbakit` is backed by **23 standalone clean-room GBA crates** on `crates.io`:
 
 | # | Crate | Version | Links | ARM7TDMI Golden Verification | Revisions & Scope |
 | ---: | --- | --- | --- | --- | --- |
@@ -61,6 +62,7 @@ All **20 / 20** shipped GBA audio engines have standalone **zero-dependency**, *
 | 18 | `skyworks-hybrid` | `0.1.0` | [GitHub](https://github.com/JidouGhost-TL/skyworks-hybrid-rs) · [crates.io](https://crates.io/crates/skyworks-hybrid) | **Verified ARM/PSG golden output** | Skyworks 10.5 kHz Dual-FIFO Hybrid PSG+PCM (`Rev1` 6-ch / `Rev2` 8-ch), 9 primary (11 total) canonical ROMs |
 | 19 | `webfoot-audio` | `0.1.0` | [GitHub](https://github.com/JidouGhost-TL/webfoot-audio-rs) · [crates.io](https://crates.io/crates/webfoot-audio) | **Verified ARM stereo golden output** | Webfoot Technologies Stereo DirectSound (`15,978 Hz`, 15-ch IT tracker + 16 SFX, `RevA`/`RevB`), 9 canonical ROMs |
 | 20 | `skyworks-pcm-stream` | `0.1.0` | [GitHub](https://github.com/JidouGhost-TL/skyworks-pcm-stream-rs) · [crates.io](https://crates.io/crates/skyworks-pcm-stream) | **Verified ARM PCM golden output** | Skyworks 4-Channel DirectSound A Streaming PCM Mixer (`RevA` `8,001 Hz` / `RevB` `11,030 Hz`), 6 canonical ROMs |
+| 21 | `torus-gba-audio` | `0.1.0` | [GitHub](https://github.com/JidouGhost-TL/torus-gba-audio-rs) · [crates.io](https://crates.io/crates/torus-gba-audio) | **Verified ARM DirectSound golden output** | Torus Games Stereo DirectSound Audio Engine (`Rev0`/`Rev1`/`Rev2`, `+21.05 MiB`), 20 retail ROMs |
 
 ---
 
@@ -81,4 +83,4 @@ gbakit sound wav path/to/game.gba --offset 0x45678 -o sample.wav
 gbakit sound m4a path/to/game.gba --song-header 0x123400
 ```
 
-*Updated 2026-11-28 05:40 UTC*
+*Updated 2026-12-05 06:00 UTC*
