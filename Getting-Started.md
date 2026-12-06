@@ -1,6 +1,6 @@
 # Getting Started with `gbakit`
 
-[`gbakit`](https://github.com/JidouGhost-TL/gbakit) (`v0.2.3`) is an open-source, clean-room Rust toolkit and CLI for inspecting Game Boy Advance (AGB) ROMs, decompressing/recompressing GBA BIOS & studio assets (**47 registered formats** including **22 symmetric studio containers** with Level 1/2 repack/rebuild support, `rom.multicart`, corpus-wide `asset-maps-v5` `1,706/1,706` `map verify` PASS with `63.46%` `relations.palette` + `100%` tile-grid `width` + honest `rom-cartography-v6` `33.24%`, and pointer-table BIOS compression), ripping PPU graphics, scanning & exporting audio across **21 GBA sound engines** (**1,535 / 1,641 = 93.54%** synth-capable coverage, **0.00% FP**, **100+** multi-engine ROMs, backed by **23 standalone crates** on `crates.io` incl. `torus-gba-audio v0.1.0`), decoding/encoding/rendering **Nintendo e-Reader DotCode & `vpk0`**, scanning & exporting **Mobiclip & GBA Video streams**, applying **88 verified debug-menu micro-patches**, verifying **193 button-combo cheats**, and verifying/repairing GBA battery saves (`.sav`) across **850 built-in save definitions** (**839 / 850 = 98.7%** rich semantic schemas / **99.2%** of all battery-backed retail saves, all live `libmgba` cold-boot verified, with **10,106** fields, **1,184** checksums, **323** mirror copy groups, reversible `SaveTransform` `XorKeyMask`/`DynamicRotate` encrypted SRAM support, `ChecksumSpec` `exclude_ranges`/`extra_ranges`/`xor_key`, and **34 / 34** live-verified Classic NES / Famicom Mini `EEPROM_V124` defs), built on top of [`formatkit`](https://github.com/JidouGhost-TL/formatkit) (`0.1.19`). For interactive ARM7TDMI decompilation, pair `gbakit` with our standalone Ghidra 12.1.3 extension **[`JidouGhost-TL/ghidra-gba` `v0.2.0`](https://github.com/JidouGhost-TL/ghidra-gba)** (with compiler-tuned analyzers).
+[`gbakit`](https://github.com/JidouGhost-TL/gbakit) (`v0.2.4` / `3bf815eb`) is an open-source, clean-room Rust toolkit and CLI for inspecting Game Boy Advance (AGB) ROMs, safely expanding ROMs up to 32 MiB (`gbakit rom expand`), unlocking Classic NES / Famicom Mini (`F***`) anti-piracy checks (`gbakit patch classic-nes-unlock`), decompressing/recompressing GBA BIOS & studio assets (**75 registered formats** including **37 symmetric studio modules** across Waves 1–7 with Level 1/2 repack/rebuild support, `rom.multicart`, static binary PPU-transfer scanning `gfx.gba-vram-bg` / `gfx.gba-vram-obj`, corpus-wide `asset-maps-v10` `1,706/1,706` `map verify` PASS + `0 / 0 / 0` `gametl.re map-sanity`, honest **`rom-cartography-v11` `52.274%`** accounted with `0 / 1,706` SVG firewall violations, and linear + pointer-table BIOS compression), ripping PPU graphics, scanning & exporting audio across **21 GBA sound engines** (**1,535 / 1,641 = 93.54%** synth-capable coverage, **0.00% FP**, **100+** multi-engine ROMs, backed by **23 standalone crates** on `crates.io` incl. `torus-gba-audio v0.1.0`), decoding/encoding/rendering **Nintendo e-Reader DotCode & `vpk0`**, scanning & exporting **Mobiclip & GBA Video streams**, applying **88 verified debug-menu micro-patches**, verifying **193 button-combo cheats**, and verifying/repairing GBA battery saves (`.sav`) across **850 built-in save definitions** (**839 / 850 = 98.7%** rich semantic schemas / **99.2%** of all battery-backed retail saves, all live `libmgba` cold-boot verified, with **10,106** fields, **1,184** checksums, **323** mirror copy groups, reversible `SaveTransform` `XorKeyMask`/`DynamicRotate` encrypted SRAM support, `ChecksumSpec` `exclude_ranges`/`extra_ranges`/`xor_key`, and **34 / 34** live-verified Classic NES / Famicom Mini `EEPROM_V124` defs), built on top of [`formatkit`](https://github.com/JidouGhost-TL/formatkit) (`0.2.0`). For interactive ARM7TDMI decompilation, pair `gbakit` with our standalone Ghidra 12.1.3 extension **[`JidouGhost-TL/ghidra-gba` `v0.2.0`](https://github.com/JidouGhost-TL/ghidra-gba)** (with compiler-tuned analyzers).
 
 ## Building from Source
 
@@ -79,9 +79,23 @@ gbakit text font-replace path/to/game.gba --offset 0x200000 --image font.png --c
 ### Live `libmgba` Modding Write-Back Proof
 > Every write-back pipeline (`gbakit gfx replace`, `gbakit audio replace`, and `gbakit text replace`) is verified end-to-end by modifying retail GBA ROMs and booting them in headless `libmgba.so.0.10` (both in-place and `0xFF` free-space relocation with automatic 32-bit ROM pointer patching). See **[Modding Showcase](Modding-Showcase)** for before/after screenshots, exact ROM offsets, pointer counts, and 600-frame DirectSound PCM diffs.
 
-### Debug Menu Micro-Patches & Unified IPS / UPS / BPS Patching (`gbakit patch`)
-[`gba-patches`](Debug-Menus) embeds **88 clean-room verified `.ips` debug-menu micro-patches** (Waves 1–14) plus unified IPS, UPS, and BPS patching:
+### Safe GBA ROM Expansion (`gbakit rom expand`)
+Expand any GBA ROM up to the 32 MiB Wait State 0 flat bus ceiling (`0x08000000..=0x09FFFFFF`) with `0xFF` erased NOR flash padding (immediately usable by `--allow-relocate`; see **[ROM Expansion & Classic NES Unlock](ROM-Expansion-and-Classic-NES-Unlock)** for `>16 MiB` BPS/UPS guidance):
 ```sh
+# Expand to the next standard power-of-two size (1/2/4/8/16/32 MiB) with 0xFF fill:
+gbakit rom expand path/to/game.gba --next-pow2 -o expanded.gba [--json]
+
+# Expand to an explicit size (or 4-byte-aligned --exact size) with custom --fill byte:
+gbakit rom expand path/to/game.gba --size 16M -o expanded-16m.gba [--fill 0xFF] [--exact] [--json]
+```
+
+### Debug Menu Micro-Patches, Classic NES Unlock & Unified IPS / UPS / BPS Patching (`gbakit patch`)
+[`gba-patches`](Debug-Menus) embeds **88 clean-room verified `.ips` debug-menu micro-patches** (Waves 1–14), a generic **Classic NES / Famicom Mini (`F***`)** Stage 2 anti-piracy unlocker & IPS generator (**33/33** retail verified; see **[ROM Expansion & Classic NES Unlock](ROM-Expansion-and-Classic-NES-Unlock)**), and unified IPS, UPS, and BPS patching:
+```sh
+# Unlock all 4 Classic NES / Famicom Mini anti-piracy checks (ROM-mirror, SRAM, EEPROM, SMC) as .ips or .gba:
+gbakit patch classic-nes-unlock pacman.gba -o pacman-unlock.ips [--ips] [--mirror-only] [--json]
+gbakit patch classic-nes-unlock pacman.gba -o pacman-unlocked.gba
+
 # List all 88 embedded debug / test / sound-test micro-patches:
 gbakit patch list-debug-menus [--json]
 
@@ -160,8 +174,8 @@ gbakit link dissect session.jsonl [--json]
 gbakit link dissect rfu.jsonl [--json]
 ```
 
-### Declarative ROM Asset Maps, Multi-Cart & Pointer-Table BIOS Scanning (`gbakit map`)
-Generate, merge, verify, and render `formatkit.asset-map.v1` ROM asset maps across all **47** supported formats, including 64 KiB bank-aligned `rom.multicart` recursive sub-ROM dispatch, pointer-table BIOS compression (`LZ77`/`Huffman`/`RLE`), non-destructive `relations.palette` + tile-grid `width` enrichment, and **22 symmetric studio container modules** (Waves 1–4):
+### Declarative ROM Asset Maps, Multi-Cart, PPU-Transfer & BIOS Scanning (`gbakit map`)
+Generate, merge, verify, and render `formatkit.asset-map.v1` ROM asset maps across all **75** registered formats, including 64 KiB bank-aligned `rom.multicart` recursive sub-ROM dispatch, linear + pointer-table BIOS compression (`LZ77`/`Huffman`/`RLE`), pure-Rust static binary PPU-transfer scanning (`gfx.gba-vram-bg` / `gfx.gba-vram-obj`), noisy trailing-padding classifiers, and **37 symmetric studio modules** (Waves 1–7):
 ```sh
 # Auto-generate (or non-destructively --merge) a formatkit.asset-map.v1 JSON map:
 gbakit map generate path/to/game.gba -o game.asset-map.json [--merge]

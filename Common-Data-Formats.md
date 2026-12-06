@@ -7,15 +7,27 @@ Clean-room corpus scan across **1,393** header families (**91** Engine/SDK commu
 - **BIOS LZ77 (`0x10`) streams:** 611,240 across 858 families
 - **Canonical RLE (`0x30`) streams:** 218,507 across 351 families
 - **ROM pointer tables (`>=8` entries):** 103,802 (**11,564** pointing to BIOS-compressed assets)
-- **Pointer-Table BIOS Compression Scanner (`gbakit map generate`):** Walks `0x08xxxxxx` pointer tables to recover BIOS `LZ77` / `Huffman` / `RLE` payloads that lack standalone magic headers (+13.6% to +15.8% mapped-ROM coverage lift on retail titles).
+- **Linear & Pointer-Table BIOS Compression Scanners (`gbakit map generate`):** Walks `0x08xxxxxx` pointer tables and performs verified linear ROM scans for BIOS `LZ77` (`0x10`), `Huffman` (`0x24`/`0x28`), and `RLE` (`0x30`) payloads.
+- **Static Binary PPU-Transfer Scanner (`gfx.gba-vram-bg` / `gfx.gba-vram-obj`):** Pure-Rust ARM/Thumb backward simulator recovering headerless raw BG/OBJ VRAM graphics (`0x06000000..=0x06017FFF`) and Palette RAM (`0x05000000..=0x050003FF`) extents transferred via `SWI 0x0C` (`CpuFastSet`), `SWI 0x0B` (`CpuSet`), or inline `DMA3` (`0x040000D4..=0x040000DF`), including Stage-A constant calls and Stage-B pointer/descriptor tables.
 - **Multi-Cart Recursive Dispatch (`rom.multicart`):** Detects 64 KiB bank-aligned multi-cart compilation sub-ROMs and recursively dispatches asset-map scanners across each embedded cartridge image.
-- **Third-Party Studio Codecs (`compress.studio-codecs`):** Symmetric encode/decode for `Hudson LZ`, `Konami` dictionary, `Shin'en Mode 7`, `RLE!` byte/halfword RLE, `SGGA` LZ+Huffman/Elias-gamma, Chunsoft `AT4P`/`AT3P`, Griptonite Mode-3 Elias-gamma LZ77+dictionary-RLE, and Sting 16-bit split-stream `LZ16`.
-- **Non-Destructive Asset-Map Enrichment (`enrich_asset_map` & `asset-maps-v5`):** Automatically links `relations.palette` (**63.46%** of tile entries) and infers tile-grid `width` (**100%** of tile entries) across the corpus-wide **`asset-maps-v5`** refresh (**1,706 / 1,706** `gbakit map verify` PASS, **+155.57 MiB**) fused into honest **`rom-cartography-v6`** (**33.24%** accounted, `0` SVG firewall violations).
-- **Level 1 & Level 2 Repack/Rebuild Suite (`replace_extent_in_rom`):** Verified across all 22 studio families (23/23 retail L1/L2 + 6/6 `libmgba` cold-boot proofs).
+- **Noisy Trailing-Padding Classifiers:** Deterministic LCG PRNG (`0x41C64E6D`/`0x6073`) and alternating 4 KiB noisy trailing-padding classifiers in `asset_map`.
+- **Third-Party & Studio Codecs (`13` registered `compress.*` formats):** GBA BIOS (`LZ77`, `RLE`, `Huffman`, `Diff`), `compress.studio-codecs` (`Hudson LZ`, `Konami` dict, `Shin'en Mode 7`, `RLE!`, `SGGA`, `AT4P`/`AT3P`, Griptonite Mode-3, Sting `LZ16`), plus standalone symmetric codecs `compress.a2m-lzss`, `compress.natsume-le`, `compress.ez00`, `compress.nsp8`, `compress.webfoot-lz`, `compress.rnc2`, `compress.camelot-lz` (Format 0/1/2/DECOMP3 + Thumb BL BCJ), and `compress.yaz0-raw` (Classic NES / Famicom Mini Stage 2).
+- **Corpus-Wide `asset-maps-v10` & Honest `rom-cartography-v11` (`52.274%` Accounted):** Across all **1,706** canonical GBA ROMs (`13.389 GiB`, `14,376,720,096` bytes), `gbakit v0.2.4` achieves **`1,706 / 1,706`** `gbakit map verify` PASS (`5,721,441` entries), **`0 / 0 / 0`** `gametl.re map-sanity` (Quarantine / Auto-Fix / Warn), **`0 / 1,706`** SVG firewall violations, and **`52.274%` honest accounted** (`+19.03 pp` since `v6` `33.24%`):
 
-## 1.5. Symmetric Studio Container Formats (`FormatKit 0.1.19`)
+| Honest Cartography Class (`rom-cartography-v11`) | Bytes | Corpus Share |
+| --- | ---: | ---: |
+| `asset_typed` (verified typed formats & codecs) | 5,305,864,626 | **36.906%** |
+| `padding_free` (verified free / trailing padding) | 1,826,361,599 | **12.704%** |
+| `code_static` (cleaned Ghidra `functions.tsv`) | 376,100,931 | **2.616%** |
+| `code_cdl_only` (CDL-executed code outside static funcs) | 6,979,811 | **0.049%** |
+| `asset_opaque` (untyped / opaque blobs) | 0 | **0.000%** |
+| **`accounted` (Honest Total)** | **7,515,306,967** | **52.274%** |
 
-`gbakit v0.2.3` ships **22 symmetric studio container modules** (Waves 1–4, **47 total registered formats** in `gbakit capabilities --json`) with byte-identical parse → pack round-trips and Level 1/2 whole-ROM repack/rebuild built on `FormatKit 0.1.19` layout primitives:
+- **Level 1 & Level 2 Repack/Rebuild Suite (`replace_extent_in_rom`):** Verified across Waves 1–7 symmetric studio families (23/23 retail L1/L2 + 6/6 `libmgba` cold-boot proofs).
+
+## 1.5. Symmetric Studio Container & Media Formats (`gbakit v0.2.4` / `FormatKit 0.2.0`)
+
+`gbakit v0.2.4` (`3bf815eb`) registers **75 total formats** in `gbakit capabilities --json` — including **37 symmetric `studio.*` modules** (Waves 1–7) plus **13 `compress.*` codecs**, **3 `video.*`**, **3 `audio.*`**, **3 `archive.*`**, **3 `rom.*`**, **3 `text.*`**, **2 `gfx.*`**, **2 `ereader.*`**, **2 `patch.*`**, `code`, `link`, `save`, and `map` — with byte-identical parse → pack round-trips built on `FormatKit 0.2.0`:
 
 | Module ID | Container Tags / Layout | Wave |
 | --- | --- | --- |
@@ -41,6 +53,25 @@ Clean-room corpus scan across **1,393** header families (**91** Engine/SDK commu
 | `studio.griptonite-gfx` | Griptonite 4-mode graphics wrapper & Mode-3 Elias-gamma LZ77+dictionary-RLE banks (23 ROMs / `102.61 MiB`) | Wave 4 |
 | `studio.sting-lz16` | Sting 16-bit split-stream `LZ16` compressed asset streams indexed by verified ROM pointer tables | Wave 4 |
 | `studio.konami-kce-cardbank` | Konami KCE named virtual-filesystem (VFS) archives with fixed-stride ASCII directories | Wave 4 |
+| `studio.a2m-archive` + `compress.a2m-lzss` | A2M master ROM archives (16-color palette tables, section dirs) & parameterized non-linear `A2M-LZSS` tilesets | Wave 5–6 |
+| `studio.nfp` | `NFP1.1` / `NFP2.0` self-describing named virtual-filesystem (VFS) archives | Wave 5–6 |
+| `studio.flightplan` | Flight-Plan shift-offset recursive sector archives with typed chunk/LZ77/ADPCM leaf validation | Wave 5–6 |
+| `studio.konami-kce-cardart` | Code-anchored Konami KCE 6bpp/8bpp card-art mega-banks with symmetric 6bpp codec | Wave 5–6 |
+| `studio.vicarious-visions-tiles` & `studio.vv-iso-level` | Vicarious Visions contiguous 4bpp/8bpp tileset packs & RLE isometric level banks (metatiles, row-indexed RLE tilemaps, palettes, hybrid tiles) | Wave 5–6 |
+| `studio.climax-agb` | Climax Studios `AGB!`/`AGB*` 8bpp OAM meta-sprites (raw & BIOS RLE `0x30`) & column-span RLE billboards | Wave 5–6 |
+| `studio.rocket-2n` | Rocket Company relative-`u32` bank archives (`ECD\x01` chunks, `end\x1a` sentinels) | Wave 5–6 |
+| `studio.orbital-tiles` | Orbital Media pointer-table-anchored 8bpp isometric tile-cache banks | Wave 5–6 |
+| `studio.sabarasa-vfs` | `SABAfs!!` named VFS archives with 12-byte directory & ASCII string tables | Wave 5–6 |
+| `studio.bandai-mmm` | `MMM\0` multi-table media containers with embedded multi-block `MCM\0` payloads | Wave 5–6 |
+| `video.fvgb`, `video.svq1-gba`, `gfx.gif`, `audio.stream53` | Embedded GBA video (`FVGB`, `SVQ1`), unaligned `GIF87a`/`GIF89a`, and chained `0x53`-tagged audio packet streams | Wave 5–6 |
+| `compress.natsume-le`, `compress.ez00`, `compress.nsp8` | Natsume `Le` 2-bit-flag LZ77, `EZ00` LZ77 + 3-tree canonical Huffman, and `NSP8` reverse-order LZ+RLE (modes `0`/`1`/`4`) | Wave 5–6 |
+| `studio.mistic-burp` | Mistic Software hierarchical Burp VFS archives (20-byte LE TOC, recursive sub-archives, Raw DEFLATE / RNC2 / BIOS Huff+LZ77; **+67.29 MiB** / 15 ROMs) | Wave 7 |
+| `studio.griptonite-huff` | Griptonite Canonical Huffman (`0x20`, `max_bits` in `{18, 20}`) LSB-first graphics chunks (**+61.88 MiB** / 15 ROMs) | Wave 7 |
+| `compress.webfoot-lz` | Webfoot Technologies 32-bit MSB-first bitstream LZ (`hdr8`/`hdr4`/raw) with ARM prologue-gated scanner (**+32.99 MiB** / 8 ROMs) | Wave 7 |
+| `studio.griptonite-bg-m3` | Griptonite BG/Screen Mode-3 containers (flags, inline BGR555 palette, optional tilemap, Mode-3 payload; **+26.75 MiB** / 23 ROMs) | Wave 7 |
+| `studio.camelot-archive` + `compress.camelot-lz` | Camelot GBA Master Asset Archives (self-pointer table + build timestamp, language-nibble masking, Format 0/1/2/DECOMP3 + Thumb BL BCJ; **+24.94 MiB** / 4 ROMs) | Wave 7 |
+| `compress.rnc2` | Rob Northen Compression Method 2 (`RNC\x02`, 18-byte BE header, dual CRC-16 `0xA001`; **+7.22 MiB** / 5 ROMs) | Wave 7 |
+| `compress.yaz0-raw` | Headerless Yaz0-style LZSS codec (Classic NES / Famicom Mini Stage 2 emulator payloads) | Wave 7 |
 
 ## 2. SDK Save-Media Tag Cross-Check
 

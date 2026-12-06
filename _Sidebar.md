@@ -3,6 +3,7 @@
 - **[Home (A–Z Game Directory)](Home)**
 - **[Getting Started with `gbakit`](Getting-Started)**
 - **[Modding Showcase (`libmgba` Proof)](Modding-Showcase)**
+- **[ROM Expansion &amp; Classic NES Unlock](ROM-Expansion-and-Classic-NES-Unlock)**
 - **[Architecture (`gbakit` + `formatkit`)](Architecture)**
 - **[Audio Engines (21 Engines · 23 Crates)](Audio-Engines)**
 - **[Debug Menus (88 Patches + 9 Error Handlers)](Debug-Menus)**
@@ -14,7 +15,7 @@
   - [GameCube Joybus Protocol (894)](GameCube-Joybus)
 - **[Save Data (839 Rich / 850 Built-In · 531 Mapped)](Save-Data)**
   - **[Late-Game Saves &amp; Unlocks (Zero-Patch)](Late-Game-Saves)**
-- **[Common Data Formats (47 Formats · 22 Studio)](Common-Data-Formats)**
+- **[Common Data Formats (75 Formats · 37 Studio)](Common-Data-Formats)**
 - **[Text &amp; Fonts](Text-and-Fonts)**
 - **[Engine &amp; SDK Communities (91)](Engine-SDK-Communities)**
 - **[Hardware MMIO](Ghidra-Hardware-MMIO)**
@@ -24,4 +25,4 @@
 - **[Full 3,409-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 - **[Community Discord ↗](https://discord.gg/khwxFSVNrS)**
 
-*Updated 2026-12-05 06:00 UTC*
+*Updated 2026-12-06 03:00 UTC*
