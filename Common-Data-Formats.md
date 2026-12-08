@@ -12,7 +12,8 @@ Clean-room corpus scan across **1,393** header families (**91** Engine/SDK commu
 - **Multi-Cart Recursive Dispatch (`rom.multicart`):** Detects 64 KiB bank-aligned multi-cart compilation sub-ROMs and recursively dispatches asset-map scanners across each embedded cartridge image.
 - **Noisy Trailing-Padding Classifiers:** Deterministic LCG PRNG (`0x41C64E6D`/`0x6073`) and alternating 4 KiB noisy trailing-padding classifiers in `asset_map`.
 - **Third-Party & Studio Codecs (`13` registered `compress.*` formats):** GBA BIOS (`LZ77`, `RLE`, `Huffman`, `Diff`), `compress.studio-codecs` (`Hudson LZ`, `Konami` dict, `Shin'en Mode 7`, `RLE!`, `SGGA`, `AT4P`/`AT3P`, Griptonite Mode-3, Sting `LZ16`), plus standalone symmetric codecs `compress.a2m-lzss`, `compress.natsume-le`, `compress.ez00`, `compress.nsp8`, `compress.webfoot-lz`, `compress.rnc2`, `compress.camelot-lz` (Format 0/1/2/DECOMP3 + Thumb BL BCJ), and `compress.yaz0-raw` (Classic NES / Famicom Mini Stage 2).
-- **Corpus-Wide `asset-maps-v10` & Honest `rom-cartography-v11` (`52.274%` Accounted):** Across all **1,706** canonical GBA ROMs (`13.389 GiB`, `14,376,720,096` bytes), `gbakit v0.2.4` achieves **`1,706 / 1,706`** `gbakit map verify` PASS (`5,721,441` entries), **`0 / 0 / 0`** `gametl.re map-sanity` (Quarantine / Auto-Fix / Warn), **`0 / 1,706`** SVG firewall violations, and **`52.274%` honest accounted** (`+19.03 pp` since `v6` `33.24%`):
+- **ROM Pointer-Table & Fixed-Stride Record-Table Scanners (`rom.pointer-table`, `rom.record-table`, `schema.formatkit-v1`):** `gbakit table scan <rom.gba> [--kind pointer|record|all]` discovers Wait State 0 (`0x08xxxxxx`) pointer tables and `RuntimeFixedRecords` fixed-stride record tables (with automatic `u8`/`u16`/`u32`/`rom_pointer` column inference), and `gbakit table export-schema` exports ready-to-edit `formatkit.schema/1` JSON schemas for RFC-4180 CSV round-trip patching via `gbakit schema decode|verify|patch`.
+- **Corpus-Wide `asset-maps-v10` & Honest `rom-cartography-v11` (`52.274%` Accounted):** Across all **1,706** canonical GBA ROMs (`13.389 GiB`, `14,376,720,096` bytes), `gbakit` achieves **`1,706 / 1,706`** `gbakit map verify` PASS (`5,721,441` entries), **`0 / 0 / 0`** `gametl.re map-sanity` (Quarantine / Auto-Fix / Warn), **`0 / 1,706`** SVG firewall violations, and **`52.274%` honest accounted** (`+19.03 pp` since `v6` `33.24%`):
 
 | Honest Cartography Class (`rom-cartography-v11`) | Bytes | Corpus Share |
 | --- | ---: | ---: |
@@ -25,9 +26,9 @@ Clean-room corpus scan across **1,393** header families (**91** Engine/SDK commu
 
 - **Level 1 & Level 2 Repack/Rebuild Suite (`replace_extent_in_rom`):** Verified across Waves 1–7 symmetric studio families (23/23 retail L1/L2 + 6/6 `libmgba` cold-boot proofs).
 
-## 1.5. Symmetric Studio Container & Media Formats (`gbakit v0.2.4` / `FormatKit 0.2.0`)
+## 1.5. Symmetric Studio Container & Media Formats (`gbakit v0.2.5` / `FormatKit 0.2.1` + `formatkit-schema 0.2.1`)
 
-`gbakit v0.2.4` (`3bf815eb`) registers **75 total formats** in `gbakit capabilities --json` — including **37 symmetric `studio.*` modules** (Waves 1–7) plus **13 `compress.*` codecs**, **3 `video.*`**, **3 `audio.*`**, **3 `archive.*`**, **3 `rom.*`**, **3 `text.*`**, **2 `gfx.*`**, **2 `ereader.*`**, **2 `patch.*`**, `code`, `link`, `save`, and `map` — with byte-identical parse → pack round-trips built on `FormatKit 0.2.0`:
+`gbakit v0.2.5` (`d35c2a1f`) registers **78 total formats** in `gbakit capabilities --json` — including **37 symmetric `studio.*` modules** (Waves 1–7), **13 `compress.*` codecs**, **5 `rom.*`** (incl. `rom.pointer-table` & `rom.record-table`), **3 `video.*`**, **3 `audio.*`**, **3 `archive.*`**, **3 `text.*`**, **2 `gfx.*`**, **2 `ereader.*`**, **2 `patch.*`**, `code`, `link`, `save`, `map`, and **`schema.formatkit-v1`** — with byte-identical parse → pack round-trips built on `FormatKit 0.2.1` and `formatkit-schema 0.2.1`:
 
 | Module ID | Container Tags / Layout | Wave |
 | --- | --- | --- |

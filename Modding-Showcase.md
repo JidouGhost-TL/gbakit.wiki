@@ -67,4 +67,19 @@ gbakit text replace firered.gba --offset 0x1C582D --table pokemon-gen3-en \
   --text "Modded with gbakit!\nPress A to continue." --allow-relocate -o firered_text_mod.gba --json
 ```
 
-*Updated 2026-11-26 19:29 UTC*
+### Declarative Schema & ROM Table CSV Round-Trip Editing (`gbakit table` + `gbakit schema`)
+```sh
+# Scan a ROM for Wait State 0 (0x08xxxxxx) pointer tables and RuntimeFixedRecords fixed-stride record tables:
+gbakit table scan firered.gba --kind all --limit 20
+
+# Export a discovered record table to formatkit.schema/1 JSON, decode to CSV, and patch back into the ROM:
+gbakit table export-schema firered.gba --offset 0x200000 --count 128 --stride 28 --kind record -o items.schema.json
+gbakit schema decode firered.gba --schema items.schema.json --csv items.csv
+gbakit schema patch  firered.gba --schema items.schema.json --csv items_edited.csv -o firered_items_mod.gba
+
+# Export any of the 1,451 embedded battery-save definitions to formatkit.schema/1 JSON and edit via --set or --csv:
+gbakit save export-schema AHRE -o ahre.schema.json
+gbakit schema patch save.sav --schema ahre.schema.json --set slot0.gold=9999 -o save_edited.sav
+```
+
+*Updated 2026-12-08 02:40 UTC*

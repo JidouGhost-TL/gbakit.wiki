@@ -13,9 +13,9 @@
 - **[Link Cable &amp; Multiplayer (3082)](Link-Multiplayer)**
   - [Nintendo Wireless Adapter RFU (123)](Wireless-Adapter-RFU)
   - [GameCube Joybus Protocol (894)](GameCube-Joybus)
-- **[Save Data (839 Rich / 850 Built-In · 531 Mapped)](Save-Data)**
+- **[Save Data (1,451 Built-In · 100% Battery-Backed · 531 Mapped)](Save-Data)**
   - **[Late-Game Saves &amp; Unlocks (Zero-Patch)](Late-Game-Saves)**
-- **[Common Data Formats (75 Formats · 37 Studio)](Common-Data-Formats)**
+- **[Common Data Formats (78 Formats · 37 Studio)](Common-Data-Formats)**
 - **[Text &amp; Fonts](Text-and-Fonts)**
 - **[Engine &amp; SDK Communities (91)](Engine-SDK-Communities)**
 - **[Hardware MMIO](Ghidra-Hardware-MMIO)**
@@ -25,4 +25,4 @@
 - **[Full 3,409-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 - **[Community Discord ↗](https://discord.gg/khwxFSVNrS)**
 
-*Updated 2026-12-06 03:00 UTC*
+*Updated 2026-12-08 02:40 UTC*

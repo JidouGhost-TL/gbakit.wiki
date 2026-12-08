@@ -1,6 +1,6 @@
 # Getting Started with `gbakit`
 
-[`gbakit`](https://github.com/JidouGhost-TL/gbakit) (`v0.2.4` / `3bf815eb`) is an open-source, clean-room Rust toolkit and CLI for inspecting Game Boy Advance (AGB) ROMs, safely expanding ROMs up to 32 MiB (`gbakit rom expand`), unlocking Classic NES / Famicom Mini (`F***`) anti-piracy checks (`gbakit patch classic-nes-unlock`), decompressing/recompressing GBA BIOS & studio assets (**75 registered formats** including **37 symmetric studio modules** across Waves 1–7 with Level 1/2 repack/rebuild support, `rom.multicart`, static binary PPU-transfer scanning `gfx.gba-vram-bg` / `gfx.gba-vram-obj`, corpus-wide `asset-maps-v10` `1,706/1,706` `map verify` PASS + `0 / 0 / 0` `gametl.re map-sanity`, honest **`rom-cartography-v11` `52.274%`** accounted with `0 / 1,706` SVG firewall violations, and linear + pointer-table BIOS compression), ripping PPU graphics, scanning & exporting audio across **21 GBA sound engines** (**1,535 / 1,641 = 93.54%** synth-capable coverage, **0.00% FP**, **100+** multi-engine ROMs, backed by **23 standalone crates** on `crates.io` incl. `torus-gba-audio v0.1.0`), decoding/encoding/rendering **Nintendo e-Reader DotCode & `vpk0`**, scanning & exporting **Mobiclip & GBA Video streams**, applying **88 verified debug-menu micro-patches**, verifying **193 button-combo cheats**, and verifying/repairing GBA battery saves (`.sav`) across **850 built-in save definitions** (**839 / 850 = 98.7%** rich semantic schemas / **99.2%** of all battery-backed retail saves, all live `libmgba` cold-boot verified, with **10,106** fields, **1,184** checksums, **323** mirror copy groups, reversible `SaveTransform` `XorKeyMask`/`DynamicRotate` encrypted SRAM support, `ChecksumSpec` `exclude_ranges`/`extra_ranges`/`xor_key`, and **34 / 34** live-verified Classic NES / Famicom Mini `EEPROM_V124` defs), built on top of [`formatkit`](https://github.com/JidouGhost-TL/formatkit) (`0.2.0`). For interactive ARM7TDMI decompilation, pair `gbakit` with our standalone Ghidra 12.1.3 extension **[`JidouGhost-TL/ghidra-gba` `v0.2.0`](https://github.com/JidouGhost-TL/ghidra-gba)** (with compiler-tuned analyzers).
+[`gbakit`](https://github.com/JidouGhost-TL/gbakit) (`v0.2.5` / `d35c2a1f`) is an open-source, clean-room Rust toolkit and CLI for inspecting Game Boy Advance (AGB) ROMs, safely expanding ROMs up to 32 MiB (`gbakit rom expand`), unlocking Classic NES / Famicom Mini (`F***`) anti-piracy checks (`gbakit patch classic-nes-unlock`), scanning & exporting Wait State 0 (`0x08xxxxxx`) ROM pointer tables and `RuntimeFixedRecords` fixed-stride record tables (`gbakit table`), editing binary saves & ROM tables via declarative `formatkit.schema/1` JSON schemas and RFC-4180 CSV round-trips (`gbakit schema`), decompressing/recompressing GBA BIOS & studio assets (**78 registered formats** including **37 symmetric studio modules** across Waves 1–7 with Level 1/2 repack/rebuild support, `rom.multicart`, static binary PPU-transfer scanning `gfx.gba-vram-bg` / `gfx.gba-vram-obj`, corpus-wide `asset-maps-v10` `1,706/1,706` `map verify` PASS + `0 / 0 / 0` `gametl.re map-sanity`, honest **`rom-cartography-v11` `52.274%`** accounted with `0 / 1,706` SVG firewall violations, and linear + pointer-table BIOS compression), ripping PPU graphics, scanning & exporting audio across **21 GBA sound engines** (**1,535 / 1,641 = 93.54%** synth-capable coverage, **0.00% FP**, **100+** multi-engine ROMs, backed by **23 standalone crates** on `crates.io` incl. `torus-gba-audio v0.1.0`), decoding/encoding/rendering **Nintendo e-Reader DotCode & `vpk0`**, scanning & exporting **Mobiclip & GBA Video streams**, applying **88 verified debug-menu micro-patches**, verifying **193 button-combo cheats**, and verifying/repairing/editing GBA battery saves (`.sav`) across **1,451 embedded save definitions** (**100.0% / 1,292 of 1,292** active battery-backed canonical retail GBA ROMs; `+601` added across Waves A/B/C + 119 regional siblings; **1,016** with machine-verifiable checksums across `54+` algorithms, **1,121** with magic signatures, **593 / 696** live `libmgba` non-blank `.sav` parity with `0` verify errors and `142/142` remaining triaged benign, **244** `PROVEN_COUNTERFACTUAL` live proofs, **1,451 / 1,451** `formatkit-schema 0.2.1` bit-for-bit parity including `CopyGroup` mirror sync, reversible `SaveTransform` `XorKeyMask`/`DynamicRotate` encrypted SRAM support, `ChecksumSpec` `exclude_ranges`/`extra_ranges`/`xor_key`, and **34 / 34** live-verified Classic NES / Famicom Mini `EEPROM_V124` defs), built on top of [`formatkit`](https://github.com/JidouGhost-TL/formatkit) (`0.2.1`) and `formatkit-schema` (`0.2.1`). For interactive ARM7TDMI decompilation, pair `gbakit` with our standalone Ghidra 12.1.3 extension **[`JidouGhost-TL/ghidra-gba` `v0.2.0`](https://github.com/JidouGhost-TL/ghidra-gba)** (with compiler-tuned analyzers).
 
 ## Building from Source
 
@@ -175,7 +175,7 @@ gbakit link dissect rfu.jsonl [--json]
 ```
 
 ### Declarative ROM Asset Maps, Multi-Cart, PPU-Transfer & BIOS Scanning (`gbakit map`)
-Generate, merge, verify, and render `formatkit.asset-map.v1` ROM asset maps across all **75** registered formats, including 64 KiB bank-aligned `rom.multicart` recursive sub-ROM dispatch, linear + pointer-table BIOS compression (`LZ77`/`Huffman`/`RLE`), pure-Rust static binary PPU-transfer scanning (`gfx.gba-vram-bg` / `gfx.gba-vram-obj`), noisy trailing-padding classifiers, and **37 symmetric studio modules** (Waves 1–7):
+Generate, merge, verify, and render `formatkit.asset-map.v1` ROM asset maps across all **78** registered formats, including 64 KiB bank-aligned `rom.multicart` recursive sub-ROM dispatch, linear + pointer-table BIOS compression (`LZ77`/`Huffman`/`RLE`), pure-Rust static binary PPU-transfer scanning (`gfx.gba-vram-bg` / `gfx.gba-vram-obj`), noisy trailing-padding classifiers, and **37 symmetric studio modules** (Waves 1–7):
 ```sh
 # Auto-generate (or non-destructively --merge) a formatkit.asset-map.v1 JSON map:
 gbakit map generate path/to/game.gba -o game.asset-map.json [--merge]
@@ -185,12 +185,47 @@ gbakit map verify   path/to/game.gba game.asset-map.json [--json]
 gbakit map markdown game.asset-map.json -o game-assets.md
 ```
 
-### Verify, Decode & Repair Battery Saves (`.sav`)
-[`gba-saves`](Architecture) embeds **850** clean-room verified definitions including **839 / 850 (98.7%)** rich semantic schemas (**99.2%** of all battery-backed retail saves, all live `libmgba` cold-boot verified; **10,106** fields, **1,184** checksums, **323** mirror copy groups, reversible `SaveTransform` `XorKeyMask`/`DynamicRotate` encrypted SRAM, `ChecksumSpec` `exclude_ranges`/`extra_ranges`/`xor_key`, and **34 / 34** live-verified Classic NES / Famicom Mini `EEPROM_V124` definitions; lookup by 4-letter game code or custom JSON file):
+### Verify, Decode, Repair & Export Battery Saves (`.sav`)
+[`gba-saves`](Architecture) embeds **1,451** clean-room save definitions covering **100.0% (`1,292 / 1,292`)** of active battery-backed canonical retail GBA ROMs (`+601` added across Waves A/B/C + 119 regional siblings; **1,016** with machine-verifiable checksums across `54+` algorithms, **1,121** with magic signatures, **593 / 696** live `libmgba` non-blank `.sav` parity with `0` verify errors, **244** `PROVEN_COUNTERFACTUAL` live proofs, reversible `SaveTransform` `XorKeyMask`/`DynamicRotate` encrypted SRAM, `ChecksumSpec` `exclude_ranges`/`extra_ranges`/`xor_key`, and **34 / 34** live-verified Classic NES / Famicom Mini `EEPROM_V124` definitions; lookup by 4-letter game code or custom JSON file):
 ```sh
 gbakit save verify AHRE path/to/save.sav
 gbakit save decode AHRE path/to/save.sav
 gbakit save fix    AHRE path/to/damaged.sav -o repaired.sav
+
+# Export any of the 1,451 embedded save definitions as a formatkit.schema/1 JSON schema
+# (1,451 / 1,451 bit-for-bit parity verified in CI, including CopyGroup mirror-slot sync):
+gbakit save export-schema AHRE -o ahre.schema.json [--json]
+```
+
+### Declarative Binary Schemas & CSV Round-Trip Editing (`gbakit schema`)
+Built on **`formatkit-schema 0.2.1`**, `gbakit schema` verifies, decodes, and patches any binary file (battery `.sav` or ROM data table) described by a `formatkit.schema/1` JSON document with sparse byte conservation, `CopyGroup` mirror synchronization, checksum re-signing, and RFC-4180 CSV round-trip editing:
+```sh
+# Verify checksums, magic bytes, and structural constraints against a schema:
+gbakit schema verify path/to/save.sav --schema ahre.schema.json [--json]
+
+# Decode fields (optionally exporting directly to RFC-4180 CSV):
+gbakit schema decode path/to/save.sav --schema ahre.schema.json [--csv fields.csv] [--json]
+
+# Patch individual fields (--set) or bulk-edit from a modified CSV (--csv) with automatic checksum repair:
+gbakit schema patch path/to/save.sav --schema ahre.schema.json \
+  --set slot0.gold=9999 -o edited.sav [--json]
+gbakit schema patch path/to/save.sav --schema ahre.schema.json \
+  --csv fields_edited.csv -o edited.sav [--json]
+```
+
+### ROM Pointer-Table & Fixed-Stride Record-Table Scanners (`gbakit table`)
+Discover Wait State 0 (`0x08xxxxxx`) ROM pointer tables and `RuntimeFixedRecords` fixed-stride structured data tables (with automatic `u8`/`u16`/`u32`/`rom_pointer` column inference) and export them directly to editable `formatkit.schema/1` schemas for CSV round-trip ROM modding:
+```sh
+# Scan a GBA ROM for pointer tables, fixed-stride record tables, or both:
+gbakit table scan path/to/game.gba [--kind pointer|record|all] [--min-entries 16] [--limit 25] [--json]
+
+# Export a Wait State 0 pointer table or fixed-stride record table to formatkit.schema/1 JSON:
+gbakit table export-schema path/to/game.gba --offset 0x123400 --count 64 --kind pointer -o ptrs.schema.json
+gbakit table export-schema path/to/game.gba --offset 0x200000 --count 128 --stride 28 --kind record -o items.schema.json
+
+# Edit the exported ROM table via CSV round-trip with gbakit schema:
+gbakit schema decode path/to/game.gba --schema items.schema.json --csv items.csv
+gbakit schema patch  path/to/game.gba --schema items.schema.json --csv items_edited.csv -o modded.gba
 ```
 
 ## Using `gbakit` as a Rust Library
