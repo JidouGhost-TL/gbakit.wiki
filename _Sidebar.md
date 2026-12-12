@@ -15,15 +15,15 @@
   - [GameCube Joybus Protocol (894)](GameCube-Joybus)
 - **[Save Data (1,451 Built-In · 100% Battery-Backed · 531 Mapped)](Save-Data)**
   - **[Late-Game Saves &amp; Unlocks (Zero-Patch)](Late-Game-Saves)**
-- **[Common Data Formats (79 Formats · 37 Studio · `gba.data.schema`)](Common-Data-Formats)**
+- **[Common Data Formats (120 Formats · 62 Studio · `gba.data.schema`)](Common-Data-Formats)**
 - **[Text &amp; Fonts](Text-and-Fonts)**
 - **[Engine &amp; SDK Communities (91)](Engine-SDK-Communities)**
 - **[Hardware MMIO](Ghidra-Hardware-MMIO)**
 
 ---
-- **[Offline Browser Workbench (`v0.2.6` WASM) ↗](https://jidoughost-tl.github.io/gbakit/workbench/)**
-- **[`ghidra-gba` `v0.2.0` (Ghidra 12.1.3) ↗](https://github.com/JidouGhost-TL/ghidra-gba)**
+- **[Offline Browser Workbench v2 (`v0.2.7` WASM) ↗](https://jidoughost-tl.github.io/gbakit/workbench/)**
+- **[`ghidra-gba` `v0.3.0` (Ghidra 12.1.3) ↗](https://github.com/JidouGhost-TL/ghidra-gba)**
 - **[Full 3,409-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 - **[Community Discord ↗](https://discord.gg/khwxFSVNrS)**
 
-*Updated 2026-12-10 03:35 UTC*
+*Updated 2026-12-12 06:49 UTC*
