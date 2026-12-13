@@ -21,9 +21,9 @@
 - **[Hardware MMIO](Ghidra-Hardware-MMIO)**
 
 ---
-- **[Offline Browser Workbench v2.1 (`v0.2.8` WASM) ↗](https://jidoughost-tl.github.io/gbakit/workbench/)**
+- **[Offline Browser Workbench v2.1 (`v0.2.9` WASM) ↗](https://jidoughost-tl.github.io/gbakit/workbench/)**
 - **[`ghidra-gba` `v0.3.0` (Ghidra 12.1.3) ↗](https://github.com/JidouGhost-TL/ghidra-gba)**
 - **[Full 3,409-ROM Browser ↗](https://jidoughost-tl.github.io/gbakit/)**
 - **[Community Discord ↗](https://discord.gg/khwxFSVNrS)**
 
-*Updated 2026-12-12 23:47 UTC*
+*Updated 2026-12-13 03:12 UTC*
