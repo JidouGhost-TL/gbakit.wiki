@@ -1,35 +1,38 @@
 # gbakit
 
-Welcome to the wiki for [gbakit](https://github.com/JidouGhost-TL/gbakit), a clean-room Rust toolkit and research archive for studying Game Boy Advance (AGB) software, built on [formatkit](https://github.com/JidouGhost-TL/formatkit).
+Welcome to the wiki for [gbakit](https://github.com/JidouGhost-TL/gbakit), a clean-room toolkit and preservation archive for inspecting, modding, and translating Game Boy Advance (GBA) ROMs and battery save files.
 
-## Using gbakit
+## What you can do here
 
-[gbakit](Getting-Started) (`v0.2.9`) is a clean-room Rust toolkit, CLI, and **[Offline Browser Workbench ↗](https://jidoughost-tl.github.io/gbakit/workbench/)** for inspecting, reverse-engineering, and modding Game Boy Advance software:
+- **Edit or repair a `.sav` file in your browser (no install):** Open the **[Offline Browser Workbench ↗](https://jidoughost-tl.github.io/gbakit/workbench/)** (100% local WebAssembly — 0 bytes uploaded) or follow the **[Browser Workbench Guide](Workbench-Guide)** and **[How to Edit & Repair Saves](How-To-Edit-Saves)** across **1,451 retail GBA games**.
+- **Unlock 90 hidden developer debug menus & 193 button-combo cheats:** Browse **[Debug Menus](Debug-Menus)** (one-command CLI micro-patches) and **[Button-Combo Cheats](Button-Combo-Cheats)**.
+- **Rip sprites, play 21-engine BGM, or build a fan translation:** Start with **[Getting Started](Getting-Started)** (5-minute CLI & Workbench tutorial) or the **[Translation Starter Guide](Translation-Starter-Guide)** for text relocation, shared-tile auditing, atomic batch builds, and IPS/BPS patching.
 
-- **ROM Formats & Honest Cartography:** Parses and repacks **149 registered formats** (including **49 bundled retail-verified flagship `gba.data.schema` packs**), achieving **`60.662%` honest accounted** corpus coverage in **`rom-cartography-v19`** (`0 B` opaque blobs), safe 32 MiB ROM expansion (`gbakit rom expand`), and Classic NES / Famicom Mini (`F***`) anti-piracy unlocking (`gbakit patch classic-nes-unlock`).
-- **Battery Saves (`.sav`):** Verifies, decodes, edits, and repairs saves across **1,451 embedded save definitions** (`100.0%` of active battery-backed canonical retail GBA ROMs; **`17,879` mapped fields**, **`98.41%` with 4+ fields**), with `formatkit.schema/1` CSV round-trip editing and transactional checksum repair.
-- **Audio, Graphics & Translation:** Scans and exports audio across **21 GBA sound engines** (**23 standalone crates** on `crates.io`, `93.54%` synth-capable coverage), rips and replaces `4bpp`/`8bpp` PPU graphics with shared-tile auditing (`gbakit assets tile-usage`), atomic batch replacement (`gbakit assets replace-batch --spec`), hardware PPU layer splitting (`gbakit ppu split`), and text/font replacement (`gbakit text`).
-- **Debug Menus & Cheats:** Embeds **90 verified debug-menu micro-patches** (Waves 1–15) and **193 counterfactually verified button-combo cheats**.
-- **Ghidra Integration:** Pairs with **[`ghidra-gba` `v0.3.0` ↗](https://github.com/JidouGhost-TL/ghidra-gba)** for Ghidra 12.1.3 ARM/Thumb decompilation with `.asset-map.json` import.
+## Quick Links & Tools
 
-Start with **[Getting Started](Getting-Started)** (5-minute tutorial), **[Translation Starter Guide](Translation-Starter-Guide)** (how-to recipe), **[ROM Expansion & Classic NES Unlock](ROM-Expansion-and-Classic-NES-Unlock)**, or **[Architecture](Architecture)**.
+- **[Offline Browser Workbench ↗](https://jidoughost-tl.github.io/gbakit/workbench/)** — inspect ROMs, preview assets, play music, edit saves, and build patches locally in your browser ([step-by-step guide](Workbench-Guide)).
+- **[Full Corpus Browser ↗](https://jidoughost-tl.github.io/gbakit/)** — searchable web catalog of 3,377 GBA ROMs, 3,485 screenshots, and VRAM tile sheets.
+- **[Community Discord ↗](https://discord.gg/khwxFSVNrS)** — discuss GBA reverse engineering, report issues, or get help with your project.
 
-## Community & Support
+**Browse by topic:** [Browser Workbench Guide](Workbench-Guide) · [Getting Started](Getting-Started) · [How to Edit & Repair Saves](How-To-Edit-Saves) · [Translation Starter Guide](Translation-Starter-Guide) · [ROM Expansion & Classic NES Unlock](ROM-Expansion-and-Classic-NES-Unlock) · [Modding Showcase](Modding-Showcase) · [Save Data](Save-Data) (1,451 games) · [Late-Game Saves & Unlocks](Late-Game-Saves) · [Debug Menus](Debug-Menus) (90 patches) · [Button-Combo Cheats](Button-Combo-Cheats) (193) · [Audio Engines](Audio-Engines) (21 engines) · [Common Data Formats](Common-Data-Formats) (149 formats) · [Text & Fonts](Text-and-Fonts) · [Non-Retail Cartridges](Non-Retail-Cartridges) · [Cartridge Hardware](Cartridge-Hardware) · [Link & Multiplayer](Link-Multiplayer) ([Wireless RFU](Wireless-Adapter-RFU) · [Joybus](GameCube-Joybus) · [MultiBoot Museum](MultiBoot-Museum)) · [Engine & SDK Communities](Engine-SDK-Communities) · [Hardware MMIO](Ghidra-Hardware-MMIO) · [Architecture](Architecture) · [`ghidra-gba` ↗](https://github.com/JidouGhost-TL/ghidra-gba)
 
-Come discuss GBA reverse engineering and modding — also the best place to report issues or ask for help on your own project: **https://discord.gg/khwxFSVNrS**
+<details>
+<summary>Research &amp; Toolkit Metrics (<code>gbakit v0.2.9</code> / <code>formatkit</code>)</summary>
 
-## Full Corpus Browser (3,377 ROMs & 3,485 Screenshots)
+- **Formats & Cartography:** 149 registered formats (49 bundled retail-verified flagship `gba.data.schema` packs), `60.662%` accounted coverage across 3,377 canonical ROMs (`rom-cartography-v19`, `0 B` opaque blobs), safe 32 MiB ROM expansion, and Classic NES / Famicom Mini (`F***`) unlock.
+- **Battery Saves:** 1,451 embedded save definitions (`100.0%` of active battery-backed canonical retail GBA ROMs; `17,879` mapped fields, `98.41%` with 4+ fields) with transactional checksum repair and `formatkit.schema/1` CSV round-trip editing.
+- **Audio & Reverse Engineering:** 21 GBA sound engines (23 standalone crates on `crates.io`, `93.54%` synth-capable coverage) and companion Ghidra 12.1.3 extension [`ghidra-gba` `v0.3.0`](https://github.com/JidouGhost-TL/ghidra-gba).
 
-Browse the complete searchable corpus of **3,377 GBA ROMs** (**1,708 header families**, **3,485 bounded screenshots**, **91 live VRAM tile sheets**, and **3,036 trace-guided Ghidra analyses**) in the interactive web browser:
-
-- **Launch Full Corpus Browser:** **[https://jidoughost-tl.github.io/gbakit/](https://jidoughost-tl.github.io/gbakit/)**
-- **Launch Offline Browser Workbench (`gbakit v0.2.9` WASM):** **[https://jidoughost-tl.github.io/gbakit/workbench/](https://jidoughost-tl.github.io/gbakit/workbench/)**
-
-**Browse by topic:** [Getting Started](Getting-Started) · [Translation Starter Guide](Translation-Starter-Guide) · [Browser Workbench ↗](https://jidoughost-tl.github.io/gbakit/workbench/) · [Modding Showcase](Modding-Showcase) · [ROM Expansion & Classic NES Unlock](ROM-Expansion-and-Classic-NES-Unlock) · [Late-Game Saves & Unlocks](Late-Game-Saves) · [Audio Engines](Audio-Engines) (21 engines · 23 crates · 93.54%) · [Debug Menus](Debug-Menus) (90 patches Waves 1–15 + 9 error handlers) · [Button-Combo Cheats](Button-Combo-Cheats) (193) · [Non-Retail Cartridges](Non-Retail-Cartridges) (357 ROMs) · [Cartridge Hardware](Cartridge-Hardware) (78 titles) · [Link & Multiplayer](Link-Multiplayer) (3,082 titles · [Wireless RFU](Wireless-Adapter-RFU) · [Joybus](GameCube-Joybus) · [MultiBoot Museum](MultiBoot-Museum)) · [Save Data](Save-Data) (1,451 embedded · 17,879 fields · 98.41% 4+ fields) · [Common Data Formats](Common-Data-Formats) (149 formats · 49 flagship `gba.data.schema` packs · `rom-cartography-v19` `60.662%` accounted) · [Text & Fonts](Text-and-Fonts) · [Engine & SDK Communities](Engine-SDK-Communities) (91) · [Hardware MMIO](Ghidra-Hardware-MMIO) · [Architecture](Architecture) · [`ghidra-gba` `v0.3.0` ↗](https://github.com/JidouGhost-TL/ghidra-gba)
+</details>
 
 ## Featured Researched Games (1037 Titles)
 
-Each game page includes screenshots, header/community metadata, BIOS asset counts, live VRAM/PRAM or DirectSound audio data, and links to detailed save-format maps where reverse-engineered.
+Each game page includes screenshots, header metadata, BIOS asset counts, live VRAM/PRAM or DirectSound audio data, and links to detailed save-format maps where reverse-engineered.
+
+> **Table legend:**
+> - **Code:** 4-character GBA cartridge Game Code from the ROM header (the 4th letter indicates region: `E` = USA, `P` = Europe, `J` = Japan).
+> - **Save format** vs. **Save file + format:** `Save format` means the game's save layout is reverse-engineered and editable in `gbakit`; `Save file + format` means the wiki page also links a verified sample `.sav` dump.
+> - **Community:** Shared engine/SDK cluster ID (`comm-NNN` — see [Engine & SDK Communities](Engine-SDK-Communities)).
 
 Jump to: [A](#a) [B](#b) [C](#c) [D](#d) [E](#e) [F](#f) [G](#g) [H](#h) [I](#i) [J](#j) [K](#k) [L](#l) [M](#m) [N](#n) [O](#o) [P](#p) [R](#r) [S](#s) [T](#t) [U](#u) [V](#v) [W](#w) [X](#x) [Y](#y) [Z](#z)
 

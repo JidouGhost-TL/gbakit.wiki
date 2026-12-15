@@ -24,27 +24,20 @@ Choose one of two paths:
 
 ## Step 1: Launch the Offline Browser Workbench (or install the CLI)
 
-### Option A: Open the Browser Workbench (fastest)
+### Option A: Open the Browser Workbench (fastest — no install)
 
-Open the **[Offline GBA Browser Workbench ↗](https://jidoughost-tl.github.io/gbakit/workbench/)** in your browser. It runs the full `gbakit` Rust engine locally in WebAssembly across six tabs:
+Open the **[Offline GBA Browser Workbench ↗](https://jidoughost-tl.github.io/gbakit/workbench/)** in your browser. It runs the full `gbakit` Rust engine locally in WebAssembly across six tabs (**ROM Inspector & Tools**, **Asset Browser & Previewer**, **Save Editor**, **Data Tables & Schema CSV**, **Patcher & Mod Studio**, and **Audio / BGM Player**) — **0 bytes uploaded**.
 
-1. **ROM Inspector / Expander / Classic NES Unlock** — read cartridge metadata and expand ROMs up to 32 MiB.
-2. **Asset Browser** — scan a ROM, preview graphics and archives, and export patches.
-3. **Save Editor** — verify, decode, edit, and repair `.sav` files across 1,451 built-in definitions.
-4. **Data Tables** — explore 49 bundled flagship data schemas and edit ROM tables as CSV.
-5. **Mod Studio** — create and apply IPS/BPS binary patches with local browser storage.
-6. **Audio / BGM Player** — detect any of 21 GBA sound engines and preview tracks in-browser.
+For a complete click-by-click walkthrough of every tab, follow the **[Browser Workbench Guide](Workbench-Guide)**, or continue to Option B to run the same workflow from your terminal.
 
-Drag and drop a `.gba` file onto the **ROM Inspector** tab to see its header immediately, or continue to Step 2 to run the same workflow from your terminal.
+### Option B: Install or build the `gbakit` CLI
 
-### Option B: Build the `gbakit` CLI from source
-
-Clone the repository and compile the release binary:
+Download a prebuilt binary from **[GitHub Releases ↗](https://github.com/JidouGhost-TL/gbakit/releases)** (when published for your platform), or compile from source with Rust `1.94.1+`:
 
 ```bash
 git clone https://github.com/JidouGhost-TL/gbakit.git
 cd gbakit
-cargo build --release
+cargo build --release -p gbakit-cli
 ```
 
 Verify the binary runs:
@@ -129,7 +122,7 @@ gbakit save fix BPEE damaged.sav -o repaired.sav
 
 ## Step 4: Generate and verify a whole-ROM asset map
 
-A GBA ROM packs code, compressed graphics, audio banks, text scripts, and data tables into one flat binary image. `gbakit` scans **149 registered formats** (accounting for `60.662%` of the canonical retail GBA corpus in `rom-cartography-v19`) and writes a declarative **`formatkit.asset-map.v1`** JSON index of everything it finds.
+A GBA ROM packs code, compressed graphics, audio banks, text scripts, and data tables into one flat binary image. `gbakit` scans **149 registered formats** and writes a declarative **`formatkit.asset-map.v1`** JSON index of everything it finds, explicitly marking remaining gaps with zero silent omissions.
 
 Generate an asset map for your ROM:
 
@@ -149,10 +142,27 @@ You should see:
 Map verification: PASS (0 errors)
 ```
 
-You can also render a human-readable Markdown summary of the map:
+You can also render a human-readable Markdown summary of the map (pass `--rom` to include verification results):
 
 ```bash
-gbakit map markdown game.asset-map.json -o game-assets.md
+gbakit map markdown game.asset-map.json --rom game.gba -o game-assets.md
+```
+
+---
+
+## Quick Win: Rip Sprites, Music, or Unlock a Debug Menu
+
+Want an immediate visual or audio payoff from any ROM? Try one of these single commands:
+
+```bash
+# 1. Rip detected 4bpp/8bpp tilesets, palettes, and tilemaps to PNGs
+gbakit gfx rip game.gba -o ripped_gfx/
+
+# 2. Export an M4A / Sappy ROM's instrument bank as a playable SoundFont 2 (.sf2)
+gbakit audio soundfont game.gba -o game.sf2
+
+# 3. Unlock a hidden developer debug menu (for any of the 90 supported retail titles)
+gbakit patch debug-menu game.gba -o game-debug.gba
 ```
 
 ---
@@ -186,6 +196,8 @@ By completing this tutorial, you can now:
 
 ## Next steps
 
+- **Use the zero-install GUI:** Walk through all six tabs in the **[Browser Workbench Guide](Workbench-Guide)**.
+- **Edit or repair battery saves:** Follow **[How to Edit & Repair Saves](How-To-Edit-Saves)** for browser + CLI save workflows and mGBA/EverDrive sizing tips.
 - **Start a fan translation or ROM mod:** Follow the **[Translation Starter Guide](Translation-Starter-Guide)** to extract/replace text, audit shared background tiles, batch-apply edits, inspect PPU layers, and export IPS/BPS patches.
 - **Explore reverse-engineered data:** Browse **[Save Data](Save-Data)** (1,451 definitions), **[Debug Menus](Debug-Menus)** (90 verified micro-patches), **[Button-Combo Cheats](Button-Combo-Cheats)** (193 verified cheats), **[Audio Engines](Audio-Engines)** (21 engines), and **[Common Data Formats](Common-Data-Formats)** (149 formats · 49 flagship data schemas).
 - **Decompile ARM/Thumb code:** Pair your `.asset-map.json` with the companion Ghidra 12.1.3 extension **[`ghidra-gba` `v0.3.0` ↗](https://github.com/JidouGhost-TL/ghidra-gba)**.

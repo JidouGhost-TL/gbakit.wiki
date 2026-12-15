@@ -1,8 +1,10 @@
 # Verified GBA Debug Menu Micro-Patches (90 Titles · Waves 1–15)
 
-> **[← Home](Home)** · **[Getting Started](Getting-Started)** · **[Architecture](Architecture)** · **[Interactive Debug Gallery ↗](https://jidoughost-tl.github.io/gbakit/debug-menus.html)**
+> **[← Home](Home)** · **[Getting Started](Getting-Started)** · **[How Debug-Menu Patches Work](Debug-Menu-Patches)** · **[Interactive Debug Gallery ↗](https://jidoughost-tl.github.io/gbakit/debug-menus.html)**
 
-`gba-patches` embeds **90 clean-room verified `.ips` debug / test / sound-test micro-patches** (Waves 1–15), each 14–45 bytes total, reverse-engineered strictly from static analysis and verified live in headless mGBA with real controller input.
+> **Quickstart:** Need the `gbakit` CLI first? Follow **[Getting Started](Getting-Started)** (Option B), then run `gbakit patch debug-menu game.gba -o game-debug.gba` to auto-detect your ROM and apply its verified micro-patch.
+
+`gba-patches` embeds **90 clean-room verified `.ips` debug / test / sound-test micro-patches** (Waves 1–15), each 14–55 bytes total, reverse-engineered strictly from static analysis and verified live in headless mGBA with real controller input.
 
 ---
 
@@ -12,16 +14,21 @@
 # List all 90 embedded verified debug-menu micro-patches:
 gbakit patch list-debug-menus [--json]
 
+# Dry-run / verify compatibility (checks ROM game code, revision, and expected original bytes):
+gbakit patch test path/to/game.gba [--json]
+
 # Auto-detect ROM by AGB header and apply its embedded debug-menu micro-patch:
 gbakit patch debug-menu path/to/game.gba -o game-debug.gba
-
-# Dry-run / verify patch compatibility against an input ROM:
-gbakit patch test path/to/game.gba [--json]
 
 # Apply or create standalone IPS, UPS, or BPS patches:
 gbakit patch apply  path/to/patch.ips original.gba patched.gba
 gbakit patch create original.gba modified.gba -o out.bps --format bps
 ```
+
+> **Reading the table below:**
+> - **Activation Input:** Most patches boot straight into the hidden debug menu on power-on; the `Activation Input` column records the **automated post-boot verification sequence** used in headless mGBA to confirm the menu responds to gamepad input (except where the Description notes a manual in-game button combo, such as `L+SELECT+START` in `BKTP`).
+> - **`gbakit patch test`:** Verifies the ROM's 4-character game code, revision, and expected original bytes at the patch offset(s) before you write an output file.
+> - **How the hooks work:** See **[How Debug-Menu Patches Work](Debug-Menu-Patches)** for an explanation of each `Hook Type` (`thumb_imm_scene_override`, `thumb_branch_nop_override`, `func_ptr_table_triplet`, etc.).
 
 ---
 
@@ -117,8 +124,8 @@ gbakit patch create original.gba modified.gba -o out.bps --format bps
 | `BZ4E` | [Final Fantasy IV Advance](Final-Fantasy-IV-Advance) | `task_descriptor_override` | `0x0805DA25` | 15 B | `DOWN` → `DOWN` → `A` | Matrix/TOSE task descriptor pointer override at 0x00001a58: redirect initial scene descriptor to 0x086db2fc for debug room / sound test scene |
 | `BZME` | [Legend of Zelda, The - The Minish Cap](Legend-of-Zelda-The-The-Minish-Cap) | `thumb_imm_scene_override` | `0x08050450` | 15 B | `DOWN` → `DOWN` → `A` | Flagship scene dispatcher override at 0x00055ec0: replace movs r0, #0 with movs r0, #1 to boot directly into game debug startup handler |
 | `U3IE` | [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand-U3IE) | `thumb_branch_override` | `0x081D1C3A` | 15 B | `DOWN` → `A` | Konami solar sensor check bypass at 0x001d1c34: replace beq with b #0x81d1c3a to force sensor check success and boot into RTC time setup |
-| `AECJ` | Samurai Evolution - Oukoku Geist | `thumb_bl_ewram_script_patch` | `0x0800803C` | — | Live verified | Wave 15 EWRAM script patch redirecting boot into developer debug menu (`0x0800803C`) |
-| `AH5J` | Beast Shooter - Mezase Beast King! | `thumb_bl_ewram_script_patch` | `0x0800811C` | — | Live verified | Wave 15 EWRAM script patch redirecting boot into developer debug menu (`0x0800811C`) |
+| `AECJ` | Samurai Evolution - Oukoku Geist | `thumb_bl_ewram_script_patch` | `0x0800803C` | 55 B | `START` → `DOWN` | Wave 15 EWRAM script patch redirecting boot into developer debug menu (`0x0800803C`) |
+| `AH5J` | Beast Shooter - Mezase Beast King! | `thumb_bl_ewram_script_patch` | `0x0800811C` | 42 B | `DOWN` → `DOWN` → `DOWN` → `A` | Wave 15 EWRAM script patch redirecting boot into developer debug menu (`0x0800811C`) |
 
 ---
 

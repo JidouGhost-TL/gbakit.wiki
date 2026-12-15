@@ -9,19 +9,19 @@ This guide shows you how to map a Game Boy Advance ROM, extract and replace text
 
 ## Prerequisites
 
-- `gbakit` CLI built from source (`cargo build --release`) and available on your `PATH`.
+- `gbakit` CLI installed from [GitHub Releases ↗](https://github.com/JidouGhost-TL/gbakit/releases) or built from source (`cargo build --release -p gbakit-cli`) and available on your `PATH`.
 - A clean, unmodified source GBA ROM (`original.gba`).
 - Optional: a custom `.tbl` character-mapping file if your target game uses a non-ASCII encoding (run `gbakit text tables` to check the 8 built-in charmaps first).
-- Optional: VRAM/PRAM/OAM/IO memory dumps from an emulator if you want to inspect split hardware PPU layers in Step 5.
+- Optional: VRAM/PRAM/OAM/IO memory dumps from mGBA if you want to inspect split hardware PPU layers in Step 5.
 
 ---
 
 ## Step 1: Generate a ROM asset map
 
-Generate a `formatkit.asset-map.v1` JSON map to index pointer tables, compressed graphics, tilemaps, text banks, and free space in your target ROM:
+Generate a `formatkit.asset-map.v1` JSON map to index pointer tables, compressed graphics, tilemaps, text banks, and free space in your target ROM. Pass `--with-code-refs` so `gbakit` also scans 4-byte-aligned ROM words for `0x08xxxxxx` pointer references:
 
 ```bash
-gbakit map generate original.gba -o game.asset-map.json
+gbakit map generate original.gba --with-code-refs -o game.asset-map.json
 ```
 
 Verify the map before making edits:
@@ -30,7 +30,7 @@ Verify the map before making edits:
 gbakit map verify original.gba game.asset-map.json
 ```
 
-*(If your ROM has tight `0xFF` free space and you plan to relocate longer translated strings or expanded graphics, expand the ROM first with `gbakit rom expand original.gba --next-pow2 -o working.gba`.)*
+*(If your ROM has tight `0xFF` free space and you plan to relocate longer translated strings or expanded graphics, expand the ROM first with `gbakit rom expand original.gba --next-pow2 -o working.gba` and generate your map against `working.gba`.)*
 
 ---
 
@@ -67,16 +67,40 @@ gbakit text replace original.gba \
 
 *(For BIOS LZ77-compressed strings, add `--lz77`. For Intelligent Systems or Camelot Huffman scripts, use `gbakit text huffman-extract|huffman-replace` or `gbakit text camelot-extract|camelot-replace`.)*
 
+> **Keep your ROM and asset map in sync:** If `text replace --allow-relocate` wrote new bytes into `0xFF` free space in `step2-text.gba`, regenerate or merge your asset map against `step2-text.gba` (`gbakit map generate step2-text.gba --merge game.asset-map.json -o step2.asset-map.json --force`) before running `replace-batch` in Step 4 so free-space offsets stay exact.
+
 ---
 
 ## Step 3: Audit shared background tiles before editing graphics
 
 GBA text-mode backgrounds reuse 8×8 tiles across multiple screen positions (for example, menu borders, repeated letters, or title-screen logos). Editing one pixel of a shared tile alters every cell that references it.
 
+Each entry in your curated asset map (`curated.map.json`) gives an asset a stable `id` (for example `bg-title-map` or `item-names-table`):
+
+```json
+{
+  "schema": "formatkit.asset-map.v1",
+  "entries": [
+    {
+      "id": "bg-title-map",
+      "kind": "gba.tilemap.bg",
+      "offset": "0x00180000",
+      "size": 2048
+    },
+    {
+      "id": "item-names-table",
+      "kind": "gba.data.schema",
+      "offset": "0x00240000",
+      "size": 1024
+    }
+  ]
+}
+```
+
 Audit a tilemap entry from your asset map before editing its PNG:
 
 ```bash
-gbakit assets tile-usage original.gba game.asset-map.json --id bg-title-map --json
+gbakit assets tile-usage step2-text.gba step2.asset-map.json --id bg-title-map --json
 ```
 
 Inspect the JSON report for shared vs. unique 10-bit tile indices. If your edited title-screen or UI PNG modifies only one instance of a shared tile, pass `--allocate` during replacement (Step 4) so `gbakit` allocates fresh tile slots automatically instead of corrupting sibling cells.
@@ -85,13 +109,13 @@ Inspect the JSON report for shared vs. unique 10-bit tile indices. If your edite
 
 ## Step 4: Apply code mods and asset replacements atomically (`replace-batch`)
 
-Real fan translations combine edited graphics, updated data tables, and small assembly patches (such as VWF width tweaks or dialog-box layout fixes). Use `gbakit assets replace-batch` to apply all edits atomically with byte-range collision detection and a single `0xBD` checksum recompute.
+Real fan translations combine edited graphics, updated data tables, and small assembly patches (such as VWF width tweaks or dialog-box layout fixes assembled externally with `arm-none-eabi-as` or `armips`). Use `gbakit assets replace-batch` to apply all edits atomically with byte-range collision detection and a single `0xBD` checksum recompute.
 
-Create a batch specification file `build-spec.json`:
+Create a batch specification file `build-spec.json` (relative `input` and `patch` paths resolve relative to `build-spec.json`'s parent directory):
 
 ```json
 {
-  "order": "code_mods_first",
+  "order": "code-mods-first",
   "code_mods": [
     {
       "label": "expand-dialog-width",
@@ -113,10 +137,10 @@ Create a batch specification file `build-spec.json`:
 }
 ```
 
-Run the atomic batch build. Pass `--allocate` for shared-tile safety, `--allow-relocate` for resized assets, and `--ips` if you want an IPS patch emitted alongside the patched ROM:
+Run the atomic batch build against your synced ROM and map. Pass `--allocate` for shared-tile safety, `--allow-relocate` for resized assets, `--map-out` to write the updated asset map, and `--ips` if you also want an IPS patch emitted:
 
 ```bash
-gbakit assets replace-batch step2-text.gba game.asset-map.json \
+gbakit assets replace-batch step2-text.gba step2.asset-map.json \
   --spec build-spec.json \
   --allocate \
   --allow-relocate \
@@ -129,7 +153,16 @@ gbakit assets replace-batch step2-text.gba game.asset-map.json \
 
 ## Step 5: Inspect live PPU layers (`ppu split`)
 
-When a translated graphic or dialog box clips, overlaps, or uses the wrong palette on screen, dump VRAM (96 KiB), PRAM (1 KiB), OAM (1 KiB), and LCD I/O registers (1 KiB) from your emulator and split every hardware layer into standalone RGBA PNGs:
+When a translated graphic or dialog box clips, overlaps, or uses the wrong palette on screen, dump live PPU memory from **mGBA** (*Tools → View Memory*, then click **Export** for each region):
+
+| File | Start Address | Size | Contents |
+| --- | --- | --- | --- |
+| `dumps/vram.bin` | `0x06000000` | `96 KiB` (`0x18000`) | Video RAM (tiles & tilemaps) |
+| `dumps/pram.bin` | `0x05000000` | `1 KiB` (`0x400`) | Palette RAM (BGR555 BG + OBJ palettes) |
+| `dumps/oam.bin` | `0x07000000` | `1 KiB` (`0x400`) | Object Attribute Memory (sprites) |
+| `dumps/io.bin` | `0x04000000` | `1 KiB` (`0x400`) | LCD I/O registers (`DISPCNT`, `BG0CNT`–`BG3CNT`, scroll) |
+
+Split every hardware layer into standalone RGBA PNGs:
 
 ```bash
 gbakit ppu split \
@@ -178,8 +211,14 @@ Expected output:
 
 ```json
 {
-  "ok": true,
-  "checksum_valid": true
+  "rom": "verified.gba",
+  "bytes": 16777216,
+  "checksum_header": 61,
+  "checksum_header_hex": "0x3D",
+  "checksum_computed": 61,
+  "checksum_computed_hex": "0x3D",
+  "valid": true,
+  "fixed": false
 }
 ```
 

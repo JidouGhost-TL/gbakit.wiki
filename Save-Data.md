@@ -1,10 +1,26 @@
 # GBA Save Data (1,451 Built-In Definitions · 531 Deep Save Maps)
 
-Clean-room battery save (`.sav`) reverse-engineering index derived from real `.sav` binaries, paired emulator save states (`.ss`), and trace-guided Ghidra decompilation. Updated 2026-12-15.
+`gbakit` includes **1,451 built-in GBA save definitions** (`100.0%` of active battery-backed canonical retail GBA ROMs across EEPROM 512 B / 8 KiB, SRAM 32 KiB, and Flash 64 KiB / 128 KiB). You can decode, edit, and repair `.sav` / `.srm` files with zero setup in the **[Offline Browser Workbench Save Editor ↗](https://jidoughost-tl.github.io/gbakit/workbench/)** (see **[Browser Workbench Guide](Workbench-Guide)**), or script save edits and checksum repairs from the command line using **[How to Edit & Repair Saves](How-To-Edit-Saves)**.
 
-> **Embedded `gba-saves` Schema v2 Registry (`gbakit v0.2.9`):** `gbakit` ships **1,451** embedded GBA save definitions covering **100.0% (`1,292 / 1,292`)** of active battery-backed canonical retail GBA ROMs across EEPROM 512B/8KB, SRAM 32KB, and Flash 64KB/128KB — totaling **`17,879` mapped fields** (**`98.41%`** of definitions with 4+ fields), **1,016** definitions with machine-verifiable checksums (`54+` algorithms), **1,121** with magic signatures, **34 / 34** live-verified Classic NES / Famicom Mini `EEPROM_V124` definitions, reversible `SaveTransform` (`XorKeyMask` & `DynamicRotate`) for encrypted SRAM, `editable: false` schema guards on magic/checksum-overlapping fields, blank `0x00`/`0xFF` anti-fabrication guards, and transactional `fix_checksums_safe` repair. Unified live `libmgba` parity & counterfactual fuzzing verified **593 / 696** live non-blank `.sav` files (`0` verify errors) and **244 `PROVEN_COUNTERFACTUAL`** (`corrupt → reject` + `fix → accept`). Every embedded definition exports to declarative `formatkit.schema/1` JSON via `gbakit save export-schema <game_code> -o <out.schema.json>` (**1,451 / 1,451** bit-for-bit parity verified in CI, including `CopyGroup` mirror-slot sync) for round-trip inspection and CSV/field patching via `gbakit schema decode | verify | patch` — or directly in your browser via the **[Offline Browser Workbench Save Editor ↗](https://jidoughost-tl.github.io/gbakit/workbench/)**.
+> **Looking for ready-to-play late-game saves or zero-patch unlocks?** Browse downloadable `.sav` files across all 5 media types (including the 1986 NES *Metroid* unlock in `BMXE`) in **[Late-Game Saves & Unlocks](Late-Game-Saves)**.
 
-> **Zero-Patch Late-Game Saves, Hidden Unlocks & Boundary Fuzzing:** Browse downloadable late-game `.sav` files across all 5 media types, live `libmgba` deep-warp screenshots, hidden post-game mode unlocks (including 1986 NES *Metroid* in `BMXE`), and 1,766-trial counterfactual boundary fuzzing results in **[Late-Game Saves & Unlocks](Late-Game-Saves)**.
+### Plain-English Table Legend
+
+- **Code:** 4-character GBA cartridge Game Code from the ROM header. The **4th character** indicates region (`E` = USA, `P` = Europe, `J` = Japan, `D`/`F`/`I`/`S`/`X` = regional European builds).
+- **Conf (`HIGH` / `MEDIUM` / `LOW`):** Reverse-engineering confidence level based on how many live save dumps and Ghidra read/write routines confirmed the layout.
+- **Callers:** Number of distinct ARM/Thumb game functions observed reading or writing the save buffer.
+- **Verified Checksum(s) — `(OK)` vs. `(unver)` vs. `—`:**
+  - `(OK)`: Checksum algorithm and byte range are live-verified against real `.sav` dumps; `gbakit save fix` and the Workbench **Fix Checksums** button automatically recompute it.
+  - `(unver)`: Candidate checksum location detected statically but not yet confirmed against a live save dump. **Can you still edit an `(unver)` save?** Yes — you can decode and inspect fields safely, and test edits on a **backup copy**, though `save fix` will not repair unverified checksums.
+  - `—`: No checksum detected in the save layout (or checksums are not used by this title).
+- **Save Map:** Links to the full byte-offset breakdown and field table for that title.
+
+<details>
+<summary>Verification Methodology (<code>gba-saves</code> Schema v2 Registry)</summary>
+
+Clean-room battery save (`.sav`) reverse-engineering index derived from real `.sav` binaries, paired emulator save states (`.ss`), and trace-guided Ghidra decompilation (`17,879` mapped fields, `98.41%` of definitions with 4+ fields, `1,016` definitions with machine-verifiable checksums across 54+ algorithms, `1,121` with magic signatures, `34 / 34` live-verified Classic NES / Famicom Mini `EEPROM_V124` definitions). Includes reversible `SaveTransform` (`XorKeyMask` & `DynamicRotate`) for encrypted SRAM, `editable: false` guards on magic/checksum bytes, blank `0x00`/`0xFF` anti-fabrication guards, and transactional `fix_checksums_safe` repair. Unified live `libmgba` parity & counterfactual fuzzing verified `593 / 696` live non-blank `.sav` files (`0` verify errors) and `244` `PROVEN_COUNTERFACTUAL` (`corrupt → reject` + `fix → accept`). Every embedded definition exports to declarative `formatkit.schema/1` JSON via `gbakit save export-schema <game_code> -o <out.schema.json>` (`1,451 / 1,451` CI parity including `CopyGroup` mirror sync). Updated 2026-12-15.
+
+</details>
 
 | Game | Code | Community | Conf | Fields | Callers | Verified Checksum(s) | Save Map |
 | --- | --- | --- | --- | ---: | ---: | --- | --- |
