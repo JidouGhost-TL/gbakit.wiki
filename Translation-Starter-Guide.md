@@ -80,26 +80,44 @@ Each entry in your curated asset map (`curated.map.json`) gives an asset a stabl
 ```json
 {
   "schema": "formatkit.asset-map.v1",
+  "schema_version": 1,
+  "kit": "gbakit",
+  "media": {
+    "kind": "flat-rom",
+    "fingerprint": {}
+  },
   "entries": [
     {
       "id": "bg-title-map",
-      "kind": "gba.tilemap.bg",
-      "offset": "0x00180000",
-      "size": 2048
+      "offset": 1572864,
+      "size": 2048,
+      "status": "mapped",
+      "format_id": "gfx.gba-tilemap",
+      "mapping": {
+        "kind": "raw-image",
+        "params": { "width": 32, "height": 32 },
+        "relations": { "tiles": "bg-title-tiles", "palette": "bg-title-pal" }
+      }
     },
     {
       "id": "item-names-table",
-      "kind": "gba.data.schema",
-      "offset": "0x00240000",
-      "size": 1024
+      "offset": 2359296,
+      "size": 1024,
+      "status": "mapped",
+      "format_id": "gba.data.schema",
+      "mapping": {
+        "kind": "schema",
+        "schema_ref": "item_names_schema"
+      }
     }
   ]
 }
 ```
 
-Audit a tilemap entry from your asset map before editing its PNG:
+Merge `curated.map.json` into your working asset map so `bg-title-map` and `item-names-table` are present alongside the auto-detected extents, then audit the tilemap before editing its PNG:
 
 ```bash
+gbakit map generate step2-text.gba --with-code-refs --merge curated.map.json -o step2.asset-map.json --force
 gbakit assets tile-usage step2-text.gba step2.asset-map.json --id bg-title-map --json
 ```
 
@@ -145,6 +163,7 @@ gbakit assets replace-batch step2-text.gba step2.asset-map.json \
   --allocate \
   --allow-relocate \
   -o translated.gba \
+  --ips mod.ips \
   --map-out translated.asset-map.json \
   --force
 ```
