@@ -1,6 +1,6 @@
 # GBA Text & Fonts Guide
 
-> **[← Home](Home)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/text-and-fonts.html)** · **[Getting Started](Getting-Started)** · **[Common Data Formats](Common-Data-Formats)** · **[Engine & SDK Communities](Engine-SDK-Communities)**
+> **[← Home](Home)** · **[Translation Starter Guide](Translation-Starter-Guide)** · **[Full Corpus Browser Entry](https://jidoughost-tl.github.io/gbakit/text-and-fonts.html)** · **[Getting Started](Getting-Started)** · **[Common Data Formats](Common-Data-Formats)** · **[Engine & SDK Communities](Engine-SDK-Communities)**
 
 The Game Boy Advance PPU has **no hardware text mode, no built-in ASCII character generator, and no BIOS font ROM**. Every letter rendered on screen is drawn by game software into 4bpp (32 bytes/tile) or 8bpp (64 bytes/tile) BG tile VRAM (`0x06000000`) or OBJ sprite VRAM (`0x06010000`). Across **1,698 unique retail GBA header families**, studios converged on four text & font architectures.
 
@@ -73,8 +73,8 @@ Derived from our 1,698-family corpus taxonomy and 20 verified retail deep dives 
 
 `gbakit text` (`gba-text` crate) provides `.tbl` charmap decoding/encoding, pointer-table scanning, capacity-checked ROM string write-back (in-place or relocated into `0xFF` free space with automatic pointer patching), and 1bpp/2bpp VWF font sheet dumping and replacement:
 
-```sh
-# List built-in charmaps (ascii, pokemon-gen3-en, shift-jis) or load any custom .tbl:
+```bash
+# List all 8 built-in charmaps (ascii, pokemon-gen3-en, shift-jis, capcom-megaman-en, breath-of-fire-en, tactics-ogre-en, metroid-fusion-en, utf16-le) or load any custom .tbl:
 gbakit text tables [--json]
 
 # Scan a ROM for string pointer tables matching a charmap:
@@ -92,4 +92,6 @@ gbakit text font-dump    path/to/game.gba --offset 0x200000 --count 128 --width 
 gbakit text font-replace path/to/game.gba --offset 0x200000 --image font.png --count 128 --width 8 --height 16 --bpp 2 -o modded.gba
 ```
 
-*Updated 2026-11-26 19:29 UTC*
+For an end-to-end fan-translation recipe combining `gbakit text`, `gbakit assets tile-usage`, `gbakit assets replace-batch`, `gbakit ppu split`, and IPS/BPS patch export, see the **[Translation Starter Guide](Translation-Starter-Guide)**.
+
+*Updated 2026-12-15*

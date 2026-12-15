@@ -1,15 +1,15 @@
-# Verified GBA Debug Menu Micro-Patches (88 Titles)
+# Verified GBA Debug Menu Micro-Patches (90 Titles · Waves 1–15)
 
 > **[← Home](Home)** · **[Getting Started](Getting-Started)** · **[Architecture](Architecture)** · **[Interactive Debug Gallery ↗](https://jidoughost-tl.github.io/gbakit/debug-menus.html)**
 
-`gba-patches` embeds **88 clean-room verified `.ips` debug / test / sound-test micro-patches** (Waves 1–14), each 14–45 bytes total, reverse-engineered strictly from static analysis and verified live in headless mGBA with real controller input.
+`gba-patches` embeds **90 clean-room verified `.ips` debug / test / sound-test micro-patches** (Waves 1–15), each 14–45 bytes total, reverse-engineered strictly from static analysis and verified live in headless mGBA with real controller input.
 
 ---
 
 ## 1. CLI Usage (`gbakit patch`)
 
-```sh
-# List all 88 embedded verified debug-menu micro-patches:
+```bash
+# List all 90 embedded verified debug-menu micro-patches:
 gbakit patch list-debug-menus [--json]
 
 # Auto-detect ROM by AGB header and apply its embedded debug-menu micro-patch:
@@ -25,7 +25,7 @@ gbakit patch create original.gba modified.gba -o out.bps --format bps
 
 ---
 
-## 2. Complete Catalog of All 88 Verified Debug Menu Patches (Waves 1–14)
+## 2. Complete Catalog of Verified Debug Menu Patches (Waves 1–15 · 90 Titles)
 
 | Code | Game Title | Hook Type | Target Handler | IPS Size | Activation Input | Description |
 | --- | --- | --- | --- | ---: | --- | --- |
@@ -117,12 +117,14 @@ gbakit patch create original.gba modified.gba -o out.bps --format bps
 | `BZ4E` | [Final Fantasy IV Advance](Final-Fantasy-IV-Advance) | `task_descriptor_override` | `0x0805DA25` | 15 B | `DOWN` → `DOWN` → `A` | Matrix/TOSE task descriptor pointer override at 0x00001a58: redirect initial scene descriptor to 0x086db2fc for debug room / sound test scene |
 | `BZME` | [Legend of Zelda, The - The Minish Cap](Legend-of-Zelda-The-The-Minish-Cap) | `thumb_imm_scene_override` | `0x08050450` | 15 B | `DOWN` → `DOWN` → `A` | Flagship scene dispatcher override at 0x00055ec0: replace movs r0, #0 with movs r0, #1 to boot directly into game debug startup handler |
 | `U3IE` | [Boktai - The Sun Is in Your Hand](Boktai-The-Sun-Is-in-Your-Hand-U3IE) | `thumb_branch_override` | `0x081D1C3A` | 15 B | `DOWN` → `A` | Konami solar sensor check bypass at 0x001d1c34: replace beq with b #0x81d1c3a to force sensor check success and boot into RTC time setup |
+| `AECJ` | Samurai Evolution - Oukoku Geist | `thumb_bl_ewram_script_patch` | `0x0800803C` | — | Live verified | Wave 15 EWRAM script patch redirecting boot into developer debug menu (`0x0800803C`) |
+| `AH5J` | Beast Shooter - Mezase Beast King! | `thumb_bl_ewram_script_patch` | `0x0800811C` | — | Live verified | Wave 15 EWRAM script patch redirecting boot into developer debug menu (`0x0800811C`) |
 
 ---
 
 ## 3. Developer Remnants Triage (709 Titles) & Ghidra-Verified On-Screen Assertion / Error Handlers
 
-Complementing the 88 live-proven interactive debug-menu patches above, a clean-room corpus-wide developer-remnants triage verified **1,732 / 1,732 (100%)** full-ROM Ghidra 12.1.3 decompilations (`17,290` static hits — count-only public projection with zero raw host/build paths) followed by **full-ROM decompilation verification across 709 unique GBA titles** (`100.0%` valid structured verdicts and `0 / 30` [`0.0%`] empirical false-negative rate on stratified benign/false-positive controls).
+Complementing the 90 live-proven interactive debug-menu patches above, a clean-room corpus-wide developer-remnants triage verified **1,732 / 1,732 (100%)** full-ROM Ghidra 12.1.3 decompilations (`17,290` static hits — count-only public projection with zero raw host/build paths) followed by **full-ROM decompilation verification across 709 unique GBA titles** (`100.0%` valid structured verdicts and `0 / 30` [`0.0%`] empirical false-negative rate on stratified benign/false-positive controls).
 
 Key triage outcomes:
 - **Zero missed interactive debug menus:** All 4 debug-menu hits encountered in the remnant sweep (`A2CE`, `A4WJ`, `BN2E`, `BXKE`) already have shipped micro-patches in `gba-patches` above, and the 1 cheat hit (`AR3E`) is already in **[Button-Combo Cheats](Button-Combo-Cheats)**.

@@ -1,6 +1,8 @@
-# Clean-Room Verified GBA Debug Menus (50 Titles)
+# Clean-Room Verified GBA Debug Menus (90 Titles · Waves 1–15)
 
-The `gbakit` project maintains an embedded registry of **50 clean-room verified debug menu micro-patches** across retail Game Boy Advance software.
+> **See also:** For the full alphabetical 90-title table (Waves 1–15) plus 9 Ghidra-verified assertion/error handlers, see **[Debug Menus](Debug-Menus)**.
+
+The `gbakit` project maintains an embedded registry of **90 clean-room verified debug menu micro-patches** (Waves 1–15) across retail Game Boy Advance software.
 
 Every patch in this registry is reverse-engineered strictly from local retail ROM binaries and static Ghidra control-flow analysis—never external decompile repositories or proprietary SDKs. Each patch is verified live in headless mGBA emulation with exact frame stepping, RGB palette distribution analysis, and gamepad input responsiveness tests.
 
